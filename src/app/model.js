@@ -91,8 +91,8 @@ export function createModel(src, settingsIn = {}) {
       if (tSku) {
         const te = econBundle(tSku.id, s.channel, ms);
         const margin = [te.gsv, te.other, te.cogs].every(isNum) ? te.gsv - te.other - te.cogs : null; // counterfactual (undiscounted) target GP/EU
-        target = { valid: margin != null, margin, sku: tSku, tierLabel: te.tierLabel };
-      } else target = { valid: false, margin: null, reason: s.cannibSku ? 'Target equals promoted SKU or unknown' : 'No target SKU' };
+        target = { exists: true, valid: margin != null, margin, sku: tSku, tierLabel: te.tierLabel };
+      } else target = { exists: false, valid: false, margin: null, reason: s.cannibSku ? 'Target equals promoted SKU or unknown' : 'No target SKU' };
     }
     const hb = sku && s.channel ? cleanBaseline(ev, s.skuId, s.channel, beforeWk) : { weeklyEU: null, reason: 'SKU or channel unmapped' };
     const historyBaselineEU = hb.weeklyEU != null && isNum(weeks) ? hb.weeklyEU * weeks : null;

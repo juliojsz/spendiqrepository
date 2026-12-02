@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpendIQ 1.0 RC</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="orb">S</div><div><b>SpendIQ 1.0 RC</b><span>RGM Promotion Scenario Engine</span></div></div>
+  <div class="nav-title">Workflow</div>
+  <nav class="nav" id="nav">
+    <button data-page="results" class="active"><span class="num">01</span>Simulation Results</button>
+    <button data-page="plan"><span class="num">02</span>Plan a Promotion</button>
+    <button data-page="decision"><span class="num">03</span>Decision Home</button>
+    <button data-page="data"><span class="num">04</span>Data &amp; Settings</button>
+  </nav>
+  <div class="side-foot"><b>Channel × SKU × Period planning</b>Customer-level execution and post-evaluation remain in PromoIQ. All files are processed locally in this browser.</div>
+</aside>
+<main class="shell">
+  <header class="mainbar"><div class="crumb">SpendIQ · <b id="pageTitle">Simulation Results</b></div><div class="scope" id="scope">No session loaded</div></header>
+
+  <section class="page active" id="results">
+    <div class="head"><div><div class="eyebrow">Portfolio simulation</div><h2>Simulation Results</h2><p>Every planned promotion is evaluated by one engine at Channel × SKU × Period. Each row is decided individually.</p></div><span class="badge">One engine · one result</span></div>
+    <div id="resultsKpis" class="kpis"></div>
+    <div class="filters"><label>Decision <select id="fltDecision"><option value="">All</option></select></label><label>Status <select id="fltStatus"><option value="">All</option></select></label><span class="muted" id="resultsCount"></span></div>
+    <div class="table-wrap"><table class="grid" id="resultsTable"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Guideline</th><th class="r">Rec. depth</th><th class="r">Baseline EU</th><th class="r">Expected EU</th><th class="r">Net inc. EU</th><th class="r">Modeled spend</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Tier</th><th>Decision</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+    <div class="empty" id="resultsEmpty">Load data in <a href="#" data-goto="data">Data &amp; Settings</a> to simulate the plan.</div>
+  </section>
+
+  <section class="page" id="plan">
+    <div class="head"><div><div class="eyebrow">Scenario lab</div><h2>Plan a Promotion</h2><p>Edit a planned promotion or build a new one. Economics come from the loaded masters and history; levers update the single result live.</p></div><span class="badge" id="labBadge">New scenario</span></div>
+    <div id="labBanner"></div>
+    <div class="lab">
+      <div class="card">
+        <div class="section-title">Scenario inputs</div>
+        <div class="form">
+          <label>Channel<select id="labChannel"></select></label>
+          <label>Period<select id="labPeriod"></select></label>
+          <label class="wide">SKU<select id="labSku"></select></label>
+          <label>Start date<input id="labStart" type="date"></label>
+          <label>End date<input id="labEnd" type="date"></label>
+          <label>Baseline EU (episode total)<input id="labBase" type="number" min="0" step="any" placeholder="N.A."></label>
+          <label>Mode<select id="labMode"><option value="C">C · Commercial assumption</option><option value="A">A · Absolute (historical evidence)</option><option value="B">B · Marginal vs habitual discount</option><option value="D">D · Break-even only</option></select></label>
+          <label>Counterfactual / habitual discount %<input id="labCf" type="number" min="0" max="80" step="0.5" placeholder="0"></label>
+        </div>
+        <div class="levers">
+          <div class="lever"><div><span>Discount depth</span><b id="labDiscountVal"></b></div><input id="labDiscount" type="range" min="0" max="40" step="0.5" value="10"></div>
+          <div class="lever"><div><span>Expected uplift (vs counterfactual)</span><b id="labUpliftVal"></b></div><input id="labUplift" type="range" min="-50" max="150" step="0.5" value="20"></div>
+          <details class="adv"><summary>Advanced levers</summary>
+            <div class="lever"><div><span>Forward buying / giveback</span><b id="labForwardVal"></b></div><input id="labForward" type="range" min="0" max="80" step="1" value="0"></div>
+            <div class="lever"><div><span>Cannibalization</span><b id="labCannibVal"></b></div><input id="labCannib" type="range" min="0" max="80" step="1" value="0"></div>
+            <label class="block">Cannibalized SKU<select id="labCannibSku"><option value="">None</option></select></label>
+          </details>
+        </div>
+        <div class="actions">
+          <button id="labApprove" class="btn dark">Approve</button>
+          <button id="labTest" class="btn">Authorize test</button>
+          <button id="labSave" class="btn alt">Save draft</button>
+          <button id="labClear" class="btn alt">Clear</button>
+        </div>
+        <div class="muted small" id="labMsg"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">Live scenario impact</div>
+        <div id="labKpis" class="kpis two"></div>
+        <div id="labDecision" class="decision"></div>
+        <div class="masters" id="labMasters"></div>
+      </div>
+    </div>
+    <div class="card"><div class="section-title">Response evidence <span class="muted small">observed promoted weeks vs prior clean baseline; break-even uplift line</span></div><div id="labResponse" class="chart"></div><div class="chart-tools" data-chart="labResponse"></div><div id="labEvidence" class="small"></div></div>
+    <div class="card"><div class="section-title">Net GP bridge <span class="muted small">reconciles to net GP</span></div><div id="labWaterfall" class="chart"></div><div class="chart-tools" data-chart="labWaterfall"></div><div id="labRecon" class="small"></div></div>
+  </section>
+
+  <section class="page" id="decision">
+    <div class="head"><div><div class="eyebrow">Approved promotional plan</div><h2>Decision Home</h2><p>Only APPROVED rows form the plan. Test-authorized rows are tracked separately and are never exported as approved.</p></div><div class="actions"><button id="exportPlan" class="btn gold" disabled>Export Approved Plan</button></div></div>
+    <div id="decisionKpis" class="kpis"></div>
+    <div class="card"><div class="section-title">Promotions by status</div><div id="decisionList"></div><div class="muted small" id="exportStatus">The export contains APPROVED rows on sheet “Approved Plan” (PromoIQ V26.2 contract).</div></div>
+  </section>
+
+  <section class="page" id="data">
+    <div class="head"><div><div class="eyebrow">Data &amp; settings</div><h2>Data Import Center</h2><p>Six required masters, one optional evidence file and three multi-file historical layers. Nothing leaves this browser.</p></div><span class="badge">6 required · 1 optional · 3 history</span></div>
+    <div class="health" id="dataHealth">No session loaded.</div>
+    <div class="card"><div class="sources" id="sources"></div></div>
+    <div class="card"><div class="section-title">Historical evidence (multi-file)</div><div class="sources three" id="historySources"></div></div>
+    <div class="card"><div class="section-title">Assumptions</div>
+      <div class="form settings">
+        <label>FX (DOP per USD)<input id="setFx" type="number" step="0.01" min="0" value="60.5"></label>
+        <label>Funding share %<input id="setFunding" type="number" step="1" min="0" max="100" value="100"></label>
+        <label>GSV/NSV input scale<select id="setScale"><option value="1000">K USD (×1000)</option><option value="1">USD (×1)</option></select></label>
+        <label>Depletion quantity unit<select id="setCaseUnit"><option value="PHYSICAL">Physical cases → EU 9L via pack</option><option value="EU">Already EU 9L</option></select></label>
+        <label>Approval hurdle (net iROI, x)<input id="setHurdle" type="number" step="0.05" value="0"></label>
+        <label>Default counterfactual discount %<input id="setCf" type="number" step="0.5" min="0" value="0"></label>
+        <label>Budget cap for optimizer (USD)<input id="setBudget" type="number" step="100" min="0" placeholder="none"></label>
+        <label class="check"><input id="setProxy" type="checkbox"> Allow tier-3 proxy (GSV list price) — validated only</label>
+        <label>Proxy other deductions / EU (USD)<input id="setProxyOther" type="number" step="0.01" placeholder="required for proxy"></label>
+      </div>
+      <div class="muted small">Changing an assumption after loading recomputes every row; approved or test-authorized rows whose result changes become STALE and must be re-decided.</div>
+    </div>
+    <div class="actions"><button id="loadBtn" class="btn dark">Load &amp; Match</button><span id="loadStatus" class="muted">Files are processed locally in the browser.</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="card" id="reconCard" hidden><div class="section-title">Trade spend reconciliation</div><div id="tradeRecon"></div></div>
+    <div class="card" id="issuesCard" hidden><div class="section-title">Data issues</div><div id="issues"></div></div>
+  </section>
+</main>
+<script>/*__JS__*/</script>
+</body>
+</html>

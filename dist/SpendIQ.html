@@ -1,0 +1,2370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpendIQ 1.0 RC</title>
+<style>:root{--navy:#17345f;--ink:#152235;--muted:#5d6b7e;--line:#dfe5ee;--bg:#f4f6f9;--card:#fff;--gold:#b18a44;--green:#16804a;--red:#b3261e;--amber:#a86500;--blue:#315e9c;--soft:#eef2f8}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;min-height:100vh}
+.sidebar{width:236px;flex:none;background:var(--navy);color:#dbe4f2;padding:18px 14px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center}.brand b{display:block;color:#fff}.brand span{font-size:12px;opacity:.8}
+.orb{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700}
+.nav-title{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:10px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{all:unset;cursor:pointer;padding:9px 10px;border-radius:8px;color:#dbe4f2;display:flex;gap:8px}
+.nav button:hover{background:rgba(255,255,255,.08)}.nav button.active{background:#fff;color:var(--navy);font-weight:600}
+.num{font-size:11px;opacity:.7;width:18px}
+.side-foot{margin-top:auto;font-size:12px;background:rgba(255,255,255,.07);border-radius:10px;padding:10px}.side-foot b{display:block;color:#fff;margin-bottom:4px}
+.shell{flex:1;min-width:0;padding:0 24px 40px}
+.mainbar{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.scope{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 12px}
+.page{display:none}.page.active{display:block}
+.head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap}
+.head h2{margin:2px 0 4px;font-size:24px}.head p{margin:0;color:var(--muted);max-width:760px}
+.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.badge{font-size:11px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 10px;color:var(--muted);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}.kpis.two{grid-template-columns:repeat(2,1fr)}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.kpi strong{display:block;font-size:20px;margin:2px 0}.kpi strong.neg{color:var(--red)}.kpi strong.pos{color:var(--green)}
+.kpi em{font-style:normal;font-size:12px;color:var(--muted)}
+.kpi details{font-size:11.5px;color:var(--muted);margin-top:4px}.kpi summary{cursor:pointer;color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.section-title{font-weight:700;margin-bottom:10px}
+.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;max-height:70vh}
+table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
+.grid th{position:sticky;top:0;background:var(--soft);text-align:left;font-weight:600;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.grid td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.grid .r{text-align:right}.grid tr:hover td{background:#fafbfd}
+.neg{color:var(--red)}.pos{color:var(--green)}.muted{color:var(--muted)}.small{font-size:12px}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;border:1px solid}
+.pill.approve{color:var(--green);border-color:#b7dcc6;background:#eaf6ef}.pill.test{color:var(--blue);border-color:#c5d4ea;background:#eef3fb}
+.pill.optimize{color:var(--amber);border-color:#ecd3a8;background:#fdf5e7}.pill.redesign{color:var(--red);border-color:#efc2be;background:#fcefee}
+.pill.data-review{color:#6b4fa0;border-color:#d7cbeb;background:#f4f0fb}
+.st{font-size:11px;font-weight:700}.st.APPROVED{color:var(--green)}.st.TEST_AUTHORIZED{color:var(--blue)}.st.STALE{color:var(--amber)}.st.REJECTED{color:var(--red)}.st.DRAFT{color:var(--muted)}
+.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn:hover{border-color:var(--blue)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.dark{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.gold{background:var(--gold);color:#fff;border-color:var(--gold)}.btn.alt{background:var(--soft)}
+.btn.xs{padding:3px 7px;font-size:11.5px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.filters{display:flex;gap:12px;align-items:center;margin-bottom:8px;flex-wrap:wrap;font-size:12.5px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.lab{display:grid;grid-template-columns:minmax(320px,1fr) minmax(320px,1.2fr);gap:14px}
+@media(max-width:1000px){.lab{grid-template-columns:1fr}body{flex-direction:column}.sidebar{width:auto;height:auto;position:static}}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.form .wide{grid-column:1/-1}
+.form label,label.block{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+.form input,.form select,label.block select{font:inherit;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:#fff}
+.form label.check{flex-direction:row;align-items:center;gap:6px;grid-column:1/-1}
+.settings{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.lever{margin-top:12px}.lever>div{display:flex;justify-content:space-between;font-size:12.5px}.lever input{width:100%}
+.adv{margin-top:12px}.adv summary{cursor:pointer;font-size:12.5px;color:var(--blue)}
+.masters{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.master{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px}.master span{color:var(--muted);display:block}.master b{font-size:15px}.master small{display:block;color:var(--muted)}
+.decision{border-radius:10px;padding:10px 12px;background:var(--soft);font-size:13px;margin:4px 0}
+.chart svg{width:100%;height:auto;display:block}.chart{min-height:60px}
+.chart-tools{display:flex;gap:6px;justify-content:flex-end;margin:4px 0}
+.health{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.src{border:1px dashed var(--line);border-radius:10px;padding:10px;font-size:12.5px}.src.ready{border-style:solid;border-color:#b7dcc6;background:#f6fbf8}
+.src b{display:block}.src .role{color:var(--muted);font-size:12px;margin:2px 0 6px}.src .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);font-weight:700}
+.src .files{font-size:11.5px;color:var(--muted);margin-top:4px;word-break:break-all}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}#progressBar{height:100%;width:0;background:var(--gold);transition:width .2s}
+.issue{font-size:12px;padding:3px 0;border-bottom:1px solid var(--soft)}.issue.error{color:var(--red)}.issue.warn{color:var(--amber)}
+.status-group{margin-bottom:14px}.status-group h4{margin:6px 0}
+.banner{border:1px solid #ecd3a8;background:#fdf5e7;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:13px}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="orb">S</div><div><b>SpendIQ 1.0 RC</b><span>RGM Promotion Scenario Engine</span></div></div>
+  <div class="nav-title">Workflow</div>
+  <nav class="nav" id="nav">
+    <button data-page="results" class="active"><span class="num">01</span>Simulation Results</button>
+    <button data-page="plan"><span class="num">02</span>Plan a Promotion</button>
+    <button data-page="decision"><span class="num">03</span>Decision Home</button>
+    <button data-page="data"><span class="num">04</span>Data &amp; Settings</button>
+  </nav>
+  <div class="side-foot"><b>Channel × SKU × Period planning</b>Customer-level execution and post-evaluation remain in PromoIQ. All files are processed locally in this browser.</div>
+</aside>
+<main class="shell">
+  <header class="mainbar"><div class="crumb">SpendIQ · <b id="pageTitle">Simulation Results</b></div><div class="scope" id="scope">No session loaded</div></header>
+
+  <section class="page active" id="results">
+    <div class="head"><div><div class="eyebrow">Portfolio simulation</div><h2>Simulation Results</h2><p>Every planned promotion is evaluated by one engine at Channel × SKU × Period. Each row is decided individually.</p></div><span class="badge">One engine · one result</span></div>
+    <div id="resultsKpis" class="kpis"></div>
+    <div class="filters"><label>Decision <select id="fltDecision"><option value="">All</option></select></label><label>Status <select id="fltStatus"><option value="">All</option></select></label><span class="muted" id="resultsCount"></span></div>
+    <div class="table-wrap"><table class="grid" id="resultsTable"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Guideline</th><th class="r">Rec. depth</th><th class="r">Baseline EU</th><th class="r">Expected EU</th><th class="r">Net inc. EU</th><th class="r">Modeled spend</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Tier</th><th>Decision</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+    <div class="empty" id="resultsEmpty">Load data in <a href="#" data-goto="data">Data &amp; Settings</a> to simulate the plan.</div>
+  </section>
+
+  <section class="page" id="plan">
+    <div class="head"><div><div class="eyebrow">Scenario lab</div><h2>Plan a Promotion</h2><p>Edit a planned promotion or build a new one. Economics come from the loaded masters and history; levers update the single result live.</p></div><span class="badge" id="labBadge">New scenario</span></div>
+    <div id="labBanner"></div>
+    <div class="lab">
+      <div class="card">
+        <div class="section-title">Scenario inputs</div>
+        <div class="form">
+          <label>Channel<select id="labChannel"></select></label>
+          <label>Period<select id="labPeriod"></select></label>
+          <label class="wide">SKU<select id="labSku"></select></label>
+          <label>Start date<input id="labStart" type="date"></label>
+          <label>End date<input id="labEnd" type="date"></label>
+          <label>Baseline EU (episode total)<input id="labBase" type="number" min="0" step="any" placeholder="N.A."></label>
+          <label>Mode<select id="labMode"><option value="C">C · Commercial assumption</option><option value="A">A · Absolute (historical evidence)</option><option value="B">B · Marginal vs habitual discount</option><option value="D">D · Break-even only</option></select></label>
+          <label>Counterfactual / habitual discount %<input id="labCf" type="number" min="0" max="80" step="0.5" placeholder="0"></label>
+        </div>
+        <div class="levers">
+          <div class="lever"><div><span>Discount depth</span><b id="labDiscountVal"></b></div><input id="labDiscount" type="range" min="0" max="40" step="0.5" value="10"></div>
+          <div class="lever"><div><span>Expected uplift (vs counterfactual)</span><b id="labUpliftVal"></b></div><input id="labUplift" type="range" min="-50" max="150" step="0.5" value="20"></div>
+          <details class="adv"><summary>Advanced levers</summary>
+            <div class="lever"><div><span>Forward buying / giveback</span><b id="labForwardVal"></b></div><input id="labForward" type="range" min="0" max="80" step="1" value="0"></div>
+            <div class="lever"><div><span>Cannibalization</span><b id="labCannibVal"></b></div><input id="labCannib" type="range" min="0" max="80" step="1" value="0"></div>
+            <label class="block">Cannibalized SKU<select id="labCannibSku"><option value="">None</option></select></label>
+          </details>
+        </div>
+        <div class="actions">
+          <button id="labApprove" class="btn dark">Approve</button>
+          <button id="labTest" class="btn">Authorize test</button>
+          <button id="labSave" class="btn alt">Save draft</button>
+          <button id="labClear" class="btn alt">Clear</button>
+        </div>
+        <div class="muted small" id="labMsg"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">Live scenario impact</div>
+        <div id="labKpis" class="kpis two"></div>
+        <div id="labDecision" class="decision"></div>
+        <div class="masters" id="labMasters"></div>
+      </div>
+    </div>
+    <div class="card"><div class="section-title">Response evidence <span class="muted small">observed promoted weeks vs prior clean baseline; break-even uplift line</span></div><div id="labResponse" class="chart"></div><div class="chart-tools" data-chart="labResponse"></div><div id="labEvidence" class="small"></div></div>
+    <div class="card"><div class="section-title">Net GP bridge <span class="muted small">reconciles to net GP</span></div><div id="labWaterfall" class="chart"></div><div class="chart-tools" data-chart="labWaterfall"></div><div id="labRecon" class="small"></div></div>
+  </section>
+
+  <section class="page" id="decision">
+    <div class="head"><div><div class="eyebrow">Approved promotional plan</div><h2>Decision Home</h2><p>Only APPROVED rows form the plan. Test-authorized rows are tracked separately and are never exported as approved.</p></div><div class="actions"><button id="exportPlan" class="btn gold" disabled>Export Approved Plan</button></div></div>
+    <div id="decisionKpis" class="kpis"></div>
+    <div class="card"><div class="section-title">Promotions by status</div><div id="decisionList"></div><div class="muted small" id="exportStatus">The export contains APPROVED rows on sheet “Approved Plan” (PromoIQ V26.2 contract).</div></div>
+  </section>
+
+  <section class="page" id="data">
+    <div class="head"><div><div class="eyebrow">Data &amp; settings</div><h2>Data Import Center</h2><p>Six required masters, one optional evidence file and three multi-file historical layers. Nothing leaves this browser.</p></div><span class="badge">6 required · 1 optional · 3 history</span></div>
+    <div class="health" id="dataHealth">No session loaded.</div>
+    <div class="card"><div class="sources" id="sources"></div></div>
+    <div class="card"><div class="section-title">Historical evidence (multi-file)</div><div class="sources three" id="historySources"></div></div>
+    <div class="card"><div class="section-title">Assumptions</div>
+      <div class="form settings">
+        <label>FX (DOP per USD)<input id="setFx" type="number" step="0.01" min="0" value="60.5"></label>
+        <label>Funding share %<input id="setFunding" type="number" step="1" min="0" max="100" value="100"></label>
+        <label>GSV/NSV input scale<select id="setScale"><option value="1000">K USD (×1000)</option><option value="1">USD (×1)</option></select></label>
+        <label>Depletion quantity unit<select id="setCaseUnit"><option value="PHYSICAL">Physical cases → EU 9L via pack</option><option value="EU">Already EU 9L</option></select></label>
+        <label>Approval hurdle (net iROI, x)<input id="setHurdle" type="number" step="0.05" value="0"></label>
+        <label>Default counterfactual discount %<input id="setCf" type="number" step="0.5" min="0" value="0"></label>
+        <label>Budget cap for optimizer (USD)<input id="setBudget" type="number" step="100" min="0" placeholder="none"></label>
+        <label class="check"><input id="setProxy" type="checkbox"> Allow tier-3 proxy (GSV list price) — validated only</label>
+        <label>Proxy other deductions / EU (USD)<input id="setProxyOther" type="number" step="0.01" placeholder="required for proxy"></label>
+      </div>
+      <div class="muted small">Changing an assumption after loading recomputes every row; approved or test-authorized rows whose result changes become STALE and must be re-decided.</div>
+    </div>
+    <div class="actions"><button id="loadBtn" class="btn dark">Load &amp; Match</button><span id="loadStatus" class="muted">Files are processed locally in the browser.</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="card" id="reconCard" hidden><div class="section-title">Trade spend reconciliation</div><div id="tradeRecon"></div></div>
+    <div class="card" id="issuesCard" hidden><div class="section-title">Data issues</div><div id="issues"></div></div>
+  </section>
+</main>
+<script>(() => {
+  // src/xlsx/reader.js
+  var td = new TextDecoder("utf-8");
+  async function browserInflateRaw(bytes) {
+    if (typeof DecompressionStream === "undefined") throw new Error("This browser lacks DecompressionStream; use a current Chrome/Edge.");
+    const ds = new DecompressionStream("deflate-raw");
+    const out = new Response(new Blob([bytes]).stream().pipeThrough(ds));
+    return new Uint8Array(await out.arrayBuffer());
+  }
+  function zipIndex(buf2) {
+    const u8 = buf2 instanceof Uint8Array ? buf2 : new Uint8Array(buf2);
+    const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    let eocd = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 66e3); i--) {
+      if (dv.getUint32(i, true) === 101010256) {
+        eocd = i;
+        break;
+      }
+    }
+    if (eocd < 0) throw new Error("Not a valid .xlsx (ZIP end-of-directory not found).");
+    const count = dv.getUint16(eocd + 10, true);
+    let p = dv.getUint32(eocd + 16, true);
+    const entries = /* @__PURE__ */ new Map();
+    for (let n = 0; n < count; n++) {
+      if (dv.getUint32(p, true) !== 33639248) throw new Error("Corrupt ZIP central directory.");
+      const method = dv.getUint16(p + 10, true);
+      const csize = dv.getUint32(p + 20, true);
+      const nameLen = dv.getUint16(p + 28, true), extraLen = dv.getUint16(p + 30, true), commLen = dv.getUint16(p + 32, true);
+      const local = dv.getUint32(p + 42, true);
+      const name = td.decode(u8.subarray(p + 46, p + 46 + nameLen));
+      entries.set(name, { method, csize, local });
+      p += 46 + nameLen + extraLen + commLen;
+    }
+    return { u8, dv, entries };
+  }
+  async function entryBytes(zip, name, inflateRaw) {
+    const e = zip.entries.get(name);
+    if (!e) return null;
+    const { dv, u8 } = zip;
+    const lp = e.local;
+    if (dv.getUint32(lp, true) !== 67324752) throw new Error("Corrupt ZIP local header: " + name);
+    const start = lp + 30 + dv.getUint16(lp + 26, true) + dv.getUint16(lp + 28, true);
+    const data = u8.subarray(start, start + e.csize);
+    if (e.method === 0) return data;
+    if (e.method === 8) return await inflateRaw(data);
+    throw new Error("Unsupported ZIP compression method " + e.method);
+  }
+  var decodeXml = (s) => s.indexOf("&") < 0 ? s : s.replace(/&(lt|gt|amp|quot|apos|#x[0-9a-fA-F]+|#\d+);/g, (m, g) => g === "lt" ? "<" : g === "gt" ? ">" : g === "amp" ? "&" : g === "quot" ? '"' : g === "apos" ? "'" : g[1] === "x" ? String.fromCodePoint(parseInt(g.slice(2), 16)) : String.fromCodePoint(parseInt(g.slice(1), 10)));
+  function textOf(xml) {
+    let out = "";
+    const re = /<t(?:\s[^>]*)?>([\s\S]*?)<\/t>|<t\s*\/>/g;
+    let m;
+    while (m = re.exec(xml)) out += m[1] ? decodeXml(m[1]) : "";
+    return out;
+  }
+  function colIndex(ref) {
+    let n = 0;
+    for (let i = 0; i < ref.length; i++) {
+      const c = ref.charCodeAt(i);
+      if (c < 65 || c > 90) break;
+      n = n * 26 + (c - 64);
+    }
+    return n - 1;
+  }
+  async function openWorkbook(buffer, { inflateRaw = browserInflateRaw } = {}) {
+    const zip = zipIndex(buffer);
+    const text3 = async (n) => {
+      const b = await entryBytes(zip, n, inflateRaw);
+      return b ? td.decode(b) : null;
+    };
+    const wbXml = await text3("xl/workbook.xml");
+    if (!wbXml) throw new Error("Not an Excel workbook (xl/workbook.xml missing).");
+    const relsXml = await text3("xl/_rels/workbook.xml.rels") || "";
+    const rels = /* @__PURE__ */ new Map();
+    for (const m of relsXml.matchAll(/<Relationship\b([^>]*)\/?>/g)) {
+      const id = m[1].match(/\bId="([^"]+)"/)?.[1], target = m[1].match(/\bTarget="([^"]+)"/)?.[1];
+      if (id && target) rels.set(id, target.startsWith("/") ? target.slice(1) : "xl/" + target.replace(/^\.\//, ""));
+    }
+    const sheets = [];
+    for (const m of wbXml.matchAll(/<sheet\b([^>]*)\/?>/g)) {
+      const name = decodeXml(m[1].match(/\bname="([^"]*)"/)?.[1] || "");
+      const rid = m[1].match(/\br:id="([^"]+)"/)?.[1] || m[1].match(/\bid="([^"]+)"/)?.[1];
+      sheets.push({ name, path: rels.get(rid) });
+    }
+    let shared = null;
+    const sharedStrings = async () => {
+      if (shared) return shared;
+      const x2 = await text3("xl/sharedStrings.xml") || "";
+      shared = [];
+      for (const m of x2.matchAll(/<si>([\s\S]*?)<\/si>/g)) shared.push(textOf(m[1]));
+      return shared;
+    };
+    const cache = /* @__PURE__ */ new Map();
+    async function readSheet(name) {
+      if (cache.has(name)) return cache.get(name);
+      const sh = sheets.find((s) => s.name === name);
+      if (!sh) throw new Error(`Sheet "${name}" not found.`);
+      const xml = await text3(sh.path);
+      const ss = await sharedStrings();
+      const rows = parseSheetXml(xml || "", ss);
+      cache.set(name, rows);
+      return rows;
+    }
+    return { sheetNames: sheets.map((s) => s.name), readSheet };
+  }
+  function parseSheetXml(xml, ss) {
+    const rows = [];
+    const rowRe = /<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g;
+    const cellRe = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+    let rm, implicitRow = 0;
+    while (rm = rowRe.exec(xml)) {
+      const rAttr = rm[1].match(/\br="(\d+)"/);
+      const r = rAttr ? +rAttr[1] - 1 : implicitRow;
+      implicitRow = r + 1;
+      const out = [];
+      if (rm[2]) {
+        let cm, implicitCol = 0;
+        cellRe.lastIndex = 0;
+        while (cm = cellRe.exec(rm[2])) {
+          const attrs = cm[1];
+          const ref = attrs.match(/\br="([A-Z]+)\d+"/);
+          const ci = ref ? colIndex(ref[1]) : implicitCol;
+          implicitCol = ci + 1;
+          const t = attrs.match(/\bt="([^"]+)"/)?.[1];
+          const body = cm[2] || "";
+          let v = null;
+          if (t === "inlineStr") v = textOf(body);
+          else {
+            const vm = body.match(/<v>([\s\S]*?)<\/v>/);
+            if (vm) {
+              const raw = vm[1];
+              if (t === "s") v = ss[+raw] ?? "";
+              else if (t === "str" || t === "e") v = decodeXml(raw);
+              else if (t === "b") v = raw === "1";
+              else {
+                const x2 = Number(raw);
+                v = Number.isFinite(x2) ? x2 : decodeXml(raw);
+              }
+            }
+          }
+          if (v === "") v = null;
+          out[ci] = v;
+        }
+      }
+      for (let i = 0; i < out.length; i++) if (out[i] === void 0) out[i] = null;
+      rows[r] = out;
+    }
+    for (let i = 0; i < rows.length; i++) if (!rows[i]) rows[i] = [];
+    return rows;
+  }
+
+  // src/parsers/headers.js
+  var hnorm = (s) => String(s ?? "").toUpperCase().replace(/[%]/g, " PCT ").replace(/[^A-Z0-9]+/g, "");
+  function locateHeader(rows, spec, required, { scan = 30, context = "sheet" } = {}) {
+    let best = null;
+    for (let r = 0; r < Math.min(scan, rows.length); r++) {
+      const row = rows[r] || [];
+      const norm = row.map(hnorm);
+      const idx = {};
+      let hits = 0;
+      for (const [k, aliases] of Object.entries(spec)) {
+        const set = aliases.map(hnorm);
+        idx[k] = norm.findIndex((h) => h && set.includes(h));
+        if (idx[k] >= 0) hits++;
+      }
+      const ok = required.every((k) => idx[k] >= 0);
+      if (ok) return { headerRow: r, idx };
+      if (!best || hits > best.hits) best = { hits, idx };
+    }
+    const missing = required.filter((k) => !best || best.idx[k] < 0);
+    throw new Error(`${context}: required column(s) not found: ${missing.map((k) => spec[k][0]).join(", ")}`);
+  }
+  function pickSheet(names, preferred, { pattern } = {}) {
+    const up = names.map((n) => n.toUpperCase().trim());
+    for (const p of preferred) {
+      const i = up.indexOf(p.toUpperCase());
+      if (i >= 0) return names[i];
+    }
+    if (pattern) {
+      const i = up.findIndex((n) => pattern.test(n));
+      if (i >= 0) return names[i];
+    }
+    return null;
+  }
+  var cell = (row, i) => i >= 0 ? row[i] ?? null : null;
+
+  // src/util/num.js
+  function num(v) {
+    if (v == null) return null;
+    if (typeof v === "number") return Number.isFinite(v) ? v : null;
+    if (typeof v === "boolean") return null;
+    const s = String(v).trim().replace(/,/g, "").replace(/%$/, "").trim();
+    if (s === "" || s === "-" || /^n\.?a\.?$/i.test(s)) return null;
+    const x2 = Number(s);
+    return Number.isFinite(x2) ? x2 : null;
+  }
+  function fraction(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "string" && v.trim().endsWith("%")) {
+      const x3 = num(v);
+      return x3 == null ? null : x3 / 100;
+    }
+    const x2 = num(v);
+    if (x2 == null) return null;
+    return Math.abs(x2) > 1.5 ? x2 / 100 : x2;
+  }
+  var isNum = (v) => typeof v === "number" && Number.isFinite(v);
+  function median(a) {
+    const v = a.filter(isNum).sort((x2, y) => x2 - y);
+    if (!v.length) return null;
+    const m = v.length >> 1;
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  }
+  function quantile(a, q) {
+    const v = a.filter(isNum).sort((x2, y) => x2 - y);
+    if (!v.length) return null;
+    const pos = (v.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return v[lo] + (v[hi] - v[lo]) * (pos - lo);
+  }
+  function stableHash(obj) {
+    const s = typeof obj === "string" ? obj : JSON.stringify(obj, Object.keys(flatKeys(obj)).sort());
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h.toString(16).padStart(8, "0");
+  }
+  function flatKeys(o, acc = {}) {
+    if (o && typeof o === "object") for (const k of Object.keys(o)) {
+      acc[k] = 1;
+      flatKeys(o[k], acc);
+    }
+    return acc;
+  }
+
+  // src/domain/keys.js
+  var CANONICAL_CHANNELS = ["MODERNO", "DDR", "SMI", "ON TRADE", "VENTA DIRECTA", "CEB (LS & WHS C/TIENDA)"];
+  var CHANNEL_ALIASES = [
+    ["MODERNO BEBIDAS", "MODERNO"],
+    ["KAN", "MODERNO"],
+    ["PSMT", "MODERNO"],
+    ["MODERNO", "MODERNO"],
+    ["CEB", "CEB (LS & WHS C/TIENDA)"],
+    ["CEB (WHS S/TIENDA)", "CEB (LS & WHS C/TIENDA)"],
+    ["CEB (LS & WHS C/TIENDA)", "CEB (LS & WHS C/TIENDA)"],
+    ["MAYORISTA POTENCIAL", "DDR"],
+    ["MAYORISTA TOP", "DDR"],
+    ["WHS POTENCIAL", "DDR"],
+    ["RESTO WHS", "DDR"],
+    ["DDR", "DDR"],
+    ["B2B VD", "VENTA DIRECTA"],
+    ["VENTA DIRECTA", "VENTA DIRECTA"],
+    ["SMI", "SMI"],
+    ["BARECA", "ON TRADE"],
+    ["ON TRADE", "ON TRADE"],
+    ["FOOD SERVICES", null]
+  ];
+  var CH_MAP = new Map(CHANNEL_ALIASES);
+  function canonicalChannel(c) {
+    const n = String(c ?? "").toUpperCase().trim().replace(/\s+/g, " ");
+    if (!n) return null;
+    return CH_MAP.has(n) ? CH_MAP.get(n) : null;
+  }
+  function cleanId(v) {
+    if (v == null) return "";
+    if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(v);
+    return String(v).trim().replace(/\.0+$/, "");
+  }
+  var DAY = 864e5;
+  function parseDate(v) {
+    if (v == null || v === "") return null;
+    if (v instanceof Date) return Number.isFinite(+v) ? Date.UTC(v.getFullYear(), v.getMonth(), v.getDate()) : null;
+    if (typeof v === "number") {
+      if (Math.abs(v) > 1e10) return v;
+      if (v > 2e4 && v < 8e4) return Math.round((v - 25569) * DAY);
+      return null;
+    }
+    const s = String(v).trim();
+    let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1]);
+    if (/^\d{5}(\.\d+)?$/.test(s)) return parseDate(Number(s));
+    return null;
+  }
+  var isoDate = (ms) => ms == null ? null : new Date(ms).toISOString().slice(0, 10);
+  function weekKey(v) {
+    const ms = parseDate(v);
+    if (ms == null) return null;
+    const d = new Date(ms);
+    const back = (d.getUTCDay() + 6) % 7;
+    return Math.round(ms / DAY) - back;
+  }
+  function duration(start, end) {
+    const a = parseDate(start), b = parseDate(end);
+    if (a == null || b == null || b < a) return { days: null, weeks: null };
+    const days = Math.round((b - a) / DAY) + 1;
+    return { days, weeks: days / 7 };
+  }
+  function euPerCase(bottlesPerCase, sizeMl) {
+    const b = Number(bottlesPerCase), s = Number(sizeMl);
+    return b > 0 && s > 0 ? b * s / 1e3 / 9 : null;
+  }
+  function normText(v) {
+    return String(v ?? "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+  }
+
+  // src/parsers/masters.js
+  var issue = (level, code, msg, ref) => ({ level, code, msg, ref });
+  var text = (v) => v == null ? "" : String(v).trim();
+  async function parsePlanning(wb) {
+    const sheet = pickSheet(wb.sheetNames, ["1_PROMO_PLAN"], { pattern: /PROMO.?PLAN/ });
+    if (!sheet) throw new Error('Promo Planning: sheet "1_PROMO_PLAN" not found.');
+    const rows = await wb.readSheet(sheet);
+    const spec = {
+      promoId: ["Promo_ID", "Promo ID"],
+      market: ["Market"],
+      fy: ["Fiscal_Year", "Fiscal Year", "FY"],
+      period: ["Period"],
+      channel: ["Channel"],
+      skuSelection: ["SKU_Selection", "SKU Selection", "SKU"],
+      material: ["Material"],
+      brand: ["Brand"],
+      start: ["Start_Date", "Start Date"],
+      end: ["End_Date", "End Date"],
+      discount: ["Proposed_Discount_%", "Proposed Discount %", "Proposed Discount"],
+      baseline: ["Baseline_Units", "Baseline Units", "Baseline EU"],
+      promoUnits: ["Expected_Promo_Units", "Expected Promo Units"],
+      uplift: ["Expected_Uplift_%", "Expected Uplift %", "Expected Uplift"],
+      plannedSpend: ["Planned_Trade_Spend", "Planned Trade Spend"],
+      cannibSku: ["Cannibalized_SKU", "Cannibalized SKU"],
+      cannib: ["Cannibalization_%", "Cannibalization %"],
+      forward: ["Forward_Buying_Risk", "Forward Buying Risk", "Forward Buying %"],
+      mechanic: ["Promo_Mechanic", "Promo Mechanic", "Mechanic"]
+    };
+    const { headerRow, idx } = locateHeader(rows, spec, ["promoId", "channel", "skuSelection", "discount", "period"], { context: "Promo Planning" });
+    const out = [], issues = [], seen = /* @__PURE__ */ new Map();
+    for (let r = headerRow + 1; r < rows.length; r++) {
+      const row = rows[r];
+      const c = (k) => cell(row, idx[k]);
+      if (!text(c("promoId")) && !text(c("skuSelection"))) continue;
+      const promoId = text(c("promoId")) || `ROW-${r + 1}`;
+      const material = cleanId(c("material")) || (text(c("skuSelection")).match(/\|\s*(\d+)(?:\.0)?\s*$/)?.[1] ?? "");
+      const d = duration(c("start"), c("end"));
+      const rec = {
+        promoId,
+        market: text(c("market")),
+        fy: text(c("fy")),
+        period: text(c("period")).toUpperCase(),
+        channelRaw: text(c("channel")),
+        channel: canonicalChannel(c("channel")),
+        skuSelection: text(c("skuSelection")),
+        material,
+        brand: text(c("brand")),
+        start: isoDate(parseDate(c("start"))),
+        end: isoDate(parseDate(c("end"))),
+        days: d.days,
+        weeks: d.weeks,
+        discount: fraction(c("discount")),
+        baselineEU: num(c("baseline")),
+        promoEU: num(c("promoUnits")),
+        uplift: fraction(c("uplift")),
+        plannedSpend: num(c("plannedSpend")),
+        cannibSku: cleanId(c("cannibSku")),
+        cannib: fraction(c("cannib")) ?? 0,
+        forward: fraction(c("forward")) ?? 0,
+        mechanic: text(c("mechanic")) || "Discount",
+        sourceRow: r + 1
+      };
+      if (rec.uplift == null && rec.baselineEU > 0 && rec.promoEU != null) rec.uplift = rec.promoEU / rec.baselineEU - 1;
+      if (rec.uplift != null && rec.baselineEU > 0 && rec.promoEU != null && Math.abs(rec.baselineEU * (1 + rec.uplift) - rec.promoEU) > 0.5)
+        issues.push(issue("warn", "UPLIFT_UNITS_MISMATCH", `${promoId}: Expected_Uplift_% and Expected_Promo_Units disagree; uplift % used.`, `row ${r + 1}`));
+      if (!rec.channel) issues.push(issue("warn", "CHANNEL_UNMAPPED", `${promoId}: channel "${rec.channelRaw}" has no canonical mapping.`, `row ${r + 1}`));
+      if (rec.days == null) issues.push(issue("warn", "DATES_INVALID", `${promoId}: start/end dates missing or inverted.`, `row ${r + 1}`));
+      if (seen.has(promoId)) issues.push(issue("error", "DUPLICATE_PROMO_ID", `Promo_ID ${promoId} repeated (rows ${seen.get(promoId)} and ${r + 1}); second occurrence suffixed.`, `row ${r + 1}`));
+      rec.uid = seen.has(promoId) ? `${promoId}#${r + 1}` : promoId;
+      seen.set(promoId, r + 1);
+      out.push(rec);
+    }
+    return { rows: out, issues, sheet };
+  }
+  async function parseSku(wb) {
+    const issues = [];
+    let sheet = pickSheet(wb.sheetNames, ["SKU_MASTER"]);
+    let rows, spec, idx, headerRow, mode;
+    if (sheet) {
+      rows = await wb.readSheet(sheet);
+      spec = { id: ["Internal_SKU", "SKU"], variant: ["Variant", "Individual Variant"], size: ["Bottle_Size_ML", "Bottle Size ML", "Volume"] };
+      ({ idx, headerRow } = locateHeader(rows, spec, ["id", "variant"], { context: "SKU_MASTER" }));
+      mode = "SKU_MASTER";
+    } else {
+      sheet = pickSheet(wb.sheetNames, ["SKU MAP"]);
+      if (!sheet) throw new Error("SKU Mapping: neither SKU_MASTER nor SKU MAP sheet found.");
+      rows = await wb.readSheet(sheet);
+      spec = { id: ["SKU"], variant: ["Individual Variant", "Variant"], size: ["Volume", "Size"] };
+      ({ idx, headerRow } = locateHeader(rows, spec, ["id", "variant"], { context: "SKU MAP" }));
+      mode = "SKU_MAP";
+    }
+    const map = /* @__PURE__ */ new Map();
+    for (let r = headerRow + 1; r < rows.length; r++) {
+      const row = rows[r];
+      const id = cleanId(cell(row, idx.id));
+      if (!id) continue;
+      const variant = text(cell(row, idx.variant));
+      const size = num(String(cell(row, idx.size) ?? "").replace(/ml$/i, ""));
+      const prev = map.get(id);
+      if (prev && (prev.variant !== variant || prev.size !== size)) {
+        issues.push(issue("error", "SKU_CONFLICT", `SKU ${id} has conflicting attributes; first occurrence kept.`, `row ${r + 1}`));
+        continue;
+      }
+      map.set(id, { id, variant, size, label: `${variant}${size ? " " + size + "ml" : ""}` });
+    }
+    return { rows: [...map.values()], issues, sheet, mode };
+  }
+  async function parseCustomers(wb) {
+    const sheet = pickSheet(wb.sheetNames, ["CUSTOMER_MASTER"], { pattern: /CUSTOMER/ });
+    if (!sheet) throw new Error("Customer Channel Master: sheet CUSTOMER_MASTER not found.");
+    const rows = await wb.readSheet(sheet);
+    const spec = { id: ["Customer_ID", "Customer ID", "Point Of Purchase Code"], name: ["Customer_Name", "Customer Name"], channel: ["Canonical_Channel", "Canonical Channel", "Channel"], status: ["Mapping_Status", "Mapping Status"] };
+    const { headerRow, idx } = locateHeader(rows, spec, ["id", "channel"], { context: "CUSTOMER_MASTER" });
+    const map = /* @__PURE__ */ new Map(), issues = [], conflicts = /* @__PURE__ */ new Set();
+    let skipped = 0;
+    for (let r = headerRow + 1; r < rows.length; r++) {
+      const row = rows[r];
+      const id = cleanId(cell(row, idx.id));
+      if (!id) continue;
+      const status = text(cell(row, idx.status)).toUpperCase() || "OBSERVED_UNIQUE";
+      const ch = canonicalChannel(cell(row, idx.channel));
+      if (status !== "OBSERVED_UNIQUE" || !ch) {
+        skipped++;
+        continue;
+      }
+      if (map.has(id) && map.get(id).channel !== ch) conflicts.add(id);
+      map.set(id, { id, name: text(cell(row, idx.name)), channel: ch });
+    }
+    for (const id of conflicts) {
+      map.delete(id);
+      issues.push(issue("error", "CUSTOMER_CONFLICT", `Customer ${id} mapped to multiple channels; treated as unmapped (Total Market only).`));
+    }
+    if (skipped) issues.push(issue("info", "CUSTOMER_NOT_MAPPED", `${skipped} customer rows not OBSERVED_UNIQUE or without canonical channel; used for Total Market only.`));
+    return { map, rows: [...map.values()], issues, sheet };
+  }
+  async function parsePrice(wb) {
+    const sheet = pickSheet(wb.sheetNames, ["PRICE_MASTER"], { pattern: /PRICE/ });
+    if (!sheet) throw new Error("Price List: sheet PRICE_MASTER not found.");
+    const rows = await wb.readSheet(sheet);
+    const spec = {
+      id: ["Internal_SKU", "SKU"],
+      variant: ["Variant"],
+      size: ["Bottle_Size_ML"],
+      bpc: ["Bottles_Per_Case", "Bottles Per Case"],
+      distributor: ["Distributor_List_Price", "Distributor List Price"],
+      gsvList: ["Diageo_GSV_List_Price", "GSV_List_Price", "GSV List Price"],
+      from: ["Effective_From", "Effective From"],
+      to: ["Effective_To", "Effective To"],
+      currency: ["Currency"],
+      unit: ["Price_Unit", "Price Unit"],
+      channel: ["Price_Channel", "Price Channel"]
+    };
+    const { headerRow, idx } = locateHeader(rows, spec, ["id", "distributor"], { context: "PRICE_MASTER" });
+    const out = [], issues = [];
+    for (let r = headerRow + 1; r < rows.length; r++) {
+      const row = rows[r];
+      const id = cleanId(cell(row, idx.id));
+      if (!id) continue;
+      const currency = text(cell(row, idx.currency)).toUpperCase() || "USD";
+      const unit = text(cell(row, idx.unit)).toUpperCase() || "CASE";
+      const rec = {
+        id,
+        variant: text(cell(row, idx.variant)),
+        size: num(cell(row, idx.size)),
+        bpc: num(cell(row, idx.bpc)),
+        distributor: num(cell(row, idx.distributor)),
+        gsvList: num(cell(row, idx.gsvList)),
+        from: parseDate(cell(row, idx.from)),
+        to: parseDate(cell(row, idx.to)),
+        currency,
+        unit,
+        channel: text(cell(row, idx.channel)).toUpperCase() || "ALL",
+        sourceRow: r + 1
+      };
+      rec.euFactor = euPerCase(rec.bpc, rec.size);
+      if (currency !== "USD") issues.push(issue("warn", "PRICE_CURRENCY", `SKU ${id}: price currency ${currency} — converted with the FX setting.`, `row ${r + 1}`));
+      if (!["CASE", "EU"].includes(unit)) issues.push(issue("error", "PRICE_UNIT", `SKU ${id}: unsupported price unit ${unit}; row ignored.`, `row ${r + 1}`));
+      else out.push(rec);
+    }
+    return { rows: out, issues, sheet };
+  }
+  async function parseCogs(wb) {
+    const sheet = pickSheet(wb.sheetNames, ["COGS_MASTER"], { pattern: /COGS/ });
+    if (!sheet) throw new Error("COGS: sheet COGS_MASTER not found.");
+    const rows = await wb.readSheet(sheet);
+    const spec = { id: ["Internal_SKU", "SKU"], desc: ["Product_Description"], size: ["Bottle_Size_ML"], euPerCase: ["EU_Per_Case"], perCase: ["COGS_USD_Per_Case"], perEU: ["COGS_USD_Per_EU"], currency: ["Currency"], status: ["Mapping_Status"] };
+    const { headerRow, idx } = locateHeader(rows, spec, ["id"], { context: "COGS_MASTER" });
+    if (idx.perEU < 0 && idx.perCase < 0) throw new Error("COGS_MASTER: need COGS_USD_Per_EU or COGS_USD_Per_Case.");
+    const map = /* @__PURE__ */ new Map(), issues = [];
+    for (let r = headerRow + 1; r < rows.length; r++) {
+      const row = rows[r];
+      const id = cleanId(cell(row, idx.id));
+      if (!id) continue;
+      let perEU = num(cell(row, idx.perEU));
+      const perCase = num(cell(row, idx.perCase)), epc = num(cell(row, idx.euPerCase));
+      if (perEU == null && perCase != null && epc > 0) perEU = perCase / epc;
+      if (perEU == null || perEU < 0) {
+        issues.push(issue("warn", "COGS_INVALID", `SKU ${id}: COGS missing/negative; SKU will be DATA REVIEW.`, `row ${r + 1}`));
+        continue;
+      }
+      if (map.has(id) && Math.abs(map.get(id).perEU - perEU) > 1e-9) {
+        issues.push(issue("error", "COGS_CONFLICT", `SKU ${id}: conflicting COGS rows; SKU excluded (DATA REVIEW).`, `row ${r + 1}`));
+        map.set(id, { id, perEU: null, conflict: true });
+        continue;
+      }
+      map.set(id, { id, perEU, status: text(cell(row, idx.status)), sourceRow: r + 1 });
+    }
+    return { map, rows: [...map.values()], issues, sheet };
+  }
+  async function parseGuideline(wb) {
+    const rules = [], issues = [], sheets = [];
+    for (const name of wb.sheetNames) {
+      const up = name.toUpperCase().trim();
+      if (!/^(DESCUENTO|ESCALONADOS)/.test(up)) continue;
+      const event = up.replace(/^DESCUENTOS?\s*/, "").replace(/^ESCALONADOS\s*/, "ESCALONADO ").trim() || "REGULAR";
+      const rows = await wb.readSheet(name);
+      sheets.push(name);
+      for (let r = 1; r < rows.length; r++) {
+        const row = rows[r] || [];
+        const maxCols = row.map((v, i) => normText(v) === "DESC MAX" ? i : -1).filter((i) => i >= 0);
+        if (!maxCols.length) continue;
+        const labels = rows[r - 1] || [];
+        for (let rr = r + 1; rr < rows.length; rr++) {
+          const cr = rows[rr] || [];
+          const chRaw = cr[0];
+          if (chRaw == null || String(chRaw).trim() === "") break;
+          if (normText(cr[maxCols[0]]) === "DESC MAX") break;
+          const channel = canonicalChannel(chRaw);
+          for (const ci of maxCols) {
+            const depth = fraction(cr[ci]);
+            const product = text(labels[ci]);
+            if (!product) continue;
+            if (depth == null) continue;
+            rules.push({ event, channel, channelRaw: text(chRaw), product, productKey: normText(product), depth, source: `${name}!R${rr + 1}C${ci + 1}`, validFrom: null, validTo: null, kind: event === "REGULAR" ? "REGULAR" : "SEASONAL" });
+            if (!channel) issues.push(issue("warn", "GUIDELINE_CHANNEL", `Guideline channel "${chRaw}" not canonical; rule unusable.`, `${name}!R${rr + 1}`));
+          }
+        }
+      }
+    }
+    if (!sheets.length) throw new Error('Promo Guideline: no "Descuento …" / "Escalonados …" sheet found.');
+    return { rules, issues, sheets };
+  }
+  async function parsePromoMemory(wb) {
+    const sheet = pickSheet(wb.sheetNames, ["Promo Memory"], { pattern: /MEMORY/ });
+    if (!sheet) throw new Error('Promo Memory: sheet "Promo Memory" not found.');
+    const rows = await wb.readSheet(sheet);
+    const spec = { market: ["Market"], fy: ["FY", "Fiscal_Year"], period: ["Period"], channel: ["Channel"], sku: ["SKU", "Internal_SKU"], realized: ["Realized iROI"], persistent: ["Persistent iROI"], action: ["Recommended Action"] };
+    const { headerRow, idx } = locateHeader(rows, spec, ["channel", "sku"], { context: "Promo Memory" });
+    const out = [];
+    for (let r = headerRow + 1; r < rows.length; r++) {
+      const row = rows[r];
+      const sku = cleanId(cell(row, idx.sku));
+      if (!sku) continue;
+      out.push({ market: text(cell(row, idx.market)), fy: text(cell(row, idx.fy)), period: text(cell(row, idx.period)), channel: canonicalChannel(cell(row, idx.channel)), sku, realized: num(cell(row, idx.realized)), persistent: num(cell(row, idx.persistent)), action: text(cell(row, idx.action)) });
+    }
+    return { rows: out, issues: [], sheet };
+  }
+
+  // src/parsers/history.js
+  var issue2 = (level, code, msg, ref) => ({ level, code, msg, ref });
+  var text2 = (v) => v == null ? "" : String(v).trim();
+  var VOL_SPEC = {
+    period: ["Fiscal Period Name", "Fiscal Period", "Period"],
+    week: ["Calendar Week", "Week"],
+    customer: ["Point Of Purchase Code", "Customer_ID", "Customer ID", "Customer Code"],
+    segment: ["Segment"],
+    sku: ["SKU", "Internal_SKU", "Internal SKU", "Material"],
+    qty: ["Depletion Volume", "Qty", "Actual Volume", "Cases"]
+  };
+  async function parseVolume(wb, fileName = "") {
+    const sheet = pickSheet(wb.sheetNames, ["Weekly Depletion", "BW", "OP12", "Depletion"], { pattern: /DEPLETION/ }) || wb.sheetNames[0];
+    const rows = await wb.readSheet(sheet);
+    const { headerRow, idx } = locateHeader(rows, VOL_SPEC, ["week", "customer", "sku", "qty"], { context: `Weekly Depletion (${fileName})` });
+    return parseVolumeRows(rows, headerRow, idx, `${fileName}!${sheet}`);
+  }
+  function parseVolumeRows(rows, headerRow, idx, source) {
+    const out = [], issues = [];
+    let badWeek = 0, blankQty = 0;
+    for (let r = headerRow + 1; r < rows.length; r++) {
+      const row = rows[r];
+      if (!row || !row.length) continue;
+      const sku = cleanId(cell(row, idx.sku)), cust = cleanId(cell(row, idx.customer));
+      if (!sku && !cust) continue;
+      const wk = weekKey(cell(row, idx.week));
+      const qty = num(cell(row, idx.qty));
+      if (wk == null) {
+        badWeek++;
+        continue;
+      }
+      if (qty == null) {
+        blankQty++;
+        continue;
+      }
+      out.push({ cust, sku, wk, qty, period: text2(cell(row, idx.period)), segment: text2(cell(row, idx.segment)) });
+    }
+    if (badWeek) issues.push(issue2("warn", "VOLUME_WEEK_INVALID", `${badWeek} depletion rows with unreadable week skipped.`, source));
+    if (blankQty) issues.push(issue2("warn", "VOLUME_QTY_BLANK", `${blankQty} depletion rows with blank quantity skipped (not treated as zero).`, source));
+    return { rows: out, issues, source };
+  }
+  var VAL_SPEC = {
+    period: ["Fiscal Period Name", "Fiscal Period", "Period"],
+    week: ["Calendar Week", "Week"],
+    customer: ["Point Of Purchase Code", "Customer_ID", "Customer ID", "Customer Code"],
+    sku: ["SKU", "Internal_SKU", "Material"],
+    gsv: ["Depletion GSV", "GSV", "GSV USD"],
+    nsv: ["Depletion NSV", "NSV", "NSV USD"]
+  };
+  async function parseValue(wb, fileName = "") {
+    const sheet = pickSheet(wb.sheetNames, ["Financial History", "GSV NSV", "GSV_NSV"], { pattern: /FINANC|GSV/ }) || wb.sheetNames[0];
+    const rows = await wb.readSheet(sheet);
+    const { headerRow, idx } = locateHeader(rows, VAL_SPEC, ["week", "customer", "sku", "gsv", "nsv"], { context: `GSV/NSV (${fileName})` });
+    const out = [], issues = [];
+    let blanks = 0;
+    for (let r = headerRow + 1; r < rows.length; r++) {
+      const row = rows[r];
+      if (!row || !row.length) continue;
+      const sku = cleanId(cell(row, idx.sku)), cust = cleanId(cell(row, idx.customer));
+      if (!sku && !cust) continue;
+      const wk = weekKey(cell(row, idx.week)), gsv = num(cell(row, idx.gsv)), nsv = num(cell(row, idx.nsv));
+      if (wk == null || gsv == null || nsv == null) {
+        blanks++;
+        continue;
+      }
+      out.push({ cust, sku, wk, gsv, nsv, period: text2(cell(row, idx.period)) });
+    }
+    if (blanks) issues.push(issue2("info", "VALUE_BLANK", `${blanks} GSV/NSV rows without values excluded from financial denominators.`, fileName));
+    return { rows: out, issues, source: `${fileName}!${sheet}` };
+  }
+  var TRADE_SPEC = {
+    customer: ["Customer_ID", "Customer ID"],
+    sku: ["Internal_SKU", "Internal SKU"],
+    channel: ["Canonical_Channel", "Channel"],
+    cases: ["Cases_Unique", "Cases Unique"],
+    spend: ["Total_Trade_Spend_DOP", "Total Trade Spend DOP", "Spend_DOP"],
+    rate: ["Discount_Rate", "Discount Rate"],
+    date: ["Invoice_Date", "Invoice Date"],
+    period: ["Fiscal_Period", "Fiscal Period"],
+    material: ["Material"],
+    desc: ["Product_Description"],
+    invoice: ["Invoice_ID", "Invoice ID"],
+    position: ["Invoice_Position", "Invoice Position"],
+    condition: ["Condition_Code", "Condition Code"],
+    recordId: ["Record_ID", "Record ID"],
+    sourceRow: ["Source_Row"]
+  };
+  async function parseTrade(wb, fileName = "") {
+    const sheet = pickSheet(wb.sheetNames, ["TRADE_SPEND"], { pattern: /TRADE/ }) || wb.sheetNames[0];
+    const rows = await wb.readSheet(sheet);
+    const { headerRow, idx } = locateHeader(rows, TRADE_SPEC, ["spend", "invoice"], { context: `Trade Spend (${fileName})` });
+    return parseTradeRows(rows, headerRow, idx, `${fileName}!${sheet}`);
+  }
+  function parseTradeRows(rows, headerRow, idx, source) {
+    const out = [], issues = [];
+    for (let r = headerRow + 1; r < rows.length; r++) {
+      const row = rows[r];
+      if (!row || !row.length) continue;
+      const spend = num(cell(row, idx.spend));
+      if (spend == null) continue;
+      const rawDate = cell(row, idx.date);
+      const date = parseDate(rawDate);
+      out.push({
+        cust: cleanId(cell(row, idx.customer)),
+        sku: cleanId(cell(row, idx.sku)) || cleanId(cell(row, idx.material)),
+        channelRaw: text2(cell(row, idx.channel)),
+        cases: num(cell(row, idx.cases)),
+        spendDop: spend,
+        rate: fraction(cell(row, idx.rate)),
+        date,
+        wk: date == null ? null : weekKey(rawDate),
+        period: text2(cell(row, idx.period)),
+        invoice: text2(cell(row, idx.invoice)),
+        position: text2(cell(row, idx.position)),
+        condition: text2(cell(row, idx.condition)),
+        recordId: text2(cell(row, idx.recordId)),
+        source,
+        sourceRow: r + 1
+      });
+    }
+    return { rows: out, issues, source };
+  }
+
+  // src/app/loader.js
+  var SOURCES = [
+    { id: "planning", name: "Promo Planning Template", role: "1_PROMO_PLAN — planned promotions", required: true },
+    { id: "sku", name: "SKU Mapping", role: "SKU_MASTER (or SKU MAP)", required: true },
+    { id: "cogs", name: "COGS", role: "COGS_MASTER — USD / EU", required: true },
+    { id: "price", name: "Price List", role: "PRICE_MASTER — distributor list price (funding base)", required: true },
+    { id: "guideline", name: "Promo Guideline", role: "Descuento … sheets — channel × SKU ceilings", required: true },
+    { id: "customer", name: "Customer Channel Master", role: "CUSTOMER_MASTER — canonical channel", required: true },
+    { id: "memory", name: "Promo Memory", role: "Optional realized iROI evidence (never infers uplift)", required: false }
+  ];
+  var HISTORY = [
+    { id: "volume", name: "Weekly Depletion", parse: parseVolume },
+    { id: "trade", name: "Trade Spend", parse: parseTrade },
+    { id: "value", name: "GSV / NSV", parse: parseValue }
+  ];
+  async function loadSources(files, opts = {}) {
+    const { inflateRaw, onProgress = () => {
+    } } = opts;
+    const missing = SOURCES.filter((s) => s.required && !files[s.id]).map((s) => s.name);
+    if (missing.length) throw new Error("Missing required source(s): " + missing.join(", "));
+    const open = (f) => openWorkbook(f.buffer, inflateRaw ? { inflateRaw } : void 0).catch((e) => {
+      throw new Error(`${f.name}: ${e.message}`);
+    });
+    const wrap = async (label, f, fn) => {
+      try {
+        return await fn(await open(f));
+      } catch (e) {
+        throw new Error(`${label} (${f.name}): ${e.message}`);
+      }
+    };
+    const issues = [];
+    onProgress(5, "Customer master…");
+    const customers = await wrap("Customer Channel Master", files.customer, parseCustomers);
+    onProgress(12, "Promo plan…");
+    const planning = await wrap("Promo Planning", files.planning, parsePlanning);
+    onProgress(18, "SKU master…");
+    const sku = await wrap("SKU Mapping", files.sku, parseSku);
+    onProgress(24, "Price list…");
+    const price = await wrap("Price List", files.price, parsePrice);
+    onProgress(30, "COGS…");
+    const cogs = await wrap("COGS", files.cogs, parseCogs);
+    onProgress(36, "Guideline…");
+    const guideline = await wrap("Promo Guideline", files.guideline, parseGuideline);
+    let memory = null;
+    if (files.memory) {
+      try {
+        memory = await wrap("Promo Memory", files.memory, parsePromoMemory);
+      } catch (e) {
+        issues.push({ level: "warn", code: "MEMORY_SKIPPED", msg: "Promo Memory skipped: " + e.message });
+      }
+    }
+    const history = { volume: [], trade: [], value: [] };
+    const hFiles = files.history || {};
+    let step = 0;
+    const total = HISTORY.reduce((s, h) => s + (hFiles[h.id]?.length || 0), 0) || 1;
+    for (const h of HISTORY) {
+      for (const f of hFiles[h.id] || []) {
+        onProgress(40 + Math.round(50 * step++ / total), `${h.name}: ${f.name}…`);
+        const parsed = await wrap(h.name, f, (wb) => h.parse(wb, f.name));
+        for (const r of parsed.rows) history[h.id].push(r);
+        issues.push(...parsed.issues);
+      }
+    }
+    if (opts.extraTradeRows) history.trade.push(...opts.extraTradeRows);
+    for (const p of [planning, sku, price, cogs, guideline, customers]) issues.push(...p.issues || []);
+    const skuIds = new Set(sku.rows.map((s) => s.id));
+    for (const p of planning.rows) if (p.material && !skuIds.has(p.material)) issues.push({ level: "error", code: "PLAN_SKU_UNKNOWN", msg: `${p.promoId}: SKU ${p.material} not in SKU master` });
+    for (const s of skuIds) if (!cogs.map.get(s)?.perEU && cogs.map.get(s)?.perEU !== 0) issues.push({ level: "warn", code: "COGS_MISSING", msg: `SKU ${s}: no COGS — DATA REVIEW (no other SKU's COGS is used).` });
+    const fileList = [...SOURCES.map((s) => files[s.id] && `${s.id}:${files[s.id].name}:${files[s.id].buffer.byteLength}`), ...HISTORY.flatMap((h) => (hFiles[h.id] || []).map((f) => `${h.id}:${f.name}:${f.buffer.byteLength}`))].filter(Boolean);
+    onProgress(92, "Building evidence…");
+    return { planning, sku, price, cogs, guideline, customers, memory, history, issues, files: fileList };
+  }
+
+  // src/engine/calc.js
+  function calc(i) {
+    const mode = i.mode || "C";
+    const e = i.econ || {};
+    const base = isNum(i.baselineEU) && i.baselineEU > 0 ? i.baselineEU : null;
+    const d = isNum(i.discount) ? Math.max(0, i.discount) : null;
+    const cf = isNum(i.cfDiscount) ? Math.max(0, i.cfDiscount) : 0;
+    const f = isNum(i.forward) ? Math.min(1, Math.max(0, i.forward)) : 0;
+    const c = isNum(i.cannib) ? Math.min(1, Math.max(0, i.cannib)) : 0;
+    const u = mode === "D" ? null : isNum(i.uplift) ? i.uplift : null;
+    const econReady = [e.gsv, e.other, e.cogs, e.fundingBase].every(isNum) && e.fundingBase > 0;
+    const fbOk = isNum(e.fundingBase) && e.fundingBase > 0;
+    const m = (depth) => econReady ? e.gsv - e.other - e.fundingBase * depth - e.cogs : null;
+    const mD = d == null ? null : m(d), mCF = m(cf);
+    const targetNeeded = c > 0;
+    const targetOk = !targetNeeded || i.target?.valid && isNum(i.target?.margin);
+    const mT = targetNeeded ? targetOk ? i.target.margin : null : 0;
+    const vol = base != null && u != null ? base * (1 + u) : null;
+    const inc = vol != null ? vol - base : null;
+    const giveback = inc != null ? Math.max(0, inc) * f : null;
+    const persistent = inc != null ? inc - giveback : null;
+    const cannibEU = persistent == null ? null : targetNeeded ? targetOk ? Math.max(0, persistent) * c : null : 0;
+    const netEU = persistent != null && cannibEU != null ? persistent - cannibEU : null;
+    const spend = vol != null && d != null && fbOk ? vol * e.fundingBase * d : null;
+    const cfSpend = base != null && fbOk ? base * e.fundingBase * cf : null;
+    const promoGP = vol != null && mD != null ? vol * mD : null;
+    const cfGP = base != null && mCF != null ? base * mCF : null;
+    const givebackGP = giveback != null && mCF != null ? giveback * mCF : null;
+    const preGP = promoGP != null && cfGP != null && givebackGP != null ? promoGP - cfGP - givebackGP : null;
+    const cannibGP = cannibEU != null && mT != null ? cannibEU * mT : null;
+    const netGP = preGP != null && cannibGP != null ? preGP - cannibGP : null;
+    const iroi = (gp) => gp != null && spend != null && spend > 0 ? gp / spend : null;
+    const gsvTotal = vol != null && econReady ? vol * e.gsv : null;
+    const otherTotal = vol != null && econReady ? vol * e.other : null;
+    const nsvTotal = gsvTotal != null && spend != null ? gsvTotal - otherTotal - spend : null;
+    const cogsTotal = vol != null && econReady ? vol * e.cogs : null;
+    const cfNsv = base != null && econReady ? base * (e.gsv - e.other - e.fundingBase * cf) : null;
+    let beUplift = null;
+    if (mD != null && mCF != null && d != null && mT != null) {
+      const den = mD - f * mCF - (1 - f) * c * mT;
+      if (den > 0) beUplift = (mCF - mD) / den;
+    }
+    const tolerableVolumeLoss = mD != null && mCF != null && mD > 0 && d != null && d < cf ? 1 - mCF / mD : null;
+    const spendSaving = spend != null && cfSpend != null ? cfSpend - spend : null;
+    return {
+      mode,
+      base,
+      vol,
+      inc,
+      giveback,
+      persistent,
+      cannibEU,
+      netEU,
+      spend,
+      cfSpend,
+      incrementalSpend: spend != null && cfSpend != null ? spend - cfSpend : null,
+      gpPerEU: mD,
+      cfGpPerEU: mCF,
+      targetMargin: targetNeeded ? mT : null,
+      promoGP,
+      cfGP,
+      givebackGP,
+      preGP,
+      cannibGP,
+      netGP,
+      preIroi: iroi(preGP),
+      netIroi: iroi(netGP),
+      gsvTotal,
+      otherTotal,
+      nsvTotal,
+      cogsTotal,
+      cfNsv,
+      incrementalNSV: nsvTotal != null && cfNsv != null ? nsvTotal - cfNsv : null,
+      beUplift,
+      beVolume: beUplift != null && base != null ? base * (1 + beUplift) : null,
+      tolerableVolumeLoss,
+      spendSaving,
+      econReady,
+      baseReady: base != null,
+      upliftReady: u != null,
+      targetOk,
+      blockers: [
+        !econReady && "ECONOMICS_INCOMPLETE",
+        base == null && "BASELINE_MISSING",
+        d == null && "DEPTH_MISSING",
+        u == null && mode !== "D" && "UPLIFT_MISSING",
+        !targetOk && "CANNIBAL_TARGET_INVALID"
+      ].filter(Boolean)
+    };
+  }
+  function reconcile(r) {
+    if ([r.gsvTotal, r.otherTotal, r.spend, r.nsvTotal, r.cogsTotal, r.promoGP].some((v) => v == null)) return null;
+    return Math.max(Math.abs(r.gsvTotal - r.otherTotal - r.spend - r.nsvTotal), Math.abs(r.nsvTotal - r.cogsTotal - r.promoGP));
+  }
+
+  // src/engine/trade.js
+  function dedupeKey(r) {
+    return r.recordId ? "R:" + r.recordId : ["K", r.invoice, r.position, r.condition, r.sku, r.cust, r.spendDop, r.date].join("|");
+  }
+  function reconcileTrade(rows, ctx = {}) {
+    const fx = ctx.fx;
+    const seen = /* @__PURE__ */ new Map(), kept = [], duplicates = [];
+    for (const r of rows) {
+      const k = dedupeKey(r);
+      if (seen.has(k)) {
+        duplicates.push(r);
+        continue;
+      }
+      seen.set(k, r);
+      kept.push(r);
+    }
+    let gross = 0, reversals = 0, mappedNet = 0, unmappedNet = 0, conflicts = 0, uniqueCases = 0;
+    const invoiceCases = /* @__PURE__ */ new Map();
+    const casesRepeated = /* @__PURE__ */ new Set();
+    let maxRate = null, effNum = 0, effDen = 0;
+    for (const r of kept) {
+      if (r.spendDop > 0) gross += r.spendDop;
+      else reversals += r.spendDop;
+      const master = ctx.customers?.get(r.cust);
+      const declared = canonicalChannel(r.channelRaw);
+      r.channel = master?.channel ?? null;
+      r.mapped = !!master && (!ctx.skus || ctx.skus.has(r.sku));
+      r.channelConflict = !!master && !!declared && declared !== master.channel;
+      if (r.channelConflict) {
+        conflicts++;
+        r.mapped = false;
+        r.channel = null;
+      }
+      if (r.mapped) mappedNet += r.spendDop;
+      else unmappedNet += r.spendDop;
+      if (r.cases != null && r.cases !== 0) {
+        const ik = r.invoice + "|" + r.sku;
+        if (invoiceCases.has(ik)) casesRepeated.add(ik);
+        invoiceCases.set(ik, (invoiceCases.get(ik) || 0) + r.cases);
+        uniqueCases += r.cases;
+      }
+      if (r.rate != null && r.spendDop > 0) maxRate = maxRate == null ? r.rate : Math.max(maxRate, r.rate);
+      const lp = ctx.listPriceUsdPerCase?.(r.sku, r.wk);
+      if (lp > 0 && r.cases > 0 && fx > 0) {
+        effDen += r.cases * lp;
+      }
+      if (fx > 0) effNum += r.spendDop / fx;
+    }
+    const net = gross + reversals;
+    return {
+      records: kept,
+      duplicates,
+      grossPositiveDop: gross,
+      reversalsDop: reversals,
+      netDop: net,
+      netUsd: fx > 0 ? net / fx : null,
+      mappedNetDop: mappedNet,
+      unmappedNetDop: unmappedNet,
+      channelConflicts: conflicts,
+      uniqueCases,
+      casesRepeatedInvoices: [...casesRepeated],
+      maxDiscountRate: maxRate,
+      // effective discount = spend / (cases × list price); not the maximum condition rate
+      effectiveDiscount: effDen > 0 ? effNum / effDen : null
+    };
+  }
+
+  // src/engine/evidence.js
+  var sk = (sku, ch) => sku + "|" + ch;
+  function buildEvidence(h, ctx) {
+    const { fx, scale = 1, caseUnit = "PHYSICAL" } = ctx.settings;
+    const toEU = (sku, qty) => {
+      if (caseUnit === "EU") return qty;
+      const f = ctx.euFactor(sku);
+      return f > 0 ? qty * f : null;
+    };
+    const cellKey = (c, s, w) => c + "|" + s + "|" + w;
+    const volCell = /* @__PURE__ */ new Map();
+    let volNoFactor = 0;
+    const series = /* @__PURE__ */ new Map();
+    const market = /* @__PURE__ */ new Map();
+    for (const r of h.volume) {
+      const eu = toEU(r.sku, r.qty);
+      if (eu == null) {
+        volNoFactor++;
+        continue;
+      }
+      const k = cellKey(r.cust, r.sku, r.wk);
+      volCell.set(k, (volCell.get(k) || 0) + eu);
+      const ch = ctx.customers.get(r.cust)?.channel;
+      if (ch) {
+        let s = series.get(sk(r.sku, ch));
+        if (!s) series.set(sk(r.sku, ch), s = /* @__PURE__ */ new Map());
+        const z = s.get(r.wk) || { eu: 0, custs: /* @__PURE__ */ new Set() };
+        z.eu += eu;
+        z.custs.add(r.cust);
+        s.set(r.wk, z);
+      }
+      let mk = market.get(r.sku);
+      if (!mk) market.set(r.sku, mk = /* @__PURE__ */ new Map());
+      mk.set(r.wk, (mk.get(r.wk) || 0) + eu);
+    }
+    const tsCell = /* @__PURE__ */ new Map();
+    const promo = /* @__PURE__ */ new Map();
+    const promoMarket = /* @__PURE__ */ new Map();
+    for (const r of h.trade) {
+      if (r.wk == null || !r.sku) continue;
+      const usd = fx > 0 ? r.spendDop / fx : null;
+      if (usd == null) continue;
+      const k = cellKey(r.cust, r.sku, r.wk);
+      tsCell.set(k, (tsCell.get(k) || 0) + usd);
+      if (r.spendDop > 0) {
+        let pm = promoMarket.get(r.sku);
+        if (!pm) promoMarket.set(r.sku, pm = /* @__PURE__ */ new Set());
+        pm.add(r.wk);
+      }
+      if (!r.mapped || !r.channel) continue;
+      let p = promo.get(sk(r.sku, r.channel));
+      if (!p) promo.set(sk(r.sku, r.channel), p = /* @__PURE__ */ new Map());
+      const z = p.get(r.wk) || { usd: 0, depthW: 0, wt: 0, custs: /* @__PURE__ */ new Set() };
+      z.usd += usd;
+      if (r.spendDop > 0 && isNum(r.rate) && r.rate > 0 && r.rate <= 0.8 && r.cases > 0) {
+        z.depthW += r.rate * r.cases;
+        z.wt += r.cases;
+        z.custs.add(r.cust);
+      }
+      p.set(r.wk, z);
+    }
+    const fin = /* @__PURE__ */ new Map();
+    let latestFinWeek = -Infinity;
+    for (const r of h.value) if (r.wk > latestFinWeek) latestFinWeek = r.wk;
+    const windowStart = latestFinWeek - 52 * 7;
+    for (const r of h.value) {
+      if (r.wk <= windowStart) continue;
+      if (ctx.regimeOf && ctx.regimeOf(r.sku, r.wk) !== ctx.regimeOf(r.sku, latestFinWeek)) continue;
+      const k = cellKey(r.cust, r.sku, r.wk);
+      const eu = volCell.get(k);
+      if (!(eu > 0)) continue;
+      const ts = tsCell.get(k) || 0;
+      const ch = ctx.customers.get(r.cust)?.channel;
+      for (const key of [ch ? sk(r.sku, ch) : null, sk(r.sku, "*")]) {
+        if (!key) continue;
+        const a = fin.get(key) || { eu: 0, gsv: 0, nsv: 0, ts: 0, cells: 0, weeks: /* @__PURE__ */ new Set(), first: Infinity, last: -Infinity };
+        a.eu += eu;
+        a.gsv += r.gsv * scale;
+        a.nsv += r.nsv * scale;
+        a.ts += ts;
+        a.cells++;
+        a.weeks.add(r.wk);
+        a.first = Math.min(a.first, r.wk);
+        a.last = Math.max(a.last, r.wk);
+        fin.set(key, a);
+      }
+    }
+    const profiles = /* @__PURE__ */ new Map();
+    for (const [key, a] of fin) {
+      const gsv = a.gsv / a.eu, nsv = a.nsv / a.eu, ts = a.ts / a.eu, other = (a.gsv - a.nsv - a.ts) / a.eu;
+      const issues = [];
+      if (!(gsv > 0)) issues.push("GSV/EU not positive");
+      if (other < -1e-9) issues.push("Other deductions negative (NSV + trade spend exceeds GSV) — check scale/FX/funding");
+      if (a.weeks.size < 4) issues.push("Fewer than 4 financial weeks");
+      profiles.set(key, { key, gsv, nsv, ts, other: Math.max(0, other), otherRaw: other, eu: a.eu, cells: a.cells, weeks: a.weeks.size, first: a.first, last: a.last, ready: issues.length === 0, issues });
+    }
+    return { series, market, promo, promoMarket, profiles, latestFinWeek: isFinite(latestFinWeek) ? latestFinWeek : null, volNoFactor };
+  }
+  function economicsFor(ev, sku, channel, opts = {}) {
+    const t1 = channel ? ev.profiles.get(sk(sku, channel)) : null;
+    if (t1?.ready) return { tier: 1, tierLabel: "T1 SKU×Channel", gsv: t1.gsv, other: t1.other, source: `GSV/NSV history ${sku}×${channel}, ${t1.weeks} wks, ${Math.round(t1.eu)} EU`, profile: t1 };
+    const t2 = ev.profiles.get(sk(sku, "*"));
+    if (t2?.ready) return { tier: 2, tierLabel: "T2 SKU×Market", gsv: t2.gsv, other: t2.other, source: `GSV/NSV history ${sku} total market (EU-weighted), ${t2.weeks} wks`, profile: t2 };
+    if (opts.proxy && opts.proxyGsv > 0 && opts.proxyOther != null)
+      return { tier: 3, tierLabel: "T3 Validated proxy", gsv: opts.proxyGsv, other: opts.proxyOther, source: opts.proxySource || "Explicit validated proxy", profile: null };
+    return { tier: 4, tierLabel: "T4 DATA REVIEW", gsv: null, other: null, source: "No financial history for this SKU", profile: t2 || t1 || null, issues: (t2 || t1)?.issues };
+  }
+  function cleanBaseline(ev, sku, channel, beforeWk, { window: window2 = 26, minClean = 4, postWeeks = 1 } = {}) {
+    const s = ev.series.get(sk(sku, channel));
+    const p = ev.promo.get(sk(sku, channel)) || /* @__PURE__ */ new Map();
+    if (!s) return { weeklyEU: null, cleanWeeks: 0, observedWeeks: 0, promoShare: null, habitual: false, reason: "No mapped depletion history for SKU×channel" };
+    const start = beforeWk - window2 * 7;
+    const clean = [], promoVals = [], depths = [];
+    let observed = 0;
+    for (let w = start; w < beforeWk; w += 7) {
+      const z = s.get(w);
+      if (!z) continue;
+      observed++;
+      const pz = p.get(w);
+      if (pz && pz.usd > 0) {
+        promoVals.push(z.eu);
+        if (pz.wt) depths.push(pz.depthW / pz.wt);
+        continue;
+      }
+      let post = false;
+      for (let k = 1; k <= postWeeks; k++) if (p.get(w - 7 * k)?.usd > 0) post = true;
+      if (post) continue;
+      clean.push(z.eu);
+    }
+    const promoShare = observed ? promoVals.length / observed : null;
+    const habitual = promoShare != null && promoShare > 0.5;
+    const weeklyEU = clean.length >= minClean ? median(clean) : null;
+    return {
+      weeklyEU,
+      cleanWeeks: clean.length,
+      observedWeeks: observed,
+      promoShare,
+      habitual,
+      habitualWeeklyEU: promoVals.length ? median(promoVals) : null,
+      habitualDepth: depths.length ? median(depths) : null,
+      reason: weeklyEU == null ? habitual ? "Habitual promotion: fewer than 4 clean weeks — clean baseline not identifiable" : `Only ${clean.length} clean weeks (<${minClean})` : null
+    };
+  }
+  function observedResponse(ev, sku, channel, beforeWk, { regimeOf } = {}) {
+    const s = ev.series.get(sk(sku, channel));
+    const p = ev.promo.get(sk(sku, channel));
+    if (!s || !p) return { points: [], weeks: 0, excludedRegime: 0, noBaseline: 0, note: "No promoted weeks for SKU×channel" };
+    const currentRegime = regimeOf ? regimeOf(sku, beforeWk) : null;
+    const buckets = /* @__PURE__ */ new Map();
+    let excludedRegime = 0, noBaseline = 0, weeks = 0;
+    for (const [w, z] of p) {
+      if (w >= beforeWk || !(z.usd > 0) || !z.wt) continue;
+      const vol = s.get(w);
+      if (!vol) continue;
+      if (regimeOf && regimeOf(sku, w) !== currentRegime) {
+        excludedRegime++;
+        continue;
+      }
+      const b = cleanBaseline(ev, sku, channel, w, { window: 26 });
+      if (b.weeklyEU == null) {
+        noBaseline++;
+        continue;
+      }
+      const depth = Math.round(z.depthW / z.wt / 0.025) * 0.025;
+      const u = vol.eu / b.weeklyEU - 1;
+      weeks++;
+      const bk = buckets.get(depth) || { d: depth, uplifts: [], custs: /* @__PURE__ */ new Set(), weeks: [] };
+      bk.uplifts.push(u);
+      bk.weeks.push(w);
+      z.custs.forEach((c) => bk.custs.add(c));
+      buckets.set(depth, bk);
+    }
+    const points = [...buckets.values()].sort((a, b) => a.d - b.d).map((bk) => {
+      const q1 = quantile(bk.uplifts, 0.25), q3 = quantile(bk.uplifts, 0.75), iqr = q3 - q1;
+      const kept = bk.uplifts.filter((u) => u >= q1 - 1.5 * iqr - 1e-12 && u <= q3 + 1.5 * iqr + 1e-12);
+      const n = kept.length;
+      const conf = n >= 8 && iqr <= 0.25 ? "HIGH" : n >= 4 ? "MEDIUM" : "LOW";
+      return { d: bk.d, n, outliers: bk.uplifts.length - n, customers: bk.custs.size, median: median(kept), q1, q3, iqr, confidence: conf, first: Math.min(...bk.weeks), last: Math.max(...bk.weeks) };
+    });
+    return { points, weeks, excludedRegime, noBaseline, note: points.length ? null : noBaseline ? "Promo weeks exist but no clean prior baseline (habitual discount)" : "No usable promoted weeks" };
+  }
+  function assumptionSupport(resp, depth, uplift) {
+    if (!isNum(depth) || !isNum(uplift)) return { supported: false, reason: "Uplift or depth missing" };
+    const pt = resp.points.find((p) => Math.abs(p.d - depth) < 0.0125);
+    if (!pt) return { supported: false, reason: `No observed promoted weeks at ${(depth * 100).toFixed(1)}% depth — assumption not evidenced` };
+    if (pt.confidence === "LOW") return { supported: false, point: pt, reason: `Only ${pt.n} observations at this depth (LOW confidence)` };
+    const ceiling = Math.max(pt.q3, pt.median + 0.05);
+    if (uplift > ceiling + 1e-9) return { supported: false, point: pt, reason: `Assumed uplift ${(uplift * 100).toFixed(1)}% exceeds observed upper range ${(ceiling * 100).toFixed(1)}%` };
+    return { supported: true, point: pt, reason: `Within observed range (median ${(pt.median * 100).toFixed(1)}%, n=${pt.n}, ${pt.confidence})` };
+  }
+
+  // src/engine/policy.js
+  function guidelineFor(guide, { channel, sku, period, discount, mechanic }) {
+    if (!guide?.rules?.length) return { status: "NO_GUIDELINE", depth: null, reason: "No guideline loaded" };
+    if (!channel) return { status: "CHANNEL_UNMAPPED", depth: null, reason: "Channel not canonical" };
+    const event = /ESCALON/i.test(mechanic || "") ? "ESCALONADO" : "REGULAR";
+    const keys = new Set([normText(`${sku.variant} ${sku.size}ml`), normText(`${sku.variant} ${sku.size} ml`), normText(sku.label)].filter(Boolean));
+    const matches = guide.rules.filter((r) => r.channel === channel && (r.event === event || event === "REGULAR" && r.kind === "REGULAR") && (keys.has(r.productKey) || r.productKey.split(" ").includes(String(sku.id))) && validIn(r, period));
+    if (!matches.length) return { status: "NO_RULE", depth: null, reason: `No ${event.toLowerCase()} rule for ${sku.label} in ${channel}` };
+    const depths = [...new Set(matches.map((m) => Math.round(m.depth * 1e6) / 1e6))];
+    if (depths.length > 1) return { status: "AMBIGUOUS", depth: null, reason: `Conflicting guideline depths ${depths.map((d) => (d * 100).toFixed(1) + "%").join(" / ")}`, sources: matches.map((m) => m.source) };
+    const depth = depths[0];
+    const status = isNum(discount) && discount > depth + 5e-4 ? "EXCEEDS" : "WITHIN";
+    return { status, depth, event, kind: matches[0].kind, source: matches.map((m) => m.source).join(", "), reason: status === "EXCEEDS" ? `Depth above ${(depth * 100).toFixed(1)}% guideline ceiling` : `Within ${(depth * 100).toFixed(1)}% ceiling` };
+  }
+  var validIn = (r, period) => !r.periods || r.periods.includes(period);
+  function optimize({ resp, guideline, baseInput, hurdle = 0, budget = null }) {
+    if (!resp?.points?.length) return { best: null, candidates: [], reason: "N.A. — no observed response evidence" };
+    if (!(guideline?.depth != null) || guideline.status === "AMBIGUOUS") return { best: null, candidates: [], reason: "N.A. — no valid guideline ceiling" };
+    const candidates = resp.points.filter((p) => p.confidence !== "LOW" && p.d > 0).map((p) => {
+      const r = calc({ ...baseInput, mode: "C", discount: p.d, uplift: p.median });
+      return { d: p.d, uplift: p.median, n: p.n, confidence: p.confidence, netGP: r.netGP, netIroi: r.netIroi, spend: r.spend, withinGuideline: p.d <= guideline.depth + 5e-4, withinBudget: budget == null || r.spend != null && r.spend <= budget };
+    });
+    const ok = candidates.filter((c) => c.withinGuideline && c.withinBudget && c.netGP != null && c.netGP > 0 && c.netIroi != null && c.netIroi >= hurdle);
+    if (!ok.length) return { best: null, candidates, reason: candidates.length ? "N.A. — no evidenced depth clears hurdle within guideline/budget" : "N.A. — evidence only LOW confidence" };
+    ok.sort((a, b) => b.netGP - a.netGP || b.netIroi - a.netIroi);
+    return { best: ok[0], candidates, reason: `Max net GP among ${ok.length} evidenced depth(s) within guideline, hurdle ${hurdle.toFixed(2)}x` };
+  }
+  function decide({ r, guideline, support, opt, discount, hurdle = 0, mode }) {
+    if (!r.econReady || !r.baseReady) return { action: "DATA REVIEW", reason: r.econReady ? "Baseline missing." : "Economics incomplete (GSV, other deductions, COGS or funding base missing)." };
+    if (!r.targetOk) return { action: "DATA REVIEW", reason: "Cannibalization > 0 without a valid target SKU with economics; net GP N.A., approval blocked." };
+    if (guideline.status === "AMBIGUOUS" || guideline.status === "CHANNEL_UNMAPPED") return { action: "DATA REVIEW", reason: `Guideline ${guideline.status.toLowerCase().replace("_", " ")}: ${guideline.reason}` };
+    if (guideline.status === "EXCEEDS") return { action: "OPTIMIZE", reason: guideline.reason + "." };
+    if (mode === "D") return { action: "TEST", reason: "Break-even only — no volume assumption; cannot be approved." };
+    if (!(r.spend > 0)) return { action: "REDESIGN", reason: "Zero modeled spend — not a priced promotion; iROI N.A." };
+    if (r.netGP == null) return { action: "DATA REVIEW", reason: "Net GP not computable." };
+    if (r.netIroi < 0) return { action: "REDESIGN", reason: `Net iROI ${r.netIroi.toFixed(2)}x below break-even 0.00x.` };
+    if (r.netIroi < hurdle) return { action: "REDESIGN", reason: `Net iROI ${r.netIroi.toFixed(2)}x below hurdle ${hurdle.toFixed(2)}x.` };
+    if (opt?.best && discount > opt.best.d + 5e-3) return { action: "OPTIMIZE", reason: `Evidence supports ${(opt.best.d * 100).toFixed(1)}% as the better economic depth.` };
+    if (guideline.status !== "WITHIN") return { action: "TEST", reason: `No valid guideline rule (${guideline.reason}); approval requires a rule.` };
+    if (!support?.supported) return { action: "TEST", reason: `Uplift not supported by evidence: ${support?.reason || "n/a"}.` };
+    return { action: "APPROVE", reason: `Clears hurdle ${hurdle.toFixed(2)}x, within guideline, uplift evidenced (${support.reason}).` };
+  }
+
+  // src/app/model.js
+  var DEFAULT_SETTINGS = Object.freeze({
+    fx: 60.5,
+    // DOP per USD (historical assumption, adjustable)
+    funding: 1,
+    // share of the discount funded by the company (applies to modeled spend)
+    scale: 1e3,
+    // GSV/NSV input scale: 1000 = K USD (RD default), 1 = absolute USD
+    caseUnit: "PHYSICAL",
+    // depletion quantity unit: PHYSICAL cases (converted to EU 9L via pack) or EU
+    hurdle: 0,
+    // approval hurdle on net iROI (break-even is 0.00x; hurdle is separate)
+    cfDiscount: 0,
+    // default counterfactual discount for modes A/C
+    allowProxy: false,
+    // tier-3 proxy (GSV list price) only when explicitly validated
+    proxyOtherPerEU: null,
+    budget: null
+  });
+  function createModel(src, settingsIn = {}) {
+    const settings = { ...DEFAULT_SETTINGS, ...settingsIn };
+    const skuMap = new Map(src.sku.rows.map((s) => [s.id, s]));
+    const priceBySku = /* @__PURE__ */ new Map();
+    for (const p of src.price.rows) {
+      if (!priceBySku.has(p.id)) priceBySku.set(p.id, []);
+      priceBySku.get(p.id).push(p);
+    }
+    for (const list of priceBySku.values()) list.sort((a, b) => (a.from ?? -Infinity) - (b.from ?? -Infinity));
+    const priceAt = (sku, ms) => {
+      const list = priceBySku.get(sku) || [];
+      const hits = list.filter((p) => (p.from == null || p.from <= ms) && (p.to == null || p.to >= ms) && p.channel === "ALL");
+      return hits.length ? hits[hits.length - 1] : null;
+    };
+    const regimeOf = (sku, wk) => {
+      const p = priceAt(sku, wk * 864e5);
+      return p ? p.sourceRow : null;
+    };
+    const euFactor = (sku) => {
+      const p = (priceBySku.get(sku) || []).find((x2) => x2.euFactor > 0);
+      return p ? p.euFactor : null;
+    };
+    const listPriceUsdPerCase = (sku, wk) => {
+      const p = priceAt(sku, wk * 864e5);
+      if (!p || !(p.distributor > 0)) return null;
+      const usd = p.currency === "USD" ? p.distributor : settings.fx > 0 ? p.distributor / settings.fx : null;
+      return p.unit === "EU" ? p.euFactor ? usd * p.euFactor : null : usd;
+    };
+    const trade = reconcileTrade(src.history.trade, { fx: settings.fx, customers: src.customers.map, skus: new Set(skuMap.keys()), listPriceUsdPerCase });
+    const ev = buildEvidence({ volume: src.history.volume, value: src.history.value, trade: trade.records }, { customers: src.customers.map, euFactor, settings, regimeOf });
+    const historyEndWk = Math.max(ev.latestFinWeek ?? -Infinity, ...[...ev.market.values()].map((m) => Math.max(...m.keys())));
+    const dataVersion = stableHash({ files: src.files, counts: { plan: src.planning.rows.length, vol: src.history.volume.length, val: src.history.value.length, ts: src.history.trade.length } });
+    const settingsVersion = stableHash(settings);
+    function fundingBaseFor(sku, ms) {
+      const p = priceAt(sku, ms);
+      if (!p) return { value: null, source: "No effective price row", price: null };
+      if (!(p.distributor > 0) || !(p.euFactor > 0)) return { value: null, source: "Distributor list price or pack (bottles × size) missing", price: p };
+      const usdCase = p.currency === "USD" ? p.distributor : settings.fx > 0 ? p.distributor / settings.fx : null;
+      const perEU = p.unit === "EU" ? usdCase : usdCase / p.euFactor;
+      return { value: perEU * settings.funding, source: `Distributor list price ${p.distributor} ${p.currency}/${p.unit} ÷ ${p.euFactor.toFixed(3)} EU/case × funding ${(settings.funding * 100).toFixed(0)}% (PRICE_MASTER row ${p.sourceRow})`, price: p };
+    }
+    function econBundle(sku, channel, ms) {
+      const s = skuMap.get(sku);
+      const p = priceAt(sku, ms);
+      const proxy = settings.allowProxy && p?.gsvList > 0 && p.euFactor > 0 && isNum(settings.proxyOtherPerEU) ? { proxy: true, proxyGsv: (p.currency === "USD" ? p.gsvList : p.gsvList / settings.fx) / p.euFactor, proxyOther: settings.proxyOtherPerEU, proxySource: "Validated proxy: Diageo GSV list price / EU + user-validated other deductions" } : {};
+      const e = economicsFor(ev, sku, channel, proxy);
+      const cogsRec = src.cogs.map.get(sku);
+      const fb = fundingBaseFor(sku, ms);
+      const cogs = cogsRec?.perEU ?? null;
+      let tier = e.tier, tierLabel = e.tierLabel;
+      if (cogs == null || fb.value == null) {
+        tier = 4;
+        tierLabel = "T4 DATA REVIEW";
+      }
+      return {
+        sku: s,
+        gsv: e.gsv,
+        other: e.other,
+        cogs,
+        fundingBase: fb.value,
+        tier,
+        tierLabel,
+        econTier: e.tier,
+        sources: { gsv: e.source, other: e.source, cogs: cogsRec ? `COGS_MASTER row ${cogsRec.sourceRow}` : "Missing in COGS_MASTER", fundingBase: fb.source },
+        profile: e.profile,
+        issues: [...e.issues || [], cogs == null ? "COGS missing" : null, fb.value == null ? fb.source : null].filter(Boolean)
+      };
+    }
+    function evaluate(s) {
+      const startMs = parseDate(s.start);
+      const ms = startMs ?? (isFinite(historyEndWk) ? (historyEndWk + 7) * 864e5 : Date.now());
+      const beforeWk = weekKey(ms);
+      const dur = duration(s.start, s.end);
+      const weeks = s.weeks ?? dur.weeks;
+      const sku = skuMap.get(s.skuId) || null;
+      const econ = sku ? econBundle(s.skuId, s.channel, ms) : { tier: 4, tierLabel: "T4 DATA REVIEW", sources: {}, issues: ["SKU not in SKU master"] };
+      let target = null;
+      if (s.cannib > 0) {
+        const tSku = s.cannibSku && s.cannibSku !== s.skuId ? skuMap.get(s.cannibSku) : null;
+        if (tSku) {
+          const te2 = econBundle(tSku.id, s.channel, ms);
+          const margin = [te2.gsv, te2.other, te2.cogs].every(isNum) ? te2.gsv - te2.other - te2.cogs : null;
+          target = { valid: margin != null, margin, sku: tSku, tierLabel: te2.tierLabel };
+        } else target = { valid: false, margin: null, reason: s.cannibSku ? "Target equals promoted SKU or unknown" : "No target SKU" };
+      }
+      const hb = sku && s.channel ? cleanBaseline(ev, s.skuId, s.channel, beforeWk) : { weeklyEU: null, reason: "SKU or channel unmapped" };
+      const historyBaselineEU = hb.weeklyEU != null && isNum(weeks) ? hb.weeklyEU * weeks : null;
+      const resp = sku && s.channel ? observedResponse(ev, s.skuId, s.channel, beforeWk, { regimeOf }) : { points: [], note: "SKU or channel unmapped" };
+      const mode = s.mode || "C";
+      const cf = mode === "B" ? isNum(s.cfDiscount) ? s.cfDiscount : hb.habitualDepth ?? 0 : mode === "A" || mode === "C" ? isNum(s.cfDiscount) ? s.cfDiscount : settings.cfDiscount : 0;
+      let uplift = s.uplift, upliftSource = "Commercial assumption";
+      if (mode === "A") {
+        const pt = resp.points.find((p) => Math.abs(p.d - s.discount) < 0.0125 && p.confidence !== "LOW");
+        uplift = pt ? pt.median : null;
+        upliftSource = pt ? `Observed median at ${(pt.d * 100).toFixed(1)}% (n=${pt.n}, ${pt.confidence})` : "No evidence at this depth (N.A.)";
+      }
+      if (mode === "D") upliftSource = "Not used (break-even only)";
+      const baseInput = { mode, baselineEU: s.baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
+      const r = calc(baseInput);
+      const guideline = guidelineFor(src.guideline, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
+      const opt = optimize({ resp, guideline, baseInput, hurdle: settings.hurdle, budget: settings.budget });
+      const support = mode === "A" ? { supported: uplift != null, reason: upliftSource } : assumptionSupport(resp, s.discount, uplift);
+      const decision = decide({ r, guideline, support, opt, discount: s.discount, hurdle: settings.hurdle, mode });
+      const memory = (src.memory?.rows || []).filter((m) => m.sku === s.skuId && m.channel === s.channel);
+      return {
+        input: { ...s, weeks, days: dur.days, mode, cfDiscount: cf, uplift },
+        sku,
+        econ,
+        target,
+        result: r,
+        reconError: reconcile(r),
+        guideline,
+        history: { baseline: hb, historyBaselineEU, response: resp },
+        upliftSource,
+        support,
+        opt,
+        decision,
+        memory,
+        fingerprint: stableHash({ dataVersion, settingsVersion, s: { ...s, uid: void 0, status: void 0 } })
+      };
+    }
+    function scenarioFromPlan(p) {
+      return {
+        uid: p.uid,
+        promoId: p.promoId,
+        origin: "PLAN",
+        market: p.market,
+        fy: p.fy,
+        period: p.period,
+        channel: p.channel,
+        channelRaw: p.channelRaw,
+        skuId: p.material,
+        start: p.start,
+        end: p.end,
+        baselineEU: p.baselineEU,
+        discount: p.discount,
+        uplift: p.uplift,
+        forward: p.forward,
+        cannib: p.cannib,
+        cannibSku: p.cannibSku,
+        plannedSpend: p.plannedSpend,
+        mechanic: p.mechanic,
+        mode: "C",
+        cfDiscount: null
+      };
+    }
+    return { settings, src, skuMap, trade, ev, evaluate, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+  }
+
+  // src/app/governance.js
+  var STATUS = { DRAFT: "DRAFT", TEST: "TEST_AUTHORIZED", APPROVED: "APPROVED", REJECTED: "REJECTED", STALE: "STALE" };
+  var STATUS_LABEL = { DRAFT: "Draft", TEST_AUTHORIZED: "Test Authorized", APPROVED: "Approved", REJECTED: "Rejected", STALE: "Stale" };
+  function createRegistry() {
+    const rows = /* @__PURE__ */ new Map();
+    let seq = 0;
+    function newLabId(s) {
+      seq += 1;
+      const ch = String(s.channel || "NA").replace(/[^A-Z0-9]/gi, "").slice(0, 6).toUpperCase();
+      return `SIQ-${s.period || "PNA"}-${ch}-${s.skuId || "NA"}-${String(seq).padStart(3, "0")}`;
+    }
+    function upsert(scenario, evaluation) {
+      const uid = scenario.uid || newLabId(scenario);
+      const prev = rows.get(uid);
+      const rec = {
+        uid,
+        promoId: scenario.promoId || uid,
+        origin: scenario.origin || "LAB",
+        scenario: { ...scenario, uid },
+        evaluation,
+        status: prev?.status ?? STATUS.DRAFT,
+        history: prev?.history ?? [],
+        fingerprint: evaluation.fingerprint,
+        decidedFingerprint: prev?.decidedFingerprint ?? null,
+        decidedAt: prev?.decidedAt ?? null
+      };
+      if (prev && [STATUS.APPROVED, STATUS.TEST].includes(prev.status) && prev.decidedFingerprint !== evaluation.fingerprint) {
+        rec.status = STATUS.STALE;
+        rec.history = [...rec.history, { status: STATUS.STALE, at: (/* @__PURE__ */ new Date()).toISOString(), why: "Scenario edited after decision" }];
+      }
+      rows.set(uid, rec);
+      return uid;
+    }
+    function setStatus(uid, status, { now = /* @__PURE__ */ new Date() } = {}) {
+      const rec = rows.get(uid);
+      if (!rec) throw new Error("Unknown promotion " + uid);
+      const action = rec.evaluation.decision.action;
+      if (status === STATUS.APPROVED && action !== "APPROVE") throw new Error(`Approval blocked for ${uid}: engine decision is ${action} — ${rec.evaluation.decision.reason}`);
+      if (status === STATUS.TEST && action !== "TEST" && action !== "APPROVE") throw new Error(`Test authorization blocked for ${uid}: decision ${action}.`);
+      rec.status = status;
+      rec.decidedFingerprint = [STATUS.APPROVED, STATUS.TEST, STATUS.REJECTED].includes(status) ? rec.fingerprint : null;
+      rec.decidedAt = status === STATUS.DRAFT ? null : now.toISOString();
+      rec.history = [...rec.history, { status, at: now.toISOString() }];
+      return rec;
+    }
+    function revalidate(evaluateFn) {
+      let staled = 0;
+      for (const rec of rows.values()) {
+        rec.evaluation = evaluateFn(rec.scenario);
+        rec.fingerprint = rec.evaluation.fingerprint;
+        if ([STATUS.APPROVED, STATUS.TEST].includes(rec.status) && rec.decidedFingerprint !== rec.fingerprint) {
+          rec.status = STATUS.STALE;
+          staled++;
+          rec.history = [...rec.history, { status: STATUS.STALE, at: (/* @__PURE__ */ new Date()).toISOString(), why: "Data or assumptions changed" }];
+        }
+      }
+      return staled;
+    }
+    return {
+      rows,
+      upsert,
+      setStatus,
+      revalidate,
+      get: (uid) => rows.get(uid),
+      list: () => [...rows.values()],
+      byStatus: (st) => [...rows.values()].filter((r) => r.status === st),
+      remove: (uid) => rows.delete(uid),
+      clearAll: () => {
+        rows.clear();
+        seq = 0;
+      }
+    };
+  }
+  function portfolio(records) {
+    const valid = records.filter((r) => r.evaluation.result.netGP != null && r.evaluation.result.spend != null && r.evaluation.result.spend > 0);
+    const gp = valid.reduce((s, r) => s + r.evaluation.result.netGP, 0);
+    const spend = valid.reduce((s, r) => s + r.evaluation.result.spend, 0);
+    const planned = records.reduce((s, r) => s + (r.scenario.plannedSpend ?? 0), 0);
+    const plannedKnown = records.filter((r) => r.scenario.plannedSpend != null).length;
+    return {
+      n: records.length,
+      validN: valid.length,
+      netGP: valid.length ? gp : null,
+      modeledSpend: valid.length ? spend : null,
+      netIroi: spend > 0 ? gp / spend : null,
+      plannedSpend: plannedKnown ? planned : null,
+      plannedKnown,
+      incEU: records.reduce((s, r) => s + (r.evaluation.result.netEU ?? 0), 0),
+      incEUKnown: records.filter((r) => r.evaluation.result.netEU != null).length
+    };
+  }
+
+  // src/xlsx/writer.js
+  var te = new TextEncoder();
+  var CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(u8) {
+    let c = 4294967295;
+    for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 255] ^ c >>> 8;
+    return (c ^ 4294967295) >>> 0;
+  }
+  function zipStore(files, date = /* @__PURE__ */ new Date()) {
+    const dosTime = (date.getHours() << 11 | date.getMinutes() << 5 | date.getSeconds() >> 1) & 65535;
+    const dosDate = (date.getFullYear() - 1980 << 9 | date.getMonth() + 1 << 5 | date.getDate()) & 65535;
+    const parts = [], central = [];
+    let offset = 0;
+    for (const f of files) {
+      const name = te.encode(f.name), data = typeof f.data === "string" ? te.encode(f.data) : f.data;
+      const crc = crc32(data);
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 67324752, true);
+      lh.setUint16(4, 20, true);
+      lh.setUint16(6, 2048, true);
+      lh.setUint16(8, 0, true);
+      lh.setUint16(10, dosTime, true);
+      lh.setUint16(12, dosDate, true);
+      lh.setUint32(14, crc, true);
+      lh.setUint32(18, data.length, true);
+      lh.setUint32(22, data.length, true);
+      lh.setUint16(26, name.length, true);
+      lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), name, data);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 33639248, true);
+      ch.setUint16(4, 20, true);
+      ch.setUint16(6, 20, true);
+      ch.setUint16(8, 2048, true);
+      ch.setUint16(10, 0, true);
+      ch.setUint16(12, dosTime, true);
+      ch.setUint16(14, dosDate, true);
+      ch.setUint32(16, crc, true);
+      ch.setUint32(20, data.length, true);
+      ch.setUint32(24, data.length, true);
+      ch.setUint16(28, name.length, true);
+      ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), name);
+      offset += 30 + name.length + data.length;
+    }
+    const cdSize = central.reduce((s, p2) => s + p2.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 101010256, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, cdSize, true);
+    end.setUint32(16, offset, true);
+    const all = [...parts, ...central, new Uint8Array(end.buffer)];
+    const out = new Uint8Array(all.reduce((s, p2) => s + p2.length, 0));
+    let p = 0;
+    for (const a of all) {
+      out.set(a, p);
+      p += a.length;
+    }
+    return out;
+  }
+  var x = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
+  function colName(i) {
+    let s = "";
+    i++;
+    while (i > 0) {
+      const m = (i - 1) % 26;
+      s = String.fromCharCode(65 + m) + s;
+      i = Math.floor((i - 1) / 26);
+    }
+    return s;
+  }
+  var STYLE = { text: 0, header: 1, pct: 2, int: 3, dec: 4, money: 5, mult: 6 };
+  var STYLES_XML = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="3"><numFmt numFmtId="164" formatCode="0.0%"/><numFmt numFmtId="165" formatCode="#,##0.00"/><numFmt numFmtId="166" formatCode="0.00&quot;x&quot;"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF17345F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  function sheetXml(sheet) {
+    const cols = sheet.columns;
+    const rowsXml = [];
+    const hdr = cols.map((c, i) => `<c r="${colName(i)}1" t="inlineStr" s="1"><is><t>${x(c.header)}</t></is></c>`).join("");
+    rowsXml.push(`<row r="1">${hdr}</row>`);
+    sheet.rows.forEach((r, ri) => {
+      const rn = ri + 2;
+      const cells = cols.map((c, ci) => {
+        const v = r[ci], ref = colName(ci) + rn;
+        if (v == null || v === "" || typeof v === "number" && !Number.isFinite(v)) return "";
+        if (typeof v === "number") return `<c r="${ref}" s="${STYLE[c.type] ?? 0}"><v>${v}</v></c>`;
+        return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+      }).join("");
+      rowsXml.push(`<row r="${rn}">${cells}</row>`);
+    });
+    const last = colName(cols.length - 1) + (sheet.rows.length + 1);
+    const colsXml = cols.map((c, i) => `<col min="${i + 1}" max="${i + 1}" width="${c.width || Math.min(40, Math.max(12, String(c.header).length + 2))}" customWidth="1"/>`).join("");
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><dimension ref="A1:${last}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${colsXml}</cols><sheetData>${rowsXml.join("")}</sheetData><autoFilter ref="A1:${last}"/></worksheet>`;
+  }
+  function buildWorkbook(sheets, { title = "SpendIQ Export", creator = "SpendIQ", date = /* @__PURE__ */ new Date() } = {}) {
+    const iso = date.toISOString().replace(/\.\d+Z$/, "Z");
+    const files = [
+      { name: "[Content_Types].xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>` },
+      { name: "_rels/.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>` },
+      { name: "docProps/core.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${x(title)}</dc:title><dc:creator>${x(creator)}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${iso}</dcterms:created></cp:coreProperties>` },
+      { name: "docProps/app.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>${x(creator)}</Application></Properties>` },
+      { name: "xl/workbook.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${x(s.name.slice(0, 31))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets>${sheets.some((s) => s.rows.length) ? `<definedNames>${sheets.map((s, i) => `<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${x(s.name.slice(0, 31))}'!$A$1:$${colName(s.columns.length - 1)}$${s.rows.length + 1}</definedName>`).join("")}</definedNames>` : ""}</workbook>` },
+      { name: "xl/_rels/workbook.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+      { name: "xl/styles.xml", data: STYLES_XML },
+      ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: sheetXml(s) }))
+    ];
+    return zipStore(files, date);
+  }
+
+  // src/app/export.js
+  var ENGINE_VERSION = "SpendIQ 1.0.0-rc.1";
+  var CONTRACT_VERSION = "SPENDIQ-PROMOIQ-APPROVED-PLAN v2";
+  var APPROVED_COLUMNS = [
+    ["Promotion ID", "text", (r) => r.promoId],
+    ["SpendIQ UID", "text", (r) => r.uid],
+    ["Market", "text", (r) => r.scenario.market || ""],
+    ["FY", "text", (r) => r.scenario.fy || ""],
+    ["Period", "text", (r) => r.scenario.period],
+    ["Channel", "text", (r) => r.scenario.channel],
+    ["SKU", "text", (r) => r.scenario.skuId],
+    ["Brand", "text", (r) => r.evaluation.sku?.variant || ""],
+    ["Variant", "text", (r) => r.evaluation.sku?.label || ""],
+    ["Size", "int", (r) => r.evaluation.sku?.size ?? null],
+    ["Mechanic", "text", (r) => r.scenario.mechanic || "Discount"],
+    ["Start Date", "text", (r) => r.scenario.start || ""],
+    ["End Date", "text", (r) => r.scenario.end || ""],
+    ["Duration Days", "int", (r) => r.evaluation.input.days ?? null],
+    ["Duration Weeks", "dec", (r) => r.evaluation.input.weeks ?? null],
+    ["Approved Discount %", "pct", (r) => r.scenario.discount],
+    ["Counterfactual Discount %", "pct", (r) => r.evaluation.input.cfDiscount],
+    ["Guideline Max %", "pct", (r) => r.evaluation.guideline.depth],
+    ["Guideline Status", "text", (r) => r.evaluation.guideline.status],
+    ["Guideline Source", "text", (r) => r.evaluation.guideline.source || ""],
+    ["Recommended Discount %", "pct", (r) => r.evaluation.opt.best?.d ?? null],
+    ["Baseline EU", "dec", (r) => r.evaluation.result.base],
+    ["Expected Uplift %", "pct", (r) => r.evaluation.input.uplift ?? null],
+    ["Uplift Source", "text", (r) => r.evaluation.upliftSource],
+    ["Expected EU", "dec", (r) => r.evaluation.result.vol],
+    ["Expected Incremental EU", "dec", (r) => r.evaluation.result.inc],
+    ["Forward Buying %", "pct", (r) => r.scenario.forward ?? 0],
+    ["Giveback EU", "dec", (r) => r.evaluation.result.giveback],
+    ["Cannibalized SKU", "text", (r) => r.scenario.cannibSku || ""],
+    ["Cannibalization %", "pct", (r) => r.scenario.cannib ?? 0],
+    ["Cannibalized EU", "dec", (r) => r.evaluation.result.cannibEU],
+    ["Net Incremental EU", "dec", (r) => r.evaluation.result.netEU],
+    ["GSV per EU (USD)", "money", (r) => r.evaluation.econ.gsv],
+    ["Other Deductions per EU (USD)", "money", (r) => r.evaluation.econ.other],
+    ["COGS per EU (USD)", "money", (r) => r.evaluation.econ.cogs],
+    ["Funding Base per EU (USD)", "money", (r) => r.evaluation.econ.fundingBase],
+    ["Economics Tier", "text", (r) => r.evaluation.econ.tierLabel],
+    ["Commercial Planned Spend USD", "money", (r) => r.scenario.plannedSpend ?? null],
+    ["Approved Spend", "money", (r) => r.evaluation.result.spend],
+    // = modeled spend, USD (PromoIQ alias)
+    ["Expected GSV (USD)", "money", (r) => r.evaluation.result.gsvTotal],
+    ["Expected NSV (USD)", "money", (r) => r.evaluation.result.nsvTotal],
+    ["Expected Incremental NSV (USD)", "money", (r) => r.evaluation.result.incrementalNSV],
+    ["Pre-Cannibalization GP (USD)", "money", (r) => r.evaluation.result.preGP],
+    ["Expected GP", "money", (r) => r.evaluation.result.netGP],
+    // = net incremental GP, USD (PromoIQ alias)
+    ["Pre-Cannibalization iROI (x)", "mult", (r) => r.evaluation.result.preIroi],
+    ["Expected iROI", "mult", (r) => r.evaluation.result.netIroi],
+    // = net iROI, numeric multiple (PromoIQ alias)
+    ["Break-even Uplift %", "pct", (r) => r.evaluation.result.beUplift],
+    ["Mode", "text", (r) => r.evaluation.input.mode],
+    ["Decision", "text", (r) => r.evaluation.decision.action],
+    ["Approval Status", "text", (r) => STATUS_LABEL[r.status].toUpperCase()],
+    ["Approval Date", "text", (r) => (r.decidedAt || "").slice(0, 10)],
+    ["Approval Timestamp", "text", (r) => r.decidedAt || ""],
+    ["Data Fingerprint", "text", (r) => r.fingerprint],
+    ["Engine Version", "text", () => ENGINE_VERSION],
+    ["Contract Version", "text", () => CONTRACT_VERSION]
+  ];
+  function approvedPlanSheets(records) {
+    const cols = APPROVED_COLUMNS.map(([header, type]) => ({ header, type }));
+    const toRows = (list) => list.map((r) => APPROVED_COLUMNS.map(([, , f]) => f(r)));
+    const approved = records.filter((r) => r.status === STATUS.APPROVED);
+    const tests = records.filter((r) => r.status === STATUS.TEST);
+    const sheets = [{ name: "Approved Plan", columns: cols, rows: toRows(approved) }];
+    if (tests.length) sheets.push({ name: "Test Authorized (NOT APPROVED)", columns: cols, rows: toRows(tests) });
+    sheets.push({ name: "Read Me", columns: [{ header: "Field", type: "text", width: 34 }, { header: "Value", type: "text", width: 100 }], rows: [
+      ["Contract", CONTRACT_VERSION],
+      ["Engine", ENGINE_VERSION],
+      ["Approved rows", String(approved.length)],
+      ["Test-authorized rows (separate sheet, not approved)", String(tests.length)],
+      ["Spend / GP / iROI", "Approved Spend = modeled spend (USD); Expected GP = net incremental GP (USD); Expected iROI = net GP / modeled spend"],
+      ["Units", "Volume in EU (9-litre equivalent); money in USD; percentages are numeric fractions (0.10 = 10%) formatted as %; iROI numeric multiple"],
+      ["Dates", "ISO 8601 yyyy-mm-dd, inclusive; duration weeks = days / 7"],
+      ["Net GP", "Promo GP − counterfactual GP − giveback GP − cannibalization GP (target counterfactual margin)"],
+      ["Net iROI", "Net GP / modeled spend; blank when spend is 0 or net GP is not computable"],
+      ["Blank cells", "Unavailable (N.A.), never zero"]
+    ] });
+    return sheets;
+  }
+  function approvedPlanWorkbook(records, date = /* @__PURE__ */ new Date()) {
+    return buildWorkbook(approvedPlanSheets(records), { title: "SpendIQ Approved Plan", creator: ENGINE_VERSION, date });
+  }
+
+  // src/util/format.js
+  var NA = "N.A.";
+  function money(v, digits = 0) {
+    if (!isNum(v)) return NA;
+    const s = Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    return (v < 0 ? "−$" : "$") + s;
+  }
+  function pct(v, digits = 1) {
+    return isNum(v) ? (v * 100).toFixed(digits) + "%" : NA;
+  }
+  function mult(v) {
+    return isNum(v) ? v.toFixed(2) + "x" : NA;
+  }
+  function int(v) {
+    return isNum(v) ? Math.round(v).toLocaleString("en-US") : NA;
+  }
+  function dec(v, d = 2) {
+    return isNum(v) ? v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) : NA;
+  }
+  function esc(v) {
+    return String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  }
+
+  // src/ui/charts.js
+  var W = 900;
+  var H = 330;
+  var L = 90;
+  var R = 24;
+  var T = 26;
+  var B = 56;
+  function niceTicks(lo, hi, n = 5) {
+    const span = hi - lo || 1, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= n) || step0;
+    const out = [];
+    for (let v = Math.floor(lo / step) * step; ; v += step) {
+      out.push(Math.round(v / step) * step);
+      if (v >= hi - step * 1e-9) break;
+    }
+    return out;
+  }
+  function responseChart(el, { points, beLine, current, guideline, recommended }) {
+    const ys = [0, ...points.flatMap((p) => [p.q1, p.q3, p.median]), ...beLine.map((b) => b.be).filter(isNum), current.uplift].filter(isNum);
+    const xsMax = Math.max(0.3, current.d || 0, guideline || 0, ...points.map((p) => p.d)) * 1.05;
+    const dataYs = [0, ...points.flatMap((p) => [p.q1, p.q3, p.median]), current.uplift].filter(isNum);
+    let lo = Math.min(...ys), hi = Math.max(...ys);
+    hi = Math.min(hi, Math.max(0.5, Math.max(...dataYs) * 1.6), 3);
+    lo = Math.max(lo, -1);
+    if (hi - lo < 0.2) hi = lo + 0.2;
+    const yt = niceTicks(lo, hi);
+    lo = Math.min(lo, yt[0]);
+    hi = Math.max(hi, yt[yt.length - 1]);
+    const x2 = (d) => L + d / xsMax * (W - L - R), y = (v) => T + (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo) * (H - T - B);
+    const grid = yt.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "#8b98a8" : "#e1e7ef"}"/><text x="${L - 10}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="#5d6b7e">${pct(v, 0)}</text>`).join("");
+    const xt = niceTicks(0, xsMax, 6).filter((d) => d <= xsMax).map((d) => `<text x="${x2(d)}" y="${H - B + 18}" text-anchor="middle" font-size="12" fill="#5d6b7e">${pct(d, 0)}</text>`).join("");
+    const segs = [];
+    let cur = [];
+    for (const b of beLine) {
+      if (isNum(b.be) && b.be <= hi && b.be >= lo) cur.push(`${x2(b.d)},${y(b.be)}`);
+      else {
+        if (cur.length > 1) segs.push(cur);
+        cur = [];
+      }
+    }
+    if (cur.length > 1) segs.push(cur);
+    const be = segs.map((s) => `<polyline points="${s.join(" ")}" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 4"/>`).join("");
+    const pts = points.map((p) => `<line x1="${x2(p.d)}" x2="${x2(p.d)}" y1="${y(p.q1)}" y2="${y(p.q3)}" stroke="#315e9c" stroke-width="2"/><circle cx="${x2(p.d)}" cy="${y(p.median)}" r="${p.confidence === "LOW" ? 4 : 6}" fill="${p.confidence === "LOW" ? "#fff" : "#315e9c"}" stroke="#315e9c" stroke-width="2"><title>${pct(p.d)} depth: median uplift ${pct(p.median)} (IQR ${pct(p.q1)}–${pct(p.q3)}), n=${p.n}, ${p.customers} customers, ${p.confidence}</title></circle><text x="${x2(p.d) + 8}" y="${y(p.median) - 8}" font-size="11" fill="#315e9c">n=${p.n}</text>`).join("");
+    const guide = isNum(guideline) ? `<line x1="${x2(guideline)}" x2="${x2(guideline)}" y1="${T}" y2="${H - B}" stroke="#a86500" stroke-dasharray="2 4"/><text x="${x2(guideline) + 4}" y="${T + 12}" font-size="11" fill="#a86500">guideline ${pct(guideline)}</text>` : "";
+    const rec = isNum(recommended) ? `<line x1="${x2(recommended)}" x2="${x2(recommended)}" y1="${T}" y2="${H - B}" stroke="#16804a" stroke-dasharray="5 5"/><text x="${x2(recommended) + 4}" y="${T + 26}" font-size="11" fill="#16804a">recommended ${pct(recommended)}</text>` : "";
+    const curM = isNum(current.d) && isNum(current.uplift) ? `<rect x="${x2(current.d) - 6}" y="${y(current.uplift) - 6}" width="12" height="12" fill="#b18a44" transform="rotate(45 ${x2(current.d)} ${y(current.uplift)})"><title>Current scenario: ${pct(current.d)} depth, ${pct(current.uplift)} uplift</title></rect>` : "";
+    const empty = points.length ? "" : `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="14" fill="#5d6b7e">No observed promoted weeks with a clean prior baseline — no evidence curve (not extrapolated)</text>`;
+    el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" font-family="system-ui,Arial"><title>Uplift by discount depth</title><rect width="${W}" height="${H}" fill="#fff"/>${grid}${xt}${guide}${rec}${be}${pts}${curM}${empty}<text x="${W / 2}" y="${H - 10}" text-anchor="middle" font-size="12" fill="#5d6b7e">Discount depth · blue: observed median uplift (bar = IQR) · red dashed: break-even uplift · gold: current scenario</text><text transform="rotate(-90)" x="${-(T + (H - T - B) / 2)}" y="18" text-anchor="middle" font-size="12" fill="#5d6b7e">Uplift vs counterfactual</text></svg>`;
+  }
+  function waterfallChart(el, r) {
+    const steps = [
+      { k: "Discount cost on baseline volume", v: r.base != null && r.cfGpPerEU != null && r.gpPerEU != null ? -r.base * (r.cfGpPerEU - r.gpPerEU) : null },
+      { k: "Incremental volume GP", v: r.inc != null && r.gpPerEU != null ? r.inc * r.gpPerEU : null },
+      { k: "Giveback GP", v: r.givebackGP != null ? -r.givebackGP : null },
+      { k: "Cannibalization GP", v: r.cannibGP != null ? -r.cannibGP : null }
+    ];
+    const total = r.netGP;
+    if (steps.some((s) => s.v == null) || total == null) {
+      el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 120"><rect width="${W}" height="120" fill="#fff"/><text x="${W / 2}" y="60" text-anchor="middle" font-size="14" fill="#5d6b7e">Net GP bridge not available: ${esc(steps.filter((s) => s.v == null).map((s) => s.k).join(", ") || "net GP N.A.")} missing</text></svg>`;
+      return null;
+    }
+    let run = 0;
+    const bars = steps.map((s) => {
+      const a = run;
+      run += s.v;
+      return { ...s, a, b: run };
+    });
+    bars.push({ k: "Net GP", v: total, a: 0, b: total, total: true });
+    const vals = bars.flatMap((b) => [b.a, b.b, 0]);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (hi === lo) hi = lo + 1;
+    const yt = niceTicks(lo, hi);
+    lo = Math.min(lo, yt[0]);
+    hi = Math.max(hi, yt[yt.length - 1]);
+    const y = (v) => T + (hi - v) / (hi - lo) * (H - T - B), bw = (W - L - R) / bars.length;
+    const grid = yt.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "#8b98a8" : "#e1e7ef"}"/><text x="${L - 10}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="#5d6b7e">${money(v)}</text>`).join("");
+    const rects = bars.map((b, i) => {
+      const x0 = L + i * bw + bw * 0.18, w = bw * 0.64, top = y(Math.max(b.a, b.b)), h = Math.max(1, Math.abs(y(b.a) - y(b.b)));
+      const fill = b.total ? b.v >= 0 ? "#16804a" : "#b3261e" : b.v >= 0 ? "#315e9c" : "#d9776f";
+      return `<rect x="${x0}" y="${top}" width="${w}" height="${h}" fill="${fill}"><title>${esc(b.k)}: ${money(b.v)}</title></rect><text x="${x0 + w / 2}" y="${top - 5}" text-anchor="middle" font-size="12" fill="#152235">${money(b.v)}</text><text x="${x0 + w / 2}" y="${H - B + 18}" text-anchor="middle" font-size="11.5" fill="#5d6b7e">${esc(b.k.length > 26 ? b.k.slice(0, 25) + "…" : b.k)}</text>`;
+    }).join("");
+    el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" font-family="system-ui,Arial"><title>Net GP bridge</title><rect width="${W}" height="${H}" fill="#fff"/>${grid}${rects}</svg>`;
+    return run - total;
+  }
+  function exportSvg(el, name) {
+    const svg = el.querySelector("svg");
+    if (!svg) return;
+    download(new Blob([svg.outerHTML], { type: "image/svg+xml" }), name + ".svg");
+  }
+  function exportPng(el, name, scale = 2) {
+    const svg = el.querySelector("svg");
+    if (!svg) return Promise.resolve();
+    const vb = svg.viewBox.baseVal, w = vb.width * scale, h = vb.height * scale;
+    const img = new Image();
+    const url = URL.createObjectURL(new Blob([svg.outerHTML], { type: "image/svg+xml" }));
+    return new Promise((res) => {
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        c.toBlob((b) => {
+          download(b, `${name}@${scale}x.png`);
+          res();
+        }, "image/png");
+      };
+      img.src = url;
+    });
+  }
+  function download(blob, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 1e3);
+  }
+
+  // src/ui/app.js
+  var $ = (s, r = document) => r.querySelector(s);
+  var $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  var S = { files: {}, history: { volume: [], trade: [], value: [] }, src: null, model: null, reg: createRegistry(), lab: { uid: null, originUid: null, ev: null }, lastExport: null };
+  window.SpendIQ = { state: S, version: ENGINE_VERSION };
+  var TITLES = { results: "Simulation Results", plan: "Plan a Promotion", decision: "Decision Home", data: "Data & Settings" };
+  function show(page) {
+    $$(".page").forEach((p) => p.classList.toggle("active", p.id === page));
+    $$("#nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
+    $("#pageTitle").textContent = TITLES[page];
+    if (page === "plan") renderLab();
+    if (page === "decision") renderDecision();
+  }
+  function renderSources() {
+    $("#sources").innerHTML = SOURCES.map((s, i) => `<div class="src" id="src-${s.id}"><span class="tag">${s.required ? "Required" : "Optional"} · ${String(i + 1).padStart(2, "0")}</span><b>${esc(s.name)}</b><div class="role">${esc(s.role)}</div><input type="file" accept=".xlsx" data-src="${s.id}"><div class="files" id="file-${s.id}">No file selected</div></div>`).join("");
+    $("#historySources").innerHTML = HISTORY.map((h) => `<div class="src" id="hsrc-${h.id}"><span class="tag">Multi-file</span><b>${esc(h.name)}</b><div class="role">${h.id === "trade" ? "Signed spend lines (DOP); reversals and duplicates reconciled" : h.id === "value" ? "GSV / NSV by customer × SKU × week" : "Customer × SKU × week depletion"}</div><input type="file" accept=".xlsx" multiple data-hist="${h.id}"><div class="files" id="hfiles-${h.id}">No files</div></div>`).join("");
+    $$("input[data-src]").forEach((inp) => inp.addEventListener("change", () => {
+      const f = inp.files[0];
+      S.files[inp.dataset.src] = f || void 0;
+      $("#file-" + inp.dataset.src).textContent = f ? f.name : "No file selected";
+      $("#src-" + inp.dataset.src).classList.toggle("ready", !!f);
+    }));
+    $$("input[data-hist]").forEach((inp) => inp.addEventListener("change", () => {
+      const id = inp.dataset.hist;
+      for (const f of inp.files) if (!S.history[id].some((x2) => x2.name === f.name && x2.size === f.size)) S.history[id].push(f);
+      inp.value = "";
+      renderHistoryFiles(id);
+    }));
+  }
+  function renderHistoryFiles(id) {
+    const list = S.history[id];
+    $("#hfiles-" + id).innerHTML = list.length ? list.map((f, i) => `${esc(f.name)} <a href="#" data-rmhist="${id}:${i}">remove</a>`).join("<br>") : "No files";
+    $("#hsrc-" + id).classList.toggle("ready", list.length > 0);
+  }
+  function readSettings() {
+    const n = (id) => {
+      const v = $(id).value.trim();
+      return v === "" ? null : Number(v);
+    };
+    return {
+      fx: n("#setFx") ?? DEFAULT_SETTINGS.fx,
+      funding: (n("#setFunding") ?? 100) / 100,
+      scale: Number($("#setScale").value),
+      caseUnit: $("#setCaseUnit").value,
+      hurdle: n("#setHurdle") ?? 0,
+      cfDiscount: (n("#setCf") ?? 0) / 100,
+      budget: n("#setBudget"),
+      allowProxy: $("#setProxy").checked,
+      proxyOtherPerEU: n("#setProxyOther")
+    };
+  }
+  function setProgress(p, label) {
+    $("#progressBar").style.width = p + "%";
+    if (label) $("#loadStatus").textContent = label;
+  }
+  var buf = async (f) => ({ name: f.name, buffer: new Uint8Array(await f.arrayBuffer()) });
+  async function loadAll() {
+    const missing = SOURCES.filter((s) => s.required && !S.files[s.id]).map((s) => s.name);
+    if (missing.length) {
+      setProgress(0, "Missing required: " + missing.join(", "));
+      $("#loadStatus").classList.add("neg");
+      return;
+    }
+    $("#loadStatus").classList.remove("neg");
+    $("#loadBtn").disabled = true;
+    const t0 = performance.now();
+    try {
+      const files = {};
+      for (const s of SOURCES) if (S.files[s.id]) files[s.id] = await buf(S.files[s.id]);
+      files.history = {};
+      for (const h of HISTORY) files.history[h.id] = await Promise.all(S.history[h.id].map(buf));
+      const src = await loadSources(files, { onProgress: setProgress });
+      await new Promise((r) => setTimeout(r, 0));
+      const model = createModel(src, readSettings());
+      S.src = src;
+      S.model = model;
+      S.reg.clearAll();
+      for (const p of src.planning.rows) {
+        const sc = model.scenarioFromPlan(p);
+        S.reg.upsert(sc, model.evaluate(sc));
+      }
+      S.lab = { uid: null, originUid: null, ev: null };
+      setupLabOptions();
+      S.loadMs = Math.round(performance.now() - t0);
+      setProgress(100, `Load & Match complete in ${(S.loadMs / 1e3).toFixed(1)} s`);
+      renderHealth();
+      renderAll();
+      show("results");
+    } catch (e) {
+      console.error(e);
+      setProgress(100, "Load failed: " + e.message);
+      $("#loadStatus").classList.add("neg");
+      $("#issuesCard").hidden = false;
+      $("#issues").innerHTML = `<div class="issue error">${esc(e.message)}</div>`;
+    } finally {
+      $("#loadBtn").disabled = false;
+    }
+  }
+  function applySettings() {
+    if (!S.model) return;
+    S.model = createModel(S.src, readSettings());
+    const staled = S.reg.revalidate(S.model.evaluate);
+    renderHealth();
+    renderAll();
+    $("#loadStatus").textContent = `Assumptions applied · ${staled} decided row(s) marked STALE`;
+  }
+  function renderHealth() {
+    const m = S.model, src = S.src, t = m.trade, st = m.settings;
+    $("#scope").textContent = `${src.planning.rows.length} planned promotions · FX ${st.fx} · funding ${(st.funding * 100).toFixed(0)}% · scale ×${st.scale} · hurdle ${st.hurdle.toFixed(2)}x`;
+    $("#dataHealth").innerHTML = `<b>Session loaded.</b> ${src.planning.rows.length} promotions · ${src.sku.rows.length} SKUs · ${src.customers.rows.length} mapped customers · ${int(src.history.volume.length)} depletion · ${int(src.history.value.length)} GSV/NSV · ${int(src.history.trade.length)} trade lines · ${m.ev.profiles.size} economics profiles · data ${m.dataVersion}`;
+    $("#reconCard").hidden = false;
+    $("#tradeRecon").innerHTML = `<table class="grid"><tbody>
+    <tr><td>Gross positive spend</td><td class="r">${dec(t.grossPositiveDop)} DOP</td></tr><tr><td>Reversals (original sign)</td><td class="r">${dec(t.reversalsDop)} DOP</td></tr>
+    <tr><td>Net spend</td><td class="r">${dec(t.netDop)} DOP = ${money(t.netUsd)} at FX ${st.fx}</td></tr><tr><td>Mapped / unmapped net</td><td class="r">${dec(t.mappedNetDop)} / ${dec(t.unmappedNetDop)} DOP</td></tr>
+    <tr><td>Duplicate lines removed</td><td class="r">${t.duplicates.length}</td></tr><tr><td>Channel conflicts (excluded from channel)</td><td class="r">${t.channelConflicts}</td></tr>
+    <tr><td>Cases_Unique total</td><td class="r">${dec(t.uniqueCases)}</td></tr><tr><td>Max condition rate vs effective discount</td><td class="r">${pct(t.maxDiscountRate)} vs ${pct(t.effectiveDiscount)}</td></tr></tbody></table>`;
+    const issues = src.issues;
+    $("#issuesCard").hidden = !issues.length;
+    $("#issues").innerHTML = issues.slice(0, 200).map((i) => `<div class="issue ${i.level}">[${esc(i.code)}] ${esc(i.msg)}</div>`).join("") + (issues.length > 200 ? `<div class="muted small">…${issues.length - 200} more</div>` : "");
+  }
+  function kpi(label, value, sub, det, cls = "") {
+    const d = det ? `<details><summary>source · formula</summary>${Object.entries(det).filter(([, v]) => v).map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}</details>` : "";
+    return `<div class="kpi"><small>${esc(label)}</small><strong class="${cls}">${value}</strong><em>${esc(sub || "")}</em>${d}</div>`;
+  }
+  var sign = (v) => isNum(v) ? v < 0 ? "neg" : v > 0 ? "pos" : "" : "";
+  var pill = (a) => `<span class="pill ${a.toLowerCase().replace(" ", "-")}">${a}</span>`;
+  function renderAll() {
+    renderResults();
+    renderDecision();
+    if ($("#plan").classList.contains("active")) renderLab();
+  }
+  function renderResults() {
+    const list = S.reg.list().filter((r) => r.origin === "PLAN" || r.status !== STATUS.DRAFT);
+    $("#resultsEmpty").hidden = !!S.model;
+    const fd = $("#fltDecision").value, fs = $("#fltStatus").value;
+    const decs = [...new Set(list.map((r) => r.evaluation.decision.action))];
+    $("#fltDecision").innerHTML = '<option value="">All</option>' + decs.map((d) => `<option ${d === fd ? "selected" : ""}>${d}</option>`).join("");
+    $("#fltStatus").innerHTML = '<option value="">All</option>' + Object.values(STATUS).map((s) => `<option value="${s}" ${s === fs ? "selected" : ""}>${STATUS_LABEL[s]}</option>`).join("");
+    const shown = list.filter((r) => (!fd || r.evaluation.decision.action === fd) && (!fs || r.status === fs));
+    const pf = portfolio(list);
+    const approved = list.filter((r) => r.status === STATUS.APPROVED).length;
+    $("#resultsKpis").innerHTML = S.model ? [
+      kpi("Commercial planned spend", money(pf.plannedSpend), `${pf.plannedKnown}/${pf.n} rows with planned spend`, { Source: "Planned_Trade_Spend (1_PROMO_PLAN)", Unit: "USD", Note: "Separate from modeled spend" }),
+      kpi("Modeled spend", money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Formula: "Σ Expected EU × funding base/EU × depth", Universe: "rows with net GP and spend > 0", Unit: "USD" }),
+      kpi("Net incremental GP", money(pf.netGP), `valid universe ${pf.validN}/${pf.n}`, { Formula: "Σ (promo GP − counterfactual GP − giveback GP − cannibalization GP)", Unit: "USD" }, sign(pf.netGP)),
+      kpi("Portfolio net iROI", mult(pf.netIroi), "Σ net GP / Σ modeled spend (same universe)", { "Break-even": "0.00x", Hurdle: `${S.model.settings.hurdle.toFixed(2)}x` }, sign(pf.netIroi)),
+      kpi("Approved", `${approved} / ${list.length}`, `${list.filter((r) => r.status === STATUS.TEST).length} test-authorized · ${list.filter((r) => r.status === STATUS.STALE).length} stale`)
+    ].join("") : "";
+    $("#resultsCount").textContent = S.model ? `${shown.length} of ${list.length} rows` : "";
+    $("#resultsTable tbody").innerHTML = shown.map((rec) => {
+      const e = rec.evaluation, r = e.result, a = e.decision.action;
+      return `<tr data-uid="${esc(rec.uid)}"><td><b>${esc(rec.promoId)}</b>${rec.origin === "LAB" ? ' <span class="muted small">lab</span>' : ""}</td><td>${esc(rec.scenario.period)}</td><td>${esc(rec.scenario.channel || rec.scenario.channelRaw || NA)}</td><td title="${esc(e.sku?.label || "")}">${esc(rec.scenario.skuId)}</td>
+      <td class="r">${pct(rec.scenario.discount)}</td><td class="r" title="${esc(e.guideline.reason || "")}">${pct(e.guideline.depth)} <span class="muted small">${esc(e.guideline.status)}</span></td><td class="r" title="${esc(e.opt.reason)}">${pct(e.opt.best?.d)}</td>
+      <td class="r">${int(r.base)}</td><td class="r">${int(r.vol)}</td><td class="r ${sign(r.netEU)}">${int(r.netEU)}</td><td class="r">${money(r.spend)}</td><td class="r ${sign(r.netGP)}">${money(r.netGP)}</td><td class="r ${sign(r.netIroi)}">${mult(r.netIroi)}</td>
+      <td title="${esc(e.econ.sources?.gsv || "")}">${esc(e.econ.tierLabel)}</td><td title="${esc(e.decision.reason)}">${pill(a)}</td><td><span class="st ${rec.status}">${STATUS_LABEL[rec.status]}</span></td>
+      <td><button class="btn xs" data-act="plan">Plan</button> <button class="btn xs dark" data-act="approve" ${a !== "APPROVE" || rec.status === STATUS.APPROVED ? "disabled" : ""}>Approve</button> <button class="btn xs" data-act="test" ${!["TEST", "APPROVE"].includes(a) || rec.status === STATUS.TEST ? "disabled" : ""}>Test</button> <button class="btn xs" data-act="reject" ${rec.status === STATUS.REJECTED ? "disabled" : ""}>Reject</button> <button class="btn xs alt" data-act="reset" ${rec.status === STATUS.DRAFT ? "disabled" : ""}>Reset</button></td></tr>`;
+    }).join("");
+  }
+  function rowAction(uid, act) {
+    try {
+      if (act === "plan") return openInLab(uid);
+      const st = { approve: STATUS.APPROVED, test: STATUS.TEST, reject: STATUS.REJECTED, reset: STATUS.DRAFT }[act];
+      S.reg.setStatus(uid, st);
+      renderAll();
+    } catch (e) {
+      toast(e.message);
+    }
+  }
+  function toast(msg) {
+    $("#loadStatus").textContent = msg;
+    const m = $("#labMsg");
+    if (m) m.textContent = msg;
+    console.info(msg);
+  }
+  function renderDecision() {
+    const all = S.reg.list();
+    const approved = all.filter((r) => r.status === STATUS.APPROVED);
+    const pf = portfolio(approved);
+    $("#exportPlan").disabled = !approved.length;
+    $("#decisionKpis").innerHTML = [
+      kpi("Approved promotions", String(approved.length), `of ${all.length} evaluated`),
+      kpi("Approved modeled spend", money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Universe: "APPROVED rows with net GP and spend > 0 (same as GP)", Unit: "USD" }),
+      kpi("Approved net GP", money(pf.netGP), "same universe as spend", { Formula: "Σ net incremental GP" }, sign(pf.netGP)),
+      kpi("Approved net iROI", mult(pf.netIroi), "Σ net GP / Σ modeled spend", null, sign(pf.netIroi)),
+      kpi("Commercial planned spend", money(pf.plannedSpend), "separate from modeled spend"),
+      kpi("Net incremental EU", int(pf.incEUKnown ? pf.incEU : null), `${pf.incEUKnown}/${pf.n} rows with net EU`)
+    ].join("");
+    const groups = [STATUS.APPROVED, STATUS.TEST, STATUS.STALE, STATUS.REJECTED].map((st) => {
+      const rows = all.filter((r) => r.status === st);
+      return `<div class="status-group"><h4><span class="st ${st}">${STATUS_LABEL[st]}</span> · ${rows.length}</h4>${rows.length ? `<table class="grid"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Modeled spend</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Decided</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr data-uid="${esc(r.uid)}"><td>${esc(r.promoId)}</td><td>${esc(r.scenario.period)}</td><td>${esc(r.scenario.channel)}</td><td>${esc(r.scenario.skuId)} <span class="muted small">${esc(r.evaluation.sku?.label || "")}</span></td><td class="r">${pct(r.scenario.discount)}</td><td class="r">${money(r.evaluation.result.spend)}</td><td class="r ${sign(r.evaluation.result.netGP)}">${money(r.evaluation.result.netGP)}</td><td class="r">${mult(r.evaluation.result.netIroi)}</td><td class="small">${esc((r.decidedAt || "").replace("T", " ").slice(0, 16))}</td><td><button class="btn xs" data-act="plan">Open</button> <button class="btn xs alt" data-act="reset">Reset</button></td></tr>`).join("")}</tbody></table>` : '<div class="muted small">None</div>'}</div>`;
+    }).join("");
+    $("#decisionList").innerHTML = groups;
+  }
+  function exportPlan() {
+    const bytes = approvedPlanWorkbook(S.reg.list());
+    S.lastExport = bytes;
+    const n = S.reg.byStatus(STATUS.APPROVED).length;
+    download(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `SpendIQ_Approved_Plan_${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}.xlsx`);
+    $("#exportStatus").textContent = `Exported ${n} approved promotion(s)${S.reg.byStatus(STATUS.TEST).length ? " · test-authorized rows on a separate NOT APPROVED sheet" : ""}.`;
+  }
+  function setupLabOptions() {
+    const m = S.model;
+    const chans = [.../* @__PURE__ */ new Set([...CANONICAL_CHANNELS, ...m.src.planning.rows.map((p) => p.channel).filter(Boolean)])];
+    $("#labChannel").innerHTML = chans.map((c) => `<option>${esc(c)}</option>`).join("");
+    const periods = [...new Set(m.src.planning.rows.map((p) => p.period).filter(Boolean)), ...Array.from({ length: 12 }, (_, i) => "P" + String(i + 1).padStart(2, "0"))];
+    $("#labPeriod").innerHTML = [...new Set(periods)].sort().map((p) => `<option>${p}</option>`).join("");
+    const skus = [...m.skuMap.values()];
+    $("#labSku").innerHTML = skus.map((s) => `<option value="${esc(s.id)}">${esc(s.id)} · ${esc(s.label)}</option>`).join("");
+    $("#labCannibSku").innerHTML = '<option value="">None</option>' + skus.map((s) => `<option value="${esc(s.id)}">${esc(s.id)} · ${esc(s.label)}</option>`).join("");
+    const first = m.src.planning.rows[0];
+    if (first) openScenario(m.scenarioFromPlan(first), null);
+  }
+  var periodDates = (period) => {
+    const rows = (S.model?.src.planning.rows || []).filter((p) => p.period === period && p.start && p.end);
+    return rows.length ? { start: rows.map((r) => r.start).sort()[0], end: rows.map((r) => r.end).sort().slice(-1)[0] } : { start: "", end: "" };
+  };
+  function openScenario(sc, uid) {
+    S.lab.uid = uid;
+    S.lab.originUid = uid;
+    $("#labChannel").value = sc.channel || "";
+    $("#labPeriod").value = sc.period || "";
+    $("#labSku").value = sc.skuId || "";
+    $("#labStart").value = sc.start || "";
+    $("#labEnd").value = sc.end || "";
+    $("#labBase").value = isNum(sc.baselineEU) ? sc.baselineEU : "";
+    $("#labMode").value = sc.mode || "C";
+    $("#labCf").value = isNum(sc.cfDiscount) ? +(sc.cfDiscount * 100).toFixed(4) : "";
+    $("#labDiscount").value = (sc.discount ?? 0) * 100;
+    $("#labUplift").value = (sc.uplift ?? 0) * 100;
+    $("#labForward").value = (sc.forward ?? 0) * 100;
+    $("#labCannib").value = (sc.cannib ?? 0) * 100;
+    $("#labCannibSku").value = sc.cannibSku || "";
+    S.lab.meta = { promoId: sc.promoId, origin: sc.origin, market: sc.market, fy: sc.fy, plannedSpend: sc.plannedSpend, mechanic: sc.mechanic, channelRaw: sc.channelRaw };
+    S.lab.context = ctxKey();
+  }
+  function openInLab(uid) {
+    const rec = S.reg.get(uid);
+    openScenario(rec.scenario, uid);
+    show("plan");
+  }
+  var ctxKey = () => [$("#labChannel").value, $("#labPeriod").value, $("#labSku").value].join("|");
+  function labScenario() {
+    const n = (id) => {
+      const v = $(id).value.trim();
+      return v === "" ? null : Number(v);
+    };
+    const meta = S.lab.meta || {};
+    return {
+      uid: S.lab.uid,
+      promoId: S.lab.uid ? meta.promoId : null,
+      origin: S.lab.uid ? meta.origin : "LAB",
+      market: meta.market || "",
+      fy: meta.fy || "",
+      channel: $("#labChannel").value,
+      period: $("#labPeriod").value,
+      skuId: $("#labSku").value,
+      start: $("#labStart").value || null,
+      end: $("#labEnd").value || null,
+      baselineEU: n("#labBase"),
+      mode: $("#labMode").value,
+      cfDiscount: $("#labCf").value === "" ? null : n("#labCf") / 100,
+      discount: n("#labDiscount") / 100,
+      uplift: n("#labUplift") / 100,
+      forward: n("#labForward") / 100,
+      cannib: n("#labCannib") / 100,
+      cannibSku: $("#labCannibSku").value,
+      plannedSpend: S.lab.uid ? meta.plannedSpend ?? null : null,
+      mechanic: meta.mechanic || "Discount",
+      channelRaw: meta.channelRaw
+    };
+  }
+  function onContextChange(e) {
+    if (!S.model) return;
+    if (e?.target?.id === "labPeriod") {
+      const d = periodDates($("#labPeriod").value);
+      $("#labStart").value = d.start;
+      $("#labEnd").value = d.end;
+    }
+    if (ctxKey() !== S.lab.context) {
+      S.lab.uid = null;
+      S.lab.meta = { origin: "LAB", mechanic: "Discount" };
+      S.lab.context = ctxKey();
+      $("#labBase").value = "";
+      const probe = S.model.evaluate(labScenario());
+      $("#labBase").value = isNum(probe.history.historyBaselineEU) ? Math.round(probe.history.historyBaselineEU * 100) / 100 : "";
+      $("#labMsg").textContent = isNum(probe.history.historyBaselineEU) ? "New context: baseline reset to the clean historical baseline × duration." : `New context: no clean historical baseline (${probe.history.baseline.reason || "n/a"}) — enter baseline EU.`;
+    }
+    renderLab();
+  }
+  function clearLab() {
+    S.lab.uid = null;
+    S.lab.meta = { origin: "LAB", mechanic: "Discount" };
+    $("#labDiscount").value = 0;
+    $("#labUplift").value = 0;
+    $("#labForward").value = 0;
+    $("#labCannib").value = 0;
+    $("#labCannibSku").value = "";
+    $("#labMode").value = "C";
+    $("#labCf").value = "";
+    $("#labBase").value = "";
+    const probe = S.model ? S.model.evaluate(labScenario()) : null;
+    $("#labBase").value = isNum(probe?.history.historyBaselineEU) ? Math.round(probe.history.historyBaselineEU * 100) / 100 : "";
+    $("#labMsg").textContent = "Cleared. Baseline " + ($("#labBase").value ? "set from clean history." : "left blank (no clean history) — no arbitrary value.");
+    renderLab();
+  }
+  function labDecide(status) {
+    if (!S.model) return;
+    const sc = labScenario();
+    const ev = S.model.evaluate(sc);
+    try {
+      if (status === STATUS.APPROVED && ev.decision.action !== "APPROVE") throw new Error(`Approval blocked: ${ev.decision.action} — ${ev.decision.reason}`);
+      if (status === STATUS.TEST && !["TEST", "APPROVE"].includes(ev.decision.action)) throw new Error(`Test authorization blocked: ${ev.decision.action} — ${ev.decision.reason}`);
+      const uid = S.reg.upsert(sc, ev);
+      S.lab.uid = uid;
+      S.lab.meta = { ...S.lab.meta, promoId: S.reg.get(uid).promoId, origin: S.reg.get(uid).origin };
+      if (status) S.reg.setStatus(uid, status);
+      $("#labMsg").textContent = `${S.reg.get(uid).promoId}: ${STATUS_LABEL[S.reg.get(uid).status]}`;
+      renderAll();
+      renderLab();
+    } catch (e) {
+      $("#labMsg").textContent = e.message;
+    }
+  }
+  function renderLab() {
+    if (!S.model) {
+      $("#labBanner").innerHTML = '<div class="banner">Load data in Data &amp; Settings first.</div>';
+      return;
+    }
+    const sc = labScenario();
+    const e = S.model.evaluate(sc);
+    S.lab.ev = e;
+    const r = e.result, econ = e.econ;
+    $("#labDiscountVal").textContent = pct(sc.discount);
+    $("#labUpliftVal").textContent = sc.mode === "D" ? "not used" : sc.mode === "A" ? `evidence: ${pct(e.input.uplift)}` : pct(sc.uplift);
+    $("#labForwardVal").textContent = pct(sc.forward);
+    $("#labCannibVal").textContent = pct(sc.cannib);
+    const rec = sc.uid ? S.reg.get(sc.uid) : null;
+    $("#labBadge").textContent = rec ? `${rec.promoId} · ${STATUS_LABEL[rec.status]}` : "New scenario (unsaved)";
+    $("#labBanner").innerHTML = rec && rec.status !== STATUS.DRAFT && rec.decidedFingerprint !== e.fingerprint ? `<div class="banner">Editing ${esc(rec.promoId)} — saving or deciding replaces the existing row (no duplicate). Current edits differ from the ${STATUS_LABEL[rec.status]} version.</div>` : "";
+    const prov = (formula, extra = {}) => ({ Formula: formula, Tier: econ.tierLabel, Period: `${sc.start || NA} → ${sc.end || NA} (${dec(e.input.weeks)} wks)`, Mode: sc.mode, ...extra });
+    $("#labKpis").innerHTML = [
+      kpi("Expected EU", int(r.vol), `baseline ${int(r.base)} · uplift ${pct(e.input.uplift)}`, prov("Baseline EU × (1 + uplift)", { Unit: "EU 9L", "Uplift source": e.upliftSource })),
+      kpi("Modeled spend", money(r.spend), `planned ${money(sc.plannedSpend)}`, prov("Expected EU × funding base/EU × depth", { Source: econ.sources?.fundingBase, Unit: "USD" })),
+      kpi("Net incremental GP", money(r.netGP), `pre-cannibalization ${money(r.preGP)}`, prov("Promo GP − counterfactual GP − giveback GP − cannibalization GP", { Unit: "USD", Limitation: r.targetOk ? null : "Cannibal target invalid: net N.A." }), sign(r.netGP)),
+      kpi("Net iROI", mult(r.netIroi), `pre-cannib ${mult(r.preIroi)} · break-even 0.00x · hurdle ${S.model.settings.hurdle.toFixed(2)}x`, prov("Net GP / modeled spend (N.A. if spend = 0)"), sign(r.netIroi)),
+      kpi("Break-even uplift", pct(r.beUplift), `volume ${int(r.beVolume)} EU`, prov("Uplift at which net GP = 0, incl. giveback and cannibalization")),
+      sc.mode === "B" ? kpi("Spend saving vs habitual", money(r.spendSaving), `tolerable volume loss ${pct(r.tolerableVolumeLoss)}`, prov("Habitual spend − scenario spend; tolerable loss = 1 − GP/EU(habitual) / GP/EU(new)")) : kpi("Net incremental EU", int(r.netEU), `giveback ${int(r.giveback)} · cannibalized ${int(r.cannibEU)}`, prov("Incremental − giveback − cannibalized", { Unit: "EU 9L" }))
+    ].join("");
+    $("#labDecision").innerHTML = `${pill(e.decision.action)} ${esc(e.decision.reason)}<div class="small muted">Recommended depth: ${e.opt.best ? pct(e.opt.best.d) + " — " : ""}${esc(e.opt.reason)}</div>`;
+    const m = (label, v, sub) => `<div class="master"><span>${label}</span><b>${v}</b><small>${esc(sub || "")}</small></div>`;
+    $("#labMasters").innerHTML = [
+      m("GSV / EU", money(econ.gsv, 2), econ.sources?.gsv),
+      m("Other deductions / EU", money(econ.other, 2), "GSV − NSV − trade spend, per EU, same history"),
+      m("COGS / EU", money(econ.cogs, 2), econ.sources?.cogs),
+      m("Funding base / EU", money(econ.fundingBase, 2), econ.sources?.fundingBase),
+      m("Guideline max", pct(e.guideline.depth), `${e.guideline.status} · ${e.guideline.source || e.guideline.reason}`),
+      m("Clean history baseline", e.history.baseline.weeklyEU != null ? int(e.history.baseline.weeklyEU) + " EU/wk" : NA, e.history.baseline.weeklyEU != null ? `${e.history.baseline.cleanWeeks} clean of ${e.history.baseline.observedWeeks} wks · promo share ${pct(e.history.baseline.promoShare)}` : e.history.baseline.reason),
+      m("Habitual promotion", e.history.baseline.habitual ? "YES" : "No", e.history.baseline.habitualDepth != null ? `habitual depth ${pct(e.history.baseline.habitualDepth)}` : ""),
+      m("Cannibal target margin", sc.cannib > 0 ? money(e.target?.margin, 2) : "—", sc.cannib > 0 ? e.target?.valid ? `${e.target.sku.id} counterfactual GP/EU (${e.target.tierLabel})` : "INVALID — net N.A." : "no cannibalization"),
+      e.memory.length ? m("Promo Memory (context only)", mult(e.memory[0].realized), `realized iROI ${e.memory[0].fy} ${e.memory[0].period}; never used to infer uplift`) : ""
+    ].join("");
+    const resp = e.history.response;
+    const beLine = [];
+    for (let d = 0; d <= 0.4001; d += 0.01) beLine.push({ d, be: calc({ ...baseOf(e, sc), mode: "D", discount: d }).beUplift });
+    responseChart($("#labResponse"), { points: resp.points, beLine, current: { d: sc.discount, uplift: e.input.uplift }, guideline: e.guideline.depth, recommended: e.opt.best?.d });
+    $("#labEvidence").innerHTML = resp.points.length ? `<table class="grid"><thead><tr><th class="r">Depth</th><th class="r">n weeks</th><th class="r">Customers</th><th class="r">Median uplift</th><th class="r">IQR</th><th class="r">Outliers</th><th>Confidence</th><th>Window</th></tr></thead><tbody>${resp.points.map((p) => `<tr><td class="r">${pct(p.d)}</td><td class="r">${p.n}</td><td class="r">${p.customers}</td><td class="r">${pct(p.median)}</td><td class="r">${pct(p.q1)} – ${pct(p.q3)}</td><td class="r">${p.outliers}</td><td>${p.confidence}</td><td class="small">${new Date(p.first * 864e5).toISOString().slice(0, 10)} → ${new Date(p.last * 864e5).toISOString().slice(0, 10)}</td></tr>`).join("")}</tbody></table><div class="muted small">Evidence support: ${esc(e.support?.reason || "")}. Associations, not causal estimates; no extrapolation beyond observed depths. ${resp.excludedRegime ? resp.excludedRegime + " weeks excluded (other price regime). " : ""}${resp.noBaseline ? resp.noBaseline + " promo weeks without clean prior baseline." : ""}</div>` : `<div class="muted small">${esc(resp.note || "No evidence")}</div>`;
+    const resid = waterfallChart($("#labWaterfall"), r);
+    $("#labRecon").innerHTML = r.gsvTotal != null && r.nsvTotal != null ? `GSV ${money(r.gsvTotal)} − other deductions ${money(r.otherTotal)} − spend ${money(r.spend)} = NSV ${money(r.nsvTotal)}; NSV − COGS ${money(r.cogsTotal)} = promo GP ${money(r.promoGP)}. Reconciliation error ${dec(e.reconError, 6)}${resid != null ? ` · bridge residual ${dec(resid, 6)}` : ""}.` : "Reconciliation N.A. — economics incomplete.";
+    $("#labApprove").disabled = e.decision.action !== "APPROVE";
+    $("#labTest").disabled = !["TEST", "APPROVE"].includes(e.decision.action);
+  }
+  var baseOf = (e, sc) => ({ baselineEU: sc.baselineEU, cfDiscount: e.input.cfDiscount, forward: sc.forward, cannib: sc.cannib, econ: e.econ, target: e.target });
+  function wire() {
+    $$("#nav button").forEach((b) => b.addEventListener("click", () => show(b.dataset.page)));
+    document.addEventListener("click", (ev) => {
+      const g = ev.target.closest("[data-goto]");
+      if (g) {
+        ev.preventDefault();
+        show(g.dataset.goto);
+        return;
+      }
+      const rm = ev.target.closest("[data-rmhist]");
+      if (rm) {
+        ev.preventDefault();
+        const [id, i] = rm.dataset.rmhist.split(":");
+        S.history[id].splice(+i, 1);
+        renderHistoryFiles(id);
+        return;
+      }
+      const act = ev.target.closest("[data-act]");
+      if (act) {
+        const uid = act.closest("tr").dataset.uid;
+        rowAction(uid, act.dataset.act);
+      }
+      const ct = ev.target.closest("[data-export]");
+      if (ct) {
+        const [id, kind] = ct.dataset.export.split(":");
+        const el = $("#" + id);
+        kind === "svg" ? exportSvg(el, id) : exportPng(el, id, Number(kind));
+      }
+    });
+    $$(".chart-tools").forEach((t) => {
+      const id = t.dataset.chart;
+      t.innerHTML = `<button class="btn xs" data-export="${id}:svg">SVG</button><button class="btn xs" data-export="${id}:2">PNG 2x</button><button class="btn xs" data-export="${id}:4">PNG 4x</button>`;
+    });
+    $("#loadBtn").addEventListener("click", loadAll);
+    $("#exportPlan").addEventListener("click", exportPlan);
+    ["#fltDecision", "#fltStatus"].forEach((s) => $(s).addEventListener("change", renderResults));
+    ["#setFx", "#setFunding", "#setScale", "#setCaseUnit", "#setHurdle", "#setCf", "#setBudget", "#setProxy", "#setProxyOther"].forEach((s) => $(s).addEventListener("change", applySettings));
+    ["#labChannel", "#labPeriod", "#labSku"].forEach((s) => $(s).addEventListener("change", onContextChange));
+    ["#labStart", "#labEnd", "#labBase", "#labMode", "#labCf", "#labCannibSku"].forEach((s) => $(s).addEventListener("change", renderLab));
+    ["#labDiscount", "#labUplift", "#labForward", "#labCannib"].forEach((s) => $(s).addEventListener("input", renderLab));
+    $("#labApprove").addEventListener("click", () => labDecide(STATUS.APPROVED));
+    $("#labTest").addEventListener("click", () => labDecide(STATUS.TEST));
+    $("#labSave").addEventListener("click", () => labDecide(null));
+    $("#labClear").addEventListener("click", clearLab);
+    renderSources();
+    renderResults();
+  }
+  wire();
+})();
+</script>
+</body>
+</html>

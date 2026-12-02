@@ -33,6 +33,8 @@ export function calc(i) {
   const m = (depth) => (econReady ? e.gsv - e.other - e.fundingBase * depth - e.cogs : null); // GP / EU at depth
   const mD = d == null ? null : m(d), mCF = m(cf);
   const targetNeeded = c > 0;
+  // identity (a distinct, known target SKU) is enough for cannibalized EU; GP additionally needs its counterfactual margin
+  const targetIdentified = !targetNeeded || !!(i.target?.exists ?? i.target?.valid);
   const targetOk = !targetNeeded || (i.target?.valid && isNum(i.target?.margin));
   const mT = targetNeeded ? (targetOk ? i.target.margin : null) : 0;
 
@@ -40,8 +42,8 @@ export function calc(i) {
   const inc = vol != null ? vol - base : null;
   const giveback = inc != null ? Math.max(0, inc) * f : null;
   const persistent = inc != null ? inc - giveback : null;
-  const cannibEU = persistent == null ? null : targetNeeded ? (targetOk ? Math.max(0, persistent) * c : null) : 0;
-  const netEU = persistent != null && cannibEU != null ? persistent - cannibEU : null;
+  const cannibEU = persistent == null ? null : targetNeeded ? (targetIdentified ? Math.max(0, persistent) * c : null) : 0;
+  const netEU = persistent != null && cannibEU != null && targetOk ? persistent - cannibEU : null; // N.A. while target invalid
 
   // spend does not depend on GSV/COGS: available whenever volume, depth and funding base exist
   const spend = vol != null && d != null && fbOk ? vol * e.fundingBase * d : null;
