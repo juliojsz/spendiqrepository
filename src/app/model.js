@@ -1,0 +1,133 @@
+// Session model: builds all indices once per load/settings change and evaluates scenarios.
+// evaluate() is the ONLY producer of financial results; every view and export consumes its output.
+import { calc, reconcile } from '../engine/calc.js';
+import { reconcileTrade } from '../engine/trade.js';
+import { buildEvidence, economicsFor, cleanBaseline, observedResponse, assumptionSupport } from '../engine/evidence.js';
+import { guidelineFor, optimize, decide } from '../engine/policy.js';
+import { weekKey, parseDate, duration } from '../domain/keys.js';
+import { stableHash, isNum } from '../util/num.js';
+
+export const DEFAULT_SETTINGS = Object.freeze({
+  fx: 60.5,            // DOP per USD (historical assumption, adjustable)
+  funding: 1,          // share of the discount funded by the company (applies to modeled spend)
+  scale: 1000,         // GSV/NSV input scale: 1000 = K USD (RD default), 1 = absolute USD
+  caseUnit: 'PHYSICAL',// depletion quantity unit: PHYSICAL cases (converted to EU 9L via pack) or EU
+  hurdle: 0,           // approval hurdle on net iROI (break-even is 0.00x; hurdle is separate)
+  cfDiscount: 0,       // default counterfactual discount for modes A/C
+  allowProxy: false,   // tier-3 proxy (GSV list price) only when explicitly validated
+  proxyOtherPerEU: null,
+  budget: null,
+});
+
+export function createModel(src, settingsIn = {}) {
+  const settings = { ...DEFAULT_SETTINGS, ...settingsIn };
+  const skuMap = new Map(src.sku.rows.map((s) => [s.id, s]));
+  const priceBySku = new Map();
+  for (const p of src.price.rows) {
+    if (!priceBySku.has(p.id)) priceBySku.set(p.id, []);
+    priceBySku.get(p.id).push(p);
+  }
+  for (const list of priceBySku.values()) list.sort((a, b) => (a.from ?? -Infinity) - (b.from ?? -Infinity));
+  const priceAt = (sku, ms) => {
+    const list = priceBySku.get(sku) || [];
+    const hits = list.filter((p) => (p.from == null || p.from <= ms) && (p.to == null || p.to >= ms) && (p.channel === 'ALL'));
+    return hits.length ? hits[hits.length - 1] : null;
+  };
+  const regimeOf = (sku, wk) => { const p = priceAt(sku, wk * 86400000); return p ? p.sourceRow : null; };
+  const euFactor = (sku) => {
+    const p = (priceBySku.get(sku) || []).find((x) => x.euFactor > 0);
+    return p ? p.euFactor : null;
+  };
+  const listPriceUsdPerCase = (sku, wk) => {
+    const p = priceAt(sku, wk * 86400000);
+    if (!p || !(p.distributor > 0)) return null;
+    const usd = p.currency === 'USD' ? p.distributor : settings.fx > 0 ? p.distributor / settings.fx : null;
+    return p.unit === 'EU' ? (p.euFactor ? usd * p.euFactor : null) : usd;
+  };
+  const trade = reconcileTrade(src.history.trade, { fx: settings.fx, customers: src.customers.map, skus: new Set(skuMap.keys()), listPriceUsdPerCase });
+  const ev = buildEvidence({ volume: src.history.volume, value: src.history.value, trade: trade.records }, { customers: src.customers.map, euFactor, settings, regimeOf });
+  const historyEndWk = Math.max(ev.latestFinWeek ?? -Infinity, ...[...ev.market.values()].map((m) => Math.max(...m.keys())));
+
+  const dataVersion = stableHash({ files: src.files, counts: { plan: src.planning.rows.length, vol: src.history.volume.length, val: src.history.value.length, ts: src.history.trade.length } });
+  const settingsVersion = stableHash(settings);
+
+  function fundingBaseFor(sku, ms) {
+    const p = priceAt(sku, ms);
+    if (!p) return { value: null, source: 'No effective price row', price: null };
+    if (!(p.distributor > 0) || !(p.euFactor > 0)) return { value: null, source: 'Distributor list price or pack (bottles × size) missing', price: p };
+    const usdCase = p.currency === 'USD' ? p.distributor : settings.fx > 0 ? p.distributor / settings.fx : null;
+    const perEU = p.unit === 'EU' ? usdCase : usdCase / p.euFactor;
+    return { value: perEU * settings.funding, source: `Distributor list price ${p.distributor} ${p.currency}/${p.unit} ÷ ${p.euFactor.toFixed(3)} EU/case × funding ${(settings.funding * 100).toFixed(0)}% (PRICE_MASTER row ${p.sourceRow})`, price: p };
+  }
+
+  function econBundle(sku, channel, ms) {
+    const s = skuMap.get(sku);
+    const p = priceAt(sku, ms);
+    const proxy = settings.allowProxy && p?.gsvList > 0 && p.euFactor > 0 && isNum(settings.proxyOtherPerEU)
+      ? { proxy: true, proxyGsv: (p.currency === 'USD' ? p.gsvList : p.gsvList / settings.fx) / p.euFactor, proxyOther: settings.proxyOtherPerEU, proxySource: 'Validated proxy: Diageo GSV list price / EU + user-validated other deductions' } : {};
+    const e = economicsFor(ev, sku, channel, proxy);
+    const cogsRec = src.cogs.map.get(sku); // never another SKU's COGS
+    const fb = fundingBaseFor(sku, ms);
+    const cogs = cogsRec?.perEU ?? null;
+    let tier = e.tier, tierLabel = e.tierLabel;
+    if (cogs == null || fb.value == null) { tier = 4; tierLabel = 'T4 DATA REVIEW'; }
+    return { sku: s, gsv: e.gsv, other: e.other, cogs, fundingBase: fb.value, tier, tierLabel, econTier: e.tier,
+      sources: { gsv: e.source, other: e.source, cogs: cogsRec ? `COGS_MASTER row ${cogsRec.sourceRow}` : 'Missing in COGS_MASTER', fundingBase: fb.source },
+      profile: e.profile, issues: [...(e.issues || []), cogs == null ? 'COGS missing' : null, fb.value == null ? fb.source : null].filter(Boolean) };
+  }
+
+  /** Full evaluation of one scenario. */
+  function evaluate(s) {
+    const startMs = parseDate(s.start);
+    const ms = startMs ?? (isFinite(historyEndWk) ? (historyEndWk + 7) * 86400000 : Date.now());
+    const beforeWk = weekKey(ms);
+    const dur = duration(s.start, s.end);
+    const weeks = s.weeks ?? dur.weeks;
+    const sku = skuMap.get(s.skuId) || null;
+    const econ = sku ? econBundle(s.skuId, s.channel, ms) : { tier: 4, tierLabel: 'T4 DATA REVIEW', sources: {}, issues: ['SKU not in SKU master'] };
+    let target = null;
+    if (s.cannib > 0) {
+      const tSku = s.cannibSku && s.cannibSku !== s.skuId ? skuMap.get(s.cannibSku) : null;
+      if (tSku) {
+        const te = econBundle(tSku.id, s.channel, ms);
+        const margin = [te.gsv, te.other, te.cogs].every(isNum) ? te.gsv - te.other - te.cogs : null; // counterfactual (undiscounted) target GP/EU
+        target = { valid: margin != null, margin, sku: tSku, tierLabel: te.tierLabel };
+      } else target = { valid: false, margin: null, reason: s.cannibSku ? 'Target equals promoted SKU or unknown' : 'No target SKU' };
+    }
+    const hb = sku && s.channel ? cleanBaseline(ev, s.skuId, s.channel, beforeWk) : { weeklyEU: null, reason: 'SKU or channel unmapped' };
+    const historyBaselineEU = hb.weeklyEU != null && isNum(weeks) ? hb.weeklyEU * weeks : null;
+    const resp = sku && s.channel ? observedResponse(ev, s.skuId, s.channel, beforeWk, { regimeOf }) : { points: [], note: 'SKU or channel unmapped' };
+    const mode = s.mode || 'C';
+    const cf = mode === 'B' ? (isNum(s.cfDiscount) ? s.cfDiscount : hb.habitualDepth ?? 0) : mode === 'A' || mode === 'C' ? (isNum(s.cfDiscount) ? s.cfDiscount : settings.cfDiscount) : 0;
+    let uplift = s.uplift, upliftSource = 'Commercial assumption';
+    if (mode === 'A') {
+      const pt = resp.points.find((p) => Math.abs(p.d - s.discount) < 0.0125 && p.confidence !== 'LOW');
+      uplift = pt ? pt.median : null;
+      upliftSource = pt ? `Observed median at ${(pt.d * 100).toFixed(1)}% (n=${pt.n}, ${pt.confidence})` : 'No evidence at this depth (N.A.)';
+    }
+    if (mode === 'D') upliftSource = 'Not used (break-even only)';
+    const baseInput = { mode, baselineEU: s.baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
+    const r = calc(baseInput);
+    const guideline = guidelineFor(src.guideline, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
+    const opt = optimize({ resp, guideline, baseInput, hurdle: settings.hurdle, budget: settings.budget });
+    const support = mode === 'A' ? { supported: uplift != null, reason: upliftSource } : assumptionSupport(resp, s.discount, uplift);
+    const decision = decide({ r, guideline, support, opt, discount: s.discount, hurdle: settings.hurdle, mode });
+    const memory = (src.memory?.rows || []).filter((m) => m.sku === s.skuId && m.channel === s.channel);
+    return {
+      input: { ...s, weeks, days: dur.days, mode, cfDiscount: cf, uplift },
+      sku, econ, target, result: r, reconError: reconcile(r), guideline, history: { baseline: hb, historyBaselineEU, response: resp },
+      upliftSource, support, opt, decision, memory,
+      fingerprint: stableHash({ dataVersion, settingsVersion, s: { ...s, uid: undefined, status: undefined } }),
+    };
+  }
+
+  function scenarioFromPlan(p) {
+    return {
+      uid: p.uid, promoId: p.promoId, origin: 'PLAN', market: p.market, fy: p.fy, period: p.period, channel: p.channel, channelRaw: p.channelRaw,
+      skuId: p.material, start: p.start, end: p.end, baselineEU: p.baselineEU, discount: p.discount, uplift: p.uplift,
+      forward: p.forward, cannib: p.cannib, cannibSku: p.cannibSku, plannedSpend: p.plannedSpend, mechanic: p.mechanic, mode: 'C', cfDiscount: null,
+    };
+  }
+
+  return { settings, src, skuMap, trade, ev, evaluate, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+}
