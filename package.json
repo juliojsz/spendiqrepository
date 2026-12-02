@@ -1,0 +1,20 @@
+{
+  "name": "spendiq",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "SpendIQ RGM promotion scenario engine — offline single-file build",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/unit tests/integration",
+    "test:unit": "node --test tests/unit",
+    "test:integration": "node --test tests/integration",
+    "e2e": "npm run build && node --test --test-concurrency=1 tests/e2e",
+    "oracle": "python3 -I tests/oracle/verify_export.py",
+    "all": "npm run build && npm test && node --test --test-concurrency=1 tests/e2e && npm run oracle"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  },
+  "engines": { "node": ">=20" }
+}
