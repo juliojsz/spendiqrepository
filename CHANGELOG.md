@@ -120,3 +120,29 @@ These fixes were driven by the structure of the real RD files: they were analyse
   - UNITS-FIX (5 packs vs the Python oracle, plus before/after);
   - UNITS-E2E-01/02 (browser: refusal without a unit; bottles lineage).
 - **Synthetic Pack V1** is run with an explicit plan unit of EU (its 9 L packs make cases = EU) and the legacy numeric giveback setting. Its oracle results are unchanged.
+
+### Simplified data architecture (2026-12-02)
+- **Inputs.**
+  - Seven core inputs in four Data Import Center sections: Commercial Planning · Master Data · Historical Evidence · Continuous Learning. Promo Memory is optional.
+  - Price and COGS Masters stay separate files.
+- **Weekly Sales History.**
+  - New consolidated multi-file loader (`parseSales`) at Customer × SKU × Week, with Depletion Volume, GSV and NSV. OLAP headers are compatible.
+  - Pivot splits are summed within a file; overlapping cells across files are ignored and reported (`SALES_OVERLAP`); volume-only cells never enter financial denominators; scale is applied once.
+  - The legacy Weekly Depletion and GSV/NSV loaders are kept for the transition.
+- **Promo Guideline removed.**
+  - Removed: parser, product matching, coverage/compliance metrics, Guideline Max KPI and column, chart annotation, guideline-based optimizer limits and approval conditions.
+  - A missing guideline no longer produces DATA REVIEW or TEST.
+  - Replaced by an optional **Decision Policy**: maximum discount, hurdle, evidence requirement, budget.
+- **Recommendation vs authorization.** The engine output is labelled *Economic Recommendation* (results column and export). Authorization stays in governance (compliant / commercial override).
+- **Approved Plan contract v3.**
+  - `Guideline Max %`, `Guideline Status` and `Guideline Source` replaced by `Policy Max Discount %` and `Policy Status`.
+  - `Decision` renamed `Economic Recommendation`.
+  - The PromoIQ V26.2 parser is still verified in E2E-13.
+- **Synthetic pack.** `generate.py` also writes `Weekly_Sales_History_Synthetic.xlsx`. The existing workbooks are unchanged, which generator reproducibility verifies.
+- **Unit fixture.** Adds `Units_Weekly_Sales_History.xlsx`; its guideline file was removed.
+- **Synthetic decisions after the guideline removal.** The 25 % rows (TEST-010/015/020/025) change from OPTIMIZE (guideline) to REDESIGN (negative net iROI). Every financial value is unchanged, oracle 30/30.
+- **New tests:**
+  - SALES-01…03 (parser);
+  - ARCH-EQ-01…05: legacy ≡ consolidated on the pack and the unit fixture, no double counting, mixed loading, operation without a guideline;
+  - policy tests rewritten for the Decision Policy.
+- **New document:** DATA_DICTIONARY.md.

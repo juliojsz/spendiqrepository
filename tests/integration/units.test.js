@@ -13,11 +13,9 @@ import { portfolio, createRegistry } from '../../src/app/governance.js';
 const D = path.join(ROOT, 'tests/fixtures/units');
 const f = (n) => ({ name: n, buffer: new Uint8Array(readFileSync(path.join(D, n))) });
 const exp = JSON.parse(readFileSync(path.join(D, 'expected_units.json'), 'utf8'));
-const src = await loadSources({
-  planning: f('Units_Promo_Plan_V8.xlsx'), sku: f('Units_SKU_Mapping.xlsx'), cogs: f('Units_COGS_Master.xlsx'), price: f('Units_Price_Master.xlsx'),
-  guideline: f('Units_Guideline.xlsx'), customer: f('Units_Customer_Master.xlsx'),
-  history: { volume: [f('Units_Weekly_Depletion.xlsx')], value: [f('Units_GSV_NSV.xlsx')], trade: [f('Units_Trade_Spend.xlsx')] },
-}, { inflateRaw });
+const masters = () => ({ planning: f('Units_Promo_Plan_V8.xlsx'), sku: f('Units_SKU_Mapping.xlsx'), cogs: f('Units_COGS_Master.xlsx'), price: f('Units_Price_Master.xlsx'), customer: f('Units_Customer_Master.xlsx') });
+const src = await loadSources({ ...masters(), history: { sales: [f('Units_Weekly_Sales_History.xlsx')], trade: [f('Units_Trade_Spend.xlsx')] } }, { inflateRaw });
+export const legacySrc = await loadSources({ ...masters(), history: { volume: [f('Units_Weekly_Depletion.xlsx')], value: [f('Units_GSV_NSV.xlsx')], trade: [f('Units_Trade_Spend.xlsx')] } }, { inflateRaw });
 const SETTINGS = { fx: exp.fx, scale: exp.scale, funding: 1, caseUnit: 'PHYSICAL', planUnit: '', forwardMode: 'QUALITATIVE' };
 const after = createModel(src, SETTINGS);
 // "before" = the defect: plan bottles interpreted as physical cases (no Volume_Unit, import unit = cases)

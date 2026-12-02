@@ -43,8 +43,9 @@
 | Baseline without leakage; promo coverage before calling a week clean; habitual vs clean separated | `cleanBaseline` | I leakage test, I habitual test | DONE |
 | Response: sample, customers, weeks, depth, dispersion, outliers, price regime, confidence; no causal claims or extrapolation | `observedResponse`, `assumptionSupport` | U policy, I pack | DONE |
 | Modes A, B, C, D | `calc()`, `evaluate()` | U (B, D), lab UI | DONE (A and B are not E2E-driven) |
-| Maximize incremental GP subject to guideline, evidence, hurdle, risk and budget; recommended depth N.A. when evidence is insufficient | `optimize()` | U policy, I pack | PARTIAL: "risk" is covered by the confidence filter only |
-| Guideline regular / seasonal with SKU, size, channel, event, validity, source; absence vs ambiguity vs excess; no auto-approval without a rule | `parseGuideline`, `guidelineFor` | U policy | PARTIAL: validity dates / calendar not parsed |
+| Maximize incremental GP subject to the optional policy cap, evidence, hurdle, risk and budget; recommended depth N.A. when evidence is insufficient | `optimize()` | U policy, I pack | PARTIAL: "risk" is covered by the confidence filter only |
+| *Superseded 2026-12-02:* Promo Guideline removed; replaced by the optional Decision Policy (max discount, hurdle, evidence, budget); a missing guideline never triggers DATA REVIEW / TEST | `engine/policy.js` | U policy, I pack (ARCH-EQ-05, policy cap test) | DONE |
+| Simplified architecture: 7 core inputs in 4 sections; consolidated Weekly Sales History (multi-file, de-duplicated); legacy loaders kept; equivalence proven | `app/loader.js`, `parsers/history.parseSales` | U sales, I ARCH-EQ-01…05, E2E (all suites load the consolidated file) | DONE |
 
 ## Governance
 | Req | Implementation | Test | Status |

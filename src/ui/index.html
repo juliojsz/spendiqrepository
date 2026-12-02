@@ -27,7 +27,7 @@
     <div id="resultsKpis" class="kpis"></div>
     <div class="card" id="resultsDiag" hidden></div>
     <div class="filters"><label>Decision <select id="fltDecision"><option value="">All</option></select></label><label>Status <select id="fltStatus"><option value="">All</option></select></label><span class="muted" id="resultsCount"></span></div>
-    <div class="table-wrap"><table class="grid" id="resultsTable"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Guideline</th><th class="r">Rec. depth</th><th class="r">Baseline EU</th><th class="r">Expected EU</th><th class="r">Net inc. EU</th><th class="r">Planned spend</th><th class="r">Modeled spend</th><th class="r" title="Modeled − planned spend, % of planned">Spend gap</th><th class="r">Plan uplift</th><th class="r" title="Uplift at which net GP = 0 (incl. giveback and cannibalization)">Break-even uplift</th><th class="r" title="Plan uplift − break-even uplift (percentage points). Negative = uplift short of break-even">Uplift vs BE</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Tier</th><th>Decision</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+    <div class="table-wrap"><table class="grid" id="resultsTable"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Rec. depth</th><th class="r">Baseline EU</th><th class="r">Expected EU</th><th class="r">Net inc. EU</th><th class="r">Planned spend</th><th class="r">Modeled spend</th><th class="r" title="Modeled − planned spend, % of planned">Spend gap</th><th class="r">Plan uplift</th><th class="r" title="Uplift at which net GP = 0 (incl. giveback and cannibalization)">Break-even uplift</th><th class="r" title="Plan uplift − break-even uplift (percentage points). Negative = uplift short of break-even">Uplift vs BE</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Tier</th><th title="Economic recommendation (engine)">Recommendation</th><th title="Commercial authorization">Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
     <div class="empty" id="resultsEmpty">Load data in <a href="#" data-goto="data">Data &amp; Settings</a> to simulate the plan.</div>
   </section>
 
@@ -82,25 +82,34 @@
   </section>
 
   <section class="page" id="data">
-    <div class="head"><div><div class="eyebrow">Data &amp; settings</div><h2>Data Import Center</h2><p>Six required masters, one optional evidence file and three multi-file historical layers. Nothing leaves this browser.</p></div><span class="badge">6 required · 1 optional · 3 history</span></div>
+    <div class="head"><div><div class="eyebrow">Data &amp; settings</div><h2>Data Import Center</h2><p>Seven core inputs in four sections, plus optional Promo Memory. Price and COGS stay separate files (access control). Nothing leaves this browser.</p></div><span class="badge">7 core · 1 optional</span></div>
     <div class="health" id="dataHealth">No session loaded.</div>
-    <div class="card"><div class="sources" id="sources"></div></div>
-    <div class="card"><div class="section-title">Historical evidence (multi-file)</div><div class="sources three" id="historySources"></div></div>
-    <div class="card"><div class="section-title">Assumptions</div>
+    <div class="card"><div class="section-title">1 · Commercial Planning</div><div class="sources" id="sec-planning"></div></div>
+    <div class="card"><div class="section-title">2 · Master Data</div><div class="sources" id="sec-masters"></div></div>
+    <div class="card"><div class="section-title">3 · Historical Evidence <span class="muted small">multi-file</span></div><div class="sources" id="sec-history"></div>
+      <details class="adv"><summary>Legacy loaders (transition): separate Weekly Depletion and GSV / NSV files</summary><div class="sources" id="sec-legacy" style="margin-top:10px"></div></details></div>
+    <div class="card"><div class="section-title">4 · Continuous Learning <span class="muted small">optional</span></div><div class="sources" id="sec-learning"></div></div>
+    <div class="card"><div class="section-title">Input normalization</div>
       <div class="form settings">
-        <label>FX (DOP per USD)<input id="setFx" type="number" step="0.01" min="0" value="60.5"></label>
+        <label>FX (local currency per USD)<input id="setFx" type="number" step="0.01" min="0" value="60.5"></label>
         <label>Funding share %<input id="setFunding" type="number" step="1" min="0" max="100" value="100"></label>
-        <label>GSV/NSV input scale<select id="setScale"><option value="1000">K USD (×1000)</option><option value="1">USD (×1)</option></select></label>
-        <label>Depletion quantity unit<select id="setCaseUnit"><option value="PHYSICAL">Physical cases → EU 9L via pack</option><option value="EU">Already EU 9L</option></select></label>
+        <label>Sales GSV / NSV monetary scale<select id="setScale"><option value="1000">Thousands of USD (×1000) — production</option><option value="1">Absolute USD (×1) — synthetic</option></select></label>
+        <label>Sales Depletion Volume unit<select id="setCaseUnit"><option value="PHYSICAL">Physical cases → EU 9L via pack</option><option value="EU">Already EU 9L</option></select></label>
         <label>Plan volume unit (if no Volume_Unit column)<select id="setPlanUnit"><option value="">— select (required) —</option><option value="BOTTLES">Bottles (template V8 contract)</option><option value="PHYSICAL">Physical cases</option><option value="EU">EU 9L</option></select></label>
         <label>Forward_Buying_Risk<select id="setForwardMode"><option value="QUALITATIVE">Qualitative classification (no giveback)</option><option value="RATE">Numeric giveback rate (legacy / synthetic)</option></select></label>
-        <label>Approval hurdle (net iROI, x)<input id="setHurdle" type="number" step="0.05" value="0"></label>
         <label>Default counterfactual discount %<input id="setCf" type="number" step="0.5" min="0" value="0"></label>
-        <label>Budget cap for optimizer (USD)<input id="setBudget" type="number" step="100" min="0" placeholder="none"></label>
         <label class="check"><input id="setProxy" type="checkbox"> Allow tier-3 proxy (GSV list price) — validated only</label>
         <label>Proxy other deductions / EU (USD)<input id="setProxyOther" type="number" step="0.01" placeholder="required for proxy"></label>
       </div>
-      <div class="muted small">Changing an assumption after loading recomputes every row; approved or test-authorized rows whose result changes become STALE and must be re-decided.</div>
+    </div>
+    <div class="card"><div class="section-title">Decision Policy <span class="muted small">optional — economic recommendation only; Commercial can still authorize any row as an override</span></div>
+      <div class="form settings">
+        <label>Maximum discount % (blank = no cap)<input id="setMaxDiscount" type="number" step="0.5" min="0" max="100" placeholder="none"></label>
+        <label>Approval hurdle (net iROI, x)<input id="setHurdle" type="number" step="0.05" value="0"></label>
+        <label>Budget cap for optimizer (USD)<input id="setBudget" type="number" step="100" min="0" placeholder="none"></label>
+        <label class="check"><input id="setRequireEvidence" type="checkbox" checked> Recommend APPROVE only when the uplift is supported by history (else TEST)</label>
+      </div>
+      <div class="muted small">Changing an assumption or policy after loading recomputes every row; approved or test-authorized rows whose result changes become STALE and must be re-decided.</div>
     </div>
     <div class="actions"><button id="loadBtn" class="btn dark">Load &amp; Match</button><span id="loadStatus" class="muted">Files are processed locally in the browser.</span></div>
     <div class="progress"><div id="progressBar"></div></div>

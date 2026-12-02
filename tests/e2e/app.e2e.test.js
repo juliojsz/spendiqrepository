@@ -29,7 +29,7 @@ test('E2E-01 load error handling: missing required sources reported inline, no c
   await page.click('#loadBtn');
   assert.match(await page.textContent('#loadStatus'), /Missing required/);
   await page.setInputFiles('input[data-src=planning]', { name: 'broken.xlsx', mimeType: 'application/octet-stream', buffer: Buffer.from('not a workbook') });
-  for (const [k, f] of [['sku', 'SKU_Master_Synthetic'], ['cogs', 'COGS_Master_Synthetic'], ['price', 'Price_Master_Synthetic'], ['guideline', 'Promo_Guideline_Synthetic'], ['customer', 'Customer_Channel_Master_Synthetic']]) await page.setInputFiles(`input[data-src=${k}]`, path.join(PACK, f + '.xlsx'));
+  for (const [k, f] of [['sku', 'SKU_Master_Synthetic'], ['cogs', 'COGS_Master_Synthetic'], ['price', 'Price_Master_Synthetic'], ['customer', 'Customer_Channel_Master_Synthetic']]) await page.setInputFiles(`input[data-src=${k}]`, path.join(PACK, f + '.xlsx'));
   await page.click('#loadBtn');
   await page.waitForFunction(() => /failed/i.test(document.querySelector('#loadStatus').textContent));
   assert.match(await page.textContent('#issues'), /Promo Planning.*broken\.xlsx.*Not a valid \.xlsx/);
@@ -199,7 +199,7 @@ test('E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export', a
   assert.equal(t3.approved_spend, src['Approved Spend']); assert.equal(t3.expected_eu, src['Expected EU']); assert.equal(t3.expected_incremental_eu, src['Expected Incremental EU']);
   assert.equal(t3.expected_gp, src['Expected GP']); assert.equal(t3.expected_iroi, src['Expected iROI']); assert.equal(t3.expected_uplift, src['Expected Uplift %']);
   assert.equal(src['Approved Spend'], 12800);
-  assert.equal(t3.period, 'P01'); assert.equal(t3.sku, '990003'); assert.equal(t3.approval_status, 'APPROVED'); assert.equal(t3.guideline_max, 20);
+  assert.equal(t3.period, 'P01'); assert.equal(t3.sku, '990003'); assert.equal(t3.approval_status, 'APPROVED'); assert.equal(t3.guideline_max, null, 'no guideline in contract v3');
   assert.deepEqual(out.validation.missing_fields, []); assert.deepEqual(out.validation.missing_forecast_fields, []); assert.equal(out.validation.duplicate_ids, 0);
   await p2.close();
 });

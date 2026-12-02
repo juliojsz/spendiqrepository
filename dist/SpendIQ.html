@@ -184,7 +184,7 @@ label.block{margin-top:12px}
     <div id="resultsKpis" class="kpis"></div>
     <div class="card" id="resultsDiag" hidden></div>
     <div class="filters"><label>Decision <select id="fltDecision"><option value="">All</option></select></label><label>Status <select id="fltStatus"><option value="">All</option></select></label><span class="muted" id="resultsCount"></span></div>
-    <div class="table-wrap"><table class="grid" id="resultsTable"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Guideline</th><th class="r">Rec. depth</th><th class="r">Baseline EU</th><th class="r">Expected EU</th><th class="r">Net inc. EU</th><th class="r">Planned spend</th><th class="r">Modeled spend</th><th class="r" title="Modeled − planned spend, % of planned">Spend gap</th><th class="r">Plan uplift</th><th class="r" title="Uplift at which net GP = 0 (incl. giveback and cannibalization)">Break-even uplift</th><th class="r" title="Plan uplift − break-even uplift (percentage points). Negative = uplift short of break-even">Uplift vs BE</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Tier</th><th>Decision</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+    <div class="table-wrap"><table class="grid" id="resultsTable"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Rec. depth</th><th class="r">Baseline EU</th><th class="r">Expected EU</th><th class="r">Net inc. EU</th><th class="r">Planned spend</th><th class="r">Modeled spend</th><th class="r" title="Modeled − planned spend, % of planned">Spend gap</th><th class="r">Plan uplift</th><th class="r" title="Uplift at which net GP = 0 (incl. giveback and cannibalization)">Break-even uplift</th><th class="r" title="Plan uplift − break-even uplift (percentage points). Negative = uplift short of break-even">Uplift vs BE</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Tier</th><th title="Economic recommendation (engine)">Recommendation</th><th title="Commercial authorization">Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
     <div class="empty" id="resultsEmpty">Load data in <a href="#" data-goto="data">Data &amp; Settings</a> to simulate the plan.</div>
   </section>
 
@@ -239,25 +239,34 @@ label.block{margin-top:12px}
   </section>
 
   <section class="page" id="data">
-    <div class="head"><div><div class="eyebrow">Data &amp; settings</div><h2>Data Import Center</h2><p>Six required masters, one optional evidence file and three multi-file historical layers. Nothing leaves this browser.</p></div><span class="badge">6 required · 1 optional · 3 history</span></div>
+    <div class="head"><div><div class="eyebrow">Data &amp; settings</div><h2>Data Import Center</h2><p>Seven core inputs in four sections, plus optional Promo Memory. Price and COGS stay separate files (access control). Nothing leaves this browser.</p></div><span class="badge">7 core · 1 optional</span></div>
     <div class="health" id="dataHealth">No session loaded.</div>
-    <div class="card"><div class="sources" id="sources"></div></div>
-    <div class="card"><div class="section-title">Historical evidence (multi-file)</div><div class="sources three" id="historySources"></div></div>
-    <div class="card"><div class="section-title">Assumptions</div>
+    <div class="card"><div class="section-title">1 · Commercial Planning</div><div class="sources" id="sec-planning"></div></div>
+    <div class="card"><div class="section-title">2 · Master Data</div><div class="sources" id="sec-masters"></div></div>
+    <div class="card"><div class="section-title">3 · Historical Evidence <span class="muted small">multi-file</span></div><div class="sources" id="sec-history"></div>
+      <details class="adv"><summary>Legacy loaders (transition): separate Weekly Depletion and GSV / NSV files</summary><div class="sources" id="sec-legacy" style="margin-top:10px"></div></details></div>
+    <div class="card"><div class="section-title">4 · Continuous Learning <span class="muted small">optional</span></div><div class="sources" id="sec-learning"></div></div>
+    <div class="card"><div class="section-title">Input normalization</div>
       <div class="form settings">
-        <label>FX (DOP per USD)<input id="setFx" type="number" step="0.01" min="0" value="60.5"></label>
+        <label>FX (local currency per USD)<input id="setFx" type="number" step="0.01" min="0" value="60.5"></label>
         <label>Funding share %<input id="setFunding" type="number" step="1" min="0" max="100" value="100"></label>
-        <label>GSV/NSV input scale<select id="setScale"><option value="1000">K USD (×1000)</option><option value="1">USD (×1)</option></select></label>
-        <label>Depletion quantity unit<select id="setCaseUnit"><option value="PHYSICAL">Physical cases → EU 9L via pack</option><option value="EU">Already EU 9L</option></select></label>
+        <label>Sales GSV / NSV monetary scale<select id="setScale"><option value="1000">Thousands of USD (×1000) — production</option><option value="1">Absolute USD (×1) — synthetic</option></select></label>
+        <label>Sales Depletion Volume unit<select id="setCaseUnit"><option value="PHYSICAL">Physical cases → EU 9L via pack</option><option value="EU">Already EU 9L</option></select></label>
         <label>Plan volume unit (if no Volume_Unit column)<select id="setPlanUnit"><option value="">— select (required) —</option><option value="BOTTLES">Bottles (template V8 contract)</option><option value="PHYSICAL">Physical cases</option><option value="EU">EU 9L</option></select></label>
         <label>Forward_Buying_Risk<select id="setForwardMode"><option value="QUALITATIVE">Qualitative classification (no giveback)</option><option value="RATE">Numeric giveback rate (legacy / synthetic)</option></select></label>
-        <label>Approval hurdle (net iROI, x)<input id="setHurdle" type="number" step="0.05" value="0"></label>
         <label>Default counterfactual discount %<input id="setCf" type="number" step="0.5" min="0" value="0"></label>
-        <label>Budget cap for optimizer (USD)<input id="setBudget" type="number" step="100" min="0" placeholder="none"></label>
         <label class="check"><input id="setProxy" type="checkbox"> Allow tier-3 proxy (GSV list price) — validated only</label>
         <label>Proxy other deductions / EU (USD)<input id="setProxyOther" type="number" step="0.01" placeholder="required for proxy"></label>
       </div>
-      <div class="muted small">Changing an assumption after loading recomputes every row; approved or test-authorized rows whose result changes become STALE and must be re-decided.</div>
+    </div>
+    <div class="card"><div class="section-title">Decision Policy <span class="muted small">optional — economic recommendation only; Commercial can still authorize any row as an override</span></div>
+      <div class="form settings">
+        <label>Maximum discount % (blank = no cap)<input id="setMaxDiscount" type="number" step="0.5" min="0" max="100" placeholder="none"></label>
+        <label>Approval hurdle (net iROI, x)<input id="setHurdle" type="number" step="0.05" value="0"></label>
+        <label>Budget cap for optimizer (USD)<input id="setBudget" type="number" step="100" min="0" placeholder="none"></label>
+        <label class="check"><input id="setRequireEvidence" type="checkbox" checked> Recommend APPROVE only when the uplift is supported by history (else TEST)</label>
+      </div>
+      <div class="muted small">Changing an assumption or policy after loading recomputes every row; approved or test-authorized rows whose result changes become STALE and must be re-decided.</div>
     </div>
     <div class="actions"><button id="loadBtn" class="btn dark">Load &amp; Match</button><span id="loadStatus" class="muted">Files are processed locally in the browser.</span></div>
     <div class="progress"><div id="progressBar"></div></div>
@@ -594,9 +603,6 @@ label.block{margin-top:12px}
     const b = Number(bottlesPerCase), s = Number(sizeMl);
     return b > 0 && s > 0 ? b * s / 1e3 / 9 : null;
   }
-  function normText(v) {
-    return String(v ?? "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
-  }
 
   // src/domain/units.js
   var VOLUME_UNITS = { BOTTLES: "BOTTLES", PHYSICAL: "PHYSICAL", EU: "EU" };
@@ -889,92 +895,6 @@ label.block{margin-top:12px}
     }
     return { map, rows: [...map.values()], issues, sheet };
   }
-  var HEADER_WORDS = /^(DESC MAX|PROMO PRICE|LIST PRICE|RETAIL PRICE|UNIDAD|CANTIDAD|SELL (IN|OUT) CHANNELS|CHANNEL|BOTELLA|CAJA)$|^(LIST|RETAIL|PROMO) PRICE/;
-  async function parseGuideline(wb) {
-    const rules = [], issues = [], sheets = [];
-    for (const name of wb.sheetNames) {
-      const up = name.toUpperCase().trim();
-      if (!/^(DESCUENTO|ESCALONADOS)/.test(up)) continue;
-      const event = up.replace(/^DESCUENTOS?\s*/, "").replace(/^ESCALONADOS\s*/, "ESCALONADO ").trim() || "REGULAR";
-      const rows = await wb.readSheet(name);
-      sheets.push(name);
-      const isHeaderRow = (r) => (rows[r] || []).some((v) => normText(v) === "DESC MAX");
-      const isDataRow = (r) => {
-        const R2 = rows[r] || [];
-        return R2.slice(2).some((v) => typeof v === "number");
-      };
-      let prevProducts = /* @__PURE__ */ new Map();
-      for (let r = 1; r < rows.length; r++) {
-        const row = rows[r] || [];
-        const maxCols = row.map((v, i) => normText(v) === "DESC MAX" ? i : -1).filter((i) => i >= 0);
-        if (!maxCols.length) continue;
-        const okLabel = (v) => v != null && typeof v === "string" && v.trim() && !HEADER_WORDS.test(normText(v)) && !v.trim().startsWith("*");
-        const labelFor = (ci, prev, single) => {
-          const lo = Math.max(1, prev + 1);
-          for (let lr = r - 1; lr >= Math.max(0, r - 8); lr--) {
-            if (isHeaderRow(lr) || isDataRow(lr)) break;
-            const L2 = rows[lr] || [];
-            for (let c = lo; c <= ci; c++) if (okLabel(L2[c])) return L2[c].trim();
-            if (single && okLabel(L2[0]) && L2.slice(1).every((v) => v == null || v === "")) return L2[0].trim();
-          }
-          return prevProducts.get(ci) || "";
-        };
-        let validity = "";
-        for (let lr = r - 1; lr >= 0; lr--) {
-          const v = (rows[lr] || [])[0];
-          if (typeof v === "string" && v.trim().startsWith("*")) {
-            validity = v.trim().replace(/^\*+/, "");
-            break;
-          }
-          if (lr < r - 12) break;
-        }
-        const products = maxCols.map((ci, k) => labelFor(ci, k ? maxCols[k - 1] : 0, maxCols.length === 1));
-        prevProducts = new Map(maxCols.map((ci, k) => [ci, products[k]]));
-        for (let rr = r + 1; rr < rows.length; rr++) {
-          const cr = rows[rr] || [];
-          const chRaw = cr[0];
-          if (chRaw == null || String(chRaw).trim() === "" || isHeaderRow(rr)) break;
-          const channel = canonicalChannel(chRaw);
-          let any = false;
-          maxCols.forEach((ci, k) => {
-            const product = products[k];
-            const raw = fraction(cr[ci]);
-            if (!product || raw == null) return;
-            const depth = Math.abs(raw);
-            any = true;
-            rules.push({ event, channel, channelRaw: text(chRaw), product, productKey: normText(product), depth, unit: text(cr[1]), validity, source: `${name}!R${rr + 1}C${ci + 1}`, validFrom: null, validTo: null, kind: event === "REGULAR" ? "REGULAR" : "SEASONAL" });
-          });
-          if (any && !channel) issues.push(issue("warn", "GUIDELINE_CHANNEL", `Guideline channel "${chRaw}" not canonical; its rules are unusable.`, `${name}!R${rr + 1}`));
-        }
-      }
-    }
-    if (!sheets.length) throw new Error('Promo Guideline: no "Descuento …" / "Escalonados …" sheet found.');
-    if (!rules.length) issues.push(issue("error", "GUIDELINE_EMPTY", 'No guideline rules could be read (no "Desc Max" values with a product label).'));
-    return { rules, issues, sheets };
-  }
-  var BRAND_ALIASES = [[/\bB\s*&\s*W\b/g, "BLACK WHITE"], [/\bJW\b/g, "JOHNNIE WALKER"], [/\bOP\b/g, "OLD PARR"], [/\bBUCH\b/g, "BUCHANANS"], [/\bDJ\b/g, "DON JULIO"], [/\bSMICE\b/g, "SMIRNOFF ICE"]];
-  var STOP = /* @__PURE__ */ new Set(["ML", "L", "CL", "LT", "THE", "DE", "AND"]);
-  function productTokens(label) {
-    let s = String(label ?? "").toUpperCase().replace(/[’']/g, "");
-    for (const [re, rep] of BRAND_ALIASES) s = s.replace(re, rep);
-    const size = parseSizeMl((s.match(/(\d+(?:[.,]\d+)?)\s*(ML|CL|LT?)\b/) || [])[0]);
-    s = s.replace(/(\d+(?:[.,]\d+)?)\s*(ML|CL|LT?)\b/g, " ");
-    const tokens = s.replace(/[^A-Z0-9]+/g, " ").trim().split(" ").filter((t) => t && !STOP.has(t));
-    return { tokens, size };
-  }
-  function matchGuidelineProducts(labels, skus) {
-    const out = new Map(labels.map((l) => [l, /* @__PURE__ */ new Set()]));
-    const lt = labels.map((l) => [l, productTokens(l)]);
-    for (const s of skus) {
-      const vt = productTokens(`${s.variant}`).tokens;
-      const has = (t) => vt.some((v) => v === t || t.length >= 4 && v.startsWith(t));
-      const hits = lt.filter(([, p]) => p.tokens.length && p.tokens.every(has) && (p.size == null || s.size == null || Math.abs(p.size - s.size) < 1));
-      if (!hits.length) continue;
-      const best = Math.max(...hits.map(([, p]) => p.tokens.length + (p.size != null ? 0.5 : 0)));
-      for (const [l, p] of hits) if (p.tokens.length + (p.size != null ? 0.5 : 0) === best) out.get(l).add(s.id);
-    }
-    return out;
-  }
   async function parsePromoMemory(wb) {
     const sheet = pickSheet(wb.sheetNames, ["Promo Memory"], { pattern: /MEMORY/ });
     if (!sheet) throw new Error('Promo Memory: sheet "Promo Memory" not found.');
@@ -1068,6 +988,77 @@ label.block{margin-top:12px}
     if (blanks) issues.push(issue2("info", "VALUE_BLANK", `${blanks} GSV/NSV rows without values excluded from financial denominators.`, fileName));
     return { rows: out, issues, source: `${fileName}!${sheet}` };
   }
+  var SALES_SPEC = {
+    fy: ["Fiscal Year Name", "Fiscal Year", "Fiscal_Year", "FY"],
+    period: ["Fiscal Period Name", "Fiscal Period", "Fiscal_Period", "Period"],
+    week: ["Calendar Week", "Week", "Week_Start", "Week Start"],
+    customer: ["Point Of Purchase Code", "Customer_ID", "Customer ID", "Customer Code", "Customer"],
+    segment: ["Segment"],
+    sku: ["SKU", "Internal_SKU", "Internal SKU", "Material"],
+    desc: ["Individual Variant", "Product_Description", "Product Description", "Variant"],
+    pack: ["Volume", "Pack", "Bottle_Size", "Package Configuration"],
+    market: ["Country Name", "Market", "Country"],
+    qty: ["Depletion Volume", "Depletion_Volume"],
+    gsv: ["Depletion GSV", "Depletion_GSV", "GSV"],
+    nsv: ["Depletion NSV", "Depletion_NSV", "NSV"]
+  };
+  async function parseSales(wb, fileName = "") {
+    const { sheet, rows, headerRow, idx } = await locateInWorkbook(wb, ["Weekly Sales History", "Weekly Sales", "SALES", "BW", "OP12", "Weekly Depletion"], /SALES|HIST|BW|OP12|DEPLETION/, SALES_SPEC, ["week", "customer", "sku", "qty", "gsv", "nsv"]);
+    return parseSalesRows(rows, headerRow, idx, `${fileName}!${sheet}`);
+  }
+  function parseSalesRows(rows, headerRow, idx, source) {
+    const issues = [], cells = /* @__PURE__ */ new Map();
+    let badWeek = 0, totals = 0, noQty = 0, merged = 0;
+    const carry = { period: null, week: null, customer: null, fy: null };
+    for (let r = headerRow + 1; r < rows.length; r++) {
+      const row = rows[r];
+      if (!row || !row.length) continue;
+      if ([idx.fy, idx.period, idx.week, idx.customer, idx.sku].some((i) => isTotal(cell(row, i)))) {
+        totals++;
+        continue;
+      }
+      for (const k of ["period", "week", "customer", "fy"]) {
+        const v = cell(row, idx[k]);
+        if (v != null && String(v).trim() !== "") carry[k] = v;
+      }
+      const sku = cleanId(cell(row, idx.sku)), cust = cleanId(cell(row, idx.customer) ?? carry.customer);
+      if (!sku) continue;
+      const wk = weekKey(cell(row, idx.week) ?? carry.week);
+      if (wk == null) {
+        badWeek++;
+        continue;
+      }
+      const qty = num(cell(row, idx.qty)), gsv = num(cell(row, idx.gsv)), nsv = num(cell(row, idx.nsv));
+      if (qty == null && gsv == null && nsv == null) {
+        noQty++;
+        continue;
+      }
+      const key = cust + "|" + sku + "|" + wk;
+      const z = cells.get(key);
+      if (z) {
+        merged++;
+        z.qty = add(z.qty, qty);
+        z.gsv = add(z.gsv, gsv);
+        z.nsv = add(z.nsv, nsv);
+        continue;
+      }
+      cells.set(key, { cust, sku, wk, qty, gsv, nsv, period: text2(cell(row, idx.period) ?? carry.period), fy: text2(cell(row, idx.fy) ?? carry.fy), segment: text2(cell(row, idx.segment)), desc: text2(cell(row, idx.desc)), pack: text2(cell(row, idx.pack)) });
+    }
+    const volume = [], value = [];
+    let volumeOnly = 0;
+    for (const z of cells.values()) {
+      if (z.qty != null) volume.push({ cust: z.cust, sku: z.sku, wk: z.wk, qty: z.qty, period: z.period, segment: z.segment });
+      if (z.gsv != null && z.nsv != null) value.push({ cust: z.cust, sku: z.sku, wk: z.wk, gsv: z.gsv, nsv: z.nsv, period: z.period });
+      else volumeOnly++;
+    }
+    if (badWeek) issues.push(issue2("warn", "SALES_WEEK_INVALID", `${badWeek} sales rows with unreadable week skipped.`, source));
+    if (totals) issues.push(issue2("info", "SALES_TOTAL_ROWS", `${totals} pivot subtotal/total rows ignored.`, source));
+    if (merged) issues.push(issue2("info", "SALES_ROWS_MERGED", `${merged} repeated Customer × SKU × Week rows in the same file were summed (pivot split).`, source));
+    if (volumeOnly) issues.push(issue2("info", "SALES_VALUE_BLANK", `${volumeOnly} Customer × SKU × Week cells have volume but no GSV/NSV; excluded from financial denominators.`, source));
+    if (noQty) issues.push(issue2("info", "SALES_EMPTY_ROWS", `${noQty} rows with no volume and no value skipped.`, source));
+    return { rows: volume, volume, value, keys: [...cells.keys()], issues, source };
+  }
+  var add = (a, b) => a == null ? b : b == null ? a : a + b;
   var TRADE_SPEC = {
     customer: ["Customer_ID", "Customer ID"],
     sku: ["Internal_SKU", "Internal SKU"],
@@ -1132,19 +1123,25 @@ label.block{margin-top:12px}
   }
 
   // src/app/loader.js
+  var SECTIONS = [
+    { id: "planning", title: "Commercial Planning" },
+    { id: "masters", title: "Master Data" },
+    { id: "history", title: "Historical Evidence" },
+    { id: "learning", title: "Continuous Learning" }
+  ];
   var SOURCES = [
-    { id: "planning", name: "Promo Planning Template", role: "1_PROMO_PLAN — planned promotions", required: true },
-    { id: "sku", name: "SKU Mapping", role: "SKU_MASTER (or SKU MAP)", required: true },
-    { id: "cogs", name: "COGS", role: "COGS_MASTER — USD / EU", required: true },
-    { id: "price", name: "Price List", role: "PRICE_MASTER — distributor list price (funding base)", required: true },
-    { id: "guideline", name: "Promo Guideline", role: "Descuento … sheets — channel × SKU ceilings", required: true },
-    { id: "customer", name: "Customer Channel Master", role: "CUSTOMER_MASTER — canonical channel", required: true },
-    { id: "memory", name: "Promo Memory", role: "Optional realized iROI evidence (never infers uplift)", required: false }
+    { id: "planning", section: "planning", name: "Promo Planning Template", role: "1_PROMO_PLAN — promotions per episode (V8: Volume_Unit, quantities in bottles)", required: true },
+    { id: "sku", section: "masters", name: "SKU Master", role: "SKU_MASTER / SKU MAP / BW export — variant, size, Package Configuration", required: true },
+    { id: "customer", section: "masters", name: "Customer Channel Master", role: "CUSTOMER_MASTER — canonical channel per customer", required: true },
+    { id: "price", section: "masters", name: "Price Master", role: "PRICE_MASTER — USD per physical case, effective dates (separate file)", required: true },
+    { id: "cogs", section: "masters", name: "COGS Master", role: "COGS_MASTER — USD per case or per EU (separate, confidential file)", required: true },
+    { id: "memory", section: "learning", name: "Promo Memory", role: "Optional realized iROI from PromoIQ (context only, never infers uplift)", required: false }
   ];
   var HISTORY = [
-    { id: "volume", name: "Weekly Depletion", parse: parseVolume },
-    { id: "trade", name: "Trade Spend", parse: parseTrade },
-    { id: "value", name: "GSV / NSV", parse: parseValue }
+    { id: "sales", section: "history", name: "Weekly Sales History", role: "Customer × SKU × Week: Depletion Volume (physical cases) + Depletion GSV / NSV", parse: parseSales, required: true },
+    { id: "trade", section: "history", name: "Trade Spend History", role: "Signed spend lines (local currency), Cases_Unique, Discount_Rate", parse: parseTrade, required: true },
+    { id: "volume", section: "history", name: "Weekly Depletion (legacy)", role: "Transition only — volume without values", parse: parseVolume, legacy: true },
+    { id: "value", section: "history", name: "GSV / NSV (legacy)", role: "Transition only — values without volume", parse: parseValue, legacy: true }
   ];
   async function loadSources(files, opts = {}) {
     const { inflateRaw, onProgress = () => {
@@ -1165,13 +1162,11 @@ label.block{margin-top:12px}
     onProgress(12, "Promo plan…");
     const planning = await wrap("Promo Planning", files.planning, parsePlanning);
     onProgress(18, "SKU master…");
-    const sku = await wrap("SKU Mapping", files.sku, parseSku);
-    onProgress(24, "Price list…");
-    const price = await wrap("Price List", files.price, parsePrice);
-    onProgress(30, "COGS…");
-    const cogs = await wrap("COGS", files.cogs, parseCogs);
-    onProgress(36, "Guideline…");
-    const guideline = await wrap("Promo Guideline", files.guideline, parseGuideline);
+    const sku = await wrap("SKU Master", files.sku, parseSku);
+    onProgress(24, "Price master…");
+    const price = await wrap("Price Master", files.price, parsePrice);
+    onProgress(30, "COGS master…");
+    const cogs = await wrap("COGS Master", files.cogs, parseCogs);
     let memory = null;
     if (files.memory) {
       try {
@@ -1182,24 +1177,48 @@ label.block{margin-top:12px}
     }
     const history = { volume: [], trade: [], value: [] };
     const hFiles = files.history || {};
+    const seenVol = /* @__PURE__ */ new Map(), seenVal = /* @__PURE__ */ new Map();
+    const overlap = { volume: 0, value: 0 };
+    const take = (arr, seen, kind, rows, fileName) => {
+      for (const r of rows) {
+        const k = r.cust + "|" + r.sku + "|" + r.wk;
+        const prev = seen.get(k);
+        if (prev && prev !== fileName) {
+          overlap[kind]++;
+          continue;
+        }
+        seen.set(k, fileName);
+        arr.push(r);
+      }
+    };
     let step = 0;
     const total = HISTORY.reduce((s, h) => s + (hFiles[h.id]?.length || 0), 0) || 1;
+    const counts = {};
     for (const h of HISTORY) {
       for (const f of hFiles[h.id] || []) {
-        onProgress(40 + Math.round(50 * step++ / total), `${h.name}: ${f.name}…`);
+        onProgress(36 + Math.round(54 * step++ / total), `${h.name}: ${f.name}…`);
         const parsed = await wrap(h.name, f, (wb) => h.parse(wb, f.name));
-        for (const r of parsed.rows) history[h.id].push(r);
         issues.push(...parsed.issues);
+        counts[h.id] = (counts[h.id] || 0) + (parsed.volume ? parsed.keys.length : parsed.rows.length);
+        if (h.id === "sales") {
+          take(history.volume, seenVol, "volume", parsed.volume, f.name);
+          take(history.value, seenVal, "value", parsed.value, f.name);
+        } else if (h.id === "volume") take(history.volume, seenVol, "volume", parsed.rows, f.name);
+        else if (h.id === "value") take(history.value, seenVal, "value", parsed.rows, f.name);
+        else for (const r of parsed.rows) history.trade.push(r);
       }
     }
+    if (overlap.volume || overlap.value) issues.push({ level: "warn", code: "SALES_OVERLAP", msg: `Overlapping history across files ignored (first file kept): ${overlap.volume} volume and ${overlap.value} GSV/NSV Customer × SKU × Week cells.` });
+    if (!hFiles.sales?.length && (hFiles.volume?.length || hFiles.value?.length)) issues.push({ level: "info", code: "LEGACY_HISTORY", msg: "Legacy Weekly Depletion / GSV-NSV loaders used (transition mode). Prefer the consolidated Weekly Sales History." });
+    if (!history.volume.length) issues.push({ level: "warn", code: "SALES_MISSING", msg: "No Weekly Sales History loaded: no economics profiles, baselines or response evidence." });
     if (opts.extraTradeRows) history.trade.push(...opts.extraTradeRows);
-    for (const p of [planning, sku, price, cogs, guideline, customers]) issues.push(...p.issues || []);
+    for (const p of [planning, sku, price, cogs, customers]) issues.push(...p.issues || []);
     const skuIds = new Set(sku.rows.map((s) => s.id));
     for (const p of planning.rows) if (p.material && !skuIds.has(p.material)) issues.push({ level: "error", code: "PLAN_SKU_UNKNOWN", msg: `${p.promoId}: SKU ${p.material} not in SKU master` });
     for (const s of skuIds) if (!cogs.map.get(s)?.perEU && cogs.map.get(s)?.perEU !== 0 && !cogs.map.get(s)?.needsPack) issues.push({ level: "warn", code: "COGS_MISSING", msg: `SKU ${s}: no COGS — DATA REVIEW (no other SKU's COGS is used).` });
     const fileList = [...SOURCES.map((s) => files[s.id] && `${s.id}:${files[s.id].name}:${files[s.id].buffer.byteLength}`), ...HISTORY.flatMap((h) => (hFiles[h.id] || []).map((f) => `${h.id}:${f.name}:${f.buffer.byteLength}`))].filter(Boolean);
     onProgress(92, "Building evidence…");
-    return { planning, sku, price, cogs, guideline, customers, memory, history, issues, files: fileList };
+    return { planning, sku, price, cogs, customers, memory, history, historyCounts: counts, issues, files: fileList };
   }
 
   // src/engine/calc.js
@@ -1576,46 +1595,39 @@ label.block{margin-top:12px}
   }
 
   // src/engine/policy.js
-  function guidelineFor(guide, { channel, sku, period, discount, mechanic }) {
-    if (!guide?.rules?.length) return { status: "NO_GUIDELINE", depth: null, reason: "No guideline loaded" };
-    if (!channel) return { status: "CHANNEL_UNMAPPED", depth: null, reason: "Channel not canonical" };
-    const event = /ESCALON/i.test(mechanic || "") ? "ESCALONADO" : "REGULAR";
-    const keys = new Set([normText(`${sku.variant} ${sku.size}ml`), normText(`${sku.variant} ${sku.size} ml`), normText(sku.label)].filter(Boolean));
-    const matches = guide.rules.filter((r) => r.channel === channel && (r.event === event || event === "REGULAR" && r.kind === "REGULAR") && (r.skuIds ? r.skuIds.has(String(sku.id)) : keys.has(r.productKey) || r.productKey.split(" ").includes(String(sku.id))) && validIn(r, period));
-    if (!matches.length) return { status: "NO_RULE", depth: null, reason: `No ${event.toLowerCase()} rule for ${sku.label} in ${channel}` };
-    const depths = [...new Set(matches.map((m) => Math.round(m.depth * 1e6) / 1e6))];
-    if (depths.length > 1) return { status: "AMBIGUOUS", depth: null, reason: `Conflicting guideline depths ${depths.map((d) => (d * 100).toFixed(1) + "%").join(" / ")}`, sources: matches.map((m) => m.source) };
-    const depth = depths[0];
-    const status = isNum(discount) && discount > depth + 5e-4 ? "EXCEEDS" : "WITHIN";
-    return { status, depth, event, kind: matches[0].kind, product: matches[0].product, validity: matches[0].validity || "", source: matches.map((m) => m.source).join(", "), reason: status === "EXCEEDS" ? `Depth above ${(depth * 100).toFixed(1)}% guideline ceiling` : `Within ${(depth * 100).toFixed(1)}% ceiling` };
+  var DEFAULT_POLICY = Object.freeze({ maxDiscount: null, hurdle: 0, requireEvidence: true, budget: null });
+  function policyFor(policy, discount) {
+    const cap = isNum(policy?.maxDiscount) ? policy.maxDiscount : null;
+    if (cap == null) return { status: "NONE", maxDiscount: null, reason: "No maximum discount configured" };
+    const exceeds = isNum(discount) && discount > cap + 5e-4;
+    return { status: exceeds ? "EXCEEDS" : "WITHIN", maxDiscount: cap, reason: exceeds ? `Depth above policy maximum ${(cap * 100).toFixed(1)}%` : `Within policy maximum ${(cap * 100).toFixed(1)}%` };
   }
-  var validIn = (r, period) => !r.periods || r.periods.includes(period);
-  function optimize({ resp, guideline, baseInput, hurdle = 0, budget = null }) {
+  function optimize({ resp, policy = DEFAULT_POLICY, baseInput }) {
+    const hurdle = policy.hurdle ?? 0, budget = policy.budget ?? null, cap = isNum(policy.maxDiscount) ? policy.maxDiscount : null;
     if (!resp?.points?.length) return { best: null, candidates: [], reason: "N.A. — no observed response evidence" };
-    if (!(guideline?.depth != null) || guideline.status === "AMBIGUOUS") return { best: null, candidates: [], reason: "N.A. — no valid guideline ceiling" };
     const candidates = resp.points.filter((p) => p.confidence !== "LOW" && p.d > 0).map((p) => {
       const r = calc({ ...baseInput, mode: "C", discount: p.d, uplift: p.median });
-      return { d: p.d, uplift: p.median, n: p.n, confidence: p.confidence, netGP: r.netGP, netIroi: r.netIroi, spend: r.spend, withinGuideline: p.d <= guideline.depth + 5e-4, withinBudget: budget == null || r.spend != null && r.spend <= budget };
+      return { d: p.d, uplift: p.median, n: p.n, confidence: p.confidence, netGP: r.netGP, netIroi: r.netIroi, spend: r.spend, withinPolicy: cap == null || p.d <= cap + 5e-4, withinBudget: budget == null || r.spend != null && r.spend <= budget };
     });
-    const ok = candidates.filter((c) => c.withinGuideline && c.withinBudget && c.netGP != null && c.netGP > 0 && c.netIroi != null && c.netIroi >= hurdle);
-    if (!ok.length) return { best: null, candidates, reason: candidates.length ? "N.A. — no evidenced depth clears hurdle within guideline/budget" : "N.A. — evidence only LOW confidence" };
+    const ok = candidates.filter((c) => c.withinPolicy && c.withinBudget && c.netGP != null && c.netGP > 0 && c.netIroi != null && c.netIroi >= hurdle);
+    if (!ok.length) return { best: null, candidates, reason: candidates.length ? "N.A. — no evidenced depth clears the hurdle within policy / budget" : "N.A. — evidence only LOW confidence" };
     ok.sort((a, b) => b.netGP - a.netGP || b.netIroi - a.netIroi);
-    return { best: ok[0], candidates, reason: `Max net GP among ${ok.length} evidenced depth(s) within guideline, hurdle ${hurdle.toFixed(2)}x` };
+    return { best: ok[0], candidates, reason: `Max net GP among ${ok.length} evidenced depth(s), hurdle ${hurdle.toFixed(2)}x${cap != null ? `, cap ${(cap * 100).toFixed(1)}%` : ""}` };
   }
-  function decide({ r, guideline, support, opt, discount, hurdle = 0, mode }) {
+  function decide({ r, support, opt, discount, policy = DEFAULT_POLICY, mode }) {
+    const hurdle = policy.hurdle ?? 0;
     if (!r.econReady || !r.baseReady) return { action: "DATA REVIEW", reason: r.econReady ? "Baseline missing." : "Economics incomplete (GSV, other deductions, COGS or funding base missing)." };
-    if (!r.targetOk) return { action: "DATA REVIEW", reason: "Cannibalization > 0 without a valid target SKU with economics; net GP N.A., approval blocked." };
-    if (guideline.status === "AMBIGUOUS" || guideline.status === "CHANNEL_UNMAPPED") return { action: "DATA REVIEW", reason: `Guideline ${guideline.status.toLowerCase().replace("_", " ")}: ${guideline.reason}` };
-    if (guideline.status === "EXCEEDS") return { action: "OPTIMIZE", reason: guideline.reason + "." };
-    if (mode === "D") return { action: "TEST", reason: "Break-even only — no volume assumption; cannot be approved." };
+    if (!r.targetOk) return { action: "DATA REVIEW", reason: "Cannibalization > 0 without a valid target SKU with economics; net GP N.A." };
+    if (mode === "D") return { action: "TEST", reason: "Break-even only — no volume assumption." };
     if (!(r.spend > 0)) return { action: "REDESIGN", reason: "Zero modeled spend — not a priced promotion; iROI N.A." };
     if (r.netGP == null) return { action: "DATA REVIEW", reason: "Net GP not computable." };
     if (r.netIroi < 0) return { action: "REDESIGN", reason: `Net iROI ${r.netIroi.toFixed(2)}x below break-even 0.00x.` };
     if (r.netIroi < hurdle) return { action: "REDESIGN", reason: `Net iROI ${r.netIroi.toFixed(2)}x below hurdle ${hurdle.toFixed(2)}x.` };
+    const pol = policyFor(policy, discount);
+    if (pol.status === "EXCEEDS") return { action: "OPTIMIZE", reason: pol.reason + "." };
     if (opt?.best && discount > opt.best.d + 5e-3) return { action: "OPTIMIZE", reason: `Evidence supports ${(opt.best.d * 100).toFixed(1)}% as the better economic depth.` };
-    if (guideline.status !== "WITHIN") return { action: "TEST", reason: `No valid guideline rule (${guideline.reason}); approval requires a rule.` };
-    if (!support?.supported) return { action: "TEST", reason: `Uplift not supported by evidence: ${support?.reason || "n/a"}.` };
-    return { action: "APPROVE", reason: `Clears hurdle ${hurdle.toFixed(2)}x, within guideline, uplift evidenced (${support.reason}).` };
+    if (policy.requireEvidence !== false && !support?.supported) return { action: "TEST", reason: `Uplift not supported by evidence: ${support?.reason || "n/a"}.` };
+    return { action: "APPROVE", reason: `Clears hurdle ${hurdle.toFixed(2)}x${policy.requireEvidence !== false ? `, uplift evidenced (${support?.reason})` : ""}.` };
   }
 
   // src/app/model.js
@@ -1639,7 +1651,12 @@ label.block{margin-top:12px}
     allowProxy: false,
     // tier-3 proxy (GSV list price) only when explicitly validated
     proxyOtherPerEU: null,
-    budget: null
+    budget: null,
+    // Decision Policy: optimizer modeled-spend cap (optional)
+    maxDiscount: null,
+    // Decision Policy: maximum discount depth (optional; replaces the Promo Guideline ceiling)
+    requireEvidence: true
+    // Decision Policy: commercial uplift must be evidenced to be recommended (APPROVE) — else TEST
   });
   function createModel(src, settingsIn = {}) {
     const settings = { ...DEFAULT_SETTINGS, ...settingsIn };
@@ -1682,10 +1699,6 @@ label.block{margin-top:12px}
       const usd = p.currency === "USD" ? p.distributor : settings.fx > 0 ? p.distributor / settings.fx : null;
       return p.unit === "EU" ? p.euFactor ? usd * p.euFactor : null : usd;
     };
-    const glMatch = matchGuidelineProducts([...new Set((src.guideline?.rules || []).map((r) => r.product))], [...skuMap.values()]);
-    const guide = src.guideline ? { ...src.guideline, rules: src.guideline.rules.map((r) => ({ ...r, skuIds: glMatch.get(r.product) })) } : null;
-    const guidelineIssues = [...glMatch].filter(([, ids]) => !ids.size).map(([l]) => ({ level: "warn", code: "GUIDELINE_PRODUCT_UNMATCHED", msg: `Guideline product "${l}" matched no SKU in the SKU mapping.` }));
-    const guidelineMap = [...glMatch].filter(([, ids]) => ids.size).map(([l, ids]) => `${l} → ${[...ids].join(", ")}`);
     const trade = reconcileTrade(src.history.trade, { fx: settings.fx, customers: src.customers.map, skus: new Set(skuMap.keys()), listPriceUsdPerCase });
     const ev = buildEvidence({ volume: src.history.volume, value: src.history.value, trade: trade.records }, { customers: src.customers.map, euFactor, settings, regimeOf });
     const iso = (w) => new Date(w * 864e5).toISOString().slice(0, 10);
@@ -1798,10 +1811,11 @@ label.block{margin-top:12px}
       const baselineSource = planBase ? s.baselineLineage || `Commercial plan / lab input: ${s.baselineEU} EU` : s.baselineConversionError ? `N.A. — ${s.baselineConversionError}` : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks (no plan baseline)` : `N.A. — ${hb.reason || "no clean history"}`;
       const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
       const r = calc(baseInput);
-      const guideline = guidelineFor(guide, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
-      const opt = optimize({ resp, guideline, baseInput, hurdle: settings.hurdle, budget: settings.budget });
+      const policy = { maxDiscount: settings.maxDiscount, hurdle: settings.hurdle, requireEvidence: settings.requireEvidence, budget: settings.budget };
+      const policyCheck = policyFor(policy, s.discount);
+      const opt = optimize({ resp, policy, baseInput });
       const support = mode === "A" ? { supported: uplift != null, reason: upliftSource } : assumptionSupport(resp, s.discount, uplift);
-      const decision = decide({ r, guideline, support, opt, discount: s.discount, hurdle: settings.hurdle, mode });
+      const decision = decide({ r, support, opt, discount: s.discount, policy, mode });
       const memory = (src.memory?.rows || []).filter((m) => m.sku === s.skuId && m.channel === s.channel);
       return {
         input: { ...s, weeks, days: dur.days, mode, cfDiscount: cf, uplift, baselineEU, baselineSource },
@@ -1810,7 +1824,7 @@ label.block{margin-top:12px}
         target,
         result: r,
         reconError: reconcile(r),
-        guideline,
+        policy: policyCheck,
         history: { baseline: hb, historyBaselineEU, response: resp },
         upliftSource,
         support,
@@ -1885,16 +1899,15 @@ label.block{margin-top:12px}
       const ok = med > 0.2 && med < 5;
       return { status: ok ? "OK" : "SUSPECT", median: med, msg: ok ? `History GSV/EU ≈ ${med.toFixed(2)}× GSV list price/EU — scale ×${settings.scale} consistent.` : `History GSV/EU is ${med.toFixed(1)}× the GSV list price/EU — check the GSV/NSV scale (×${settings.scale}) and FX.` };
     })();
-    return { settings, src, skuMap, packOf, tradeCoverage, packIssues, guidelineIssues, guidelineMap, guide, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+    return { settings, src, skuMap, packOf, tradeCoverage, packIssues, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
   }
 
   // src/app/governance.js
   var STATUS = { DRAFT: "DRAFT", TEST: "TEST_AUTHORIZED", APPROVED: "APPROVED", REJECTED: "REJECTED", STALE: "STALE" };
   function policyBreaches(ev) {
-    const out = [], r = ev.result, g = ev.guideline, d = ev.decision;
+    const out = [], r = ev.result, pol = ev.policy, d = ev.decision;
     const pctS = (x2) => (x2 * 100).toFixed(1) + "%";
-    if (g?.status === "EXCEEDS") out.push(`Depth ${pctS(ev.input.discount)} above guideline ceiling ${pctS(g.depth)}`);
-    if (g && ["NO_RULE", "NO_GUIDELINE"].includes(g.status)) out.push("No guideline rule for this channel × SKU");
+    if (pol?.status === "EXCEEDS") out.push(`Depth ${pctS(ev.input.discount)} above policy maximum ${pctS(pol.maxDiscount)}`);
     if (r?.netIroi != null && r.netIroi < 0) out.push(`Net iROI ${r.netIroi.toFixed(2)}x below break-even 0.00x`);
     else if (r?.spend === 0) out.push("Zero modeled spend");
     if (ev.opt?.best && ev.input.discount > ev.opt.best.d + 5e-3) out.push(`Depth above evidenced optimum ${pctS(ev.opt.best.d)}`);
@@ -2132,7 +2145,7 @@ label.block{margin-top:12px}
 
   // src/app/export.js
   var ENGINE_VERSION = "SpendIQ 1.0.0-rc.1";
-  var CONTRACT_VERSION = "SPENDIQ-PROMOIQ-APPROVED-PLAN v2";
+  var CONTRACT_VERSION = "SPENDIQ-PROMOIQ-APPROVED-PLAN v3";
   var APPROVED_COLUMNS = [
     ["Promotion ID", "text", (r) => r.promoId],
     ["SpendIQ UID", "text", (r) => r.uid],
@@ -2151,9 +2164,8 @@ label.block{margin-top:12px}
     ["Duration Weeks", "dec", (r) => r.evaluation.input.weeks ?? null],
     ["Approved Discount %", "pct", (r) => r.scenario.discount],
     ["Counterfactual Discount %", "pct", (r) => r.evaluation.input.cfDiscount],
-    ["Guideline Max %", "pct", (r) => r.evaluation.guideline.depth],
-    ["Guideline Status", "text", (r) => r.evaluation.guideline.status],
-    ["Guideline Source", "text", (r) => r.evaluation.guideline.source || ""],
+    ["Policy Max Discount %", "pct", (r) => r.evaluation.policy?.maxDiscount ?? null],
+    ["Policy Status", "text", (r) => r.evaluation.policy?.status || ""],
     ["Recommended Discount %", "pct", (r) => r.evaluation.opt.best?.d ?? null],
     ["Baseline EU", "dec", (r) => r.evaluation.result.base],
     ["Baseline Source", "text", (r) => r.evaluation.input.baselineSource || ""],
@@ -2191,7 +2203,7 @@ label.block{margin-top:12px}
     // = net iROI, numeric multiple (PromoIQ alias)
     ["Break-even Uplift %", "pct", (r) => r.evaluation.result.beUplift],
     ["Mode", "text", (r) => r.evaluation.input.mode],
-    ["Decision", "text", (r) => r.evaluation.decision.action],
+    ["Economic Recommendation", "text", (r) => r.evaluation.decision.action],
     ["Approval Status", "text", (r) => STATUS_LABEL[r.status].toUpperCase()],
     ["Approval Type", "text", (r) => r.approvalType === "COMMERCIAL_OVERRIDE" ? "COMMERCIAL OVERRIDE" : r.approvalType === "COMPLIANT" ? "COMPLIANT" : ""],
     ["Policy Breaches", "text", (r) => (r.breaches || []).join(" | ")],
@@ -2268,9 +2280,9 @@ label.block{margin-top:12px}
     }
     return out;
   }
-  function responseChart(el, { points, beLine, current, guideline, recommended }) {
+  function responseChart(el, { points, beLine, current, policyMax, recommended }) {
     const ys = [0, ...points.flatMap((p) => [p.q1, p.q3, p.median]), ...beLine.map((b) => b.be).filter(isNum), current.uplift].filter(isNum);
-    const xsMax = Math.max(0.3, current.d || 0, guideline || 0, ...points.map((p) => p.d)) * 1.05;
+    const xsMax = Math.max(0.3, current.d || 0, policyMax || 0, ...points.map((p) => p.d)) * 1.05;
     const dataYs = [0, ...points.flatMap((p) => [p.q1, p.q3, p.median]), current.uplift].filter(isNum);
     let lo = Math.min(...ys), hi = Math.max(...ys);
     hi = Math.min(hi, Math.max(0.5, Math.max(...dataYs) * 1.6), 3);
@@ -2294,7 +2306,7 @@ label.block{margin-top:12px}
     if (cur.length > 1) segs.push(cur);
     const be = segs.map((s) => `<polyline points="${s.join(" ")}" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 4"/>`).join("");
     const pts = points.map((p) => `<line x1="${x2(p.d)}" x2="${x2(p.d)}" y1="${y(p.q1)}" y2="${y(p.q3)}" stroke="#315e9c" stroke-width="2"/><circle cx="${x2(p.d)}" cy="${y(p.median)}" r="${p.confidence === "LOW" ? 4 : 6}" fill="${p.confidence === "LOW" ? "#fff" : "#315e9c"}" stroke="#315e9c" stroke-width="2"><title>${pct(p.d)} depth: median uplift ${pct(p.median)} (IQR ${pct(p.q1)}–${pct(p.q3)}), n=${p.n}, ${p.customers} customers, ${p.confidence}</title></circle><text x="${x2(p.d) + 8}" y="${y(p.median) - 8}" font-size="11" fill="#315e9c">n=${p.n}</text>`).join("");
-    const guide = isNum(guideline) ? `<line x1="${x2(guideline)}" x2="${x2(guideline)}" y1="${T}" y2="${H - B}" stroke="#a86500" stroke-dasharray="2 4"/><text x="${x2(guideline) + 4}" y="${T + 12}" font-size="11" fill="#a86500">guideline ${pct(guideline)}</text>` : "";
+    const guide = isNum(policyMax) ? `<line x1="${x2(policyMax)}" x2="${x2(policyMax)}" y1="${T}" y2="${H - B}" stroke="#a86500" stroke-dasharray="2 4"/><text x="${x2(policyMax) + 4}" y="${T + 12}" font-size="11" fill="#a86500">policy max ${pct(policyMax)}</text>` : "";
     const rec = isNum(recommended) ? `<line x1="${x2(recommended)}" x2="${x2(recommended)}" y1="${T}" y2="${H - B}" stroke="#16804a" stroke-dasharray="5 5"/><text x="${x2(recommended) + 4}" y="${T + 26}" font-size="11" fill="#16804a">recommended ${pct(recommended)}</text>` : "";
     const curM = isNum(current.d) && isNum(current.uplift) ? `<rect x="${x2(current.d) - 6}" y="${y(current.uplift) - 6}" width="12" height="12" fill="#b18a44" transform="rotate(45 ${x2(current.d)} ${y(current.uplift)})"><title>Current scenario: ${pct(current.d)} depth, ${pct(current.uplift)} uplift</title></rect>` : "";
     const empty = points.length ? "" : `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="14" fill="#5d6b7e">No observed promoted weeks with a clean prior baseline — no evidence curve (not extrapolated)</text>`;
@@ -2379,7 +2391,7 @@ label.block{margin-top:12px}
   // src/ui/app.js
   var $ = (s, r = document) => r.querySelector(s);
   var $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  var S = { files: {}, history: { volume: [], trade: [], value: [] }, src: null, model: null, reg: createRegistry(), lab: { uid: null, originUid: null, ev: null }, lastExport: null };
+  var S = { files: {}, history: { sales: [], trade: [], volume: [], value: [] }, src: null, model: null, reg: createRegistry(), lab: { uid: null, originUid: null, ev: null }, lastExport: null };
   window.SpendIQ = { state: S, version: ENGINE_VERSION };
   var TITLES = { results: "Simulation Results", plan: "Plan a Promotion", decision: "Decision Home", data: "Data & Settings" };
   function show(page) {
@@ -2390,8 +2402,15 @@ label.block{margin-top:12px}
     if (page === "decision") renderDecision();
   }
   function renderSources() {
-    $("#sources").innerHTML = SOURCES.map((s, i) => `<div class="src" id="src-${s.id}"><div class="n">${String(i + 1).padStart(2, "0")}</div><div><span class="tag">${s.required ? "Required" : "Optional"}</span><b>${esc(s.name)}</b><div class="role">${esc(s.role)}</div><div class="files" id="file-${s.id}">No file selected</div></div><label class="pick">Choose<input type="file" accept=".xlsx" data-src="${s.id}"></label></div>`).join("");
-    $("#historySources").innerHTML = HISTORY.map((h, i) => `<div class="src" id="hsrc-${h.id}"><div class="n">H${i + 1}</div><div><span class="tag">Multi-file</span><b>${esc(h.name)}</b><div class="role">${h.id === "trade" ? "Signed spend lines (DOP); reversals and duplicates reconciled" : h.id === "value" ? "GSV / NSV by customer × SKU × week" : "Customer × SKU × week depletion"}</div><div class="files" id="hfiles-${h.id}">No files</div></div><label class="pick">+ Add<input type="file" accept=".xlsx" multiple data-hist="${h.id}"></label></div>`).join("");
+    const card = (s, i) => `<div class="src" id="src-${s.id}"><div class="n">${String(i + 1).padStart(2, "0")}</div><div><span class="tag">${s.required ? "Required" : "Optional"}</span><b>${esc(s.name)}</b><div class="role">${esc(s.role)}</div><div class="files" id="file-${s.id}">No file selected</div></div><label class="pick">Choose<input type="file" accept=".xlsx" data-src="${s.id}"></label></div>`;
+    const hcard = (h, i) => `<div class="src" id="hsrc-${h.id}"><div class="n">${h.legacy ? "L" : "H"}${i + 1}</div><div><span class="tag">${h.legacy ? "Legacy · transition" : "Required · multi-file"}</span><b>${esc(h.name)}</b><div class="role">${esc(h.role)}</div><div class="files" id="hfiles-${h.id}">No files</div></div><label class="pick">+ Add<input type="file" accept=".xlsx" multiple data-hist="${h.id}"></label></div>`;
+    let n = 0;
+    for (const sec of SECTIONS) {
+      const src = SOURCES.filter((s) => s.section === sec.id).map((s) => card(s, n++));
+      const hist = HISTORY.filter((h) => h.section === sec.id && !h.legacy).map((h, i) => hcard(h, i));
+      $("#sec-" + sec.id).innerHTML = [...src, ...hist].join("");
+    }
+    $("#sec-legacy").innerHTML = HISTORY.filter((h) => h.legacy).map((h, i) => hcard(h, i)).join("");
     $$("input[data-src]").forEach((inp) => inp.addEventListener("change", () => {
       const f = inp.files[0];
       S.files[inp.dataset.src] = f || void 0;
@@ -2425,6 +2444,8 @@ label.block{margin-top:12px}
       hurdle: n("#setHurdle") ?? 0,
       cfDiscount: (n("#setCf") ?? 0) / 100,
       budget: n("#setBudget"),
+      maxDiscount: n("#setMaxDiscount") == null ? null : n("#setMaxDiscount") / 100,
+      requireEvidence: $("#setRequireEvidence").checked,
       allowProxy: $("#setProxy").checked,
       proxyOtherPerEU: n("#setProxyOther")
     };
@@ -2506,7 +2527,7 @@ label.block{margin-top:12px}
     <tr><td>Duplicate lines removed</td><td class="r">${t.duplicates.length}</td></tr><tr><td>Channel conflicts (excluded from channel)</td><td class="r">${t.channelConflicts}</td></tr>
     <tr><td>Trade Spend coverage</td><td class="r">${m.tradeCoverage.fromIso ? `${m.tradeCoverage.fromIso} → ${m.tradeCoverage.toIso} (${m.tradeCoverage.weeks} wks)` : "none"}</td></tr>
     <tr><td>Cases_Unique total</td><td class="r">${dec(t.uniqueCases)}</td></tr><tr><td>Max condition rate vs effective discount</td><td class="r">${pct(t.maxDiscountRate)} vs ${pct(t.effectiveDiscount)}</td></tr></tbody></table>`;
-    const issues = [...src.issues, ...m.packIssues || [], ...m.guidelineIssues || [], ...m.tradeCoverage?.issues || []];
+    const issues = [...src.issues, ...m.packIssues || [], ...m.tradeCoverage?.issues || []];
     $("#issuesCard").hidden = !issues.length;
     $("#issues").innerHTML = issues.slice(0, 200).map((i) => `<div class="issue ${i.level}">[${esc(i.code)}] ${esc(i.msg)}</div>`).join("") + (issues.length > 200 ? `<div class="muted small">…${issues.length - 200} more</div>` : "");
   }
@@ -2543,7 +2564,7 @@ label.block{margin-top:12px}
     $("#resultsTable tbody").innerHTML = shown.map((rec) => {
       const e = rec.evaluation, r = e.result, a = e.decision.action;
       return `<tr data-uid="${esc(rec.uid)}"><td><b>${esc(rec.promoId)}</b>${rec.origin === "LAB" ? ' <span class="muted small">lab</span>' : ""}</td><td>${esc(rec.scenario.period)}</td><td>${esc(rec.scenario.channel || rec.scenario.channelRaw || NA)}</td><td class="sku" title="SKU ${esc(rec.scenario.skuId)}">${esc(e.sku?.label || rec.scenario.skuId)}${e.sku ? ` <span class="muted small">${esc(rec.scenario.skuId)}</span>` : ""}</td>
-      <td class="r">${pct(rec.scenario.discount)}</td><td class="r" title="${esc(e.guideline.reason || "")}">${pct(e.guideline.depth)} <span class="muted small">${esc(e.guideline.status)}</span></td><td class="r" title="${esc(e.opt.reason)}">${pct(e.opt.best?.d)}</td>
+      <td class="r">${pct(rec.scenario.discount)}</td><td class="r" title="${esc(e.opt.reason)}">${pct(e.opt.best?.d)}</td>
       <td class="r">${int(r.base)}</td><td class="r">${int(r.vol)}</td><td class="r ${sign(r.netEU)}">${int(r.netEU)}</td><td class="r">${money(rec.scenario.plannedSpend)}</td><td class="r">${money(r.spend)}</td>${spendGapCell(rec.scenario.plannedSpend, r.spend)}<td class="r">${pct(e.input.uplift)}</td><td class="r">${pct(r.beUplift)}</td>${upliftGapCell(e.input.uplift, r.beUplift)}<td class="r ${sign(r.netGP)}">${money(r.netGP)}</td><td class="r ${sign(r.netIroi)}">${mult(r.netIroi)}</td>
       <td title="${esc(e.econ.sources?.gsv || "")}">${esc(e.econ.tierLabel)}</td><td title="${esc(e.decision.reason)}">${pill(a)}</td><td><span class="st ${rec.status}">${STATUS_LABEL[rec.status]}</span>${rec.approvalType === "COMMERCIAL_OVERRIDE" && rec.status === STATUS.APPROVED ? '<span class="tag-override" title="' + esc((rec.breaches || []).join(" · ")) + '">override</span>' : ""}</td>
       <td><button class="btn xs" data-act="plan">Plan</button> <button class="btn xs ${a === "APPROVE" ? "dark" : "override"}" data-act="approve" ${a === "DATA REVIEW" || rec.status === STATUS.APPROVED ? "disabled" : ""} title="${a === "APPROVE" ? "Meets policy" : a === "DATA REVIEW" ? "Economics incomplete — cannot be approved" : "Approve as commercial override (policy breaches recorded)"}">${a === "APPROVE" || a === "DATA REVIEW" ? "Approve" : "Override"}</button> <button class="btn xs" data-act="test" ${!["TEST", "APPROVE"].includes(a) || rec.status === STATUS.TEST ? "disabled" : ""}>Test</button> <button class="btn xs" data-act="reject" ${rec.status === STATUS.REJECTED ? "disabled" : ""}>Reject</button> <button class="btn xs alt" data-act="reset" ${rec.status === STATUS.DRAFT ? "disabled" : ""}>Reset</button></td></tr>`;
@@ -2556,21 +2577,21 @@ label.block{margin-top:12px}
       return;
     }
     const causes = /* @__PURE__ */ new Map();
-    const add = (k, rec) => {
+    const add2 = (k, rec) => {
       if (!causes.has(k)) causes.set(k, /* @__PURE__ */ new Set());
       causes.get(k).add(rec.scenario.skuId || rec.promoId);
     };
     for (const rec of list) {
       const e = rec.evaluation, r = e.result, x2 = e.econ;
-      if (!e.sku) add("SKU not found in SKU master", rec);
-      if (!rec.scenario.channel) add("Channel not mapped to a canonical channel", rec);
-      if (!isNum(r.base)) add(`Baseline missing (plan Baseline_Units blank and no clean history: ${e.history.baseline.reason || "n/a"})`, rec);
-      if (!isNum(e.input.uplift) && e.input.mode !== "D") add("Uplift missing (Expected_Uplift_% / Expected_Promo_Units blank)", rec);
-      if (!isNum(rec.scenario.discount)) add("Discount missing", rec);
-      if (x2.cogs == null && e.sku) add("COGS missing in COGS_MASTER", rec);
-      if (x2.fundingBase == null && e.sku) add(`Funding base missing (${x2.sources?.fundingBase || "price"})`, rec);
-      if (x2.gsv == null && e.sku) add("No GSV/NSV financial history for SKU (tier 4)", rec);
-      if (!r.targetOk) add(`Cannibalization > 0: ${e.target?.reason || "target invalid"} (pre-cannibalization GP kept; net N.A.)`, rec);
+      if (!e.sku) add2("SKU not found in SKU master", rec);
+      if (!rec.scenario.channel) add2("Channel not mapped to a canonical channel", rec);
+      if (!isNum(r.base)) add2(`Baseline missing (plan Baseline_Units blank and no clean history: ${e.history.baseline.reason || "n/a"})`, rec);
+      if (!isNum(e.input.uplift) && e.input.mode !== "D") add2("Uplift missing (Expected_Uplift_% / Expected_Promo_Units blank)", rec);
+      if (!isNum(rec.scenario.discount)) add2("Discount missing", rec);
+      if (x2.cogs == null && e.sku) add2("COGS missing in COGS_MASTER", rec);
+      if (x2.fundingBase == null && e.sku) add2(`Funding base missing (${x2.sources?.fundingBase || "price"})`, rec);
+      if (x2.gsv == null && e.sku) add2("No GSV/NSV financial history for SKU (tier 4)", rec);
+      if (!r.targetOk) add2(`Cannibalization > 0: ${e.target?.reason || "target invalid"} (pre-cannibalization GP kept; net N.A.)`, rec);
     }
     const n = list.length, valid = list.filter((r) => r.evaluation.result.netGP != null && r.evaluation.result.spend > 0).length;
     el.hidden = !causes.size;
@@ -2644,7 +2665,7 @@ label.block{margin-top:12px}
     const pf = portfolio(approved);
     $("#exportPlan").disabled = !approved.length;
     $("#decisionKpis").innerHTML = [
-      kpi("Approved promotions", String(approved.length), `of ${all.length} evaluated · ${approved.filter((r) => r.approvalType === "COMMERCIAL_OVERRIDE").length} commercial override(s)`, { Override: "Approved by Commercial outside SpendIQ policy (negative result, above guideline or not evidenced); breaches exported with the plan" }),
+      kpi("Approved promotions", String(approved.length), `of ${all.length} evaluated · ${approved.filter((r) => r.approvalType === "COMMERCIAL_OVERRIDE").length} commercial override(s)`, { Override: "Approved by Commercial outside SpendIQ policy (negative result, above policy maximum or not evidenced); breaches exported with the plan" }),
       kpi("Approved modeled spend", money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Universe: "APPROVED rows with net GP and spend > 0 (same as GP)", Unit: "USD" }),
       kpi("Approved net GP", money(pf.netGP), "same universe as spend", { Formula: "Σ net incremental GP" }, sign(pf.netGP)),
       kpi("Approved net iROI", mult(pf.netIroi), "Σ net GP / Σ modeled spend", null, sign(pf.netIroi)),
@@ -2845,7 +2866,7 @@ label.block{margin-top:12px}
       m("Other deductions / EU", money(econ.other, 2), "GSV − NSV − trade spend, per EU, same history"),
       m("COGS / EU", money(econ.cogs, 2), econ.sources?.cogs),
       m("Funding base / EU", money(econ.fundingBase, 2), econ.sources?.fundingBase),
-      m("Guideline max", pct(e.guideline.depth), `${e.guideline.status} · ${e.guideline.source || e.guideline.reason}`),
+      m("Decision Policy", e.policy.maxDiscount != null ? `max ${pct(e.policy.maxDiscount)}` : "No cap", `${e.policy.reason} · hurdle ${S.model.settings.hurdle.toFixed(2)}x · evidence ${S.model.settings.requireEvidence ? "required" : "optional"}`),
       m("Clean history baseline", e.history.baseline.weeklyEU != null ? int(e.history.baseline.weeklyEU) + " EU/wk" : NA, e.history.baseline.weeklyEU != null ? `${e.history.baseline.cleanWeeks} clean of ${e.history.baseline.observedWeeks} wks · promo share ${pct(e.history.baseline.promoShare)}` : e.history.baseline.reason),
       sc.baselineRaw != null ? m("Plan volume (raw → EU)", `${int(sc.baselineRaw)} ${esc(UNIT_LABEL[sc.baselineUnit] || "?")}`, sc.baselineLineage || sc.baselineConversionError || "") : "",
       sc.planPricesPerEU?.nsv != null ? m("Template NSV / EU (info)", money(sc.planPricesPerEU.nsv, 2), `NSV_per_Unit per bottle × 9000 / ml; engine uses history NSV ${money(econ.gsv != null ? econ.gsv - econ.other : null, 2)}`) : "",
@@ -2857,7 +2878,7 @@ label.block{margin-top:12px}
     const resp = e.history.response;
     const beLine = [];
     for (let d = 0; d <= 0.4001; d += 0.01) beLine.push({ d, be: calc({ ...baseOf(e, sc), mode: "D", discount: d }).beUplift });
-    responseChart($("#labResponse"), { points: resp.points, beLine, current: { d: sc.discount, uplift: e.input.uplift }, guideline: e.guideline.depth, recommended: e.opt.best?.d });
+    responseChart($("#labResponse"), { points: resp.points, beLine, current: { d: sc.discount, uplift: e.input.uplift }, policyMax: e.policy.maxDiscount, recommended: e.opt.best?.d });
     $("#labEvidence").innerHTML = resp.points.length ? `<table class="grid"><thead><tr><th class="r">Depth</th><th class="r">n weeks</th><th class="r">Customers</th><th class="r">Median uplift</th><th class="r">IQR</th><th class="r">Outliers</th><th>Confidence</th><th>Window</th></tr></thead><tbody>${resp.points.map((p) => `<tr><td class="r">${pct(p.d)}</td><td class="r">${p.n}</td><td class="r">${p.customers}</td><td class="r">${pct(p.median)}</td><td class="r">${pct(p.q1)} – ${pct(p.q3)}</td><td class="r">${p.outliers}</td><td>${p.confidence}</td><td class="small">${new Date(p.first * 864e5).toISOString().slice(0, 10)} → ${new Date(p.last * 864e5).toISOString().slice(0, 10)}</td></tr>`).join("")}</tbody></table><div class="muted small">Evidence support: ${esc(e.support?.reason || "")}. Associations, not causal estimates; no extrapolation beyond observed depths. ${resp.excludedRegime ? resp.excludedRegime + " weeks excluded (other price regime). " : ""}${resp.noBaseline ? resp.noBaseline + " promo weeks without clean prior baseline." : ""}</div>` : `<div class="muted small">${esc(resp.note || "No evidence")}</div>`;
     const resid = waterfallChart($("#labWaterfall"), r);
     $("#labRecon").innerHTML = r.gsvTotal != null && r.nsvTotal != null ? `GSV ${money(r.gsvTotal)} − other deductions ${money(r.otherTotal)} − spend ${money(r.spend)} = NSV ${money(r.nsvTotal)}; NSV − COGS ${money(r.cogsTotal)} = promo GP ${money(r.promoGP)}. Reconciliation error ${dec(e.reconError, 6)}${resid != null ? ` · bridge residual ${dec(resid, 6)}` : ""}.` : "Reconciliation N.A. — economics incomplete.";
@@ -2903,7 +2924,7 @@ label.block{margin-top:12px}
     $("#loadBtn").addEventListener("click", loadAll);
     $("#exportPlan").addEventListener("click", exportPlan);
     ["#fltDecision", "#fltStatus"].forEach((s) => $(s).addEventListener("change", renderResults));
-    ["#setFx", "#setFunding", "#setScale", "#setCaseUnit", "#setPlanUnit", "#setForwardMode", "#setHurdle", "#setCf", "#setBudget", "#setProxy", "#setProxyOther"].forEach((s) => $(s).addEventListener("change", applySettings));
+    ["#setFx", "#setFunding", "#setScale", "#setCaseUnit", "#setPlanUnit", "#setForwardMode", "#setHurdle", "#setCf", "#setBudget", "#setProxy", "#setProxyOther", "#setMaxDiscount", "#setRequireEvidence"].forEach((s) => $(s).addEventListener("change", applySettings));
     ["#labChannel", "#labPeriod", "#labSku"].forEach((s) => $(s).addEventListener("change", onContextChange));
     ["#labStart", "#labEnd", "#labBase", "#labMode", "#labCf", "#labCannibSku"].forEach((s) => $(s).addEventListener("change", renderLab));
     ["#labDiscount", "#labUplift", "#labForward", "#labCannib"].forEach((s) => $(s).addEventListener("input", renderLab));

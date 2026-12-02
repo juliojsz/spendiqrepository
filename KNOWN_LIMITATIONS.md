@@ -14,6 +14,7 @@ Synthetic testing establishes **technical readiness only**. Corporate data valid
 - PromoIQ throws `TypeError: Cannot read properties of undefined (reading 'length')` in `renderResults` (line 855) **on initial page load, before any file is selected**. It is recorded in `evidence/e2e/metrics.json`. Loading the SpendIQ export adds no new errors. The file was not modified (no authorization to change PromoIQ).
 - Only the Approved Plan intake (`parseApprovedPlanRows` + measurement scope) was exercised. A full PromoIQ round trip (actuals → Promo Memory → back into SpendIQ) needs PromoIQ actual-source files, which are not in the pack.
 - PromoIQ groups CEB channels as `WHS` and keeps PSMT separate. SpendIQ uses the V25 RD channel map. This needs business confirmation (see FINANCIAL_METHODOLOGY §8).
+- Approved Plan contract v3 no longer carries `Guideline Max`. PromoIQ's `guideline_max` is therefore empty; its parser treats it as optional (verified in E2E-13).
 
 ## Methodology and engine
 - **Response evidence is associational.** Uplift by depth compares promoted weeks with the prior clean baseline per SKU × channel. There is no causal model, no seasonality or price-elasticity model, and no paired cannibalization estimate. Cannibalization and giveback are commercial inputs.
@@ -23,7 +24,6 @@ Synthetic testing establishes **technical readiness only**. Corporate data valid
   - habitual promotion: promo share > 50 %
   - confidence: n ≥ 8 and IQR ≤ 25 pp for HIGH; n ≥ 4 for MEDIUM
   - economics window: 52 weeks
-- **Guideline.** Only `Descuento …` / `Escalonados …` DESC MAX grids are parsed. The V25 `Calendario Activaciones` period calendar and seasonal validity dates are not parsed, so rules apply to every period. Seasonal templates have not been validated (the pack has only a regular grid).
 - **Price regimes.** Only `Price_Channel = ALL` rows are used. Channel-specific prices are ignored.
 - **Tier-3 proxy.** Off by default. It requires explicit validation and an "other deductions / EU" value.
 - **Funding share** applies to modeled spend only. Historical trade spend is treated as recorded company spend.
@@ -42,9 +42,13 @@ Synthetic testing establishes **technical readiness only**. Corporate data valid
 - **Large "other deductions".** On the RD exports, GSV − NSV is a large share of GSV, far beyond the matched trade spend. This is probably excise/ISC. Finance must confirm that NSV is the right margin base.
 - **Funding base.** On the RD price master, the distributor list price per case is above the Diageo GSV list price. With funding share 100 %, the modeled discount cost is high. Finance must confirm the funding base and share.
 - **COGS.** Not shared (confidential). Any GP computed with synthetic COGS is illustrative only.
-- **Guideline matching.** Labels without a size (e.g. "BUCH 12", "SMICE") apply to every size of that variant. The Calendario Activaciones period calendar and the PSMT sheet are still not parsed.
 - **Material codes.** 27 Trade Spend materials have no Internal_SKU in the SKU mapping (about 15 % of gross spend). They count only as unmapped spend.
 
 ## Units (P0 fix, 2026-12-02)
 - Plans exported before V8 have no `Volume_Unit`, so the user must select the import unit. A wrong selection is not detectable from the plan alone. Cross-check against history with the plan/history volume comparison described in the corporate checklist.
 - The bottle size comes from the SKU mapping (or PRICE_MASTER). If the plan's `Pack_ml` disagrees with the master, the master is used.
+
+## Simplified data architecture (2026-12-02)
+- The **Promo Guideline was removed**. Any channel × SKU ceiling must now be configured as the global *Decision Policy → Maximum discount*. Per-channel or per-SKU policy caps are not supported yet.
+- The **Weekly Sales History** must carry Depletion Volume, GSV and NSV at Customer × SKU × Week. Overlapping files keep the first file loaded. Legacy separate files are still accepted during the transition.
+- The two attached real exports (`Historico_Data_OP12.xlsx`, `Historico_Data_BW.xlsx`) were **not opened**, per the instruction to use synthetic data only. Compatibility relies on the documented OLAP headers.

@@ -41,6 +41,11 @@ for k in range(156):
     rid+=1;ts.append((cid,sku,ch,qty,spend*50,depth,day.isoformat(),per,sku,brand,f'INV{rid}',1,'PROMO',f'R{rid}',rid))
 book('Weekly_Depletions_Synthetic',[('Weekly Depletion',['Fiscal Period Name','Calendar Week','Calendar Week Number','Segment','Point Of Purchase Code','Point Of Purchase Name','SKU','Individual Variant','Volume','Depletion Volume'],vol)])
 book('GSV_NSV_Synthetic',[('Financial History',['Fiscal Period Name','Calendar Week','Point Of Purchase Code','SKU','Depletion GSV','Depletion NSV'],val)])
+# Consolidated Weekly Sales History (SpendIQ simplified architecture): Customer x SKU x Week volume + GSV/NSV in one source.
+# Same values as the two legacy files above; GSV/NSV blank where the legacy GSV/NSV file has no row (FY24, penultimate SKU).
+vmap={(r[0],r[1],r[2],r[3]):(r[4],r[5]) for r in val}
+sales=[('FY'+r[0][2:4],r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[9])+vmap.get((r[0],r[1],r[4],r[6]),(None,None)) for r in vol]
+book('Weekly_Sales_History_Synthetic',[('Weekly Sales History',['Fiscal Year Name','Fiscal Period Name','Calendar Week','Calendar Week Number','Segment','Point Of Purchase Code','Point Of Purchase Name','SKU','Individual Variant','Volume','Depletion Volume','Depletion GSV','Depletion NSV'],sales)])
 book('Trade_Spend_Synthetic',[('TRADE_SPEND',['Customer_ID','Internal_SKU','Canonical_Channel','Cases_Unique','Total_Trade_Spend_DOP','Discount_Rate','Invoice_Date','Fiscal_Period','Material','Product_Description','Invoice_ID','Invoice_Position','Condition_Code','Record_ID','Source_Row'],ts),('EDGE_CASES',['Case','Spend_DOP','Cases_Unique','Invoice_ID','Record_ID'],[('positive',1000,10,'X1','E1'),('reversal',-200,0,'X1','E2'),('second condition',100,0,'X1','E3'),('duplicate',100,0,'X1','E3')])])
 plans=[];gold=[]
 for j,(sku,brand,size,bpc) in enumerate(skus):

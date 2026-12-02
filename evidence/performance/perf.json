@@ -4,8 +4,8 @@
     "value": 144768,
     "trade": 67680
   },
-  "buildMs": 923,
-  "evaluate30Ms": 49,
-  "heapDeltaMB": 102,
+  "buildMs": 817,
+  "evaluate30Ms": 35,
+  "heapDeltaMB": 103,
   "node": "v22.23.5"
 }

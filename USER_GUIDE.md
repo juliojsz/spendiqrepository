@@ -8,22 +8,21 @@ SpendIQ simulates and governs promotions at **Channel × SKU × Period**. Everyt
 3. The grey dot in the top bar turns **green** once a session is loaded.
 
 ## 2. Load data (Data & Settings)
+The Data Import Center has four sections. Full field list: DATA_DICTIONARY.md.
 
-### Masters
-Click **Choose** on each card.
-
-| # | Source | Expected content |
+| Section | Input | Notes |
 |---|---|---|
-| 01 | Promo Planning Template | Sheet `1_PROMO_PLAN`. Template V8 recommended: `Cannibalized_SKU`, plus `Volume_Unit` (Bottles). Quantities are bottles per episode, prices USD per bottle, planned spend absolute USD. |
-| 02 | SKU Mapping | `SKU_MASTER`, `SKU MAP`, or the BW export (SKU, Individual Variant, Volume `0.75L`, Package Configuration `12X01`) |
-| 03 | COGS | `COGS_MASTER` (USD per EU or per case) |
-| 04 | Price List | `PRICE_MASTER` (distributor list price per case, effective dates) |
-| 05 | Promo Guideline | `Descuento …` / `Escalonados …` sheets (RD chart supported) |
-| 06 | Customer Channel Master | `CUSTOMER_MASTER` (only `OBSERVED_UNIQUE` customers are mapped to a channel) |
-| 07 | Promo Memory *(optional)* | Realized iROI. Shown as context only. |
+| 1 · Commercial Planning | **Promo Planning Template** | V8: `Volume_Unit` = Bottles, `Cannibalized_SKU` |
+| 2 · Master Data | **SKU Master** | Variant, size, Package Configuration |
+| | **Customer Channel Master** | `OBSERVED_UNIQUE` customers mapped to a channel |
+| | **Price Master** | USD per physical case. Separate file. |
+| | **COGS Master** | Separate, confidential file |
+| 3 · Historical Evidence | **Weekly Sales History** (+ Add, multi-file) | Depletion Volume + GSV + NSV per Customer × SKU × Week |
+| | **Trade Spend History** (+ Add, multi-file) | |
+| | *Legacy loaders* (collapsed) | Separate Weekly Depletion and GSV/NSV, for the transition period |
+| 4 · Continuous Learning | **Promo Memory** (optional) | |
 
-### History
-Click **+ Add** on each card. Several files per layer are allowed: Weekly Depletion, Trade Spend, GSV / NSV.
+The **Promo Guideline is no longer needed.** Use the optional **Decision Policy** (maximum discount, hurdle, evidence required, budget) if you want the recommendation to respect a cap.
 
 ### Assumptions
 
@@ -35,7 +34,7 @@ Click **+ Add** on each card. Several files per layer are allowed: Weekly Deplet
 | Depletion quantity unit | Physical cases | Physical cases |
 | Plan volume unit (only if the plan has no `Volume_Unit` column) | **Bottles** (V8 contract); Load & Match refuses to run until it is set | EU |
 | Forward_Buying_Risk | Qualitative (no giveback) | Numeric giveback rate (legacy) |
-| Approval hurdle (net iROI) | 0.00x (break-even) | 0.00x |
+| Decision Policy: max discount / hurdle / evidence / budget | none / 0.00x / required / none | same |
 
 ### Load & Match
 Click **Load & Match**. Then check:
@@ -62,11 +61,11 @@ Click **Load & Match**. Then check:
 
 | Decision | Meaning |
 |---|---|
-| APPROVE | Economics complete, within guideline, clears the hurdle, uplift supported by history. Approved as *compliant*. |
-| TEST | Economically positive but not evidenced (or no guideline rule). Can be test-authorized, or approved as a *commercial override*. |
-| OPTIMIZE | Above the guideline ceiling or the evidenced optimum. Approvable as a *commercial override*. |
+| APPROVE | Economics complete, clears the hurdle, within the policy cap (if any), uplift supported by history. Approved as *compliant*. |
+| TEST | Economically positive but the uplift is not evidenced. Can be test-authorized, or approved as a *commercial override*. |
+| OPTIMIZE | Above the policy maximum discount or the evidenced optimum. Approvable as a *commercial override*. |
 | REDESIGN | Net iROI below break-even or hurdle, or zero spend. Approvable as a *commercial override*. |
-| DATA REVIEW | Missing economics, baseline, cannibal target, or an ambiguous guideline. **Cannot be approved** until the data is fixed. |
+| DATA REVIEW | Missing economics, baseline or cannibal target. **Cannot be approved** until the data is fixed. |
 
 ### Commercial override
 Rows that don't meet policy show an amber **Override** button. Clicking it opens a dialog listing the rules the promotion breaks (above guideline, negative iROI, uplift not evidenced…). Add a rationale and confirm, or cancel.
@@ -122,4 +121,4 @@ See FINANCIAL_METHODOLOGY.md for the full formulas.
 | Scale check SUSPECT | Switch the GSV/NSV scale (K USD vs USD) or check the FX. |
 | TRADE_COVERAGE_SHORT | Load more Trade Spend periods; evidence is sparse. |
 | All rows DATA REVIEW · cannibalization | Fill `Cannibalized_SKU` (template V8) or set `Cannibalization_%` to 0. |
-| GUIDELINE_PRODUCT_UNMATCHED | A guideline product name maps to no SKU. Check the SKU mapping or the alias table. |
+| SALES_OVERLAP | Two sales files cover the same Customer × SKU × Week. The first file is kept; check the file periods. |

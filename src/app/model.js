@@ -3,8 +3,7 @@
 import { calc, reconcile } from '../engine/calc.js';
 import { reconcileTrade } from '../engine/trade.js';
 import { buildEvidence, economicsFor, cleanBaseline, observedResponse, assumptionSupport } from '../engine/evidence.js';
-import { guidelineFor, optimize, decide } from '../engine/policy.js';
-import { matchGuidelineProducts } from '../parsers/masters.js';
+import { optimize, decide, policyFor } from '../engine/policy.js';
 import { weekKey, parseDate, duration } from '../domain/keys.js';
 import { stableHash, isNum, fraction } from '../util/num.js';
 import { volumeToEU, perBottleToPerEU, perCaseToPerEU } from '../domain/units.js';
@@ -20,7 +19,9 @@ export const DEFAULT_SETTINGS = Object.freeze({
   cfDiscount: 0,       // default counterfactual discount for modes A/C
   allowProxy: false,   // tier-3 proxy (GSV list price) only when explicitly validated
   proxyOtherPerEU: null,
-  budget: null,
+  budget: null,         // Decision Policy: optimizer modeled-spend cap (optional)
+  maxDiscount: null,    // Decision Policy: maximum discount depth (optional; replaces the Promo Guideline ceiling)
+  requireEvidence: true, // Decision Policy: commercial uplift must be evidenced to be recommended (APPROVE) — else TEST
 });
 
 export function createModel(src, settingsIn = {}) {
@@ -61,11 +62,6 @@ export function createModel(src, settingsIn = {}) {
     const usd = p.currency === 'USD' ? p.distributor : settings.fx > 0 ? p.distributor / settings.fx : null;
     return p.unit === 'EU' ? (p.euFactor ? usd * p.euFactor : null) : usd;
   };
-  // guideline product labels (short names in the RD chart) → SKU ids, most specific label wins
-  const glMatch = matchGuidelineProducts([...new Set((src.guideline?.rules || []).map((r) => r.product))], [...skuMap.values()]);
-  const guide = src.guideline ? { ...src.guideline, rules: src.guideline.rules.map((r) => ({ ...r, skuIds: glMatch.get(r.product) })) } : null;
-  const guidelineIssues = [...glMatch].filter(([, ids]) => !ids.size).map(([l]) => ({ level: 'warn', code: 'GUIDELINE_PRODUCT_UNMATCHED', msg: `Guideline product "${l}" matched no SKU in the SKU mapping.` }));
-  const guidelineMap = [...glMatch].filter(([, ids]) => ids.size).map(([l, ids]) => `${l} → ${[...ids].join(', ')}`);
   const trade = reconcileTrade(src.history.trade, { fx: settings.fx, customers: src.customers.map, skus: new Set(skuMap.keys()), listPriceUsdPerCase });
   const ev = buildEvidence({ volume: src.history.volume, value: src.history.value, trade: trade.records }, { customers: src.customers.map, euFactor, settings, regimeOf });
   const iso = (w) => new Date(w * 86400000).toISOString().slice(0, 10);
@@ -168,14 +164,15 @@ export function createModel(src, settingsIn = {}) {
       : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks (no plan baseline)` : `N.A. — ${hb.reason || 'no clean history'}`;
     const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
     const r = calc(baseInput);
-    const guideline = guidelineFor(guide, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
-    const opt = optimize({ resp, guideline, baseInput, hurdle: settings.hurdle, budget: settings.budget });
+    const policy = { maxDiscount: settings.maxDiscount, hurdle: settings.hurdle, requireEvidence: settings.requireEvidence, budget: settings.budget };
+    const policyCheck = policyFor(policy, s.discount);
+    const opt = optimize({ resp, policy, baseInput });
     const support = mode === 'A' ? { supported: uplift != null, reason: upliftSource } : assumptionSupport(resp, s.discount, uplift);
-    const decision = decide({ r, guideline, support, opt, discount: s.discount, hurdle: settings.hurdle, mode });
+    const decision = decide({ r, support, opt, discount: s.discount, policy, mode });
     const memory = (src.memory?.rows || []).filter((m) => m.sku === s.skuId && m.channel === s.channel);
     return {
       input: { ...s, weeks, days: dur.days, mode, cfDiscount: cf, uplift, baselineEU, baselineSource },
-      sku, econ, target, result: r, reconError: reconcile(r), guideline, history: { baseline: hb, historyBaselineEU, response: resp },
+      sku, econ, target, result: r, reconError: reconcile(r), policy: policyCheck, history: { baseline: hb, historyBaselineEU, response: resp },
       upliftSource, support, opt, decision, memory,
       fingerprint: stableHash({ dataVersion, settingsVersion, s: { ...s, uid: undefined, status: undefined } }),
     };
@@ -232,5 +229,5 @@ export function createModel(src, settingsIn = {}) {
     return { status: ok ? 'OK' : 'SUSPECT', median: med, msg: ok ? `History GSV/EU ≈ ${med.toFixed(2)}× GSV list price/EU — scale ×${settings.scale} consistent.` : `History GSV/EU is ${med.toFixed(1)}× the GSV list price/EU — check the GSV/NSV scale (×${settings.scale}) and FX.` };
   })();
 
-  return { settings, src, skuMap, packOf, tradeCoverage, packIssues, guidelineIssues, guidelineMap, guide, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+  return { settings, src, skuMap, packOf, tradeCoverage, packIssues, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
 }

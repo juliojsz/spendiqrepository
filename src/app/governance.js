@@ -5,10 +5,9 @@ export const APPROVAL_TYPE_LABEL = { COMPLIANT: 'Compliant', COMMERCIAL_OVERRIDE
 export const STATUS = { DRAFT: 'DRAFT', TEST: 'TEST_AUTHORIZED', APPROVED: 'APPROVED', REJECTED: 'REJECTED', STALE: 'STALE' };
 /** Policy rules a scenario does not meet (shown before a commercial override and exported with it). */
 export function policyBreaches(ev) {
-  const out = [], r = ev.result, g = ev.guideline, d = ev.decision;
+  const out = [], r = ev.result, pol = ev.policy, d = ev.decision;
   const pctS = (x) => (x * 100).toFixed(1) + '%';
-  if (g?.status === 'EXCEEDS') out.push(`Depth ${pctS(ev.input.discount)} above guideline ceiling ${pctS(g.depth)}`);
-  if (g && ['NO_RULE', 'NO_GUIDELINE'].includes(g.status)) out.push('No guideline rule for this channel × SKU');
+  if (pol?.status === 'EXCEEDS') out.push(`Depth ${pctS(ev.input.discount)} above policy maximum ${pctS(pol.maxDiscount)}`);
   if (r?.netIroi != null && r.netIroi < 0) out.push(`Net iROI ${r.netIroi.toFixed(2)}x below break-even 0.00x`);
   else if (r?.spend === 0) out.push('Zero modeled spend');
   if (ev.opt?.best && ev.input.discount > ev.opt.best.d + 0.005) out.push(`Depth above evidenced optimum ${pctS(ev.opt.best.d)}`);

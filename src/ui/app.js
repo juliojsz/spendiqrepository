@@ -1,5 +1,5 @@
 // SpendIQ UI controller. All numbers shown come from model.evaluate() results held in the registry or lab.
-import { SOURCES, HISTORY, loadSources } from '../app/loader.js';
+import { SOURCES, HISTORY, SECTIONS, loadSources } from '../app/loader.js';
 import { createModel, DEFAULT_SETTINGS } from '../app/model.js';
 import { createRegistry, STATUS, STATUS_LABEL, APPROVAL_TYPE_LABEL, policyBreaches, portfolio } from '../app/governance.js';
 import { approvedPlanWorkbook, ENGINE_VERSION } from '../app/export.js';
@@ -12,7 +12,7 @@ import { responseChart, waterfallChart, exportSvg, exportPng, download } from '.
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const S = { files: {}, history: { volume: [], trade: [], value: [] }, src: null, model: null, reg: createRegistry(), lab: { uid: null, originUid: null, ev: null }, lastExport: null };
+const S = { files: {}, history: { sales: [], trade: [], volume: [], value: [] }, src: null, model: null, reg: createRegistry(), lab: { uid: null, originUid: null, ev: null }, lastExport: null };
 window.SpendIQ = { state: S, version: ENGINE_VERSION };
 
 const TITLES = { results: 'Simulation Results', plan: 'Plan a Promotion', decision: 'Decision Home', data: 'Data & Settings' };
@@ -26,8 +26,15 @@ function show(page) {
 
 // ------------------------------------------------------------------ data & settings
 function renderSources() {
-  $('#sources').innerHTML = SOURCES.map((s, i) => `<div class="src" id="src-${s.id}"><div class="n">${String(i + 1).padStart(2, '0')}</div><div><span class="tag">${s.required ? 'Required' : 'Optional'}</span><b>${esc(s.name)}</b><div class="role">${esc(s.role)}</div><div class="files" id="file-${s.id}">No file selected</div></div><label class="pick">Choose<input type="file" accept=".xlsx" data-src="${s.id}"></label></div>`).join('');
-  $('#historySources').innerHTML = HISTORY.map((h, i) => `<div class="src" id="hsrc-${h.id}"><div class="n">H${i + 1}</div><div><span class="tag">Multi-file</span><b>${esc(h.name)}</b><div class="role">${h.id === 'trade' ? 'Signed spend lines (DOP); reversals and duplicates reconciled' : h.id === 'value' ? 'GSV / NSV by customer × SKU × week' : 'Customer × SKU × week depletion'}</div><div class="files" id="hfiles-${h.id}">No files</div></div><label class="pick">+ Add<input type="file" accept=".xlsx" multiple data-hist="${h.id}"></label></div>`).join('');
+  const card = (s, i) => `<div class="src" id="src-${s.id}"><div class="n">${String(i + 1).padStart(2, '0')}</div><div><span class="tag">${s.required ? 'Required' : 'Optional'}</span><b>${esc(s.name)}</b><div class="role">${esc(s.role)}</div><div class="files" id="file-${s.id}">No file selected</div></div><label class="pick">Choose<input type="file" accept=".xlsx" data-src="${s.id}"></label></div>`;
+  const hcard = (h, i) => `<div class="src" id="hsrc-${h.id}"><div class="n">${h.legacy ? 'L' : 'H'}${i + 1}</div><div><span class="tag">${h.legacy ? 'Legacy · transition' : 'Required · multi-file'}</span><b>${esc(h.name)}</b><div class="role">${esc(h.role)}</div><div class="files" id="hfiles-${h.id}">No files</div></div><label class="pick">+ Add<input type="file" accept=".xlsx" multiple data-hist="${h.id}"></label></div>`;
+  let n = 0;
+  for (const sec of SECTIONS) {
+    const src = SOURCES.filter((s) => s.section === sec.id).map((s) => card(s, n++));
+    const hist = HISTORY.filter((h) => h.section === sec.id && !h.legacy).map((h, i) => hcard(h, i));
+    $('#sec-' + sec.id).innerHTML = [...src, ...hist].join('');
+  }
+  $('#sec-legacy').innerHTML = HISTORY.filter((h) => h.legacy).map((h, i) => hcard(h, i)).join('');
   $$('input[data-src]').forEach((inp) => inp.addEventListener('change', () => {
     const f = inp.files[0];
     S.files[inp.dataset.src] = f || undefined;
@@ -50,7 +57,8 @@ function readSettings() {
   const n = (id) => { const v = $(id).value.trim(); return v === '' ? null : Number(v); };
   return {
     fx: n('#setFx') ?? DEFAULT_SETTINGS.fx, funding: (n('#setFunding') ?? 100) / 100, scale: Number($('#setScale').value), caseUnit: $('#setCaseUnit').value, planUnit: $('#setPlanUnit').value, forwardMode: $('#setForwardMode').value,
-    hurdle: n('#setHurdle') ?? 0, cfDiscount: (n('#setCf') ?? 0) / 100, budget: n('#setBudget'), allowProxy: $('#setProxy').checked, proxyOtherPerEU: n('#setProxyOther'),
+    hurdle: n('#setHurdle') ?? 0, cfDiscount: (n('#setCf') ?? 0) / 100, budget: n('#setBudget'),
+    maxDiscount: n('#setMaxDiscount') == null ? null : n('#setMaxDiscount') / 100, requireEvidence: $('#setRequireEvidence').checked, allowProxy: $('#setProxy').checked, proxyOtherPerEU: n('#setProxyOther'),
   };
 }
 function setProgress(p, label) { $('#progressBar').style.width = p + '%'; if (label) $('#loadStatus').textContent = label; }
@@ -116,7 +124,7 @@ function renderHealth() {
     <tr><td>Duplicate lines removed</td><td class="r">${t.duplicates.length}</td></tr><tr><td>Channel conflicts (excluded from channel)</td><td class="r">${t.channelConflicts}</td></tr>
     <tr><td>Trade Spend coverage</td><td class="r">${m.tradeCoverage.fromIso ? `${m.tradeCoverage.fromIso} → ${m.tradeCoverage.toIso} (${m.tradeCoverage.weeks} wks)` : 'none'}</td></tr>
     <tr><td>Cases_Unique total</td><td class="r">${dec(t.uniqueCases)}</td></tr><tr><td>Max condition rate vs effective discount</td><td class="r">${pct(t.maxDiscountRate)} vs ${pct(t.effectiveDiscount)}</td></tr></tbody></table>`;
-  const issues = [...src.issues, ...(m.packIssues || []), ...(m.guidelineIssues || []), ...(m.tradeCoverage?.issues || [])];
+  const issues = [...src.issues, ...(m.packIssues || []), ...(m.tradeCoverage?.issues || [])];
   $('#issuesCard').hidden = !issues.length;
   $('#issues').innerHTML = issues.slice(0, 200).map((i) => `<div class="issue ${i.level}">[${esc(i.code)}] ${esc(i.msg)}</div>`).join('') + (issues.length > 200 ? `<div class="muted small">…${issues.length - 200} more</div>` : '');
 }
@@ -153,7 +161,7 @@ function renderResults() {
   $('#resultsTable tbody').innerHTML = shown.map((rec) => {
     const e = rec.evaluation, r = e.result, a = e.decision.action;
     return `<tr data-uid="${esc(rec.uid)}"><td><b>${esc(rec.promoId)}</b>${rec.origin === 'LAB' ? ' <span class="muted small">lab</span>' : ''}</td><td>${esc(rec.scenario.period)}</td><td>${esc(rec.scenario.channel || rec.scenario.channelRaw || NA)}</td><td class="sku" title="SKU ${esc(rec.scenario.skuId)}">${esc(e.sku?.label || rec.scenario.skuId)}${e.sku ? ` <span class="muted small">${esc(rec.scenario.skuId)}</span>` : ''}</td>
-      <td class="r">${pct(rec.scenario.discount)}</td><td class="r" title="${esc(e.guideline.reason || '')}">${pct(e.guideline.depth)} <span class="muted small">${esc(e.guideline.status)}</span></td><td class="r" title="${esc(e.opt.reason)}">${pct(e.opt.best?.d)}</td>
+      <td class="r">${pct(rec.scenario.discount)}</td><td class="r" title="${esc(e.opt.reason)}">${pct(e.opt.best?.d)}</td>
       <td class="r">${int(r.base)}</td><td class="r">${int(r.vol)}</td><td class="r ${sign(r.netEU)}">${int(r.netEU)}</td><td class="r">${money(rec.scenario.plannedSpend)}</td><td class="r">${money(r.spend)}</td>${spendGapCell(rec.scenario.plannedSpend, r.spend)}<td class="r">${pct(e.input.uplift)}</td><td class="r">${pct(r.beUplift)}</td>${upliftGapCell(e.input.uplift, r.beUplift)}<td class="r ${sign(r.netGP)}">${money(r.netGP)}</td><td class="r ${sign(r.netIroi)}">${mult(r.netIroi)}</td>
       <td title="${esc(e.econ.sources?.gsv || '')}">${esc(e.econ.tierLabel)}</td><td title="${esc(e.decision.reason)}">${pill(a)}</td><td><span class="st ${rec.status}">${STATUS_LABEL[rec.status]}</span>${rec.approvalType === 'COMMERCIAL_OVERRIDE' && rec.status === STATUS.APPROVED ? '<span class="tag-override" title="' + esc((rec.breaches || []).join(' · ')) + '">override</span>' : ''}</td>
       <td><button class="btn xs" data-act="plan">Plan</button> <button class="btn xs ${a === 'APPROVE' ? 'dark' : 'override'}" data-act="approve" ${a === 'DATA REVIEW' || rec.status === STATUS.APPROVED ? 'disabled' : ''} title="${a === 'APPROVE' ? 'Meets policy' : a === 'DATA REVIEW' ? 'Economics incomplete — cannot be approved' : 'Approve as commercial override (policy breaches recorded)'}">${a === 'APPROVE' || a === 'DATA REVIEW' ? 'Approve' : 'Override'}</button> <button class="btn xs" data-act="test" ${!['TEST', 'APPROVE'].includes(a) || rec.status === STATUS.TEST ? 'disabled' : ''}>Test</button> <button class="btn xs" data-act="reject" ${rec.status === STATUS.REJECTED ? 'disabled' : ''}>Reject</button> <button class="btn xs alt" data-act="reset" ${rec.status === STATUS.DRAFT ? 'disabled' : ''}>Reset</button></td></tr>`;
@@ -233,7 +241,7 @@ function renderDecision() {
   const pf = portfolio(approved);
   $('#exportPlan').disabled = !approved.length;
   $('#decisionKpis').innerHTML = [
-    kpi('Approved promotions', String(approved.length), `of ${all.length} evaluated · ${approved.filter((r) => r.approvalType === 'COMMERCIAL_OVERRIDE').length} commercial override(s)`, { Override: 'Approved by Commercial outside SpendIQ policy (negative result, above guideline or not evidenced); breaches exported with the plan' }),
+    kpi('Approved promotions', String(approved.length), `of ${all.length} evaluated · ${approved.filter((r) => r.approvalType === 'COMMERCIAL_OVERRIDE').length} commercial override(s)`, { Override: 'Approved by Commercial outside SpendIQ policy (negative result, above policy maximum or not evidenced); breaches exported with the plan' }),
     kpi('Approved modeled spend', money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Universe: 'APPROVED rows with net GP and spend > 0 (same as GP)', Unit: 'USD' }),
     kpi('Approved net GP', money(pf.netGP), 'same universe as spend', { Formula: 'Σ net incremental GP' }, sign(pf.netGP)),
     kpi('Approved net iROI', mult(pf.netIroi), 'Σ net GP / Σ modeled spend', null, sign(pf.netIroi)),
@@ -368,7 +376,7 @@ function renderLab() {
   $('#labMasters').innerHTML = [
     m('GSV / EU', money(econ.gsv, 2), econ.sources?.gsv), m('Other deductions / EU', money(econ.other, 2), 'GSV − NSV − trade spend, per EU, same history'),
     m('COGS / EU', money(econ.cogs, 2), econ.sources?.cogs), m('Funding base / EU', money(econ.fundingBase, 2), econ.sources?.fundingBase),
-    m('Guideline max', pct(e.guideline.depth), `${e.guideline.status} · ${e.guideline.source || e.guideline.reason}`),
+    m('Decision Policy', e.policy.maxDiscount != null ? `max ${pct(e.policy.maxDiscount)}` : 'No cap', `${e.policy.reason} · hurdle ${S.model.settings.hurdle.toFixed(2)}x · evidence ${S.model.settings.requireEvidence ? 'required' : 'optional'}`),
     m('Clean history baseline', e.history.baseline.weeklyEU != null ? int(e.history.baseline.weeklyEU) + ' EU/wk' : NA, e.history.baseline.weeklyEU != null ? `${e.history.baseline.cleanWeeks} clean of ${e.history.baseline.observedWeeks} wks · promo share ${pct(e.history.baseline.promoShare)}` : e.history.baseline.reason),
     sc.baselineRaw != null ? m('Plan volume (raw → EU)', `${int(sc.baselineRaw)} ${esc(UNIT_LABEL[sc.baselineUnit] || '?')}`, sc.baselineLineage || sc.baselineConversionError || '') : '',
     sc.planPricesPerEU?.nsv != null ? m('Template NSV / EU (info)', money(sc.planPricesPerEU.nsv, 2), `NSV_per_Unit per bottle × 9000 / ml; engine uses history NSV ${money(econ.gsv != null ? econ.gsv - econ.other : null, 2)}`) : '',
@@ -380,7 +388,7 @@ function renderLab() {
   const resp = e.history.response;
   const beLine = [];
   for (let d = 0; d <= 0.4001; d += 0.01) beLine.push({ d, be: calc({ ...baseOf(e, sc), mode: 'D', discount: d }).beUplift });
-  responseChart($('#labResponse'), { points: resp.points, beLine, current: { d: sc.discount, uplift: e.input.uplift }, guideline: e.guideline.depth, recommended: e.opt.best?.d });
+  responseChart($('#labResponse'), { points: resp.points, beLine, current: { d: sc.discount, uplift: e.input.uplift }, policyMax: e.policy.maxDiscount, recommended: e.opt.best?.d });
   $('#labEvidence').innerHTML = resp.points.length ? `<table class="grid"><thead><tr><th class="r">Depth</th><th class="r">n weeks</th><th class="r">Customers</th><th class="r">Median uplift</th><th class="r">IQR</th><th class="r">Outliers</th><th>Confidence</th><th>Window</th></tr></thead><tbody>${resp.points.map((p) => `<tr><td class="r">${pct(p.d)}</td><td class="r">${p.n}</td><td class="r">${p.customers}</td><td class="r">${pct(p.median)}</td><td class="r">${pct(p.q1)} – ${pct(p.q3)}</td><td class="r">${p.outliers}</td><td>${p.confidence}</td><td class="small">${new Date(p.first * 864e5).toISOString().slice(0, 10)} → ${new Date(p.last * 864e5).toISOString().slice(0, 10)}</td></tr>`).join('')}</tbody></table><div class="muted small">Evidence support: ${esc(e.support?.reason || '')}. Associations, not causal estimates; no extrapolation beyond observed depths. ${resp.excludedRegime ? resp.excludedRegime + ' weeks excluded (other price regime). ' : ''}${resp.noBaseline ? resp.noBaseline + ' promo weeks without clean prior baseline.' : ''}</div>` : `<div class="muted small">${esc(resp.note || 'No evidence')}</div>`;
   const resid = waterfallChart($('#labWaterfall'), r);
   $('#labRecon').innerHTML = r.gsvTotal != null && r.nsvTotal != null ? `GSV ${money(r.gsvTotal)} − other deductions ${money(r.otherTotal)} − spend ${money(r.spend)} = NSV ${money(r.nsvTotal)}; NSV − COGS ${money(r.cogsTotal)} = promo GP ${money(r.promoGP)}. Reconciliation error ${dec(e.reconError, 6)}${resid != null ? ` · bridge residual ${dec(resid, 6)}` : ''}.` : 'Reconciliation N.A. — economics incomplete.';
@@ -408,7 +416,7 @@ function wire() {
   $('#loadBtn').addEventListener('click', loadAll);
   $('#exportPlan').addEventListener('click', exportPlan);
   ['#fltDecision', '#fltStatus'].forEach((s) => $(s).addEventListener('change', renderResults));
-  ['#setFx', '#setFunding', '#setScale', '#setCaseUnit', '#setPlanUnit', '#setForwardMode', '#setHurdle', '#setCf', '#setBudget', '#setProxy', '#setProxyOther'].forEach((s) => $(s).addEventListener('change', applySettings));
+  ['#setFx', '#setFunding', '#setScale', '#setCaseUnit', '#setPlanUnit', '#setForwardMode', '#setHurdle', '#setCf', '#setBudget', '#setProxy', '#setProxyOther', '#setMaxDiscount', '#setRequireEvidence'].forEach((s) => $(s).addEventListener('change', applySettings));
   ['#labChannel', '#labPeriod', '#labSku'].forEach((s) => $(s).addEventListener('change', onContextChange));
   ['#labStart', '#labEnd', '#labBase', '#labMode', '#labCf', '#labCannibSku'].forEach((s) => $(s).addEventListener('change', renderLab));
   ['#labDiscount', '#labUplift', '#labForward', '#labCannib'].forEach((s) => $(s).addEventListener('input', renderLab));

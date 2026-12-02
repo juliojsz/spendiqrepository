@@ -15,7 +15,7 @@ Technical QA on synthetic data is complete (see TEST_REPORT.md). The items below
 | A6 | Customer master coverage | Share of Trade Spend mapped vs unmapped (Food Services out of scope) | ☐ |
 | A7 | Trade Spend materials without Internal_SKU resolved (27 materials, about 15 % of gross spend on the files seen) | Review the TRADE_SKU_NOT_IN_MAPPING list and MATERIAL_REVIEW | ☐ |
 | A8 | **Trade Spend history** long enough for evidence (FY25–FY27, ≥ 26 weeks) | TRADE_COVERAGE info / no TRADE_COVERAGE_SHORT | ☐ |
-| A9 | Guideline chart products all mapped (JW RUBY and others currently unmatched) | No GUIDELINE_PRODUCT_UNMATCHED for SKUs in the plan | ☐ |
+| A9 | Weekly Sales History: production export carries Depletion Volume + GSV + NSV per Customer × SKU × Week; no SALES_OVERLAP between files; legacy vs consolidated give the same results on one real period | Load both layouts once and compare Simulation Results | ☐ |
 | A10 | Real COGS loaded and validated (confidential: never committed) | Finance spot-check of 5 SKUs | ☐ |
 
 ## B. Financial methodology (Finance)
@@ -34,8 +34,8 @@ Technical QA on synthetic data is complete (see TEST_REPORT.md). The items below
 |---|---|---|
 | C1 | Template V8 adopted; `Cannibalized_SKU` filled whenever `Cannibalization_%` > 0 | ☐ |
 | C2 | Planned spend currency (USD) and planned vs modeled spend gap explained | ☐ |
-| C3 | Guideline channels and the PSMT / CEB grouping agreed with the PromoIQ channel taxonomy | ☐ |
-| C4 | Seasonal guideline validity (Calendario Activaciones) handled: currently not parsed | ☐ |
+| C3 | Decision Policy agreed (maximum discount, hurdle, evidence requirement, budget) to replace the retired Promo Guideline | ☐ |
+| C4 | Channel grouping (PSMT / CEB) agreed with the PromoIQ channel taxonomy | ☐ |
 
 ## D. Closed loop (RGM / PromoIQ owner)
 | # | Check | Status |

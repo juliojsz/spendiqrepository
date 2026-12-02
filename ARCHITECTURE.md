@@ -8,19 +8,20 @@
 
 ## 2. Data flow
 ```
-xlsx files ──► xlsx/reader ──► parsers/{masters,history} ──► app/loader (src)
+7 core xlsx inputs ──► xlsx/reader ──► parsers/{masters,history} ──► app/loader (src)
+  (plan · SKU · customer · price · COGS · Weekly Sales History · Trade Spend; + optional Promo Memory)
+  Weekly Sales History emits volume + value at Customer × SKU × Week; cross-file overlaps de-duplicated
                                                                │
 settings ─────────────────────────────────────────────────────►│
                                                                ▼
                        app/model.createModel(src, settings)  ── builds once per load / settings change:
                          ├─ engine/trade.reconcileTrade       (sign, reversals, duplicates, mapping, coverage)
                          ├─ engine/evidence.buildEvidence     (series, promo weeks, economics profiles)
-                         ├─ guideline product → SKU matching  (parsers/masters.matchGuidelineProducts)
                          └─ evaluate(scenario)  ◄── the ONLY producer of financial results
                                ├─ economicsFor (tiers 1–4), funding base, COGS, cannibal target
                                ├─ cleanBaseline / observedResponse / assumptionSupport
                                ├─ engine/calc.calc (modes A–D) + reconcile()
-                               ├─ engine/policy.guidelineFor / optimize / decide
+                               ├─ engine/policy.policyFor / optimize / decide   (optional Decision Policy)
                                └─ fingerprint (data + settings + inputs)
                                          │
              app/governance registry ◄───┘  (DRAFT / TEST_AUTHORIZED / APPROVED / REJECTED / STALE)
@@ -35,14 +36,15 @@ settings ───────────────────────�
 | | `util/format.js` | Display formatting; `esc()` for every data value written to HTML |
 | XLSX | `xlsx/reader.js` | ZIP central directory, lazy inflate, shared/inline strings (empty `<si/>` safe), typed cells |
 | | `xlsx/writer.js` | STORE zip, typed cells, number formats (pct / money / multiple) |
-| Domain | `domain/keys.js` | RD channel map, dates (ISO, dd/mm/yyyy, `WC dd/mm/yyyy`, Excel serial, epoch ms), Monday week key, inclusive duration, EU/case |
+| Domain | `domain/units.js` | Input unit contract: bottles / cases / EU → EU, USD per bottle / case → USD per EU, lineage |
+| | `domain/keys.js` | RD channel map, dates (ISO, dd/mm/yyyy, `WC dd/mm/yyyy`, Excel serial, epoch ms), Monday week key, inclusive duration, EU/case |
 | Parsing | `parsers/headers.js` | Alias-based header discovery across all sheets (first 60 rows), diagnostic errors |
-| | `parsers/masters.js` | Plan (V7/V8), SKU mapping (SKU_MASTER / SKU MAP / BW export, `Package Configuration`), customers, price, COGS, guideline (simple and RD block charts), Promo Memory |
-| | `parsers/history.js` | Weekly depletion (pivot exports), GSV/NSV, Trade Spend (signed) |
+| | `parsers/masters.js` | Plan (V7/V8, `Volume_Unit`), SKU master (SKU_MASTER / SKU MAP / BW export, `Package Configuration`), customers, price, COGS, Promo Memory |
+| | `parsers/history.js` | **Weekly Sales History** (consolidated volume + GSV/NSV; OLAP headers), legacy depletion and GSV/NSV loaders, Trade Spend (signed; decimal vs pp rates) |
 | Engine | `engine/trade.js` | Gross / reversal / net, duplicate Record_ID, Cases_Unique, mapped vs unmapped, effective vs max discount |
 | | `engine/evidence.js` | Weekly series, trade coverage window, economics profiles (T1/T2), clean baseline without leakage, observed response, assumption support |
 | | `engine/calc.js` | Scenario P&L, modes A–D, break-even, reconciliation identities |
-| | `engine/policy.js` | Guideline status, evidence-bound optimizer, decision rules |
+| | `engine/policy.js` | Optional Decision Policy (max discount, hurdle, evidence, budget), evidence-bound optimizer, economic recommendation |
 | Application | `app/loader.js` | Orchestrates parsing and progress reporting |
 | | `app/model.js` | Indices, pack priority, plan cases → EU, scale check, `evaluate()` |
 | | `app/governance.js` | Registry, status guards, upsert, stale invalidation, portfolio KPIs |
@@ -68,6 +70,25 @@ settings ───────────────────────�
 
 ## 6. Extension points
 - **New source column names:** add aliases in the parser `spec` objects. Errors list the accepted aliases and the closest header row found.
-- **New guideline brand abbreviations:** add them to `BRAND_ALIASES` in `parsers/masters.js`.
+- **New Weekly Sales History headers:** add aliases to `SALES_SPEC` in `parsers/history.js`.
 - **New decision rules:** change `engine/policy.decide`, then update `tests/unit/policy.test.js`.
 - **Any change to `calc`/`evidence`** must keep both oracle suites passing: `calc.oracle.test.js` and `pack.test.js`.
+
+## 7. Simplified data architecture (2026-12-02)
+
+**Inputs.** Seven core inputs in four sections, plus optional Promo Memory; see DATA_DICTIONARY.md.
+- Price and COGS stay separate files, for access control.
+- The Promo Guideline was removed. Its parser, matching, compliance metrics, KPI, chart annotation and approval conditions are all gone.
+
+**Weekly Sales History** replaces the separate depletion and GSV/NSV loaders.
+- The legacy loaders remain available as a transition path.
+- Both paths feed the same `history.volume` / `history.value` structures.
+- Results are proven identical by the ARCH-EQ tests.
+
+**Recommendation vs authorization.**
+- The engine produces an **economic recommendation** (APPROVE / TEST / OPTIMIZE / REDESIGN / DATA REVIEW), constrained only by the optional **Decision Policy**.
+- **Commercial authorization** lives in governance: compliant approval, or a commercial override with recorded breaches.
+
+**Unchanged contracts.**
+- Approved Plan export, now contract **v3**: guideline columns replaced by `Policy Max Discount %` / `Policy Status`; `Decision` renamed `Economic Recommendation`. The PromoIQ V26.2 parser is still verified in E2E-13.
+- Promo Memory intake is unchanged.

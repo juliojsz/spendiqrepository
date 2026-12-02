@@ -60,6 +60,60 @@ export async function parseValue(wb, fileName = '') {
   return { rows: out, issues, source: `${fileName}!${sheet}` };
 }
 
+// ---------------------------------------------------------------- Weekly Sales History (consolidated)
+// One source, grain Customer × SKU × Week: Depletion Volume (physical cases) + Depletion GSV / NSV (configurable scale).
+// Compatible with the RD OLAP export headers. Volume and value are emitted as the same structures the engine already uses.
+export const SALES_SPEC = {
+  fy: ['Fiscal Year Name', 'Fiscal Year', 'Fiscal_Year', 'FY'], period: ['Fiscal Period Name', 'Fiscal Period', 'Fiscal_Period', 'Period'],
+  week: ['Calendar Week', 'Week', 'Week_Start', 'Week Start'], customer: ['Point Of Purchase Code', 'Customer_ID', 'Customer ID', 'Customer Code', 'Customer'],
+  segment: ['Segment'], sku: ['SKU', 'Internal_SKU', 'Internal SKU', 'Material'], desc: ['Individual Variant', 'Product_Description', 'Product Description', 'Variant'],
+  pack: ['Volume', 'Pack', 'Bottle_Size', 'Package Configuration'], market: ['Country Name', 'Market', 'Country'],
+  qty: ['Depletion Volume', 'Depletion_Volume'], gsv: ['Depletion GSV', 'Depletion_GSV', 'GSV'], nsv: ['Depletion NSV', 'Depletion_NSV', 'NSV'],
+};
+export async function parseSales(wb, fileName = '') {
+  const { sheet, rows, headerRow, idx } = await locateInWorkbook(wb, ['Weekly Sales History', 'Weekly Sales', 'SALES', 'BW', 'OP12', 'Weekly Depletion'], /SALES|HIST|BW|OP12|DEPLETION/, SALES_SPEC, ['week', 'customer', 'sku', 'qty', 'gsv', 'nsv']);
+  return parseSalesRows(rows, headerRow, idx, `${fileName}!${sheet}`);
+}
+/**
+ * Pure: aggregates repeated rows of the same Customer × SKU × Week inside one file (pivot splits), keeps blanks as
+ * missing (volume-only weeks such as F24 never enter financial denominators) and returns { volume, value, keys }.
+ */
+export function parseSalesRows(rows, headerRow, idx, source) {
+  const issues = [], cells = new Map();
+  let badWeek = 0, totals = 0, noQty = 0, merged = 0;
+  const carry = { period: null, week: null, customer: null, fy: null };
+  for (let r = headerRow + 1; r < rows.length; r++) {
+    const row = rows[r];
+    if (!row || !row.length) continue;
+    if ([idx.fy, idx.period, idx.week, idx.customer, idx.sku].some((i) => isTotal(cell(row, i)))) { totals++; continue; }
+    for (const k of ['period', 'week', 'customer', 'fy']) { const v = cell(row, idx[k]); if (v != null && String(v).trim() !== '') carry[k] = v; }
+    const sku = cleanId(cell(row, idx.sku)), cust = cleanId(cell(row, idx.customer) ?? carry.customer);
+    if (!sku) continue;
+    const wk = weekKey(cell(row, idx.week) ?? carry.week);
+    if (wk == null) { badWeek++; continue; }
+    const qty = num(cell(row, idx.qty)), gsv = num(cell(row, idx.gsv)), nsv = num(cell(row, idx.nsv));
+    if (qty == null && gsv == null && nsv == null) { noQty++; continue; }
+    const key = cust + '|' + sku + '|' + wk;
+    const z = cells.get(key);
+    if (z) { merged++; z.qty = add(z.qty, qty); z.gsv = add(z.gsv, gsv); z.nsv = add(z.nsv, nsv); continue; }
+    cells.set(key, { cust, sku, wk, qty, gsv, nsv, period: text(cell(row, idx.period) ?? carry.period), fy: text(cell(row, idx.fy) ?? carry.fy), segment: text(cell(row, idx.segment)), desc: text(cell(row, idx.desc)), pack: text(cell(row, idx.pack)) });
+  }
+  const volume = [], value = [];
+  let volumeOnly = 0;
+  for (const z of cells.values()) {
+    if (z.qty != null) volume.push({ cust: z.cust, sku: z.sku, wk: z.wk, qty: z.qty, period: z.period, segment: z.segment });
+    if (z.gsv != null && z.nsv != null) value.push({ cust: z.cust, sku: z.sku, wk: z.wk, gsv: z.gsv, nsv: z.nsv, period: z.period });
+    else volumeOnly++;
+  }
+  if (badWeek) issues.push(issue('warn', 'SALES_WEEK_INVALID', `${badWeek} sales rows with unreadable week skipped.`, source));
+  if (totals) issues.push(issue('info', 'SALES_TOTAL_ROWS', `${totals} pivot subtotal/total rows ignored.`, source));
+  if (merged) issues.push(issue('info', 'SALES_ROWS_MERGED', `${merged} repeated Customer × SKU × Week rows in the same file were summed (pivot split).`, source));
+  if (volumeOnly) issues.push(issue('info', 'SALES_VALUE_BLANK', `${volumeOnly} Customer × SKU × Week cells have volume but no GSV/NSV; excluded from financial denominators.`, source));
+  if (noQty) issues.push(issue('info', 'SALES_EMPTY_ROWS', `${noQty} rows with no volume and no value skipped.`, source));
+  return { rows: volume, volume, value, keys: [...cells.keys()], issues, source };
+}
+const add = (a, b) => (a == null ? b : b == null ? a : a + b);
+
 export const TRADE_SPEC = {
   customer: ['Customer_ID', 'Customer ID'], sku: ['Internal_SKU', 'Internal SKU'], channel: ['Canonical_Channel', 'Channel'], cases: ['Cases_Unique', 'Cases Unique'],
   spend: ['Total_Trade_Spend_DOP', 'Total Trade Spend DOP', 'Spend_DOP'], rate: ['Discount_Rate', 'Discount Rate'], ratePP: ['Raw_Discount_Pct', 'Raw Discount Pct'], date: ['Invoice_Date', 'Invoice Date'],

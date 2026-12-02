@@ -4,7 +4,7 @@ import { buildWorkbook } from '../xlsx/writer.js';
 import { STATUS, STATUS_LABEL } from './governance.js';
 
 export const ENGINE_VERSION = 'SpendIQ 1.0.0-rc.1';
-export const CONTRACT_VERSION = 'SPENDIQ-PROMOIQ-APPROVED-PLAN v2';
+export const CONTRACT_VERSION = 'SPENDIQ-PROMOIQ-APPROVED-PLAN v3';
 
 export const APPROVED_COLUMNS = [
   ['Promotion ID', 'text', (r) => r.promoId],
@@ -24,9 +24,8 @@ export const APPROVED_COLUMNS = [
   ['Duration Weeks', 'dec', (r) => r.evaluation.input.weeks ?? null],
   ['Approved Discount %', 'pct', (r) => r.scenario.discount],
   ['Counterfactual Discount %', 'pct', (r) => r.evaluation.input.cfDiscount],
-  ['Guideline Max %', 'pct', (r) => r.evaluation.guideline.depth],
-  ['Guideline Status', 'text', (r) => r.evaluation.guideline.status],
-  ['Guideline Source', 'text', (r) => r.evaluation.guideline.source || ''],
+  ['Policy Max Discount %', 'pct', (r) => r.evaluation.policy?.maxDiscount ?? null],
+  ['Policy Status', 'text', (r) => r.evaluation.policy?.status || ''],
   ['Recommended Discount %', 'pct', (r) => r.evaluation.opt.best?.d ?? null],
   ['Baseline EU', 'dec', (r) => r.evaluation.result.base],
   ['Baseline Source', 'text', (r) => r.evaluation.input.baselineSource || ''],
@@ -61,7 +60,7 @@ export const APPROVED_COLUMNS = [
   ['Expected iROI', 'mult', (r) => r.evaluation.result.netIroi], // = net iROI, numeric multiple (PromoIQ alias)
   ['Break-even Uplift %', 'pct', (r) => r.evaluation.result.beUplift],
   ['Mode', 'text', (r) => r.evaluation.input.mode],
-  ['Decision', 'text', (r) => r.evaluation.decision.action],
+  ['Economic Recommendation', 'text', (r) => r.evaluation.decision.action],
   ['Approval Status', 'text', (r) => STATUS_LABEL[r.status].toUpperCase()],
   ['Approval Type', 'text', (r) => (r.approvalType === 'COMMERCIAL_OVERRIDE' ? 'COMMERCIAL OVERRIDE' : r.approvalType === 'COMPLIANT' ? 'COMPLIANT' : '')],
   ['Policy Breaches', 'text', (r) => (r.breaches || []).join(' | ')],

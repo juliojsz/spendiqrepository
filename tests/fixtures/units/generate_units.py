@@ -53,8 +53,6 @@ def main():
     book('Units_COGS_Master.xlsx', [('COGS_MASTER', ['Internal_SKU', 'Product_Description', 'Bottle_Size_ML', 'EU_Per_Case', 'COGS_USD_Per_Case', 'COGS_USD_Per_EU', 'Currency', 'Mapping_Status'],
         [(s[0], s[1], s[2], None, round(s[7] * s[3], 6), None, 'USD', 'PRICE_ATTRIBUTE_MATCH') for s in SKUS])])
     book('Units_Customer_Master.xlsx', [('CUSTOMER_MASTER', ['Customer_ID', 'Customer_Name', 'Canonical_Channel', 'Mapping_Status'], [(c[0], c[1], c[2], 'OBSERVED_UNIQUE') for c in CUSTOMERS])])
-    labels = [f'{s[1]} {s[2]}ml' for s in SKUS]
-    book('Units_Guideline.xlsx', [('Descuento Regular', ['Channel'] + labels, [['Channel'] + ['Desc Max'] * len(SKUS)] + [[ch] + [0.25] * len(SKUS) for ch in CHANNELS])])
     vol, val, ts, rid = [], [], [], 0
     for k in range(WEEKS):
         day = START + datetime.timedelta(weeks=k)
@@ -73,6 +71,9 @@ def main():
                     ts.append((cid, sid, ch, cases, round(spend * FX, 6), HIST_DEPTH, -HIST_DEPTH * 100, day.isoformat(), per, sid, var, f'UINV{rid}', 1, 'PROMO', f'U{rid}'))
     book('Units_Weekly_Depletion.xlsx', [('Weekly Depletion', ['Fiscal Period Name', 'Calendar Week', 'Calendar Week Number', 'Segment', 'Point Of Purchase Code', 'Point Of Purchase Name', 'SKU', 'Individual Variant', 'Volume', 'Depletion Volume'], vol)])
     book('Units_GSV_NSV.xlsx', [('Financial History', ['Fiscal Period Name', 'Calendar Week', 'Point Of Purchase Code', 'SKU', 'Depletion GSV', 'Depletion NSV'], val)])
+    vmap = {(r[1], r[2], r[3]): (r[4], r[5]) for r in val}
+    sales = [('FY' + r[0][2:4],) + r + vmap.get((r[1], r[4], r[6]), (None, None)) for r in vol]
+    book('Units_Weekly_Sales_History.xlsx', [('Weekly Sales History', ['Fiscal Year Name', 'Fiscal Period Name', 'Calendar Week', 'Calendar Week Number', 'Segment', 'Point Of Purchase Code', 'Point Of Purchase Name', 'SKU', 'Individual Variant', 'Volume', 'Depletion Volume', 'Depletion GSV', 'Depletion NSV'], sales)])
     book('Units_Trade_Spend.xlsx', [('TRADE_SPEND', ['Customer_ID', 'Internal_SKU', 'Canonical_Channel', 'Cases_Unique', 'Total_Trade_Spend_DOP', 'Discount_Rate', 'Raw_Discount_Pct', 'Invoice_Date', 'Fiscal_Period', 'Material', 'Product_Description', 'Invoice_ID', 'Invoice_Position', 'Condition_Code', 'Record_ID'], ts)])
 
     plan_rows, expected = [], []

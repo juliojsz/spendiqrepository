@@ -1,5 +1,5 @@
 {
- "checks": 140,
+ "checks": 142,
  "failed": 0,
  "failures": [],
  "results": [
@@ -64,7 +64,12 @@
    "detail": ""
   },
   {
-   "check": "integration: header Guideline Max %",
+   "check": "integration: header Economic Recommendation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: header Approval Type",
    "pass": true,
    "detail": ""
   },
@@ -99,9 +104,9 @@
    "detail": "0"
   },
   {
-   "check": "integration/TEST-003: Guideline Max % numeric fraction",
+   "check": "integration/TEST-003: Policy Max Discount % numeric fraction",
    "pass": true,
-   "detail": "0.2"
+   "detail": "None"
   },
   {
    "check": "integration/TEST-003: Expected EU",
@@ -179,9 +184,9 @@
    "detail": "0"
   },
   {
-   "check": "integration/TEST-008: Guideline Max % numeric fraction",
+   "check": "integration/TEST-008: Policy Max Discount % numeric fraction",
    "pass": true,
-   "detail": "0.2"
+   "detail": "None"
   },
   {
    "check": "integration/TEST-008: Expected EU",
@@ -259,9 +264,9 @@
    "detail": "0"
   },
   {
-   "check": "integration/TEST-018: Guideline Max % numeric fraction",
+   "check": "integration/TEST-018: Policy Max Discount % numeric fraction",
    "pass": true,
-   "detail": "0.2"
+   "detail": "None"
   },
   {
    "check": "integration/TEST-018: Expected EU",
@@ -339,9 +344,9 @@
    "detail": "0"
   },
   {
-   "check": "integration/TEST-023: Guideline Max % numeric fraction",
+   "check": "integration/TEST-023: Policy Max Discount % numeric fraction",
    "pass": true,
-   "detail": "0.2"
+   "detail": "None"
   },
   {
    "check": "integration/TEST-023: Expected EU",
@@ -464,7 +469,12 @@
    "detail": ""
   },
   {
-   "check": "e2e: header Guideline Max %",
+   "check": "e2e: header Economic Recommendation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: header Approval Type",
    "pass": true,
    "detail": ""
   },
@@ -499,9 +509,9 @@
    "detail": "0"
   },
   {
-   "check": "e2e/TEST-003: Guideline Max % numeric fraction",
+   "check": "e2e/TEST-003: Policy Max Discount % numeric fraction",
    "pass": true,
-   "detail": "0.2"
+   "detail": "None"
   },
   {
    "check": "e2e/TEST-003: Expected EU",
@@ -554,9 +564,9 @@
    "detail": "0"
   },
   {
-   "check": "e2e/TEST-008: Guideline Max % numeric fraction",
+   "check": "e2e/TEST-008: Policy Max Discount % numeric fraction",
    "pass": true,
-   "detail": "0.2"
+   "detail": "None"
   },
   {
    "check": "e2e/TEST-008: Expected EU",
@@ -609,9 +619,9 @@
    "detail": "0"
   },
   {
-   "check": "e2e/TEST-018: Guideline Max % numeric fraction",
+   "check": "e2e/TEST-018: Policy Max Discount % numeric fraction",
    "pass": true,
-   "detail": "0.2"
+   "detail": "None"
   },
   {
    "check": "e2e/TEST-018: Expected EU",
@@ -664,9 +674,9 @@
    "detail": "0"
   },
   {
-   "check": "e2e/TEST-023: Guideline Max % numeric fraction",
+   "check": "e2e/TEST-023: Policy Max Discount % numeric fraction",
    "pass": true,
-   "detail": "0.2"
+   "detail": "None"
   },
   {
    "check": "e2e/TEST-023: Expected EU",

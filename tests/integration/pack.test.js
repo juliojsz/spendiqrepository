@@ -16,7 +16,7 @@ test('all sources parsed with expected row counts (manifest.json)', () => {
   assert.equal(s.planning.rows.length, 30); assert.equal(s.sku.rows.length, 30); assert.equal(s.customers.rows.length, 100);
   assert.equal(s.price.rows.length, 30); assert.equal(s.cogs.rows.length, 29); assert.equal(s.history.volume.length, 56160);
   assert.equal(s.history.value.length, 36192); assert.equal(s.history.trade.length, 16920); assert.equal(s.memory.rows.length, 30);
-  assert.equal(s.guideline.rules.length, 180);
+  assert.equal(s.historyCounts.sales, 56160, 'Weekly Sales History cells');
 });
 for (const g of gold) {
   test(`historical engine reproduces oracle ${g['Promotion ID']}`, () => {
@@ -51,8 +51,16 @@ test('cannibalization without target: pre-cannib GP kept, net N.A., approval blo
 test('zero spend → iROI N.A. (TEST-001, TEST-006)', () => {
   for (const id of ['TEST-001', 'TEST-006']) { assert.equal(evals.get(id).result.spend, 0); assert.equal(evals.get(id).result.netIroi, null); }
 });
-test('above-guideline depth → OPTIMIZE (25% vs 20% ceiling)', () => {
-  for (const id of ['TEST-010', 'TEST-015', 'TEST-020', 'TEST-025']) assert.equal(evals.get(id).decision.action, 'OPTIMIZE', id);
+test('no Promo Guideline: 25% rows are judged on economics only (REDESIGN), never TEST/DATA REVIEW for a missing guideline', () => {
+  for (const id of ['TEST-010', 'TEST-015', 'TEST-020', 'TEST-025']) assert.equal(evals.get(id).decision.action, 'REDESIGN', id);
+  for (const [id, e] of evals) assert.ok(!/guideline/i.test(e.decision.reason), id);
+});
+test('optional Decision Policy maximum discount restores a cap (OPTIMIZE above it) without a guideline file', async () => {
+  const pm = createModel(await loadPack(), { ...m.settings, maxDiscount: 0.2 });
+  const e = pm.evaluate(pm.scenarioFromPlan(m.src.planning.rows.find((x) => x.promoId === 'TEST-003')));
+  assert.equal(e.decision.action, 'APPROVE');
+  const hi = pm.evaluate({ ...pm.scenarioFromPlan(m.src.planning.rows.find((x) => x.promoId === 'TEST-003')), discount: 0.25, uplift: 1.2 }); // profitable, so only the cap can fire
+  assert.equal(hi.policy.status, 'EXCEEDS'); assert.equal(hi.decision.action, 'OPTIMIZE');
 });
 test('APPROVE only where the commercial uplift is evidenced in history and net iROI clears hurdle', () => {
   const approve = [...evals].filter(([, e]) => e.decision.action === 'APPROVE').map(([id]) => id);

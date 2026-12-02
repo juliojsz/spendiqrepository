@@ -13,9 +13,9 @@ function niceTicks(lo, hi, n = 5) {
 }
 
 /** Response chart: observed uplift points (median, IQR whiskers, n), break-even uplift line, current assumption. */
-export function responseChart(el, { points, beLine, current, guideline, recommended }) {
+export function responseChart(el, { points, beLine, current, policyMax, recommended }) {
   const ys = [0, ...points.flatMap((p) => [p.q1, p.q3, p.median]), ...beLine.map((b) => b.be).filter(isNum), current.uplift].filter(isNum);
-  const xsMax = Math.max(0.3, current.d || 0, guideline || 0, ...points.map((p) => p.d)) * 1.05;
+  const xsMax = Math.max(0.3, current.d || 0, policyMax || 0, ...points.map((p) => p.d)) * 1.05;
   const dataYs = [0, ...points.flatMap((p) => [p.q1, p.q3, p.median]), current.uplift].filter(isNum);
   let lo = Math.min(...ys), hi = Math.max(...ys);
   hi = Math.min(hi, Math.max(0.5, Math.max(...dataYs) * 1.6), 3); lo = Math.max(lo, -1); // break-even line is clipped, not allowed to dominate
@@ -32,7 +32,7 @@ export function responseChart(el, { points, beLine, current, guideline, recommen
   if (cur.length > 1) segs.push(cur);
   const be = segs.map((s) => `<polyline points="${s.join(' ')}" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 4"/>`).join('');
   const pts = points.map((p) => `<line x1="${x(p.d)}" x2="${x(p.d)}" y1="${y(p.q1)}" y2="${y(p.q3)}" stroke="#315e9c" stroke-width="2"/><circle cx="${x(p.d)}" cy="${y(p.median)}" r="${p.confidence === 'LOW' ? 4 : 6}" fill="${p.confidence === 'LOW' ? '#fff' : '#315e9c'}" stroke="#315e9c" stroke-width="2"><title>${pct(p.d)} depth: median uplift ${pct(p.median)} (IQR ${pct(p.q1)}–${pct(p.q3)}), n=${p.n}, ${p.customers} customers, ${p.confidence}</title></circle><text x="${x(p.d) + 8}" y="${y(p.median) - 8}" font-size="11" fill="#315e9c">n=${p.n}</text>`).join('');
-  const guide = isNum(guideline) ? `<line x1="${x(guideline)}" x2="${x(guideline)}" y1="${T}" y2="${H - B}" stroke="#a86500" stroke-dasharray="2 4"/><text x="${x(guideline) + 4}" y="${T + 12}" font-size="11" fill="#a86500">guideline ${pct(guideline)}</text>` : '';
+  const guide = isNum(policyMax) ? `<line x1="${x(policyMax)}" x2="${x(policyMax)}" y1="${T}" y2="${H - B}" stroke="#a86500" stroke-dasharray="2 4"/><text x="${x(policyMax) + 4}" y="${T + 12}" font-size="11" fill="#a86500">policy max ${pct(policyMax)}</text>` : '';
   const rec = isNum(recommended) ? `<line x1="${x(recommended)}" x2="${x(recommended)}" y1="${T}" y2="${H - B}" stroke="#16804a" stroke-dasharray="5 5"/><text x="${x(recommended) + 4}" y="${T + 26}" font-size="11" fill="#16804a">recommended ${pct(recommended)}</text>` : '';
   const curM = isNum(current.d) && isNum(current.uplift) ? `<rect x="${x(current.d) - 6}" y="${y(current.uplift) - 6}" width="12" height="12" fill="#b18a44" transform="rotate(45 ${x(current.d)} ${y(current.uplift)})"><title>Current scenario: ${pct(current.d)} depth, ${pct(current.uplift)} uplift</title></rect>` : '';
   const empty = points.length ? '' : `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="14" fill="#5d6b7e">No observed promoted weeks with a clean prior baseline — no evidence curve (not extrapolated)</text>`;

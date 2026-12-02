@@ -36,17 +36,17 @@
 ## Results
 
 <!-- AUTO:BEGIN (scripts/test-report.mjs — do not edit by hand) -->
-Generated 2026-12-02T21:06:38.668Z · Node v22.23.5 · build: dist/SpendIQ.html 183.4 KB sha256 9efd79bfe363b53d…
+Generated 2026-12-02T23:31:40.993Z · Node v22.23.5 · build: dist/SpendIQ.html 184.6 KB sha256 e2bf91acaf4ab703…
 
 | Suite | Scope | Pass | Fail | Exit | Duration |
 |---|---|---:|---:|---:|---:|
-| UNIT | Unit (engine, parsers, governance, policy, xlsx) | 71 | 0 | 0 | 0.5 s |
-| INT | Integration (real synthetic workbooks, export, V25 regression) | 97 | 0 | 0 | 3.5 s |
-| E2E | Browser E2E (Chromium/Playwright, dist/SpendIQ.html, PromoIQ V26.2) | 19 | 0 | 0 | 21.0 s |
-| ORACLE | Independent Python/openpyxl verification of exported XLSX vs Expected_Results | 140 | 0 | 0 | 0.2 s |
-| GENERATOR | Synthetic generator reproduces all fixtures cell by cell (generate.py, seed 731) | 12 | 0 | 0 | 21.1 s |
+| UNIT | Unit (engine, parsers, governance, policy, xlsx) | 73 | 0 | 0 | 0.4 s |
+| INT | Integration (real synthetic workbooks, export, V25 regression) | 110 | 0 | 0 | 6.4 s |
+| E2E | Browser E2E (Chromium/Playwright, dist/SpendIQ.html, PromoIQ V26.2) | 19 | 0 | 0 | 25.4 s |
+| ORACLE | Independent Python/openpyxl verification of exported XLSX vs Expected_Results | 142 | 0 | 0 | 0.2 s |
+| GENERATOR | Synthetic generator reproduces all fixtures cell by cell (generate.py, seed 731) | 13 | 0 | 0 | 38.3 s |
 
-Browser metrics (E2E-02): Load & Match 1155 ms for the full synthetic pack (4.4 MB, 109k history rows); JS heap 133 MB; SpendIQ console errors: 0. PromoIQ pre-existing page errors on open (not caused by SpendIQ): 1.
+Browser metrics (E2E-02): Load & Match 1145 ms for the full synthetic pack (4.4 MB, 109k history rows); JS heap 150 MB; SpendIQ console errors: 0. PromoIQ pre-existing page errors on open (not caused by SpendIQ): 1.
 
 ### Test case results
 
@@ -103,123 +103,138 @@ Browser metrics (E2E-02): Load & Match 1155 ms for the full synthetic pack (4.4 
 | UNIT-049 | lab IDs are generated once and are immutable on re-save | PASS | evidence/test-logs/unit.tap |
 | UNIT-050 | data/assumption change invalidates decided rows (STALE); drafts untouched | PASS | evidence/test-logs/unit.tap |
 | UNIT-051 | portfolio uses one valid universe for GP and spend; planned spend separate | PASS | evidence/test-logs/unit.tap |
-| UNIT-052 | guideline: within / exceeds / no rule / ambiguous / no guideline | PASS | evidence/test-logs/unit.tap |
-| UNIT-053 | decision order: data review → guideline → redesign → optimize → test → approve | PASS | evidence/test-logs/unit.tap |
-| UNIT-054 | assumption support: no extrapolation, LOW confidence rejected, above-range rejected | PASS | evidence/test-logs/unit.tap |
-| UNIT-055 | optimizer returns N.A. without evidence or guideline | PASS | evidence/test-logs/unit.tap |
-| UNIT-056 | empty <si/> keeps shared-string indices; phonetic text excluded | PASS | evidence/test-logs/unit.tap |
-| UNIT-057 | BW-style export parses: header row 8, "WC dd/mm/yyyy" week, carried labels, total row skipped | PASS | evidence/test-logs/unit.tap |
-| UNIT-058 | week label variants | PASS | evidence/test-logs/unit.tap |
-| UNIT-059 | RD chart: product blocks, negative Desc Max, sell-out section inherits labels, validity note, column-A product | PASS | evidence/test-logs/unit.tap |
-| UNIT-060 | short product names map to SKUs; most specific label wins; size respected | PASS | evidence/test-logs/unit.tap |
-| UNIT-061 | V7 template formula rows (Promo_ID 0, Material 0, no SKU) are not promotions | PASS | evidence/test-logs/unit.tap |
-| UNIT-062 | size parsing: litres and millilitres | PASS | evidence/test-logs/unit.tap |
-| UNIT-063 | units per case from Package Configuration | PASS | evidence/test-logs/unit.tap |
-| UNIT-064 | BW SKU export parses from any sheet name; EU per case = bottles × ml / 9000 | PASS | evidence/test-logs/unit.tap |
-| UNIT-065 | reversal only: positive + signed reversal = 800 (original sign preserved) | PASS | evidence/test-logs/unit.tap |
-| UNIT-066 | Cases_Unique counted once per invoice = 10; repeated cases flagged none | PASS | evidence/test-logs/unit.tap |
-| UNIT-067 | duplicate Record_ID removed; legitimate second condition kept | PASS | evidence/test-logs/unit.tap |
-| UNIT-068 | unmapped customer and channel conflicts separated | PASS | evidence/test-logs/unit.tap |
-| UNIT-069 | effective discount is spend/(cases×list price), distinct from max condition rate | PASS | evidence/test-logs/unit.tap |
-| UNIT-070 | writer → reader round trip keeps types, blanks and special characters | PASS | evidence/test-logs/unit.tap |
-| UNIT-071 | reader rejects non-xlsx input with a clear error | PASS | evidence/test-logs/unit.tap |
-| INT-001 | export contains only APPROVED rows on "Approved Plan"; test rows on separate sheet | PASS | evidence/test-logs/int.tap |
-| INT-002 | typed numeric cells: percentages are fractions, money numeric, blanks for N.A. | PASS | evidence/test-logs/int.tap |
-| INT-003 | SKU MAP alternative path parses (no SKU_MASTER sheet) | PASS | evidence/test-logs/int.tap |
-| INT-004 | duplicate Promo_ID and blank baseline are reported, baseline stays null (not 0) | PASS | evidence/test-logs/int.tap |
-| INT-005 | all sources parsed with expected row counts (manifest.json) | PASS | evidence/test-logs/int.tap |
-| INT-006 | historical engine reproduces oracle TEST-001 | PASS | evidence/test-logs/int.tap |
-| INT-007 | historical engine reproduces oracle TEST-002 | PASS | evidence/test-logs/int.tap |
-| INT-008 | historical engine reproduces oracle TEST-003 | PASS | evidence/test-logs/int.tap |
-| INT-009 | historical engine reproduces oracle TEST-004 | PASS | evidence/test-logs/int.tap |
-| INT-010 | historical engine reproduces oracle TEST-005 | PASS | evidence/test-logs/int.tap |
-| INT-011 | historical engine reproduces oracle TEST-006 | PASS | evidence/test-logs/int.tap |
-| INT-012 | historical engine reproduces oracle TEST-007 | PASS | evidence/test-logs/int.tap |
-| INT-013 | historical engine reproduces oracle TEST-008 | PASS | evidence/test-logs/int.tap |
-| INT-014 | historical engine reproduces oracle TEST-009 | PASS | evidence/test-logs/int.tap |
-| INT-015 | historical engine reproduces oracle TEST-010 | PASS | evidence/test-logs/int.tap |
-| INT-016 | historical engine reproduces oracle TEST-011 | PASS | evidence/test-logs/int.tap |
-| INT-017 | historical engine reproduces oracle TEST-012 | PASS | evidence/test-logs/int.tap |
-| INT-018 | historical engine reproduces oracle TEST-013 | PASS | evidence/test-logs/int.tap |
-| INT-019 | historical engine reproduces oracle TEST-014 | PASS | evidence/test-logs/int.tap |
-| INT-020 | historical engine reproduces oracle TEST-015 | PASS | evidence/test-logs/int.tap |
-| INT-021 | historical engine reproduces oracle TEST-016 | PASS | evidence/test-logs/int.tap |
-| INT-022 | historical engine reproduces oracle TEST-017 | PASS | evidence/test-logs/int.tap |
-| INT-023 | historical engine reproduces oracle TEST-018 | PASS | evidence/test-logs/int.tap |
-| INT-024 | historical engine reproduces oracle TEST-019 | PASS | evidence/test-logs/int.tap |
-| INT-025 | historical engine reproduces oracle TEST-020 | PASS | evidence/test-logs/int.tap |
-| INT-026 | historical engine reproduces oracle TEST-021 | PASS | evidence/test-logs/int.tap |
-| INT-027 | historical engine reproduces oracle TEST-022 | PASS | evidence/test-logs/int.tap |
-| INT-028 | historical engine reproduces oracle TEST-023 | PASS | evidence/test-logs/int.tap |
-| INT-029 | historical engine reproduces oracle TEST-024 | PASS | evidence/test-logs/int.tap |
-| INT-030 | historical engine reproduces oracle TEST-025 | PASS | evidence/test-logs/int.tap |
-| INT-031 | historical engine reproduces oracle TEST-026 | PASS | evidence/test-logs/int.tap |
-| INT-032 | historical engine reproduces oracle TEST-027 | PASS | evidence/test-logs/int.tap |
-| INT-033 | historical engine reproduces oracle TEST-028 | PASS | evidence/test-logs/int.tap |
-| INT-034 | historical engine reproduces oracle TEST-029 | PASS | evidence/test-logs/int.tap |
-| INT-035 | historical engine reproduces oracle TEST-030 | PASS | evidence/test-logs/int.tap |
-| INT-036 | economics derived from history equal the oracle inputs (GSV 120, other 10, COGS 60, funding 100, target GP 50) | PASS | evidence/test-logs/int.tap |
-| INT-037 | missing financial history → tier 4 DATA REVIEW but spend still modeled (TEST-029) | PASS | evidence/test-logs/int.tap |
-| INT-038 | missing COGS stays visible as DATA REVIEW, no other SKU COGS used (TEST-030) | PASS | evidence/test-logs/int.tap |
-| INT-039 | cannibalization without target: pre-cannib GP kept, net N.A., approval blocked (TEST-005) | PASS | evidence/test-logs/int.tap |
-| INT-040 | zero spend → iROI N.A. (TEST-001, TEST-006) | PASS | evidence/test-logs/int.tap |
-| INT-041 | above-guideline depth → OPTIMIZE (25% vs 20% ceiling) | PASS | evidence/test-logs/int.tap |
-| INT-042 | APPROVE only where the commercial uplift is evidenced in history and net iROI clears hurdle | PASS | evidence/test-logs/int.tap |
-| INT-043 | habitual discount SKU: clean baseline not identifiable, flagged as habitual (kind 1, TEST-002) | PASS | evidence/test-logs/int.tap |
-| INT-044 | baseline has no temporal leakage: future weeks cannot change it | PASS | evidence/test-logs/int.tap |
-| INT-045 | wrong GSV/NSV scale is detectable (K USD on absolute data inflates GSV/EU ×1000) | PASS | evidence/test-logs/int.tap |
-| INT-046 | FX and funding move spend/economics consistently | PASS | evidence/test-logs/int.tap |
-| INT-047 | trade reconciliation on full file: no duplicates, all mapped, net = gross | PASS | evidence/test-logs/int.tap |
-| INT-048 | performance: 30 evaluations < 2 s | PASS | evidence/test-logs/int.tap |
-| INT-049 | blank plan baseline falls back to clean history × duration, labelled (no arbitrary value) | PASS | evidence/test-logs/int.tap |
-| INT-050 | cannibalized SKU accepted as code, "Label \| code" or exact label; specific reasons otherwise | PASS | evidence/test-logs/int.tap |
-| INT-051 | P0-UNITS-01 bottles → EU: 1,397 bottles × 700 ml / 9000 = 108.65555556 EU; expected 141.25222222 EU | PASS | evidence/test-logs/int.tap |
-| INT-052 | P0-UNITS-02 the old defect value (bottles read as cases = 1,303.86666667 EU) only appears when cases are declared | PASS | evidence/test-logs/int.tap |
-| INT-053 | P0-UNITS-03 Volume_Unit column overrides the import setting; EU input is not converted again | PASS | evidence/test-logs/int.tap |
-| INT-054 | P0-UNITS-04 no silent default: undeclared unit → baseline N.A. (DATA REVIEW), never history-substituted | PASS | evidence/test-logs/int.tap |
-| INT-055 | P0-UNITS-05 plan episode totals are never multiplied by duration | PASS | evidence/test-logs/int.tap |
-| INT-056 | P0-UNITS-06 Forward_Buying_Risk is qualitative by default (no giveback); numeric rate only under the legacy setting | PASS | evidence/test-logs/int.tap |
-| INT-057 | SKU mapping Package Configuration drives EU/case (priority over PRICE_MASTER) for plan cases and funding base | PASS | evidence/test-logs/int.tap |
-| INT-058 | trade coverage: weeks outside the Trade Spend window are never clean, and economics use covered weeks only | PASS | evidence/test-logs/int.tap |
-| INT-059 | PERF-01 model build + 30 evaluations on 4× history within budget | PASS | evidence/test-logs/int.tap |
-| INT-060 | legacy snapshot has 30 rows and no errors | PASS | evidence/test-logs/int.tap |
-| INT-061 | regression TEST-001 | PASS | evidence/test-logs/int.tap |
-| INT-062 | regression TEST-002 | PASS | evidence/test-logs/int.tap |
-| INT-063 | regression TEST-003 | PASS | evidence/test-logs/int.tap |
-| INT-064 | regression TEST-004 | PASS | evidence/test-logs/int.tap |
-| INT-065 | regression TEST-005 | PASS | evidence/test-logs/int.tap |
-| INT-066 | regression TEST-006 | PASS | evidence/test-logs/int.tap |
-| INT-067 | regression TEST-007 | PASS | evidence/test-logs/int.tap |
-| INT-068 | regression TEST-008 | PASS | evidence/test-logs/int.tap |
-| INT-069 | regression TEST-009 | PASS | evidence/test-logs/int.tap |
-| INT-070 | regression TEST-010 | PASS | evidence/test-logs/int.tap |
-| INT-071 | regression TEST-011 | PASS | evidence/test-logs/int.tap |
-| INT-072 | regression TEST-012 | PASS | evidence/test-logs/int.tap |
-| INT-073 | regression TEST-013 | PASS | evidence/test-logs/int.tap |
-| INT-074 | regression TEST-014 | PASS | evidence/test-logs/int.tap |
-| INT-075 | regression TEST-015 | PASS | evidence/test-logs/int.tap |
-| INT-076 | regression TEST-016 | PASS | evidence/test-logs/int.tap |
-| INT-077 | regression TEST-017 | PASS | evidence/test-logs/int.tap |
-| INT-078 | regression TEST-018 | PASS | evidence/test-logs/int.tap |
-| INT-079 | regression TEST-019 | PASS | evidence/test-logs/int.tap |
-| INT-080 | regression TEST-020 | PASS | evidence/test-logs/int.tap |
-| INT-081 | regression TEST-021 | PASS | evidence/test-logs/int.tap |
-| INT-082 | regression TEST-022 | PASS | evidence/test-logs/int.tap |
-| INT-083 | regression TEST-023 | PASS | evidence/test-logs/int.tap |
-| INT-084 | regression TEST-024 | PASS | evidence/test-logs/int.tap |
-| INT-085 | regression TEST-025 | PASS | evidence/test-logs/int.tap |
-| INT-086 | regression TEST-026 | PASS | evidence/test-logs/int.tap |
-| INT-087 | regression TEST-027 | PASS | evidence/test-logs/int.tap |
-| INT-088 | regression TEST-028 | PASS | evidence/test-logs/int.tap |
-| INT-089 | regression TEST-029 | PASS | evidence/test-logs/int.tap |
-| INT-090 | regression TEST-030 | PASS | evidence/test-logs/int.tap |
-| INT-091 | UNITS-FIX-01 plan V8 declares Volume_Unit = Bottles on every row; no import-unit setting needed | PASS | evidence/test-logs/int.tap |
-| INT-092 | UNITS-FIX UNIT-001 (700 ml × 12) matches the independent oracle | PASS | evidence/test-logs/int.tap |
-| INT-093 | UNITS-FIX UNIT-002 (1000 ml × 12) matches the independent oracle | PASS | evidence/test-logs/int.tap |
-| INT-094 | UNITS-FIX UNIT-003 (375 ml × 24) matches the independent oracle | PASS | evidence/test-logs/int.tap |
-| INT-095 | UNITS-FIX UNIT-004 (200 ml × 48) matches the independent oracle | PASS | evidence/test-logs/int.tap |
-| INT-096 | UNITS-FIX UNIT-005 (750 ml × 6) matches the independent oracle | PASS | evidence/test-logs/int.tap |
-| INT-097 | UNITS-FIX-REC before/after reconciliation over the same eligible universe | PASS | evidence/test-logs/int.tap |
+| UNIT-052 | Decision Policy: no cap by default; optional maximum discount | PASS | evidence/test-logs/unit.tap |
+| UNIT-053 | economic recommendation order: data review → test(D) → redesign → policy/optimum → evidence → approve | PASS | evidence/test-logs/unit.tap |
+| UNIT-054 | no guideline anywhere: a missing guideline can never produce DATA REVIEW or TEST | PASS | evidence/test-logs/unit.tap |
+| UNIT-055 | assumption support: no extrapolation, LOW confidence rejected, above-range rejected | PASS | evidence/test-logs/unit.tap |
+| UNIT-056 | optimizer: N.A. without evidence; optional cap and budget respected | PASS | evidence/test-logs/unit.tap |
+| UNIT-057 | empty <si/> keeps shared-string indices; phonetic text excluded | PASS | evidence/test-logs/unit.tap |
+| UNIT-058 | BW-style export parses: header row 8, "WC dd/mm/yyyy" week, carried labels, total row skipped | PASS | evidence/test-logs/unit.tap |
+| UNIT-059 | week label variants | PASS | evidence/test-logs/unit.tap |
+| UNIT-060 | V7 template formula rows (Promo_ID 0, Material 0, no SKU) are not promotions | PASS | evidence/test-logs/unit.tap |
+| UNIT-061 | SALES-01 OLAP headers; volume and value emitted from one row; GSV/NSV blanks stay missing (volume-only) | PASS | evidence/test-logs/unit.tap |
+| UNIT-062 | SALES-02 repeated Customer × SKU × Week rows in one file are summed once (pivot split), totals ignored | PASS | evidence/test-logs/unit.tap |
+| UNIT-063 | SALES-03 missing value columns produce a diagnostic error listing accepted names | PASS | evidence/test-logs/unit.tap |
+| UNIT-064 | size parsing: litres and millilitres | PASS | evidence/test-logs/unit.tap |
+| UNIT-065 | units per case from Package Configuration | PASS | evidence/test-logs/unit.tap |
+| UNIT-066 | BW SKU export parses from any sheet name; EU per case = bottles × ml / 9000 | PASS | evidence/test-logs/unit.tap |
+| UNIT-067 | reversal only: positive + signed reversal = 800 (original sign preserved) | PASS | evidence/test-logs/unit.tap |
+| UNIT-068 | Cases_Unique counted once per invoice = 10; repeated cases flagged none | PASS | evidence/test-logs/unit.tap |
+| UNIT-069 | duplicate Record_ID removed; legitimate second condition kept | PASS | evidence/test-logs/unit.tap |
+| UNIT-070 | unmapped customer and channel conflicts separated | PASS | evidence/test-logs/unit.tap |
+| UNIT-071 | effective discount is spend/(cases×list price), distinct from max condition rate | PASS | evidence/test-logs/unit.tap |
+| UNIT-072 | writer → reader round trip keeps types, blanks and special characters | PASS | evidence/test-logs/unit.tap |
+| UNIT-073 | reader rejects non-xlsx input with a clear error | PASS | evidence/test-logs/unit.tap |
+| INT-001 | UNITS-FIX-01 plan V8 declares Volume_Unit = Bottles on every row; no import-unit setting needed | PASS | evidence/test-logs/int.tap |
+| INT-002 | UNITS-FIX UNIT-001 (700 ml × 12) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-003 | UNITS-FIX UNIT-002 (1000 ml × 12) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-004 | UNITS-FIX UNIT-003 (375 ml × 24) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-005 | UNITS-FIX UNIT-004 (200 ml × 48) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-006 | UNITS-FIX UNIT-005 (750 ml × 6) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-007 | UNITS-FIX-REC before/after reconciliation over the same eligible universe | PASS | evidence/test-logs/int.tap |
+| INT-008 | ARCH-EQ-01 synthetic pack: consolidated Weekly Sales History ≡ legacy depletion + GSV/NSV (30 promotions, all financial fields) | PASS | evidence/test-logs/int.tap |
+| INT-009 | ARCH-EQ-02 unit fixture (5 packs, bottles plan): consolidated ≡ legacy | PASS | evidence/test-logs/int.tap |
+| INT-010 | ARCH-EQ-03 the same sales file loaded twice is not double counted (overlap reported) | PASS | evidence/test-logs/int.tap |
+| INT-011 | ARCH-EQ-04 sales and legacy loaded together: legacy overlap is ignored, not added | PASS | evidence/test-logs/int.tap |
+| INT-012 | ARCH-EQ-05 the application runs without any Promo Guideline input | PASS | evidence/test-logs/int.tap |
+| INT-013 | export contains only APPROVED rows on "Approved Plan"; test rows on separate sheet | PASS | evidence/test-logs/int.tap |
+| INT-014 | typed numeric cells: percentages are fractions, money numeric, blanks for N.A. | PASS | evidence/test-logs/int.tap |
+| INT-015 | SKU MAP alternative path parses (no SKU_MASTER sheet) | PASS | evidence/test-logs/int.tap |
+| INT-016 | duplicate Promo_ID and blank baseline are reported, baseline stays null (not 0) | PASS | evidence/test-logs/int.tap |
+| INT-017 | all sources parsed with expected row counts (manifest.json) | PASS | evidence/test-logs/int.tap |
+| INT-018 | historical engine reproduces oracle TEST-001 | PASS | evidence/test-logs/int.tap |
+| INT-019 | historical engine reproduces oracle TEST-002 | PASS | evidence/test-logs/int.tap |
+| INT-020 | historical engine reproduces oracle TEST-003 | PASS | evidence/test-logs/int.tap |
+| INT-021 | historical engine reproduces oracle TEST-004 | PASS | evidence/test-logs/int.tap |
+| INT-022 | historical engine reproduces oracle TEST-005 | PASS | evidence/test-logs/int.tap |
+| INT-023 | historical engine reproduces oracle TEST-006 | PASS | evidence/test-logs/int.tap |
+| INT-024 | historical engine reproduces oracle TEST-007 | PASS | evidence/test-logs/int.tap |
+| INT-025 | historical engine reproduces oracle TEST-008 | PASS | evidence/test-logs/int.tap |
+| INT-026 | historical engine reproduces oracle TEST-009 | PASS | evidence/test-logs/int.tap |
+| INT-027 | historical engine reproduces oracle TEST-010 | PASS | evidence/test-logs/int.tap |
+| INT-028 | historical engine reproduces oracle TEST-011 | PASS | evidence/test-logs/int.tap |
+| INT-029 | historical engine reproduces oracle TEST-012 | PASS | evidence/test-logs/int.tap |
+| INT-030 | historical engine reproduces oracle TEST-013 | PASS | evidence/test-logs/int.tap |
+| INT-031 | historical engine reproduces oracle TEST-014 | PASS | evidence/test-logs/int.tap |
+| INT-032 | historical engine reproduces oracle TEST-015 | PASS | evidence/test-logs/int.tap |
+| INT-033 | historical engine reproduces oracle TEST-016 | PASS | evidence/test-logs/int.tap |
+| INT-034 | historical engine reproduces oracle TEST-017 | PASS | evidence/test-logs/int.tap |
+| INT-035 | historical engine reproduces oracle TEST-018 | PASS | evidence/test-logs/int.tap |
+| INT-036 | historical engine reproduces oracle TEST-019 | PASS | evidence/test-logs/int.tap |
+| INT-037 | historical engine reproduces oracle TEST-020 | PASS | evidence/test-logs/int.tap |
+| INT-038 | historical engine reproduces oracle TEST-021 | PASS | evidence/test-logs/int.tap |
+| INT-039 | historical engine reproduces oracle TEST-022 | PASS | evidence/test-logs/int.tap |
+| INT-040 | historical engine reproduces oracle TEST-023 | PASS | evidence/test-logs/int.tap |
+| INT-041 | historical engine reproduces oracle TEST-024 | PASS | evidence/test-logs/int.tap |
+| INT-042 | historical engine reproduces oracle TEST-025 | PASS | evidence/test-logs/int.tap |
+| INT-043 | historical engine reproduces oracle TEST-026 | PASS | evidence/test-logs/int.tap |
+| INT-044 | historical engine reproduces oracle TEST-027 | PASS | evidence/test-logs/int.tap |
+| INT-045 | historical engine reproduces oracle TEST-028 | PASS | evidence/test-logs/int.tap |
+| INT-046 | historical engine reproduces oracle TEST-029 | PASS | evidence/test-logs/int.tap |
+| INT-047 | historical engine reproduces oracle TEST-030 | PASS | evidence/test-logs/int.tap |
+| INT-048 | economics derived from history equal the oracle inputs (GSV 120, other 10, COGS 60, funding 100, target GP 50) | PASS | evidence/test-logs/int.tap |
+| INT-049 | missing financial history → tier 4 DATA REVIEW but spend still modeled (TEST-029) | PASS | evidence/test-logs/int.tap |
+| INT-050 | missing COGS stays visible as DATA REVIEW, no other SKU COGS used (TEST-030) | PASS | evidence/test-logs/int.tap |
+| INT-051 | cannibalization without target: pre-cannib GP kept, net N.A., approval blocked (TEST-005) | PASS | evidence/test-logs/int.tap |
+| INT-052 | zero spend → iROI N.A. (TEST-001, TEST-006) | PASS | evidence/test-logs/int.tap |
+| INT-053 | no Promo Guideline: 25% rows are judged on economics only (REDESIGN), never TEST/DATA REVIEW for a missing guideline | PASS | evidence/test-logs/int.tap |
+| INT-054 | optional Decision Policy maximum discount restores a cap (OPTIMIZE above it) without a guideline file | PASS | evidence/test-logs/int.tap |
+| INT-055 | APPROVE only where the commercial uplift is evidenced in history and net iROI clears hurdle | PASS | evidence/test-logs/int.tap |
+| INT-056 | habitual discount SKU: clean baseline not identifiable, flagged as habitual (kind 1, TEST-002) | PASS | evidence/test-logs/int.tap |
+| INT-057 | baseline has no temporal leakage: future weeks cannot change it | PASS | evidence/test-logs/int.tap |
+| INT-058 | wrong GSV/NSV scale is detectable (K USD on absolute data inflates GSV/EU ×1000) | PASS | evidence/test-logs/int.tap |
+| INT-059 | FX and funding move spend/economics consistently | PASS | evidence/test-logs/int.tap |
+| INT-060 | trade reconciliation on full file: no duplicates, all mapped, net = gross | PASS | evidence/test-logs/int.tap |
+| INT-061 | performance: 30 evaluations < 2 s | PASS | evidence/test-logs/int.tap |
+| INT-062 | blank plan baseline falls back to clean history × duration, labelled (no arbitrary value) | PASS | evidence/test-logs/int.tap |
+| INT-063 | cannibalized SKU accepted as code, "Label \| code" or exact label; specific reasons otherwise | PASS | evidence/test-logs/int.tap |
+| INT-064 | P0-UNITS-01 bottles → EU: 1,397 bottles × 700 ml / 9000 = 108.65555556 EU; expected 141.25222222 EU | PASS | evidence/test-logs/int.tap |
+| INT-065 | P0-UNITS-02 the old defect value (bottles read as cases = 1,303.86666667 EU) only appears when cases are declared | PASS | evidence/test-logs/int.tap |
+| INT-066 | P0-UNITS-03 Volume_Unit column overrides the import setting; EU input is not converted again | PASS | evidence/test-logs/int.tap |
+| INT-067 | P0-UNITS-04 no silent default: undeclared unit → baseline N.A. (DATA REVIEW), never history-substituted | PASS | evidence/test-logs/int.tap |
+| INT-068 | P0-UNITS-05 plan episode totals are never multiplied by duration | PASS | evidence/test-logs/int.tap |
+| INT-069 | P0-UNITS-06 Forward_Buying_Risk is qualitative by default (no giveback); numeric rate only under the legacy setting | PASS | evidence/test-logs/int.tap |
+| INT-070 | SKU mapping Package Configuration drives EU/case (priority over PRICE_MASTER) for plan cases and funding base | PASS | evidence/test-logs/int.tap |
+| INT-071 | trade coverage: weeks outside the Trade Spend window are never clean, and economics use covered weeks only | PASS | evidence/test-logs/int.tap |
+| INT-072 | PERF-01 model build + 30 evaluations on 4× history within budget | PASS | evidence/test-logs/int.tap |
+| INT-073 | legacy snapshot has 30 rows and no errors | PASS | evidence/test-logs/int.tap |
+| INT-074 | regression TEST-001 | PASS | evidence/test-logs/int.tap |
+| INT-075 | regression TEST-002 | PASS | evidence/test-logs/int.tap |
+| INT-076 | regression TEST-003 | PASS | evidence/test-logs/int.tap |
+| INT-077 | regression TEST-004 | PASS | evidence/test-logs/int.tap |
+| INT-078 | regression TEST-005 | PASS | evidence/test-logs/int.tap |
+| INT-079 | regression TEST-006 | PASS | evidence/test-logs/int.tap |
+| INT-080 | regression TEST-007 | PASS | evidence/test-logs/int.tap |
+| INT-081 | regression TEST-008 | PASS | evidence/test-logs/int.tap |
+| INT-082 | regression TEST-009 | PASS | evidence/test-logs/int.tap |
+| INT-083 | regression TEST-010 | PASS | evidence/test-logs/int.tap |
+| INT-084 | regression TEST-011 | PASS | evidence/test-logs/int.tap |
+| INT-085 | regression TEST-012 | PASS | evidence/test-logs/int.tap |
+| INT-086 | regression TEST-013 | PASS | evidence/test-logs/int.tap |
+| INT-087 | regression TEST-014 | PASS | evidence/test-logs/int.tap |
+| INT-088 | regression TEST-015 | PASS | evidence/test-logs/int.tap |
+| INT-089 | regression TEST-016 | PASS | evidence/test-logs/int.tap |
+| INT-090 | regression TEST-017 | PASS | evidence/test-logs/int.tap |
+| INT-091 | regression TEST-018 | PASS | evidence/test-logs/int.tap |
+| INT-092 | regression TEST-019 | PASS | evidence/test-logs/int.tap |
+| INT-093 | regression TEST-020 | PASS | evidence/test-logs/int.tap |
+| INT-094 | regression TEST-021 | PASS | evidence/test-logs/int.tap |
+| INT-095 | regression TEST-022 | PASS | evidence/test-logs/int.tap |
+| INT-096 | regression TEST-023 | PASS | evidence/test-logs/int.tap |
+| INT-097 | regression TEST-024 | PASS | evidence/test-logs/int.tap |
+| INT-098 | regression TEST-025 | PASS | evidence/test-logs/int.tap |
+| INT-099 | regression TEST-026 | PASS | evidence/test-logs/int.tap |
+| INT-100 | regression TEST-027 | PASS | evidence/test-logs/int.tap |
+| INT-101 | regression TEST-028 | PASS | evidence/test-logs/int.tap |
+| INT-102 | regression TEST-029 | PASS | evidence/test-logs/int.tap |
+| INT-103 | regression TEST-030 | PASS | evidence/test-logs/int.tap |
+| INT-104 | UNITS-FIX-01 plan V8 declares Volume_Unit = Bottles on every row; no import-unit setting needed | PASS | evidence/test-logs/int.tap |
+| INT-105 | UNITS-FIX UNIT-001 (700 ml × 12) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-106 | UNITS-FIX UNIT-002 (1000 ml × 12) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-107 | UNITS-FIX UNIT-003 (375 ml × 24) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-108 | UNITS-FIX UNIT-004 (200 ml × 48) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-109 | UNITS-FIX UNIT-005 (750 ml × 6) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-110 | UNITS-FIX-REC before/after reconciliation over the same eligible universe | PASS | evidence/test-logs/int.tap |
 | E2E-001 | E2E-01 load error handling: missing required sources reported inline, no crash | PASS | evidence/test-logs/e2e.tap |
 | E2E-002 | E2E-02 Load & Match with the synthetic pack; 30 rows; no console errors | PASS | evidence/test-logs/e2e.tap |
 | E2E-003 | E2E-03 displayed values reconcile with the independent oracle | PASS | evidence/test-logs/e2e.tap |

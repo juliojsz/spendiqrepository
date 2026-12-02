@@ -30,9 +30,9 @@ test('UNITS-E2E-01 legacy plan without Volume_Unit is rejected until the import 
   errors.length = 0;
 });
 test('UNITS-E2E-02 V8 plan in bottles: 1,397 bottles × 700 ml → 108.66 EU, expected 141.25 EU, lineage shown', async () => {
-  const files = { planning: path.join(U, 'Units_Promo_Plan_V8.xlsx'), sku: path.join(U, 'Units_SKU_Mapping.xlsx'), cogs: path.join(U, 'Units_COGS_Master.xlsx'), price: path.join(U, 'Units_Price_Master.xlsx'), guideline: path.join(U, 'Units_Guideline.xlsx'), customer: path.join(U, 'Units_Customer_Master.xlsx') };
+  const files = { planning: path.join(U, 'Units_Promo_Plan_V8.xlsx'), sku: path.join(U, 'Units_SKU_Mapping.xlsx'), cogs: path.join(U, 'Units_COGS_Master.xlsx'), price: path.join(U, 'Units_Price_Master.xlsx'), customer: path.join(U, 'Units_Customer_Master.xlsx') };
   await page.goto(page.url()); // fresh session
-  const status = await load(files, { volume: [path.join(U, 'Units_Weekly_Depletion.xlsx')], value: [path.join(U, 'Units_GSV_NSV.xlsx')], trade: [path.join(U, 'Units_Trade_Spend.xlsx')] }, { '#setFx': '60', '#setScale': '1', '#setPlanUnit': '' });
+  const status = await load(files, { sales: [path.join(U, 'Units_Weekly_Sales_History.xlsx')], trade: [path.join(U, 'Units_Trade_Spend.xlsx')] }, { '#setFx': '60', '#setScale': '1', '#setPlanUnit': '' });
   assert.match(status, /complete/);
   const cells = await page.$$eval('#resultsTable tr[data-uid="UNIT-001"] td', (t) => t.map((c) => c.textContent.trim()));
   assert.ok(cells.includes('109'), `baseline EU shown rounded: ${cells.join(' | ')}`);

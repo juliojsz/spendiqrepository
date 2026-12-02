@@ -39,14 +39,14 @@ for label, path in FILES.items():
     wb = load_workbook(path)
     check(f'{label}: first sheet is Approved Plan', wb.sheetnames[0] == 'Approved Plan', str(wb.sheetnames))
     head, rows = rows_of(wb['Approved Plan'])
-    for h in ['Promotion ID', 'Period', 'Channel', 'SKU', 'Approved Discount %', 'Approved Spend', 'Expected EU', 'Expected Incremental EU', 'Expected GP', 'Expected iROI', 'Approval Status', 'Guideline Max %']:
+    for h in ['Promotion ID', 'Period', 'Channel', 'SKU', 'Approved Discount %', 'Approved Spend', 'Expected EU', 'Expected Incremental EU', 'Expected GP', 'Expected iROI', 'Approval Status', 'Economic Recommendation', 'Approval Type']:
         check(f'{label}: header {h}', h in head)
     ids = [r['Promotion ID'] for r in rows]
     check(f'{label}: unique IDs', len(ids) == len(set(ids)), str(ids))
     check(f'{label}: only APPROVED', all(r['Approval Status'] == 'APPROVED' for r in rows))
     for r in rows:
         pid = r['Promotion ID']
-        for c in ['Approved Discount %', 'Expected Uplift %', 'Forward Buying %', 'Cannibalization %', 'Guideline Max %']:
+        for c in ['Approved Discount %', 'Expected Uplift %', 'Forward Buying %', 'Cannibalization %', 'Policy Max Discount %']:
             v = r.get(c)
             check(f'{label}/{pid}: {c} numeric fraction', v is None or (isinstance(v, (int, float)) and -1 <= v <= 1.5), repr(v))
         d, u, base = r['Approved Discount %'], r['Expected Uplift %'], r['Baseline EU']

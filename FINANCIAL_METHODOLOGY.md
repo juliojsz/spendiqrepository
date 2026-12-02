@@ -20,11 +20,11 @@ All money is in **USD** and all volume in **EU (9-litre equivalent)**. Missing i
 ## 1b. Input unit contract (P0, 2026-12-02)
 | Source | Field | Unit | Normalization |
 |---|---|---|---|
-| Weekly Depletion | Depletion Volume | Physical cases | EU = cases × bottles/case × ml / 9000 (pack from SKU mapping, PRICE_MASTER fallback) |
+| Weekly Sales History (or legacy Weekly Depletion) | Depletion Volume | Physical cases | EU = cases × bottles/case × ml / 9000 (pack from SKU mapping, PRICE_MASTER fallback) |
 | Trade Spend | Cases_Unique | Physical cases | Same as above |
 | Trade Spend | Total_Trade_Spend_DOP | Absolute local currency (DOP) | ÷ FX |
 | Trade Spend | Discount_Rate / Raw_Discount_Pct | Decimal rate / signed percentage points | Rate = Discount_Rate; Raw_Discount_Pct is used as \|pp\| / 100 only when Discount_Rate is absent. Mismatches are flagged. |
-| GSV / NSV history | Depletion GSV / NSV | Configurable scale | Production: thousands of USD (×1000). Synthetic Pack V1: absolute USD (×1). |
+| Weekly Sales History (or legacy GSV / NSV) | Depletion GSV / NSV | Configurable scale | Production: thousands of USD (×1000). Synthetic Pack V1: absolute USD (×1). Scaled exactly once (in the evidence builder). |
 | Price Master | Distributor / Diageo GSV list price | USD per physical case | USD/EU = USD/case ÷ EU per case. The funding base uses the distributor price. |
 | COGS Master | COGS_USD_Per_Case / COGS_USD_Per_EU | USD per case / USD per EU | The per-EU value is used when present. Otherwise USD/case ÷ EU per case (SKU pack). A mismatch between the two is flagged. |
 | Promo Planning V8 | Baseline_Units, Expected_Promo_Units | **Bottles**, episode total | EU = bottles × ml / 9000 |
@@ -118,30 +118,27 @@ These are associations, not causal effects. Nothing is extrapolated beyond the o
 
 **Optimizer.** Maximizes net GP over **evidenced** depths within the guideline ceiling, the hurdle and the budget. If no depth qualifies, the recommended depth is N.A.
 
-## 6. Guideline
+## 6. Decision Policy (replaces the Promo Guideline, 2026-12-02)
+The Promo Guideline is **no longer an input**. Restrictions come from an **optional, configurable Decision Policy**:
 
-`Descuento <event>` and `Escalonados <event>` sheets are read as `DESC MAX` grids: product labels in the row above, channels below, and the source cell kept for traceability.
+| Parameter | Default | Effect |
+|---|---|---|
+| Maximum discount | none | Depth above the cap → OPTIMIZE; the optimizer stays at or below the cap |
+| Hurdle (net iROI) | 0.00x | Below hurdle → REDESIGN. Break-even is always 0.00x. |
+| Evidence required | yes | Commercial uplift not supported by history → TEST (else APPROVE) |
+| Budget | none | Optimizer modeled-spend cap |
 
-| Status | Meaning |
-|---|---|
-| NO_GUIDELINE | No guideline loaded |
-| NO_RULE | No rule matches the channel × SKU |
-| AMBIGUOUS | Conflicting depths → DATA REVIEW |
-| WITHIN | Depth is at or below the ceiling |
-| EXCEEDS | Depth is above the ceiling → OPTIMIZE |
-| CHANNEL_UNMAPPED | The channel cannot be mapped |
+A missing policy value never triggers DATA REVIEW or TEST.
 
-Without a valid rule a row is never approved automatically.
+## 7. Economic recommendation order (`src/engine/policy.js → decide`)
+1. DATA REVIEW: economics, baseline or cannibal target missing.
+2. TEST: mode D (break-even only).
+3. REDESIGN: zero spend, net iROI < 0, or below the hurdle.
+4. OPTIMIZE: above the policy maximum discount, or above the evidenced optimum.
+5. TEST: evidence required and the uplift is not evidenced.
+6. APPROVE.
 
-## 7. Decision order (`src/engine/policy.js → decide`)
-
-1. DATA REVIEW: economics, baseline, cannibal target, or an ambiguous/unmapped guideline.
-2. OPTIMIZE: depth above the guideline.
-3. TEST: mode D.
-4. REDESIGN: zero spend, net iROI < 0, or below the hurdle.
-5. OPTIMIZE: depth above the evidenced optimum.
-6. TEST: no valid guideline rule, or uplift not evidenced.
-7. APPROVE.
+This is an **economic recommendation**. Commercial authorization is separate (§7b).
 
 ## 7b. Approval governance: commercial override (business decision, 2026-12-02)
 The engine decision is **advisory**. The simulator is Commercial's planning space.
@@ -166,7 +163,7 @@ A commercial override records three things:
 
 ## 8. PromoIQ V26.2 contract and methodological differences
 
-The export contract is `SPENDIQ-PROMOIQ-APPROVED-PLAN v2` (`src/app/export.js`). It was verified against the **real** PromoIQ parser (`reference/PromoIQ_V26_2.html → parseApprovedPlanRows`) in E2E-13.
+The export contract is `SPENDIQ-PROMOIQ-APPROVED-PLAN v3` (v3: guideline columns removed; `Policy Max Discount %`, `Policy Status`, `Economic Recommendation`, `Approval Type`, `Policy Breaches`, `Override Reason` added) (`src/app/export.js`). It was verified against the **real** PromoIQ parser (`reference/PromoIQ_V26_2.html → parseApprovedPlanRows`) in E2E-13.
 
 **Layout.**
 - Sheet `Approved Plan`, header in row 1, rows with `Approval Status = APPROVED` only.
@@ -180,7 +177,6 @@ The export contract is `SPENDIQ-PROMOIQ-APPROVED-PLAN v2` (`src/app/export.js`).
 | Expected GP | Net incremental GP | `expected_gp` |
 | Expected iROI | Net iROI | `expected_iroi` |
 | Approved Discount % | Depth | `approved_discount` |
-| Guideline Max % | Guideline ceiling | `guideline_max` |
 | Expected EU | Expected volume | `expected_eu` |
 | Expected Incremental EU | Incremental volume | `expected_incremental_eu` |
 | Approval Date | ISO date | `approval_date` |

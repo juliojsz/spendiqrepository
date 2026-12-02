@@ -21,7 +21,7 @@ rmSync(REL, { recursive: true, force: true });
 mkdirSync(PKG, { recursive: true });
 
 // 2. assemble
-const DOCS = ['README.md', 'USER_GUIDE.md', 'ARCHITECTURE.md', 'FINANCIAL_METHODOLOGY.md', 'CHANGELOG.md', 'TEST_REPORT.md', 'KNOWN_LIMITATIONS.md',
+const DOCS = ['README.md', 'USER_GUIDE.md', 'DATA_DICTIONARY.md', 'ARCHITECTURE.md', 'FINANCIAL_METHODOLOGY.md', 'CHANGELOG.md', 'TEST_REPORT.md', 'KNOWN_LIMITATIONS.md',
   'DEPLOYMENT_AND_ROLLBACK.md', 'CORPORATE_VALIDATION_CHECKLIST.md', 'RELEASE_CHECKLIST.md', 'REQUIREMENTS_TRACEABILITY.md', 'DEVELOPMENT_STATUS.md'];
 cpSync(path.join(root, 'dist/SpendIQ.html'), path.join(PKG, `${NAME}.html`));
 mkdirSync(path.join(PKG, 'docs'));
@@ -48,7 +48,7 @@ writeFileSync(path.join(PKG, 'RELEASE_NOTES.md'), `# ${NAME} — Release package
 | 3 | Automated test suite | \`source/tests\` (unit, integration, e2e, oracle, legacy) |
 | 4 | Synthetic testing fixtures and generator | \`fixtures/SpendIQ_Synthetic_Testing_Pack_V1\` (with \`generate.py\`, seed 731) |
 | 5 | Financial methodology | \`docs/FINANCIAL_METHODOLOGY.md\` |
-| 6 | Technical architecture | \`docs/ARCHITECTURE.md\` |
+| 6 | Technical architecture and input data dictionary | \`docs/ARCHITECTURE.md\`, \`docs/DATA_DICTIONARY.md\` |
 | 7 | User guide | \`docs/USER_GUIDE.md\` |
 | 8 | Changelog | \`docs/CHANGELOG.md\` |
 | 9 | Test report with execution evidence | \`docs/TEST_REPORT.md\`, \`evidence/\` (TAP logs, oracle report, screenshots, exports, security, performance) |
