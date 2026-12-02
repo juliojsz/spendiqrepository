@@ -93,3 +93,4 @@ These fixes were driven by the structure of the real RD files: they were analyse
 - **Generator reproducibility.** `generate.py` reproduces all 11 synthetic workbooks cell for cell (evidence/release/generator_reproducibility.json).
 - **New documentation:** ARCHITECTURE.md, USER_GUIDE.md, DEPLOYMENT_AND_ROLLBACK.md, CORPORATE_VALIDATION_CHECKLIST.md.
 - **Release package.** `npm run package` builds `release/SpendIQ_V1.0_RC/` and `SpendIQ_V1.0_RC.zip` with a SHA-256 manifest.
+- **UI.** The SKU column in Simulation Results and Decision Home now shows the product name (variant + size), with the code in small type beside it. The lab SKU dropdowns are sorted by name and show "name · code".

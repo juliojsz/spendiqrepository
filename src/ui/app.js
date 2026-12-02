@@ -149,7 +149,7 @@ function renderResults() {
   $('#resultsCount').textContent = S.model ? `${shown.length} of ${list.length} rows` : '';
   $('#resultsTable tbody').innerHTML = shown.map((rec) => {
     const e = rec.evaluation, r = e.result, a = e.decision.action;
-    return `<tr data-uid="${esc(rec.uid)}"><td><b>${esc(rec.promoId)}</b>${rec.origin === 'LAB' ? ' <span class="muted small">lab</span>' : ''}</td><td>${esc(rec.scenario.period)}</td><td>${esc(rec.scenario.channel || rec.scenario.channelRaw || NA)}</td><td title="${esc(e.sku?.label || '')}">${esc(rec.scenario.skuId)}</td>
+    return `<tr data-uid="${esc(rec.uid)}"><td><b>${esc(rec.promoId)}</b>${rec.origin === 'LAB' ? ' <span class="muted small">lab</span>' : ''}</td><td>${esc(rec.scenario.period)}</td><td>${esc(rec.scenario.channel || rec.scenario.channelRaw || NA)}</td><td class="sku" title="SKU ${esc(rec.scenario.skuId)}">${esc(e.sku?.label || rec.scenario.skuId)}${e.sku ? ` <span class="muted small">${esc(rec.scenario.skuId)}</span>` : ''}</td>
       <td class="r">${pct(rec.scenario.discount)}</td><td class="r" title="${esc(e.guideline.reason || '')}">${pct(e.guideline.depth)} <span class="muted small">${esc(e.guideline.status)}</span></td><td class="r" title="${esc(e.opt.reason)}">${pct(e.opt.best?.d)}</td>
       <td class="r">${int(r.base)}</td><td class="r">${int(r.vol)}</td><td class="r ${sign(r.netEU)}">${int(r.netEU)}</td><td class="r">${money(rec.scenario.plannedSpend)}</td><td class="r">${money(r.spend)}</td>${spendGapCell(rec.scenario.plannedSpend, r.spend)}<td class="r">${pct(e.input.uplift)}</td><td class="r">${pct(r.beUplift)}</td>${upliftGapCell(e.input.uplift, r.beUplift)}<td class="r ${sign(r.netGP)}">${money(r.netGP)}</td><td class="r ${sign(r.netIroi)}">${mult(r.netIroi)}</td>
       <td title="${esc(e.econ.sources?.gsv || '')}">${esc(e.econ.tierLabel)}</td><td title="${esc(e.decision.reason)}">${pill(a)}</td><td><span class="st ${rec.status}">${STATUS_LABEL[rec.status]}</span></td>
@@ -220,7 +220,7 @@ function renderDecision() {
   ].join('');
   const groups = [STATUS.APPROVED, STATUS.TEST, STATUS.STALE, STATUS.REJECTED].map((st) => {
     const rows = all.filter((r) => r.status === st);
-    return `<div class="status-group"><h4><span class="st ${st}">${STATUS_LABEL[st]}</span> · ${rows.length}</h4>${rows.length ? `<table class="grid"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Modeled spend</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Decided</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr data-uid="${esc(r.uid)}"><td>${esc(r.promoId)}</td><td>${esc(r.scenario.period)}</td><td>${esc(r.scenario.channel)}</td><td>${esc(r.scenario.skuId)} <span class="muted small">${esc(r.evaluation.sku?.label || '')}</span></td><td class="r">${pct(r.scenario.discount)}</td><td class="r">${money(r.evaluation.result.spend)}</td><td class="r ${sign(r.evaluation.result.netGP)}">${money(r.evaluation.result.netGP)}</td><td class="r">${mult(r.evaluation.result.netIroi)}</td><td class="small">${esc((r.decidedAt || '').replace('T', ' ').slice(0, 16))}</td><td><button class="btn xs" data-act="plan">Open</button> <button class="btn xs alt" data-act="reset">Reset</button></td></tr>`).join('')}</tbody></table>` : '<div class="muted small">None</div>'}</div>`;
+    return `<div class="status-group"><h4><span class="st ${st}">${STATUS_LABEL[st]}</span> · ${rows.length}</h4>${rows.length ? `<table class="grid"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Modeled spend</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Decided</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr data-uid="${esc(r.uid)}"><td>${esc(r.promoId)}</td><td>${esc(r.scenario.period)}</td><td>${esc(r.scenario.channel)}</td><td class="sku">${esc(r.evaluation.sku?.label || r.scenario.skuId)} <span class="muted small">${esc(r.scenario.skuId)}</span></td><td class="r">${pct(r.scenario.discount)}</td><td class="r">${money(r.evaluation.result.spend)}</td><td class="r ${sign(r.evaluation.result.netGP)}">${money(r.evaluation.result.netGP)}</td><td class="r">${mult(r.evaluation.result.netIroi)}</td><td class="small">${esc((r.decidedAt || '').replace('T', ' ').slice(0, 16))}</td><td><button class="btn xs" data-act="plan">Open</button> <button class="btn xs alt" data-act="reset">Reset</button></td></tr>`).join('')}</tbody></table>` : '<div class="muted small">None</div>'}</div>`;
   }).join('');
   $('#decisionList').innerHTML = groups;
 }
@@ -240,8 +240,8 @@ function setupLabOptions() {
   const periods = [...new Set(m.src.planning.rows.map((p) => p.period).filter(Boolean)), ...Array.from({ length: 12 }, (_, i) => 'P' + String(i + 1).padStart(2, '0'))];
   $('#labPeriod').innerHTML = [...new Set(periods)].sort().map((p) => `<option>${esc(p)}</option>`).join('');
   const skus = [...m.skuMap.values()];
-  $('#labSku').innerHTML = skus.map((s) => `<option value="${esc(s.id)}">${esc(s.id)} · ${esc(s.label)}</option>`).join('');
-  $('#labCannibSku').innerHTML = '<option value="">None</option>' + skus.map((s) => `<option value="${esc(s.id)}">${esc(s.id)} · ${esc(s.label)}</option>`).join('');
+  $('#labSku').innerHTML = [...skus].sort((a, b) => a.label.localeCompare(b.label)).map((s) => `<option value="${esc(s.id)}">${esc(s.label)} · ${esc(s.id)}</option>`).join('');
+  $('#labCannibSku').innerHTML = '<option value="">None</option>' + [...skus].sort((a, b) => a.label.localeCompare(b.label)).map((s) => `<option value="${esc(s.id)}">${esc(s.label)} · ${esc(s.id)}</option>`).join('');
   const first = m.src.planning.rows[0];
   if (first) openScenario(m.scenarioFromPlan(first), null);
 }

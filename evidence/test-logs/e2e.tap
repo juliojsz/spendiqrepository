@@ -2,97 +2,97 @@ TAP version 13
 # Subtest: E2E-01 load error handling: missing required sources reported inline, no crash
 ok 1 - E2E-01 load error handling: missing required sources reported inline, no crash
   ---
-  duration_ms: 861.933373
+  duration_ms: 1806.426399
   type: 'test'
   ...
 # Subtest: E2E-02 Load & Match with the synthetic pack; 30 rows; no console errors
 ok 2 - E2E-02 Load & Match with the synthetic pack; 30 rows; no console errors
   ---
-  duration_ms: 1621.758776
+  duration_ms: 1650.778528
   type: 'test'
   ...
 # Subtest: E2E-03 displayed values reconcile with the independent oracle
 ok 3 - E2E-03 displayed values reconcile with the independent oracle
   ---
-  duration_ms: 403.444651
+  duration_ms: 409.325435
   type: 'test'
   ...
 # Subtest: E2E-04 single-row approval approves exactly one row
 ok 4 - E2E-04 single-row approval approves exactly one row
   ---
-  duration_ms: 147.930977
+  duration_ms: 180.679802
   type: 'test'
   ...
 # Subtest: E2E-05 open in Plan, slider edit → STALE, re-approve upserts same ID (no duplicate)
 ok 5 - E2E-05 open in Plan, slider edit → STALE, re-approve upserts same ID (no duplicate)
   ---
-  duration_ms: 1619.991827
+  duration_ms: 1216.342698
   type: 'test'
   ...
 # Subtest: E2E-06 scenario persists across navigation
 ok 6 - E2E-06 scenario persists across navigation
   ---
-  duration_ms: 353.030811
+  duration_ms: 293.710145
   type: 'test'
   ...
 # Subtest: E2E-07 context change (SKU) detaches and resets baseline from clean history; Clear has no arbitrary baseline
 ok 7 - E2E-07 context change (SKU) detaches and resets baseline from clean history; Clear has no arbitrary baseline
   ---
-  duration_ms: 404.90916
+  duration_ms: 406.318553
   type: 'test'
   ...
 # Subtest: E2E-08 new lab scenario: TEST decision → authorize test (never counted as approved)
 ok 8 - E2E-08 new lab scenario: TEST decision → authorize test (never counted as approved)
   ---
-  duration_ms: 460.226874
+  duration_ms: 464.728631
   type: 'test'
   ...
 # Subtest: E2E-09 approve remaining evidenced rows individually; Decision Home KPIs use one universe
 ok 9 - E2E-09 approve remaining evidenced rows individually; Decision Home KPIs use one universe
   ---
-  duration_ms: 709.577861
+  duration_ms: 1151.829197
   type: 'test'
   ...
 # Subtest: E2E-10 export Approved Plan XLSX (download)
 ok 10 - E2E-10 export Approved Plan XLSX (download)
   ---
-  duration_ms: 295.812933
+  duration_ms: 274.902208
   type: 'test'
   ...
 # Subtest: E2E-11 chart export SVG and PNG 2x/4x
 ok 11 - E2E-11 chart export SVG and PNG 2x/4x
   ---
-  duration_ms: 1139.960792
+  duration_ms: 993.296232
   type: 'test'
   ...
 # Subtest: E2E-12 assumption change marks decided rows STALE; export disabled until re-approval
 ok 12 - E2E-12 assumption change marks decided rows STALE; export disabled until re-approval
   ---
-  duration_ms: 1124.694271
+  duration_ms: 1082.174963
   type: 'test'
   ...
 # Subtest: E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export
 ok 13 - E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export
   ---
-  duration_ms: 784.135949
+  duration_ms: 837.283213
   type: 'test'
   ...
 # Subtest: E2E-14 no console errors across the session
 ok 14 - E2E-14 no console errors across the session
   ---
-  duration_ms: 0.128128
+  duration_ms: 0.224576
   type: 'test'
   ...
 # Subtest: SEC-01 hostile strings in plan / SKU master / guideline are rendered inert
 ok 15 - SEC-01 hostile strings in plan / SKU master / guideline are rendered inert
   ---
-  duration_ms: 3992.26948
+  duration_ms: 4760.665327
   type: 'test'
   ...
 # Subtest: SEC-02 no network requests; CSP blocks fetch and external resources
 ok 16 - SEC-02 no network requests; CSP blocks fetch and external resources
   ---
-  duration_ms: 17.222013
+  duration_ms: 11.978534
   type: 'test'
   ...
 1..16
@@ -103,4 +103,4 @@ ok 16 - SEC-02 no network requests; CSP blocks fetch and external resources
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 14405.817418
+# duration_ms 16076.693746
