@@ -106,7 +106,10 @@ export function createModel(src, settingsIn = {}) {
       upliftSource = pt ? `Observed median at ${(pt.d * 100).toFixed(1)}% (n=${pt.n}, ${pt.confidence})` : 'No evidence at this depth (N.A.)';
     }
     if (mode === 'D') upliftSource = 'Not used (break-even only)';
-    const baseInput = { mode, baselineEU: s.baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
+    // commercial baseline (episode EU) wins; if blank, the clean historical baseline × duration is used and labelled
+    const baselineEU = isNum(s.baselineEU) && s.baselineEU > 0 ? s.baselineEU : historyBaselineEU;
+    const baselineSource = isNum(s.baselineEU) && s.baselineEU > 0 ? 'Commercial plan (Baseline_Units)' : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks` : `N.A. — ${hb.reason || 'no clean history'}`;
+    const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
     const r = calc(baseInput);
     const guideline = guidelineFor(src.guideline, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
     const opt = optimize({ resp, guideline, baseInput, hurdle: settings.hurdle, budget: settings.budget });
@@ -114,7 +117,7 @@ export function createModel(src, settingsIn = {}) {
     const decision = decide({ r, guideline, support, opt, discount: s.discount, hurdle: settings.hurdle, mode });
     const memory = (src.memory?.rows || []).filter((m) => m.sku === s.skuId && m.channel === s.channel);
     return {
-      input: { ...s, weeks, days: dur.days, mode, cfDiscount: cf, uplift },
+      input: { ...s, weeks, days: dur.days, mode, cfDiscount: cf, uplift, baselineEU, baselineSource },
       sku, econ, target, result: r, reconError: reconcile(r), guideline, history: { baseline: hb, historyBaselineEU, response: resp },
       upliftSource, support, opt, decision, memory,
       fingerprint: stableHash({ dataVersion, settingsVersion, s: { ...s, uid: undefined, status: undefined } }),

@@ -2,483 +2,489 @@ TAP version 13
 # Subtest: export contains only APPROVED rows on "Approved Plan"; test rows on separate sheet
 ok 1 - export contains only APPROVED rows on "Approved Plan"; test rows on separate sheet
   ---
-  duration_ms: 2.288822
+  duration_ms: 8.052252
   type: 'test'
   ...
 # Subtest: typed numeric cells: percentages are fractions, money numeric, blanks for N.A.
 ok 2 - typed numeric cells: percentages are fractions, money numeric, blanks for N.A.
   ---
-  duration_ms: 0.790407
+  duration_ms: 2.205555
   type: 'test'
   ...
 # Subtest: SKU MAP alternative path parses (no SKU_MASTER sheet)
 ok 3 - SKU MAP alternative path parses (no SKU_MASTER sheet)
   ---
-  duration_ms: 0.642483
+  duration_ms: 0.536091
   type: 'test'
   ...
 # Subtest: duplicate Promo_ID and blank baseline are reported, baseline stays null (not 0)
 ok 4 - duplicate Promo_ID and blank baseline are reported, baseline stays null (not 0)
   ---
-  duration_ms: 3.299892
+  duration_ms: 1.937398
   type: 'test'
   ...
 # Subtest: all sources parsed with expected row counts (manifest.json)
 ok 5 - all sources parsed with expected row counts (manifest.json)
   ---
-  duration_ms: 0.766387
+  duration_ms: 0.834957
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-001
 ok 6 - historical engine reproduces oracle TEST-001
   ---
-  duration_ms: 0.215438
+  duration_ms: 0.184601
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-002
 ok 7 - historical engine reproduces oracle TEST-002
   ---
-  duration_ms: 0.113617
+  duration_ms: 0.113939
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-003
 ok 8 - historical engine reproduces oracle TEST-003
   ---
-  duration_ms: 0.061801
+  duration_ms: 0.059492
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-004
 ok 9 - historical engine reproduces oracle TEST-004
   ---
-  duration_ms: 0.057192
+  duration_ms: 0.096906
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-005
 ok 10 - historical engine reproduces oracle TEST-005
   ---
-  duration_ms: 0.047519
+  duration_ms: 0.047964
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-006
 ok 11 - historical engine reproduces oracle TEST-006
   ---
-  duration_ms: 0.042661
+  duration_ms: 0.040427
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-007
 ok 12 - historical engine reproduces oracle TEST-007
   ---
-  duration_ms: 0.039681
+  duration_ms: 0.040966
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-008
 ok 13 - historical engine reproduces oracle TEST-008
   ---
-  duration_ms: 0.134765
+  duration_ms: 0.131611
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-009
 ok 14 - historical engine reproduces oracle TEST-009
   ---
-  duration_ms: 0.255754
+  duration_ms: 0.1766
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-010
 ok 15 - historical engine reproduces oracle TEST-010
   ---
-  duration_ms: 0.076797
+  duration_ms: 0.074546
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-011
 ok 16 - historical engine reproduces oracle TEST-011
   ---
-  duration_ms: 0.036286
+  duration_ms: 0.03388
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-012
 ok 17 - historical engine reproduces oracle TEST-012
   ---
-  duration_ms: 0.043516
+  duration_ms: 0.026486
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-013
 ok 18 - historical engine reproduces oracle TEST-013
   ---
-  duration_ms: 0.034571
+  duration_ms: 0.031963
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-014
 ok 19 - historical engine reproduces oracle TEST-014
   ---
-  duration_ms: 0.026622
+  duration_ms: 0.028457
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-015
 ok 20 - historical engine reproduces oracle TEST-015
   ---
-  duration_ms: 0.024373
+  duration_ms: 0.024582
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-016
 ok 21 - historical engine reproduces oracle TEST-016
   ---
-  duration_ms: 0.02485
+  duration_ms: 0.067882
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-017
 ok 22 - historical engine reproduces oracle TEST-017
   ---
-  duration_ms: 0.02418
+  duration_ms: 0.031894
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-018
 ok 23 - historical engine reproduces oracle TEST-018
   ---
-  duration_ms: 0.023168
+  duration_ms: 0.027943
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-019
 ok 24 - historical engine reproduces oracle TEST-019
   ---
-  duration_ms: 0.024095
+  duration_ms: 0.024201
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-020
 ok 25 - historical engine reproduces oracle TEST-020
   ---
-  duration_ms: 0.02274
+  duration_ms: 0.02468
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-021
 ok 26 - historical engine reproduces oracle TEST-021
   ---
-  duration_ms: 0.024255
+  duration_ms: 0.025271
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-022
 ok 27 - historical engine reproduces oracle TEST-022
   ---
-  duration_ms: 0.027789
+  duration_ms: 0.025006
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-023
 ok 28 - historical engine reproduces oracle TEST-023
   ---
-  duration_ms: 0.023846
+  duration_ms: 0.022643
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-024
 ok 29 - historical engine reproduces oracle TEST-024
   ---
-  duration_ms: 0.023642
+  duration_ms: 0.024109
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-025
 ok 30 - historical engine reproduces oracle TEST-025
   ---
-  duration_ms: 0.024663
+  duration_ms: 0.024789
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-026
 ok 31 - historical engine reproduces oracle TEST-026
   ---
-  duration_ms: 0.02437
+  duration_ms: 0.023009
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-027
 ok 32 - historical engine reproduces oracle TEST-027
   ---
-  duration_ms: 0.023454
+  duration_ms: 0.023577
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-028
 ok 33 - historical engine reproduces oracle TEST-028
   ---
-  duration_ms: 0.02431
+  duration_ms: 0.02374
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-029
 ok 34 - historical engine reproduces oracle TEST-029
   ---
-  duration_ms: 0.023241
+  duration_ms: 0.023461
   type: 'test'
   ...
 # Subtest: historical engine reproduces oracle TEST-030
 ok 35 - historical engine reproduces oracle TEST-030
   ---
-  duration_ms: 0.025302
+  duration_ms: 0.024902
   type: 'test'
   ...
 # Subtest: economics derived from history equal the oracle inputs (GSV 120, other 10, COGS 60, funding 100, target GP 50)
 ok 36 - economics derived from history equal the oracle inputs (GSV 120, other 10, COGS 60, funding 100, target GP 50)
   ---
-  duration_ms: 0.173009
+  duration_ms: 0.130931
   type: 'test'
   ...
 # Subtest: missing financial history → tier 4 DATA REVIEW but spend still modeled (TEST-029)
 ok 37 - missing financial history → tier 4 DATA REVIEW but spend still modeled (TEST-029)
   ---
-  duration_ms: 0.047343
+  duration_ms: 0.040677
   type: 'test'
   ...
 # Subtest: missing COGS stays visible as DATA REVIEW, no other SKU COGS used (TEST-030)
 ok 38 - missing COGS stays visible as DATA REVIEW, no other SKU COGS used (TEST-030)
   ---
-  duration_ms: 0.034174
+  duration_ms: 0.087084
   type: 'test'
   ...
 # Subtest: cannibalization without target: pre-cannib GP kept, net N.A., approval blocked (TEST-005)
 ok 39 - cannibalization without target: pre-cannib GP kept, net N.A., approval blocked (TEST-005)
   ---
-  duration_ms: 0.067477
+  duration_ms: 0.074905
   type: 'test'
   ...
 # Subtest: zero spend → iROI N.A. (TEST-001, TEST-006)
 ok 40 - zero spend → iROI N.A. (TEST-001, TEST-006)
   ---
-  duration_ms: 0.046946
+  duration_ms: 0.049285
   type: 'test'
   ...
 # Subtest: above-guideline depth → OPTIMIZE (25% vs 20% ceiling)
 ok 41 - above-guideline depth → OPTIMIZE (25% vs 20% ceiling)
   ---
-  duration_ms: 0.035291
+  duration_ms: 0.038299
   type: 'test'
   ...
 # Subtest: APPROVE only where the commercial uplift is evidenced in history and net iROI clears hurdle
 ok 42 - APPROVE only where the commercial uplift is evidenced in history and net iROI clears hurdle
   ---
-  duration_ms: 0.564844
+  duration_ms: 0.567891
   type: 'test'
   ...
 # Subtest: habitual discount SKU: clean baseline not identifiable, flagged as habitual (kind 1, TEST-002)
 ok 43 - habitual discount SKU: clean baseline not identifiable, flagged as habitual (kind 1, TEST-002)
   ---
-  duration_ms: 0.078974
+  duration_ms: 0.045119
   type: 'test'
   ...
 # Subtest: baseline has no temporal leakage: future weeks cannot change it
 ok 44 - baseline has no temporal leakage: future weeks cannot change it
   ---
-  duration_ms: 224.353374
+  duration_ms: 217.063117
   type: 'test'
   ...
 # Subtest: wrong GSV/NSV scale is detectable (K USD on absolute data inflates GSV/EU ×1000)
 ok 45 - wrong GSV/NSV scale is detectable (K USD on absolute data inflates GSV/EU ×1000)
   ---
-  duration_ms: 150.642787
+  duration_ms: 134.772332
   type: 'test'
   ...
 # Subtest: FX and funding move spend/economics consistently
 ok 46 - FX and funding move spend/economics consistently
   ---
-  duration_ms: 122.473802
+  duration_ms: 96.552601
   type: 'test'
   ...
 # Subtest: trade reconciliation on full file: no duplicates, all mapped, net = gross
 ok 47 - trade reconciliation on full file: no duplicates, all mapped, net = gross
   ---
-  duration_ms: 1.420322
+  duration_ms: 1.433985
   type: 'test'
   ...
 # Subtest: performance: 30 evaluations < 2 s
 ok 48 - performance: 30 evaluations < 2 s
   ---
-  duration_ms: 12.161624
+  duration_ms: 11.545627
+  type: 'test'
+  ...
+# Subtest: blank plan baseline falls back to clean history × duration, labelled (no arbitrary value)
+ok 49 - blank plan baseline falls back to clean history × duration, labelled (no arbitrary value)
+  ---
+  duration_ms: 1.311472
   type: 'test'
   ...
 # Subtest: legacy snapshot has 30 rows and no errors
-ok 49 - legacy snapshot has 30 rows and no errors
+ok 50 - legacy snapshot has 30 rows and no errors
   ---
-  duration_ms: 1.193413
+  duration_ms: 0.745874
   type: 'test'
   ...
 # Subtest: regression TEST-001
-ok 50 - regression TEST-001
+ok 51 - regression TEST-001
   ---
-  duration_ms: 13.162846
+  duration_ms: 2.280706
   type: 'test'
   ...
 # Subtest: regression TEST-002
-ok 51 - regression TEST-002
+ok 52 - regression TEST-002
   ---
-  duration_ms: 5.707501
+  duration_ms: 1.756496
   type: 'test'
   ...
 # Subtest: regression TEST-003
-ok 52 - regression TEST-003
+ok 53 - regression TEST-003
   ---
-  duration_ms: 0.887909
+  duration_ms: 0.557493
   type: 'test'
   ...
 # Subtest: regression TEST-004
-ok 53 - regression TEST-004
+ok 54 - regression TEST-004
   ---
-  duration_ms: 0.706972
+  duration_ms: 0.399011
   type: 'test'
   ...
 # Subtest: regression TEST-005
-ok 54 - regression TEST-005
+ok 55 - regression TEST-005
   ---
-  duration_ms: 0.439024
+  duration_ms: 0.305976
   type: 'test'
   ...
 # Subtest: regression TEST-006
-ok 55 - regression TEST-006
+ok 56 - regression TEST-006
   ---
-  duration_ms: 0.867385
+  duration_ms: 3.263399
   type: 'test'
   ...
 # Subtest: regression TEST-007
-ok 56 - regression TEST-007
+ok 57 - regression TEST-007
   ---
-  duration_ms: 15.035641
+  duration_ms: 1.303966
   type: 'test'
   ...
 # Subtest: regression TEST-008
-ok 57 - regression TEST-008
+ok 58 - regression TEST-008
   ---
-  duration_ms: 0.68504
+  duration_ms: 0.600555
   type: 'test'
   ...
 # Subtest: regression TEST-009
-ok 58 - regression TEST-009
+ok 59 - regression TEST-009
   ---
-  duration_ms: 0.837541
+  duration_ms: 0.632112
   type: 'test'
   ...
 # Subtest: regression TEST-010
-ok 59 - regression TEST-010
+ok 60 - regression TEST-010
   ---
-  duration_ms: 0.366977
+  duration_ms: 0.273015
   type: 'test'
   ...
 # Subtest: regression TEST-011
-ok 60 - regression TEST-011
+ok 61 - regression TEST-011
   ---
-  duration_ms: 0.527178
+  duration_ms: 0.278395
   type: 'test'
   ...
 # Subtest: regression TEST-012
-ok 61 - regression TEST-012
+ok 62 - regression TEST-012
   ---
-  duration_ms: 6.032311
+  duration_ms: 6.342064
   type: 'test'
   ...
 # Subtest: regression TEST-013
-ok 62 - regression TEST-013
+ok 63 - regression TEST-013
   ---
-  duration_ms: 0.401608
+  duration_ms: 0.334101
   type: 'test'
   ...
 # Subtest: regression TEST-014
-ok 63 - regression TEST-014
+ok 64 - regression TEST-014
   ---
-  duration_ms: 0.409916
+  duration_ms: 0.218225
   type: 'test'
   ...
 # Subtest: regression TEST-015
-ok 64 - regression TEST-015
+ok 65 - regression TEST-015
   ---
-  duration_ms: 0.263882
+  duration_ms: 0.15051
   type: 'test'
   ...
 # Subtest: regression TEST-016
-ok 65 - regression TEST-016
+ok 66 - regression TEST-016
   ---
-  duration_ms: 0.315894
+  duration_ms: 0.178444
   type: 'test'
   ...
 # Subtest: regression TEST-017
-ok 66 - regression TEST-017
+ok 67 - regression TEST-017
   ---
-  duration_ms: 1.256785
+  duration_ms: 0.909172
   type: 'test'
   ...
 # Subtest: regression TEST-018
-ok 67 - regression TEST-018
+ok 68 - regression TEST-018
   ---
-  duration_ms: 0.372909
+  duration_ms: 0.330847
   type: 'test'
   ...
 # Subtest: regression TEST-019
-ok 68 - regression TEST-019
+ok 69 - regression TEST-019
   ---
-  duration_ms: 0.422395
+  duration_ms: 0.272117
   type: 'test'
   ...
 # Subtest: regression TEST-020
-ok 69 - regression TEST-020
+ok 70 - regression TEST-020
   ---
-  duration_ms: 0.18005
+  duration_ms: 0.112918
   type: 'test'
   ...
 # Subtest: regression TEST-021
-ok 70 - regression TEST-021
+ok 71 - regression TEST-021
   ---
-  duration_ms: 0.28557
+  duration_ms: 0.17387
   type: 'test'
   ...
 # Subtest: regression TEST-022
-ok 71 - regression TEST-022
+ok 72 - regression TEST-022
   ---
-  duration_ms: 1.21624
+  duration_ms: 0.740481
   type: 'test'
   ...
 # Subtest: regression TEST-023
-ok 72 - regression TEST-023
+ok 73 - regression TEST-023
   ---
-  duration_ms: 0.449287
+  duration_ms: 0.203166
   type: 'test'
   ...
 # Subtest: regression TEST-024
-ok 73 - regression TEST-024
+ok 74 - regression TEST-024
   ---
-  duration_ms: 0.378683
+  duration_ms: 0.192103
   type: 'test'
   ...
 # Subtest: regression TEST-025
-ok 74 - regression TEST-025
+ok 75 - regression TEST-025
   ---
-  duration_ms: 0.225335
+  duration_ms: 0.119927
   type: 'test'
   ...
 # Subtest: regression TEST-026
-ok 75 - regression TEST-026
+ok 76 - regression TEST-026
   ---
-  duration_ms: 0.294034
+  duration_ms: 0.19387
   type: 'test'
   ...
 # Subtest: regression TEST-027
-ok 76 - regression TEST-027
+ok 77 - regression TEST-027
   ---
-  duration_ms: 1.139364
+  duration_ms: 0.761486
   type: 'test'
   ...
 # Subtest: regression TEST-028
-ok 77 - regression TEST-028
+ok 78 - regression TEST-028
   ---
-  duration_ms: 0.322183
+  duration_ms: 0.222196
   type: 'test'
   ...
 # Subtest: regression TEST-029
-ok 78 - regression TEST-029
+ok 79 - regression TEST-029
   ---
-  duration_ms: 0.40852
+  duration_ms: 0.212969
   type: 'test'
   ...
 # Subtest: regression TEST-030
-ok 79 - regression TEST-030
+ok 80 - regression TEST-030
   ---
-  duration_ms: 0.195434
+  duration_ms: 0.077633
   type: 'test'
   ...
-1..79
-# tests 79
+1..80
+# tests 80
 # suites 0
-# pass 79
+# pass 80
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1820.853489
+# duration_ms 1560.970874

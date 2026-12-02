@@ -98,3 +98,13 @@ test('performance: 30 evaluations < 2 s', () => {
   for (const p of m.src.planning.rows) m.evaluate(m.scenarioFromPlan(p));
   assert.ok(performance.now() - t < 2000);
 });
+
+test('blank plan baseline falls back to clean history × duration, labelled (no arbitrary value)', () => {
+  const p = m.src.planning.rows.find((x) => x.promoId === 'TEST-003');
+  const e = m.evaluate({ ...m.scenarioFromPlan(p), baselineEU: null });
+  assert.equal(e.result.base, e.history.baseline.weeklyEU * 4);
+  assert.match(e.input.baselineSource, /^Clean history/);
+  const h = m.evaluate({ ...m.scenarioFromPlan(m.src.planning.rows.find((x) => x.promoId === 'TEST-002')), baselineEU: null });
+  assert.equal(h.result.base, null); // habitual SKU: no clean baseline → stays N.A.
+  assert.match(h.input.baselineSource, /^N\.A\./);
+});

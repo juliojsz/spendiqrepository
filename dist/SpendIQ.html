@@ -172,6 +172,7 @@ label.block{margin-top:12px}
   <section class="page active" id="results">
     <div class="head"><div><div class="eyebrow">Portfolio simulation</div><h2>Simulation Results</h2><p>Every planned promotion is evaluated by one engine at Channel × SKU × Period. Each row is decided individually.</p></div><span class="badge">One engine · one result</span></div>
     <div id="resultsKpis" class="kpis"></div>
+    <div class="card" id="resultsDiag" hidden></div>
     <div class="filters"><label>Decision <select id="fltDecision"><option value="">All</option></select></label><label>Status <select id="fltStatus"><option value="">All</option></select></label><span class="muted" id="resultsCount"></span></div>
     <div class="table-wrap"><table class="grid" id="resultsTable"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Guideline</th><th class="r">Rec. depth</th><th class="r">Baseline EU</th><th class="r">Expected EU</th><th class="r">Net inc. EU</th><th class="r">Modeled spend</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Tier</th><th>Decision</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
     <div class="empty" id="resultsEmpty">Load data in <a href="#" data-goto="data">Data &amp; Settings</a> to simulate the plan.</div>
@@ -1549,7 +1550,9 @@ label.block{margin-top:12px}
         upliftSource = pt ? `Observed median at ${(pt.d * 100).toFixed(1)}% (n=${pt.n}, ${pt.confidence})` : "No evidence at this depth (N.A.)";
       }
       if (mode === "D") upliftSource = "Not used (break-even only)";
-      const baseInput = { mode, baselineEU: s.baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
+      const baselineEU = isNum(s.baselineEU) && s.baselineEU > 0 ? s.baselineEU : historyBaselineEU;
+      const baselineSource = isNum(s.baselineEU) && s.baselineEU > 0 ? "Commercial plan (Baseline_Units)" : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks` : `N.A. — ${hb.reason || "no clean history"}`;
+      const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
       const r = calc(baseInput);
       const guideline = guidelineFor(src.guideline, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
       const opt = optimize({ resp, guideline, baseInput, hurdle: settings.hurdle, budget: settings.budget });
@@ -1557,7 +1560,7 @@ label.block{margin-top:12px}
       const decision = decide({ r, guideline, support, opt, discount: s.discount, hurdle: settings.hurdle, mode });
       const memory = (src.memory?.rows || []).filter((m) => m.sku === s.skuId && m.channel === s.channel);
       return {
-        input: { ...s, weeks, days: dur.days, mode, cfDiscount: cf, uplift },
+        input: { ...s, weeks, days: dur.days, mode, cfDiscount: cf, uplift, baselineEU, baselineSource },
         sku,
         econ,
         target,
@@ -1851,6 +1854,7 @@ label.block{margin-top:12px}
     ["Guideline Source", "text", (r) => r.evaluation.guideline.source || ""],
     ["Recommended Discount %", "pct", (r) => r.evaluation.opt.best?.d ?? null],
     ["Baseline EU", "dec", (r) => r.evaluation.result.base],
+    ["Baseline Source", "text", (r) => r.evaluation.input.baselineSource || ""],
     ["Expected Uplift %", "pct", (r) => r.evaluation.input.uplift ?? null],
     ["Uplift Source", "text", (r) => r.evaluation.upliftSource],
     ["Expected EU", "dec", (r) => r.evaluation.result.vol],
@@ -2211,6 +2215,7 @@ label.block{margin-top:12px}
       kpi("Portfolio net iROI", mult(pf.netIroi), "Σ net GP / Σ modeled spend (same universe)", { "Break-even": "0.00x", Hurdle: `${S.model.settings.hurdle.toFixed(2)}x` }, sign(pf.netIroi)),
       kpi("Approved", `${approved} / ${list.length}`, `${list.filter((r) => r.status === STATUS.TEST).length} test-authorized · ${list.filter((r) => r.status === STATUS.STALE).length} stale`)
     ].join("") : "";
+    renderDiagnostics(list);
     $("#resultsCount").textContent = S.model ? `${shown.length} of ${list.length} rows` : "";
     $("#resultsTable tbody").innerHTML = shown.map((rec) => {
       const e = rec.evaluation, r = e.result, a = e.decision.action;
@@ -2219,6 +2224,36 @@ label.block{margin-top:12px}
       <td class="r">${int(r.base)}</td><td class="r">${int(r.vol)}</td><td class="r ${sign(r.netEU)}">${int(r.netEU)}</td><td class="r">${money(r.spend)}</td><td class="r ${sign(r.netGP)}">${money(r.netGP)}</td><td class="r ${sign(r.netIroi)}">${mult(r.netIroi)}</td>
       <td title="${esc(e.econ.sources?.gsv || "")}">${esc(e.econ.tierLabel)}</td><td title="${esc(e.decision.reason)}">${pill(a)}</td><td><span class="st ${rec.status}">${STATUS_LABEL[rec.status]}</span></td>
       <td><button class="btn xs" data-act="plan">Plan</button> <button class="btn xs dark" data-act="approve" ${a !== "APPROVE" || rec.status === STATUS.APPROVED ? "disabled" : ""}>Approve</button> <button class="btn xs" data-act="test" ${!["TEST", "APPROVE"].includes(a) || rec.status === STATUS.TEST ? "disabled" : ""}>Test</button> <button class="btn xs" data-act="reject" ${rec.status === STATUS.REJECTED ? "disabled" : ""}>Reject</button> <button class="btn xs alt" data-act="reset" ${rec.status === STATUS.DRAFT ? "disabled" : ""}>Reset</button></td></tr>`;
+    }).join("");
+  }
+  function renderDiagnostics(list) {
+    const el = $("#resultsDiag");
+    if (!S.model) {
+      el.hidden = true;
+      return;
+    }
+    const causes = /* @__PURE__ */ new Map();
+    const add = (k, rec) => {
+      if (!causes.has(k)) causes.set(k, /* @__PURE__ */ new Set());
+      causes.get(k).add(rec.scenario.skuId || rec.promoId);
+    };
+    for (const rec of list) {
+      const e = rec.evaluation, r = e.result, x2 = e.econ;
+      if (!e.sku) add("SKU not found in SKU master", rec);
+      if (!rec.scenario.channel) add("Channel not mapped to a canonical channel", rec);
+      if (!isNum(r.base)) add(`Baseline missing (plan Baseline_Units blank and no clean history: ${e.history.baseline.reason || "n/a"})`, rec);
+      if (!isNum(e.input.uplift) && e.input.mode !== "D") add("Uplift missing (Expected_Uplift_% / Expected_Promo_Units blank)", rec);
+      if (!isNum(rec.scenario.discount)) add("Discount missing", rec);
+      if (x2.cogs == null && e.sku) add("COGS missing in COGS_MASTER", rec);
+      if (x2.fundingBase == null && e.sku) add(`Funding base missing (${x2.sources?.fundingBase || "price"})`, rec);
+      if (x2.gsv == null && e.sku) add("No GSV/NSV financial history for SKU (tier 4)", rec);
+      if (!r.targetOk) add("Cannibalized SKU missing or without economics", rec);
+    }
+    const n = list.length, valid = list.filter((r) => r.evaluation.result.netGP != null && r.evaluation.result.spend > 0).length;
+    el.hidden = !causes.size;
+    el.innerHTML = `<div class="section-title">Data readiness · ${valid}/${n} rows with full economics</div>` + [...causes].sort((a, b) => b[1].size - a[1].size).map(([k, skus]) => {
+      const rows = list.filter((rec) => skus.has(rec.scenario.skuId || rec.promoId)).length;
+      return `<div class="issue warn"><b>${rows} row(s)</b> · ${esc(k)} <span class="muted">— SKU: ${esc([...skus].slice(0, 12).join(", "))}${skus.size > 12 ? "…" : ""}</span></div>`;
     }).join("");
   }
   function rowAction(uid, act) {
@@ -2404,7 +2439,7 @@ label.block{margin-top:12px}
     $("#labBanner").innerHTML = rec && rec.status !== STATUS.DRAFT && rec.decidedFingerprint !== e.fingerprint ? `<div class="banner">Editing ${esc(rec.promoId)} — saving or deciding replaces the existing row (no duplicate). Current edits differ from the ${STATUS_LABEL[rec.status]} version.</div>` : "";
     const prov = (formula, extra = {}) => ({ Formula: formula, Tier: econ.tierLabel, Period: `${sc.start || NA} → ${sc.end || NA} (${dec(e.input.weeks)} wks)`, Mode: sc.mode, ...extra });
     $("#labKpis").innerHTML = [
-      kpi("Expected EU", int(r.vol), `baseline ${int(r.base)} · uplift ${pct(e.input.uplift)}`, prov("Baseline EU × (1 + uplift)", { Unit: "EU 9L", "Uplift source": e.upliftSource })),
+      kpi("Expected EU", int(r.vol), `baseline ${int(r.base)} · uplift ${pct(e.input.uplift)}`, prov("Baseline EU × (1 + uplift)", { Unit: "EU 9L", "Baseline source": e.input.baselineSource, "Uplift source": e.upliftSource })),
       kpi("Modeled spend", money(r.spend), `planned ${money(sc.plannedSpend)}`, prov("Expected EU × funding base/EU × depth", { Source: econ.sources?.fundingBase, Unit: "USD" })),
       kpi("Net incremental GP", money(r.netGP), `pre-cannibalization ${money(r.preGP)}`, prov("Promo GP − counterfactual GP − giveback GP − cannibalization GP", { Unit: "USD", Limitation: r.targetOk ? null : "Cannibal target invalid: net N.A." }), sign(r.netGP)),
       kpi("Net iROI", mult(r.netIroi), `pre-cannib ${mult(r.preIroi)} · break-even 0.00x · hurdle ${S.model.settings.hurdle.toFixed(2)}x`, prov("Net GP / modeled spend (N.A. if spend = 0)"), sign(r.netIroi)),
