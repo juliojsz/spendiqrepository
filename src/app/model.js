@@ -4,6 +4,7 @@ import { calc, reconcile } from '../engine/calc.js';
 import { reconcileTrade } from '../engine/trade.js';
 import { buildEvidence, economicsFor, cleanBaseline, observedResponse, assumptionSupport } from '../engine/evidence.js';
 import { guidelineFor, optimize, decide } from '../engine/policy.js';
+import { matchGuidelineProducts } from '../parsers/masters.js';
 import { weekKey, parseDate, duration } from '../domain/keys.js';
 import { stableHash, isNum } from '../util/num.js';
 
@@ -58,8 +59,22 @@ export function createModel(src, settingsIn = {}) {
     const usd = p.currency === 'USD' ? p.distributor : settings.fx > 0 ? p.distributor / settings.fx : null;
     return p.unit === 'EU' ? (p.euFactor ? usd * p.euFactor : null) : usd;
   };
+  // guideline product labels (short names in the RD chart) → SKU ids, most specific label wins
+  const glMatch = matchGuidelineProducts([...new Set((src.guideline?.rules || []).map((r) => r.product))], [...skuMap.values()]);
+  const guide = src.guideline ? { ...src.guideline, rules: src.guideline.rules.map((r) => ({ ...r, skuIds: glMatch.get(r.product) })) } : null;
+  const guidelineIssues = [...glMatch].filter(([, ids]) => !ids.size).map(([l]) => ({ level: 'warn', code: 'GUIDELINE_PRODUCT_UNMATCHED', msg: `Guideline product "${l}" matched no SKU in the SKU mapping.` }));
+  const guidelineMap = [...glMatch].filter(([, ids]) => ids.size).map(([l, ids]) => `${l} → ${[...ids].join(', ')}`);
   const trade = reconcileTrade(src.history.trade, { fx: settings.fx, customers: src.customers.map, skus: new Set(skuMap.keys()), listPriceUsdPerCase });
   const ev = buildEvidence({ volume: src.history.volume, value: src.history.value, trade: trade.records }, { customers: src.customers.map, euFactor, settings, regimeOf });
+  const iso = (w) => new Date(w * 86400000).toISOString().slice(0, 10);
+  const unknownSkuSpend = new Map();
+  for (const r of trade.records) if (r.spendDop > 0 && r.sku && !skuMap.has(r.sku)) unknownSkuSpend.set(r.sku, (unknownSkuSpend.get(r.sku) || 0) + r.spendDop);
+  const unknownSkuDop = [...unknownSkuSpend.values()].reduce((a, b) => a + b, 0);
+  const skuIssues = unknownSkuSpend.size ? [{ level: 'warn', code: 'TRADE_SKU_NOT_IN_MAPPING', msg: `${unknownSkuSpend.size} Trade Spend SKU(s) are not in the SKU mapping (${(100 * unknownSkuDop / (trade.grossPositiveDop || 1)).toFixed(1)}% of gross spend), treated as unmapped: ${[...unknownSkuSpend.keys()].slice(0, 15).join(', ')}${unknownSkuSpend.size > 15 ? '…' : ''}` }] : [];
+  const tradeCoverage = ev.coverage ? { ...ev.coverage, fromIso: iso(ev.coverage.from), toIso: iso(ev.coverage.to), issues: [...skuIssues,
+    { level: 'info', code: 'TRADE_COVERAGE', msg: `Trade Spend covers ${iso(ev.coverage.from)} → ${iso(ev.coverage.to)} (${ev.coverage.weeks} weeks). Economics (other deductions) and clean-baseline / response evidence use only these weeks; ${ev.valueOutside} GSV/NSV rows outside coverage are excluded.` },
+    ...(ev.coverage.weeks < 26 ? [{ level: 'warn', code: 'TRADE_COVERAGE_SHORT', msg: `Only ${ev.coverage.weeks} weeks of Trade Spend: clean baselines and response curves will be sparse. Load more periods of Trade Spend history to strengthen evidence.` }] : []) ] }
+    : { issues: [...skuIssues, { level: 'warn', code: 'TRADE_COVERAGE_NONE', msg: 'No Trade Spend loaded: other deductions include promotional spend and no week can be confirmed as clean.' }] };
   const historyEndWk = Math.max(ev.latestFinWeek ?? -Infinity, ...[...ev.market.values()].map((m) => Math.max(...m.keys())));
 
   const dataVersion = stableHash({ files: src.files, counts: { plan: src.planning.rows.length, vol: src.history.volume.length, val: src.history.value.length, ts: src.history.trade.length } });
@@ -148,7 +163,7 @@ export function createModel(src, settingsIn = {}) {
       : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks` : `N.A. — ${hb.reason || 'no clean history'}`;
     const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
     const r = calc(baseInput);
-    const guideline = guidelineFor(src.guideline, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
+    const guideline = guidelineFor(guide, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
     const opt = optimize({ resp, guideline, baseInput, hurdle: settings.hurdle, budget: settings.budget });
     const support = mode === 'A' ? { supported: uplift != null, reason: upliftSource } : assumptionSupport(resp, s.discount, uplift);
     const decision = decide({ r, guideline, support, opt, discount: s.discount, hurdle: settings.hurdle, mode });
@@ -194,5 +209,5 @@ export function createModel(src, settingsIn = {}) {
     return { status: ok ? 'OK' : 'SUSPECT', median: med, msg: ok ? `History GSV/EU ≈ ${med.toFixed(2)}× GSV list price/EU — scale ×${settings.scale} consistent.` : `History GSV/EU is ${med.toFixed(1)}× the GSV list price/EU — check the GSV/NSV scale (×${settings.scale}) and FX.` };
   })();
 
-  return { settings, src, skuMap, packIssues, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+  return { settings, src, skuMap, tradeCoverage, packIssues, guidelineIssues, guidelineMap, guide, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
 }

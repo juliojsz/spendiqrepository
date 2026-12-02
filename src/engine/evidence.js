@@ -61,13 +61,18 @@ export function buildEvidence(h, ctx) {
     if (r.spendDop > 0 && isNum(r.rate) && r.rate > 0 && r.rate <= 0.8 && r.cases > 0) { z.depthW += r.rate * r.cases; z.wt += r.cases; z.custs.add(r.cust); }
     p.set(r.wk, z);
   }
-  // financial profiles over cells that have value + volume (F24 blanks never enter)
+  // Trade-spend coverage: promo status (and trade spend inside NSV) is only known for weeks the trade files cover.
+  let covFrom = Infinity, covTo = -Infinity;
+  for (const r of h.trade) if (r.wk != null) { if (r.wk < covFrom) covFrom = r.wk; if (r.wk > covTo) covTo = r.wk; }
+  const coverage = isFinite(covFrom) ? { from: covFrom, to: covTo, weeks: Math.round((covTo - covFrom) / 7) + 1 } : null;
+  const covered = (wk) => !coverage || (wk >= coverage.from && wk <= coverage.to);
+  // financial profiles over cells that have value + volume (F24 blanks never enter), only inside trade coverage
   const fin = new Map(); // key sku|ch or sku|* → accum
-  let latestFinWeek = -Infinity;
-  for (const r of h.value) if (r.wk > latestFinWeek) latestFinWeek = r.wk;
+  let latestFinWeek = -Infinity, valueOutside = 0;
+  for (const r of h.value) { if (!covered(r.wk)) { valueOutside++; continue; } if (r.wk > latestFinWeek) latestFinWeek = r.wk; }
   const windowStart = latestFinWeek - 52 * 7; // trailing 52 weeks of financial history
   for (const r of h.value) {
-    if (r.wk <= windowStart) continue;
+    if (r.wk <= windowStart || !covered(r.wk)) continue;
     if (ctx.regimeOf && ctx.regimeOf(r.sku, r.wk) !== ctx.regimeOf(r.sku, latestFinWeek)) continue; // current price regime only
     const k = cellKey(r.cust, r.sku, r.wk);
     const eu = volCell.get(k);
@@ -91,7 +96,7 @@ export function buildEvidence(h, ctx) {
     if (a.weeks.size < 4) issues.push('Fewer than 4 financial weeks');
     profiles.set(key, { key, gsv, nsv, ts, other: Math.max(0, other), otherRaw: other, eu: a.eu, cells: a.cells, weeks: a.weeks.size, first: a.first, last: a.last, ready: issues.length === 0, issues });
   }
-  return { series, market, promo, promoMarket, profiles, latestFinWeek: isFinite(latestFinWeek) ? latestFinWeek : null, volNoFactor };
+  return { series, market, promo, promoMarket, profiles, latestFinWeek: isFinite(latestFinWeek) ? latestFinWeek : null, volNoFactor, coverage, covered, valueOutside };
 }
 
 /** Economics tiers: 1 SKU×channel, 2 SKU×market (EU-weighted), 3 explicit validated proxy, 4 DATA REVIEW. */
@@ -116,9 +121,11 @@ export function cleanBaseline(ev, sku, channel, beforeWk, { window = 26, minClea
   const start = beforeWk - window * 7;
   const clean = [], promoVals = [], depths = [];
   let observed = 0;
+  let unknown = 0;
   for (let w = start; w < beforeWk; w += 7) {
     const z = s.get(w);
     if (!z) continue;
+    if (ev.covered && !ev.covered(w)) { unknown++; continue; } // no trade data: promo status unknown, never "clean"
     observed++;
     const pz = p.get(w);
     if (pz && pz.usd > 0) { promoVals.push(z.eu); if (pz.wt) depths.push(pz.depthW / pz.wt); continue; }
@@ -133,7 +140,8 @@ export function cleanBaseline(ev, sku, channel, beforeWk, { window = 26, minClea
   return {
     weeklyEU, cleanWeeks: clean.length, observedWeeks: observed, promoShare, habitual,
     habitualWeeklyEU: promoVals.length ? median(promoVals) : null, habitualDepth: depths.length ? median(depths) : null,
-    reason: weeklyEU == null ? (habitual ? 'Habitual promotion: fewer than 4 clean weeks — clean baseline not identifiable' : `Only ${clean.length} clean weeks (<${minClean})`) : null,
+    unknownWeeks: unknown,
+    reason: weeklyEU == null ? (habitual ? 'Habitual promotion: fewer than 4 clean weeks — clean baseline not identifiable' : `Only ${clean.length} clean weeks (<${minClean})${unknown ? `; ${unknown} weeks outside Trade Spend coverage (promo status unknown)` : ''}`) : null,
   };
 }
 

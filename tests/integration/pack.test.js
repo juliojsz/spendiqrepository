@@ -145,3 +145,15 @@ test('SKU mapping Package Configuration drives EU/case (priority over PRICE_MAST
   assert.match(e.econ.sources.fundingBase, /SKU mapping 06X01 STANDARD/);
   assert.ok(mm.packIssues.some((i) => i.code === 'PACK_MISMATCH'));
 });
+
+test('trade coverage: weeks outside the Trade Spend window are never clean, and economics use covered weeks only', async () => {
+  const src = await loadPack();
+  const lastWk = Math.max(...src.history.trade.filter((r) => r.wk != null).map((r) => r.wk));
+  const short = { ...src, history: { ...src.history, trade: src.history.trade.filter((r) => r.wk >= lastWk - 9 * 7) } };
+  const mm = createModel(short, m.settings);
+  assert.equal(mm.tradeCoverage.weeks, 10);
+  assert.ok(mm.tradeCoverage.issues.some((i) => i.code === 'TRADE_COVERAGE_SHORT'));
+  const e = mm.evaluate(mm.scenarioFromPlan(src.planning.rows[2]));
+  assert.ok(e.history.baseline.unknownWeeks > 0);
+  assert.ok(Math.abs(e.econ.other - 10) < 1e-9, 'other deductions still exact inside covered weeks');
+});

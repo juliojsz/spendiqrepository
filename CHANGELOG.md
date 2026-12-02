@@ -67,3 +67,18 @@ The original `SpendIQ_V25 (1).html` (single 205 KB file, layered v4–v25 code) 
 - **Plan volume unit.** `Baseline_Units` is read as physical cases by default (business confirmation) and converted to EU 9L in the engine using the SKU pack. New setting *Plan Baseline_Units unit*. New export column `Baseline Physical Cases (plan)`. Plan rows not edited by hand are recomputed when the unit changes.
 - **Template.** The RD promo template V7 has no `Cannibalized_SKU` column, so any `Cannibalization_%` > 0 blocks net GP. A V8 test template adds it (column AU, SKU dropdown).
 - **SKU mapping from the BW export.** Any sheet name is accepted; pivot total rows are ignored. `Volume` is read in litres or ml (`0.75L` = 750). `Package Configuration` is read as bottles per case (`06X01` = 6, `04X06` = 24). This pack drives EU per case for plan volume, depletion and funding base, with priority over PRICE_MASTER, and disagreements are reported as PACK_MISMATCH.
+
+### Real-file parsing pass (RD exports, 2026-12-02)
+These fixes were driven by the structure of the real RD files: they were analysed locally, and none was committed.
+- **Guideline chart.**
+  - Product blocks (List/Retail Price | Promo Price | Desc Max) with the label at the block start are now read.
+  - "Sell Out" sections inherit their labels from the section above, and products named in column A are supported.
+  - Negative Desc Max (−0.08 = 8 %) is read as its absolute value; blank Desc Max means no rule.
+  - "*Solo aplica…" notes are kept as the rule's validity text.
+  - Short names map to SKUs through an alias table (B&W, JW, OP, BUCH, DJ, SMICE) plus size; the most specific label wins.
+  - Unmatched labels are reported as GUIDELINE_PRODUCT_UNMATCHED.
+  - On the real chart this goes from 0 rules to 231 rules.
+- **Trade Spend coverage window.** Weeks outside the Trade Spend files are never "clean" (their promo status is unknown). Economics (other deductions) use covered weeks only. The coverage is shown in Data & Settings, with TRADE_COVERAGE_SHORT when it is under 26 weeks.
+- **Trade SKUs missing from the SKU mapping** are reported as TRADE_SKU_NOT_IN_MAPPING, with their share of gross spend.
+- **Promo template V7.** Formula-prefilled empty rows (Promo_ID/Material = 0) are no longer read as promotions.
+- **Lab.** A cannibalized SKU in `Label | code` format now selects correctly when a plan row is opened.

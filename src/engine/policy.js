@@ -10,13 +10,13 @@ export function guidelineFor(guide, { channel, sku, period, discount, mechanic }
   const event = /ESCALON/i.test(mechanic || '') ? 'ESCALONADO' : 'REGULAR';
   const keys = new Set([normText(`${sku.variant} ${sku.size}ml`), normText(`${sku.variant} ${sku.size} ml`), normText(sku.label)].filter(Boolean));
   const matches = guide.rules.filter((r) => r.channel === channel && (r.event === event || (event === 'REGULAR' && r.kind === 'REGULAR')) &&
-    (keys.has(r.productKey) || r.productKey.split(' ').includes(String(sku.id))) && validIn(r, period));
+    (r.skuIds ? r.skuIds.has(String(sku.id)) : keys.has(r.productKey) || r.productKey.split(' ').includes(String(sku.id))) && validIn(r, period));
   if (!matches.length) return { status: 'NO_RULE', depth: null, reason: `No ${event.toLowerCase()} rule for ${sku.label} in ${channel}` };
   const depths = [...new Set(matches.map((m) => Math.round(m.depth * 1e6) / 1e6))];
   if (depths.length > 1) return { status: 'AMBIGUOUS', depth: null, reason: `Conflicting guideline depths ${depths.map((d) => (d * 100).toFixed(1) + '%').join(' / ')}`, sources: matches.map((m) => m.source) };
   const depth = depths[0];
   const status = isNum(discount) && discount > depth + 0.0005 ? 'EXCEEDS' : 'WITHIN';
-  return { status, depth, event, kind: matches[0].kind, source: matches.map((m) => m.source).join(', '), reason: status === 'EXCEEDS' ? `Depth above ${(depth * 100).toFixed(1)}% guideline ceiling` : `Within ${(depth * 100).toFixed(1)}% ceiling` };
+  return { status, depth, event, kind: matches[0].kind, product: matches[0].product, validity: matches[0].validity || '', source: matches.map((m) => m.source).join(', '), reason: status === 'EXCEEDS' ? `Depth above ${(depth * 100).toFixed(1)}% guideline ceiling` : `Within ${(depth * 100).toFixed(1)}% ceiling` };
 }
 const validIn = (r, period) => !r.periods || r.periods.includes(period);
 

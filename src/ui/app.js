@@ -111,8 +111,9 @@ function renderHealth() {
     <tr><td>Gross positive spend</td><td class="r">${dec(t.grossPositiveDop)} DOP</td></tr><tr><td>Reversals (original sign)</td><td class="r">${dec(t.reversalsDop)} DOP</td></tr>
     <tr><td>Net spend</td><td class="r">${dec(t.netDop)} DOP = ${money(t.netUsd)} at FX ${st.fx}</td></tr><tr><td>Mapped / unmapped net</td><td class="r">${dec(t.mappedNetDop)} / ${dec(t.unmappedNetDop)} DOP</td></tr>
     <tr><td>Duplicate lines removed</td><td class="r">${t.duplicates.length}</td></tr><tr><td>Channel conflicts (excluded from channel)</td><td class="r">${t.channelConflicts}</td></tr>
+    <tr><td>Trade Spend coverage</td><td class="r">${m.tradeCoverage.fromIso ? `${m.tradeCoverage.fromIso} → ${m.tradeCoverage.toIso} (${m.tradeCoverage.weeks} wks)` : 'none'}</td></tr>
     <tr><td>Cases_Unique total</td><td class="r">${dec(t.uniqueCases)}</td></tr><tr><td>Max condition rate vs effective discount</td><td class="r">${pct(t.maxDiscountRate)} vs ${pct(t.effectiveDiscount)}</td></tr></tbody></table>`;
-  const issues = [...src.issues, ...(m.packIssues || [])];
+  const issues = [...src.issues, ...(m.packIssues || []), ...(m.guidelineIssues || []), ...(m.tradeCoverage?.issues || [])];
   $('#issuesCard').hidden = !issues.length;
   $('#issues').innerHTML = issues.slice(0, 200).map((i) => `<div class="issue ${i.level}">[${esc(i.code)}] ${esc(i.msg)}</div>`).join('') + (issues.length > 200 ? `<div class="muted small">…${issues.length - 200} more</div>` : '');
 }
@@ -242,7 +243,7 @@ function openScenario(sc, uid) {
   $('#labBase').value = isNum(sc.baselineEU) ? sc.baselineEU : '';
   $('#labMode').value = sc.mode || 'C'; $('#labCf').value = isNum(sc.cfDiscount) ? +(sc.cfDiscount * 100).toFixed(4) : '';
   $('#labDiscount').value = (sc.discount ?? 0) * 100; $('#labUplift').value = (sc.uplift ?? 0) * 100;
-  $('#labForward').value = (sc.forward ?? 0) * 100; $('#labCannib').value = (sc.cannib ?? 0) * 100; $('#labCannibSku').value = sc.cannibSku || '';
+  $('#labForward').value = (sc.forward ?? 0) * 100; $('#labCannib').value = (sc.cannib ?? 0) * 100; $('#labCannibSku').value = (sc.cannibSku && S.model?.resolveSku(sc.cannibSku)?.id) || sc.cannibSku || '';
   S.lab.meta = { promoId: sc.promoId, origin: sc.origin, market: sc.market, fy: sc.fy, plannedSpend: sc.plannedSpend, mechanic: sc.mechanic, channelRaw: sc.channelRaw };
   S.lab.context = ctxKey();
 }

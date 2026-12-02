@@ -614,7 +614,7 @@ label.block{margin-top:12px}
     for (let r = headerRow + 1; r < rows.length; r++) {
       const row = rows[r];
       const c = (k) => cell(row, idx[k]);
-      if (!text(c("promoId")) && !text(c("skuSelection"))) continue;
+      if (!text(c("skuSelection")) && (!cleanId(c("material")) || cleanId(c("material")) === "0")) continue;
       const promoId = text(c("promoId")) || `ROW-${r + 1}`;
       const material = cleanId(c("material")) || (text(c("skuSelection")).match(/\|\s*(\d+)(?:\.0)?\s*$/)?.[1] ?? "");
       const d = duration(c("start"), c("end"));
@@ -814,6 +814,7 @@ label.block{margin-top:12px}
     }
     return { map, rows: [...map.values()], issues, sheet };
   }
+  var HEADER_WORDS = /^(DESC MAX|PROMO PRICE|LIST PRICE|RETAIL PRICE|UNIDAD|CANTIDAD|SELL (IN|OUT) CHANNELS|CHANNEL|BOTELLA|CAJA)$|^(LIST|RETAIL|PROMO) PRICE/;
   async function parseGuideline(wb) {
     const rules = [], issues = [], sheets = [];
     for (const name of wb.sheetNames) {
@@ -822,30 +823,82 @@ label.block{margin-top:12px}
       const event = up.replace(/^DESCUENTOS?\s*/, "").replace(/^ESCALONADOS\s*/, "ESCALONADO ").trim() || "REGULAR";
       const rows = await wb.readSheet(name);
       sheets.push(name);
+      const isHeaderRow = (r) => (rows[r] || []).some((v) => normText(v) === "DESC MAX");
+      const isDataRow = (r) => {
+        const R2 = rows[r] || [];
+        return R2.slice(2).some((v) => typeof v === "number");
+      };
+      let prevProducts = /* @__PURE__ */ new Map();
       for (let r = 1; r < rows.length; r++) {
         const row = rows[r] || [];
         const maxCols = row.map((v, i) => normText(v) === "DESC MAX" ? i : -1).filter((i) => i >= 0);
         if (!maxCols.length) continue;
-        const labels = rows[r - 1] || [];
+        const okLabel = (v) => v != null && typeof v === "string" && v.trim() && !HEADER_WORDS.test(normText(v)) && !v.trim().startsWith("*");
+        const labelFor = (ci, prev, single) => {
+          const lo = Math.max(1, prev + 1);
+          for (let lr = r - 1; lr >= Math.max(0, r - 8); lr--) {
+            if (isHeaderRow(lr) || isDataRow(lr)) break;
+            const L2 = rows[lr] || [];
+            for (let c = lo; c <= ci; c++) if (okLabel(L2[c])) return L2[c].trim();
+            if (single && okLabel(L2[0]) && L2.slice(1).every((v) => v == null || v === "")) return L2[0].trim();
+          }
+          return prevProducts.get(ci) || "";
+        };
+        let validity = "";
+        for (let lr = r - 1; lr >= 0; lr--) {
+          const v = (rows[lr] || [])[0];
+          if (typeof v === "string" && v.trim().startsWith("*")) {
+            validity = v.trim().replace(/^\*+/, "");
+            break;
+          }
+          if (lr < r - 12) break;
+        }
+        const products = maxCols.map((ci, k) => labelFor(ci, k ? maxCols[k - 1] : 0, maxCols.length === 1));
+        prevProducts = new Map(maxCols.map((ci, k) => [ci, products[k]]));
         for (let rr = r + 1; rr < rows.length; rr++) {
           const cr = rows[rr] || [];
           const chRaw = cr[0];
-          if (chRaw == null || String(chRaw).trim() === "") break;
-          if (normText(cr[maxCols[0]]) === "DESC MAX") break;
+          if (chRaw == null || String(chRaw).trim() === "" || isHeaderRow(rr)) break;
           const channel = canonicalChannel(chRaw);
-          for (const ci of maxCols) {
-            const depth = fraction(cr[ci]);
-            const product = text(labels[ci]);
-            if (!product) continue;
-            if (depth == null) continue;
-            rules.push({ event, channel, channelRaw: text(chRaw), product, productKey: normText(product), depth, source: `${name}!R${rr + 1}C${ci + 1}`, validFrom: null, validTo: null, kind: event === "REGULAR" ? "REGULAR" : "SEASONAL" });
-            if (!channel) issues.push(issue("warn", "GUIDELINE_CHANNEL", `Guideline channel "${chRaw}" not canonical; rule unusable.`, `${name}!R${rr + 1}`));
-          }
+          let any = false;
+          maxCols.forEach((ci, k) => {
+            const product = products[k];
+            const raw = fraction(cr[ci]);
+            if (!product || raw == null) return;
+            const depth = Math.abs(raw);
+            any = true;
+            rules.push({ event, channel, channelRaw: text(chRaw), product, productKey: normText(product), depth, unit: text(cr[1]), validity, source: `${name}!R${rr + 1}C${ci + 1}`, validFrom: null, validTo: null, kind: event === "REGULAR" ? "REGULAR" : "SEASONAL" });
+          });
+          if (any && !channel) issues.push(issue("warn", "GUIDELINE_CHANNEL", `Guideline channel "${chRaw}" not canonical; its rules are unusable.`, `${name}!R${rr + 1}`));
         }
       }
     }
     if (!sheets.length) throw new Error('Promo Guideline: no "Descuento …" / "Escalonados …" sheet found.');
+    if (!rules.length) issues.push(issue("error", "GUIDELINE_EMPTY", 'No guideline rules could be read (no "Desc Max" values with a product label).'));
     return { rules, issues, sheets };
+  }
+  var BRAND_ALIASES = [[/\bB\s*&\s*W\b/g, "BLACK WHITE"], [/\bJW\b/g, "JOHNNIE WALKER"], [/\bOP\b/g, "OLD PARR"], [/\bBUCH\b/g, "BUCHANANS"], [/\bDJ\b/g, "DON JULIO"], [/\bSMICE\b/g, "SMIRNOFF ICE"]];
+  var STOP = /* @__PURE__ */ new Set(["ML", "L", "CL", "LT", "THE", "DE", "AND"]);
+  function productTokens(label) {
+    let s = String(label ?? "").toUpperCase().replace(/[’']/g, "");
+    for (const [re, rep] of BRAND_ALIASES) s = s.replace(re, rep);
+    const size = parseSizeMl((s.match(/(\d+(?:[.,]\d+)?)\s*(ML|CL|LT?)\b/) || [])[0]);
+    s = s.replace(/(\d+(?:[.,]\d+)?)\s*(ML|CL|LT?)\b/g, " ");
+    const tokens = s.replace(/[^A-Z0-9]+/g, " ").trim().split(" ").filter((t) => t && !STOP.has(t));
+    return { tokens, size };
+  }
+  function matchGuidelineProducts(labels, skus) {
+    const out = new Map(labels.map((l) => [l, /* @__PURE__ */ new Set()]));
+    const lt = labels.map((l) => [l, productTokens(l)]);
+    for (const s of skus) {
+      const vt = productTokens(`${s.variant}`).tokens;
+      const has = (t) => vt.some((v) => v === t || t.length >= 4 && v.startsWith(t));
+      const hits = lt.filter(([, p]) => p.tokens.length && p.tokens.every(has) && (p.size == null || s.size == null || Math.abs(p.size - s.size) < 1));
+      if (!hits.length) continue;
+      const best = Math.max(...hits.map(([, p]) => p.tokens.length + (p.size != null ? 0.5 : 0)));
+      for (const [l, p] of hits) if (p.tokens.length + (p.size != null ? 0.5 : 0) === best) out.get(l).add(s.id);
+    }
+    return out;
   }
   async function parsePromoMemory(wb) {
     const sheet = pickSheet(wb.sheetNames, ["Promo Memory"], { pattern: /MEMORY/ });
@@ -1286,12 +1339,25 @@ label.block{margin-top:12px}
       }
       p.set(r.wk, z);
     }
+    let covFrom = Infinity, covTo = -Infinity;
+    for (const r of h.trade) if (r.wk != null) {
+      if (r.wk < covFrom) covFrom = r.wk;
+      if (r.wk > covTo) covTo = r.wk;
+    }
+    const coverage = isFinite(covFrom) ? { from: covFrom, to: covTo, weeks: Math.round((covTo - covFrom) / 7) + 1 } : null;
+    const covered = (wk) => !coverage || wk >= coverage.from && wk <= coverage.to;
     const fin = /* @__PURE__ */ new Map();
-    let latestFinWeek = -Infinity;
-    for (const r of h.value) if (r.wk > latestFinWeek) latestFinWeek = r.wk;
+    let latestFinWeek = -Infinity, valueOutside = 0;
+    for (const r of h.value) {
+      if (!covered(r.wk)) {
+        valueOutside++;
+        continue;
+      }
+      if (r.wk > latestFinWeek) latestFinWeek = r.wk;
+    }
     const windowStart = latestFinWeek - 52 * 7;
     for (const r of h.value) {
-      if (r.wk <= windowStart) continue;
+      if (r.wk <= windowStart || !covered(r.wk)) continue;
       if (ctx.regimeOf && ctx.regimeOf(r.sku, r.wk) !== ctx.regimeOf(r.sku, latestFinWeek)) continue;
       const k = cellKey(r.cust, r.sku, r.wk);
       const eu = volCell.get(k);
@@ -1321,7 +1387,7 @@ label.block{margin-top:12px}
       if (a.weeks.size < 4) issues.push("Fewer than 4 financial weeks");
       profiles.set(key, { key, gsv, nsv, ts, other: Math.max(0, other), otherRaw: other, eu: a.eu, cells: a.cells, weeks: a.weeks.size, first: a.first, last: a.last, ready: issues.length === 0, issues });
     }
-    return { series, market, promo, promoMarket, profiles, latestFinWeek: isFinite(latestFinWeek) ? latestFinWeek : null, volNoFactor };
+    return { series, market, promo, promoMarket, profiles, latestFinWeek: isFinite(latestFinWeek) ? latestFinWeek : null, volNoFactor, coverage, covered, valueOutside };
   }
   function economicsFor(ev, sku, channel, opts = {}) {
     const t1 = channel ? ev.profiles.get(sk(sku, channel)) : null;
@@ -1339,9 +1405,14 @@ label.block{margin-top:12px}
     const start = beforeWk - window2 * 7;
     const clean = [], promoVals = [], depths = [];
     let observed = 0;
+    let unknown = 0;
     for (let w = start; w < beforeWk; w += 7) {
       const z = s.get(w);
       if (!z) continue;
+      if (ev.covered && !ev.covered(w)) {
+        unknown++;
+        continue;
+      }
       observed++;
       const pz = p.get(w);
       if (pz && pz.usd > 0) {
@@ -1365,7 +1436,8 @@ label.block{margin-top:12px}
       habitual,
       habitualWeeklyEU: promoVals.length ? median(promoVals) : null,
       habitualDepth: depths.length ? median(depths) : null,
-      reason: weeklyEU == null ? habitual ? "Habitual promotion: fewer than 4 clean weeks — clean baseline not identifiable" : `Only ${clean.length} clean weeks (<${minClean})` : null
+      unknownWeeks: unknown,
+      reason: weeklyEU == null ? habitual ? "Habitual promotion: fewer than 4 clean weeks — clean baseline not identifiable" : `Only ${clean.length} clean weeks (<${minClean})${unknown ? `; ${unknown} weeks outside Trade Spend coverage (promo status unknown)` : ""}` : null
     };
   }
   function observedResponse(ev, sku, channel, beforeWk, { regimeOf } = {}) {
@@ -1422,13 +1494,13 @@ label.block{margin-top:12px}
     if (!channel) return { status: "CHANNEL_UNMAPPED", depth: null, reason: "Channel not canonical" };
     const event = /ESCALON/i.test(mechanic || "") ? "ESCALONADO" : "REGULAR";
     const keys = new Set([normText(`${sku.variant} ${sku.size}ml`), normText(`${sku.variant} ${sku.size} ml`), normText(sku.label)].filter(Boolean));
-    const matches = guide.rules.filter((r) => r.channel === channel && (r.event === event || event === "REGULAR" && r.kind === "REGULAR") && (keys.has(r.productKey) || r.productKey.split(" ").includes(String(sku.id))) && validIn(r, period));
+    const matches = guide.rules.filter((r) => r.channel === channel && (r.event === event || event === "REGULAR" && r.kind === "REGULAR") && (r.skuIds ? r.skuIds.has(String(sku.id)) : keys.has(r.productKey) || r.productKey.split(" ").includes(String(sku.id))) && validIn(r, period));
     if (!matches.length) return { status: "NO_RULE", depth: null, reason: `No ${event.toLowerCase()} rule for ${sku.label} in ${channel}` };
     const depths = [...new Set(matches.map((m) => Math.round(m.depth * 1e6) / 1e6))];
     if (depths.length > 1) return { status: "AMBIGUOUS", depth: null, reason: `Conflicting guideline depths ${depths.map((d) => (d * 100).toFixed(1) + "%").join(" / ")}`, sources: matches.map((m) => m.source) };
     const depth = depths[0];
     const status = isNum(discount) && discount > depth + 5e-4 ? "EXCEEDS" : "WITHIN";
-    return { status, depth, event, kind: matches[0].kind, source: matches.map((m) => m.source).join(", "), reason: status === "EXCEEDS" ? `Depth above ${(depth * 100).toFixed(1)}% guideline ceiling` : `Within ${(depth * 100).toFixed(1)}% ceiling` };
+    return { status, depth, event, kind: matches[0].kind, product: matches[0].product, validity: matches[0].validity || "", source: matches.map((m) => m.source).join(", "), reason: status === "EXCEEDS" ? `Depth above ${(depth * 100).toFixed(1)}% guideline ceiling` : `Within ${(depth * 100).toFixed(1)}% ceiling` };
   }
   var validIn = (r, period) => !r.periods || r.periods.includes(period);
   function optimize({ resp, guideline, baseInput, hurdle = 0, budget = null }) {
@@ -1521,8 +1593,22 @@ label.block{margin-top:12px}
       const usd = p.currency === "USD" ? p.distributor : settings.fx > 0 ? p.distributor / settings.fx : null;
       return p.unit === "EU" ? p.euFactor ? usd * p.euFactor : null : usd;
     };
+    const glMatch = matchGuidelineProducts([...new Set((src.guideline?.rules || []).map((r) => r.product))], [...skuMap.values()]);
+    const guide = src.guideline ? { ...src.guideline, rules: src.guideline.rules.map((r) => ({ ...r, skuIds: glMatch.get(r.product) })) } : null;
+    const guidelineIssues = [...glMatch].filter(([, ids]) => !ids.size).map(([l]) => ({ level: "warn", code: "GUIDELINE_PRODUCT_UNMATCHED", msg: `Guideline product "${l}" matched no SKU in the SKU mapping.` }));
+    const guidelineMap = [...glMatch].filter(([, ids]) => ids.size).map(([l, ids]) => `${l} → ${[...ids].join(", ")}`);
     const trade = reconcileTrade(src.history.trade, { fx: settings.fx, customers: src.customers.map, skus: new Set(skuMap.keys()), listPriceUsdPerCase });
     const ev = buildEvidence({ volume: src.history.volume, value: src.history.value, trade: trade.records }, { customers: src.customers.map, euFactor, settings, regimeOf });
+    const iso = (w) => new Date(w * 864e5).toISOString().slice(0, 10);
+    const unknownSkuSpend = /* @__PURE__ */ new Map();
+    for (const r of trade.records) if (r.spendDop > 0 && r.sku && !skuMap.has(r.sku)) unknownSkuSpend.set(r.sku, (unknownSkuSpend.get(r.sku) || 0) + r.spendDop);
+    const unknownSkuDop = [...unknownSkuSpend.values()].reduce((a, b) => a + b, 0);
+    const skuIssues = unknownSkuSpend.size ? [{ level: "warn", code: "TRADE_SKU_NOT_IN_MAPPING", msg: `${unknownSkuSpend.size} Trade Spend SKU(s) are not in the SKU mapping (${(100 * unknownSkuDop / (trade.grossPositiveDop || 1)).toFixed(1)}% of gross spend), treated as unmapped: ${[...unknownSkuSpend.keys()].slice(0, 15).join(", ")}${unknownSkuSpend.size > 15 ? "…" : ""}` }] : [];
+    const tradeCoverage = ev.coverage ? { ...ev.coverage, fromIso: iso(ev.coverage.from), toIso: iso(ev.coverage.to), issues: [
+      ...skuIssues,
+      { level: "info", code: "TRADE_COVERAGE", msg: `Trade Spend covers ${iso(ev.coverage.from)} → ${iso(ev.coverage.to)} (${ev.coverage.weeks} weeks). Economics (other deductions) and clean-baseline / response evidence use only these weeks; ${ev.valueOutside} GSV/NSV rows outside coverage are excluded.` },
+      ...ev.coverage.weeks < 26 ? [{ level: "warn", code: "TRADE_COVERAGE_SHORT", msg: `Only ${ev.coverage.weeks} weeks of Trade Spend: clean baselines and response curves will be sparse. Load more periods of Trade Spend history to strengthen evidence.` }] : []
+    ] } : { issues: [...skuIssues, { level: "warn", code: "TRADE_COVERAGE_NONE", msg: "No Trade Spend loaded: other deductions include promotional spend and no week can be confirmed as clean." }] };
     const historyEndWk = Math.max(ev.latestFinWeek ?? -Infinity, ...[...ev.market.values()].map((m) => Math.max(...m.keys())));
     const dataVersion = stableHash({ files: src.files, counts: { plan: src.planning.rows.length, vol: src.history.volume.length, val: src.history.value.length, ts: src.history.trade.length } });
     const settingsVersion = stableHash(settings);
@@ -1621,7 +1707,7 @@ label.block{margin-top:12px}
       const baselineSource = planBase ? s.baselineCases != null ? `Commercial plan: ${s.baselineCases} physical cases × ${s.euPerCase.toFixed(4)} EU/case` : "Commercial plan (Baseline_Units, EU)" : s.baselineConversionError ? `N.A. — ${s.baselineConversionError}` : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks` : `N.A. — ${hb.reason || "no clean history"}`;
       const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
       const r = calc(baseInput);
-      const guideline = guidelineFor(src.guideline, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
+      const guideline = guidelineFor(guide, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
       const opt = optimize({ resp, guideline, baseInput, hurdle: settings.hurdle, budget: settings.budget });
       const support = mode === "A" ? { supported: uplift != null, reason: upliftSource } : assumptionSupport(resp, s.discount, uplift);
       const decision = decide({ r, guideline, support, opt, discount: s.discount, hurdle: settings.hurdle, mode });
@@ -1696,7 +1782,7 @@ label.block{margin-top:12px}
       const ok = med > 0.2 && med < 5;
       return { status: ok ? "OK" : "SUSPECT", median: med, msg: ok ? `History GSV/EU ≈ ${med.toFixed(2)}× GSV list price/EU — scale ×${settings.scale} consistent.` : `History GSV/EU is ${med.toFixed(1)}× the GSV list price/EU — check the GSV/NSV scale (×${settings.scale}) and FX.` };
     })();
-    return { settings, src, skuMap, packIssues, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+    return { settings, src, skuMap, tradeCoverage, packIssues, guidelineIssues, guidelineMap, guide, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
   }
 
   // src/app/governance.js
@@ -2272,8 +2358,9 @@ label.block{margin-top:12px}
     <tr><td>Gross positive spend</td><td class="r">${dec(t.grossPositiveDop)} DOP</td></tr><tr><td>Reversals (original sign)</td><td class="r">${dec(t.reversalsDop)} DOP</td></tr>
     <tr><td>Net spend</td><td class="r">${dec(t.netDop)} DOP = ${money(t.netUsd)} at FX ${st.fx}</td></tr><tr><td>Mapped / unmapped net</td><td class="r">${dec(t.mappedNetDop)} / ${dec(t.unmappedNetDop)} DOP</td></tr>
     <tr><td>Duplicate lines removed</td><td class="r">${t.duplicates.length}</td></tr><tr><td>Channel conflicts (excluded from channel)</td><td class="r">${t.channelConflicts}</td></tr>
+    <tr><td>Trade Spend coverage</td><td class="r">${m.tradeCoverage.fromIso ? `${m.tradeCoverage.fromIso} → ${m.tradeCoverage.toIso} (${m.tradeCoverage.weeks} wks)` : "none"}</td></tr>
     <tr><td>Cases_Unique total</td><td class="r">${dec(t.uniqueCases)}</td></tr><tr><td>Max condition rate vs effective discount</td><td class="r">${pct(t.maxDiscountRate)} vs ${pct(t.effectiveDiscount)}</td></tr></tbody></table>`;
-    const issues = [...src.issues, ...m.packIssues || []];
+    const issues = [...src.issues, ...m.packIssues || [], ...m.guidelineIssues || [], ...m.tradeCoverage?.issues || []];
     $("#issuesCard").hidden = !issues.length;
     $("#issues").innerHTML = issues.slice(0, 200).map((i) => `<div class="issue ${i.level}">[${esc(i.code)}] ${esc(i.msg)}</div>`).join("") + (issues.length > 200 ? `<div class="muted small">…${issues.length - 200} more</div>` : "");
   }
@@ -2419,7 +2506,7 @@ label.block{margin-top:12px}
     $("#labUplift").value = (sc.uplift ?? 0) * 100;
     $("#labForward").value = (sc.forward ?? 0) * 100;
     $("#labCannib").value = (sc.cannib ?? 0) * 100;
-    $("#labCannibSku").value = sc.cannibSku || "";
+    $("#labCannibSku").value = sc.cannibSku && S.model?.resolveSku(sc.cannibSku)?.id || sc.cannibSku || "";
     S.lab.meta = { promoId: sc.promoId, origin: sc.origin, market: sc.market, fy: sc.fy, plannedSpend: sc.plannedSpend, mechanic: sc.mechanic, channelRaw: sc.channelRaw };
     S.lab.context = ctxKey();
   }

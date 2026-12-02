@@ -25,7 +25,8 @@ export async function parsePlanning(wb) {
   for (let r = headerRow + 1; r < rows.length; r++) {
     const row = rows[r];
     const c = (k) => cell(row, idx[k]);
-    if (!text(c('promoId')) && !text(c('skuSelection'))) continue;
+    // template rows pre-filled by formulas (Promo_ID / Material = 0, no SKU) are empty, not promotions
+    if (!text(c('skuSelection')) && (!cleanId(c('material')) || cleanId(c('material')) === '0')) continue;
     const promoId = text(c('promoId')) || `ROW-${r + 1}`;
     const material = cleanId(c('material')) || (text(c('skuSelection')).match(/\|\s*(\d+)(?:\.0)?\s*$/)?.[1] ?? '');
     const d = duration(c('start'), c('end'));
@@ -193,7 +194,14 @@ export async function parseCogs(wb) {
 }
 
 // ---------------------------------------------------------------- guideline
-/** Parses "Descuento <event>" / "Escalonados <event>" grids: a "DESC MAX" row whose upper row holds product labels. */
+/**
+ * Parses "Descuento <event>" / "Escalonados <event>" grids. Supports both layouts:
+ *  - simple: product label directly above each "Desc Max" column;
+ *  - RD chart: product blocks (List/Retail Price | Promo Price | Desc Max …) with the product label at the
+ *    block start in a label row above the header; several header sections per sheet; negative Desc Max (−0.08 = 8 %).
+ * Notes such as "*Solo aplica del día 17 al 26" are kept as the rule's validity text.
+ */
+const HEADER_WORDS = /^(DESC MAX|PROMO PRICE|LIST PRICE|RETAIL PRICE|UNIDAD|CANTIDAD|SELL (IN|OUT) CHANNELS|CHANNEL|BOTELLA|CAJA)$|^(LIST|RETAIL|PROMO) PRICE/;
 export async function parseGuideline(wb) {
   const rules = [], issues = [], sheets = [];
   for (const name of wb.sheetNames) {
@@ -202,30 +210,78 @@ export async function parseGuideline(wb) {
     const event = up.replace(/^DESCUENTOS?\s*/, '').replace(/^ESCALONADOS\s*/, 'ESCALONADO ').trim() || 'REGULAR';
     const rows = await wb.readSheet(name);
     sheets.push(name);
+    const isHeaderRow = (r) => (rows[r] || []).some((v) => normText(v) === 'DESC MAX');
+    // a data row: a channel in column A with numbers to the right (label search must not cross it)
+    const isDataRow = (r) => { const R = rows[r] || []; return R.slice(2).some((v) => typeof v === 'number'); };
+    let prevProducts = new Map(); // DESC MAX column → product of the previous section (sections repeat the grid without labels)
     for (let r = 1; r < rows.length; r++) {
       const row = rows[r] || [];
       const maxCols = row.map((v, i) => (normText(v) === 'DESC MAX' ? i : -1)).filter((i) => i >= 0);
       if (!maxCols.length) continue;
-      const labels = rows[r - 1] || [];
+      // label row: nearest row above that is not a header row and holds a product label in the block range
+      const okLabel = (v) => v != null && typeof v === 'string' && v.trim() && !HEADER_WORDS.test(normText(v)) && !v.trim().startsWith('*');
+      const labelFor = (ci, prev, single) => {
+        const lo = Math.max(1, prev + 1);
+        for (let lr = r - 1; lr >= Math.max(0, r - 8); lr--) {
+          if (isHeaderRow(lr) || isDataRow(lr)) break;
+          const L = rows[lr] || [];
+          for (let c = lo; c <= ci; c++) if (okLabel(L[c])) return L[c].trim();
+          // single-product sheets put the product name alone in column A (e.g. "SMICE" above the grid)
+          if (single && okLabel(L[0]) && L.slice(1).every((v) => v == null || v === '')) return L[0].trim();
+        }
+        return prevProducts.get(ci) || '';
+      };
+      let validity = '';
+      for (let lr = r - 1; lr >= 0; lr--) { const v = (rows[lr] || [])[0]; if (typeof v === 'string' && v.trim().startsWith('*')) { validity = v.trim().replace(/^\*+/, ''); break; } if (lr < r - 12) break; }
+      const products = maxCols.map((ci, k) => labelFor(ci, k ? maxCols[k - 1] : 0, maxCols.length === 1));
+      prevProducts = new Map(maxCols.map((ci, k) => [ci, products[k]]));
       for (let rr = r + 1; rr < rows.length; rr++) {
         const cr = rows[rr] || [];
         const chRaw = cr[0];
-        if (chRaw == null || String(chRaw).trim() === '') break;
-        if (normText(cr[maxCols[0]]) === 'DESC MAX') break;
+        if (chRaw == null || String(chRaw).trim() === '' || isHeaderRow(rr)) break;
         const channel = canonicalChannel(chRaw);
-        for (const ci of maxCols) {
-          const depth = fraction(cr[ci]);
-          const product = text(labels[ci]);
-          if (!product) continue;
-          if (depth == null) continue;
-          rules.push({ event, channel, channelRaw: text(chRaw), product, productKey: normText(product), depth, source: `${name}!R${rr + 1}C${ci + 1}`, validFrom: null, validTo: null, kind: event === 'REGULAR' ? 'REGULAR' : 'SEASONAL' });
-          if (!channel) issues.push(issue('warn', 'GUIDELINE_CHANNEL', `Guideline channel "${chRaw}" not canonical; rule unusable.`, `${name}!R${rr + 1}`));
-        }
+        let any = false;
+        maxCols.forEach((ci, k) => {
+          const product = products[k];
+          const raw = fraction(cr[ci]);
+          if (!product || raw == null) return;
+          const depth = Math.abs(raw); // RD chart stores the maximum discount as a negative price change
+          any = true;
+          rules.push({ event, channel, channelRaw: text(chRaw), product, productKey: normText(product), depth, unit: text(cr[1]), validity, source: `${name}!R${rr + 1}C${ci + 1}`, validFrom: null, validTo: null, kind: event === 'REGULAR' ? 'REGULAR' : 'SEASONAL' });
+        });
+        if (any && !channel) issues.push(issue('warn', 'GUIDELINE_CHANNEL', `Guideline channel "${chRaw}" not canonical; its rules are unusable.`, `${name}!R${rr + 1}`));
       }
     }
   }
   if (!sheets.length) throw new Error('Promo Guideline: no "Descuento …" / "Escalonados …" sheet found.');
+  if (!rules.length) issues.push(issue('error', 'GUIDELINE_EMPTY', 'No guideline rules could be read (no "Desc Max" values with a product label).'));
   return { rules, issues, sheets };
+}
+
+// Product-label → SKU matching for guideline charts that use short names ("B&W 700ML", "OP 18", "BUCH 12").
+const BRAND_ALIASES = [[/\bB\s*&\s*W\b/g, 'BLACK WHITE'], [/\bJW\b/g, 'JOHNNIE WALKER'], [/\bOP\b/g, 'OLD PARR'], [/\bBUCH\b/g, 'BUCHANANS'], [/\bDJ\b/g, 'DON JULIO'], [/\bSMICE\b/g, 'SMIRNOFF ICE']];
+const STOP = new Set(['ML', 'L', 'CL', 'LT', 'THE', 'DE', 'AND']);
+export function productTokens(label) {
+  let s = String(label ?? '').toUpperCase().replace(/[’']/g, '');
+  for (const [re, rep] of BRAND_ALIASES) s = s.replace(re, rep);
+  const size = parseSizeMl((s.match(/(\d+(?:[.,]\d+)?)\s*(ML|CL|LT?)\b/) || [])[0]);
+  s = s.replace(/(\d+(?:[.,]\d+)?)\s*(ML|CL|LT?)\b/g, ' ');
+  const tokens = s.replace(/[^A-Z0-9]+/g, ' ').trim().split(' ').filter((t) => t && !STOP.has(t));
+  return { tokens, size };
+}
+/** For each SKU, the most specific matching guideline product label(s). Returns Map productLabel → Set(skuId). */
+export function matchGuidelineProducts(labels, skus) {
+  const out = new Map(labels.map((l) => [l, new Set()]));
+  const lt = labels.map((l) => [l, productTokens(l)]);
+  for (const s of skus) {
+    const vt = productTokens(`${s.variant}`).tokens;
+    const has = (t) => vt.some((v) => v === t || (t.length >= 4 && v.startsWith(t)));
+    const hits = lt.filter(([, p]) => p.tokens.length && p.tokens.every(has) && (p.size == null || s.size == null || Math.abs(p.size - s.size) < 1));
+    if (!hits.length) continue;
+    const best = Math.max(...hits.map(([, p]) => p.tokens.length + (p.size != null ? 0.5 : 0)));
+    for (const [l, p] of hits) if (p.tokens.length + (p.size != null ? 0.5 : 0) === best) out.get(l).add(s.id);
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------- promo memory (optional evidence)
