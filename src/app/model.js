@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   funding: 1,          // share of the discount funded by the company (applies to modeled spend)
   scale: 1000,         // GSV/NSV input scale: 1000 = K USD (RD default), 1 = absolute USD
   caseUnit: 'PHYSICAL',// depletion quantity unit: PHYSICAL cases (converted to EU 9L via pack) or EU
+  planUnit: 'PHYSICAL',// plan Baseline_Units unit: PHYSICAL cases (RD template V7, converted to EU in the engine) or EU
   hurdle: 0,           // approval hurdle on net iROI (break-even is 0.00x; hurdle is separate)
   cfDiscount: 0,       // default counterfactual discount for modes A/C
   allowProxy: false,   // tier-3 proxy (GSV list price) only when explicitly validated
@@ -126,8 +127,12 @@ export function createModel(src, settingsIn = {}) {
     }
     if (mode === 'D') upliftSource = 'Not used (break-even only)';
     // commercial baseline (episode EU) wins; if blank, the clean historical baseline × duration is used and labelled
-    const baselineEU = isNum(s.baselineEU) && s.baselineEU > 0 ? s.baselineEU : historyBaselineEU;
-    const baselineSource = isNum(s.baselineEU) && s.baselineEU > 0 ? 'Commercial plan (Baseline_Units)' : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks` : `N.A. — ${hb.reason || 'no clean history'}`;
+    // commercial baseline wins (plan cases converted to EU at load); a failed unit conversion is N.A., never replaced by history
+    const planBase = isNum(s.baselineEU) && s.baselineEU > 0;
+    const baselineEU = planBase ? s.baselineEU : s.baselineConversionError ? null : historyBaselineEU;
+    const baselineSource = planBase ? (s.baselineCases != null ? `Commercial plan: ${s.baselineCases} physical cases × ${s.euPerCase.toFixed(4)} EU/case` : 'Commercial plan (Baseline_Units, EU)')
+      : s.baselineConversionError ? `N.A. — ${s.baselineConversionError}`
+      : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks` : `N.A. — ${hb.reason || 'no clean history'}`;
     const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
     const r = calc(baseInput);
     const guideline = guidelineFor(src.guideline, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
@@ -144,9 +149,18 @@ export function createModel(src, settingsIn = {}) {
   }
 
   function scenarioFromPlan(p) {
+    // RD template V7: Baseline_Units are physical cases → EU 9L = cases × bottles/case × ml / 9000 (pack from PRICE_MASTER)
+    let baselineEU = p.baselineEU, baselineCases = null, euPerCaseV = null, baselineConversionError = null;
+    if (settings.planUnit === 'PHYSICAL' && isNum(p.baselineEU)) {
+      baselineCases = p.baselineEU;
+      euPerCaseV = euFactor(p.material);
+      if (euPerCaseV > 0) baselineEU = p.baselineEU * euPerCaseV;
+      else { baselineEU = null; baselineConversionError = `Baseline_Units in physical cases but SKU ${p.material} has no pack (Bottles_Per_Case × Bottle_Size_ML) in PRICE_MASTER`; }
+    }
     return {
+      baselineCases, euPerCase: euPerCaseV, baselineConversionError, planBaselineEU: baselineEU,
       uid: p.uid, promoId: p.promoId, origin: 'PLAN', market: p.market, fy: p.fy, period: p.period, channel: p.channel, channelRaw: p.channelRaw,
-      skuId: p.material, start: p.start, end: p.end, baselineEU: p.baselineEU, discount: p.discount, uplift: p.uplift,
+      skuId: p.material, start: p.start, end: p.end, baselineEU, discount: p.discount, uplift: p.uplift,
       forward: p.forward, cannib: p.cannib, cannibSku: p.cannibSku, plannedSpend: p.plannedSpend, mechanic: p.mechanic, mode: 'C', cfDiscount: null,
     };
   }

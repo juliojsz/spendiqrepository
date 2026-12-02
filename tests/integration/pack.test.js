@@ -118,3 +118,18 @@ test('cannibalized SKU accepted as code, "Label | code" or exact label; specific
   assert.match(m.evaluate({ ...p, cannibSku: '990013' }).target.reason, /equals/);
   assert.match(m.evaluate({ ...p, cannibSku: '990030' }).target.reason, /lacks COGS/);
 });
+
+test('plan Baseline_Units in physical cases are converted to EU with the SKU pack (bottles × ml / 9000)', async () => {
+  const src = await loadPack();
+  const row = src.planning.rows[2];
+  const scaledPrice = { ...src.price, rows: src.price.rows.map((r) => (r.id === row.material ? { ...r, bpc: 12, size: 700, euFactor: (12 * 700) / 9000 } : r)) };
+  const mm = createModel({ ...src, price: scaledPrice }, { ...m.settings, planUnit: 'PHYSICAL' });
+  const e = mm.evaluate(mm.scenarioFromPlan(row));
+  assert.ok(Math.abs(e.result.base - 1000 * 12 * 0.7 / 9) < 1e-9);
+  assert.match(e.input.baselineSource, /1000 physical cases × 0\.9333 EU\/case/);
+  const eu = createModel({ ...src, price: scaledPrice }, { ...m.settings, planUnit: 'EU' });
+  assert.equal(eu.evaluate(eu.scenarioFromPlan(row)).result.base, 1000);
+  const noPack = createModel({ ...src, price: { ...src.price, rows: src.price.rows.filter((r) => r.id !== row.material) } }, { ...m.settings, planUnit: 'PHYSICAL' });
+  const n = noPack.evaluate(noPack.scenarioFromPlan(row));
+  assert.equal(n.result.base, null); assert.match(n.input.baselineSource, /no pack/);
+});

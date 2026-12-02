@@ -30,6 +30,7 @@ export const APPROVED_COLUMNS = [
   ['Recommended Discount %', 'pct', (r) => r.evaluation.opt.best?.d ?? null],
   ['Baseline EU', 'dec', (r) => r.evaluation.result.base],
   ['Baseline Source', 'text', (r) => r.evaluation.input.baselineSource || ''],
+  ['Baseline Physical Cases (plan)', 'dec', (r) => r.scenario.baselineCases ?? null],
   ['Expected Uplift %', 'pct', (r) => r.evaluation.input.uplift ?? null],
   ['Uplift Source', 'text', (r) => r.evaluation.upliftSource],
   ['Expected EU', 'dec', (r) => r.evaluation.result.vol],

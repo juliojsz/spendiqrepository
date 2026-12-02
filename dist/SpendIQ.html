@@ -239,6 +239,7 @@ label.block{margin-top:12px}
         <label>Funding share %<input id="setFunding" type="number" step="1" min="0" max="100" value="100"></label>
         <label>GSV/NSV input scale<select id="setScale"><option value="1000">K USD (×1000)</option><option value="1">USD (×1)</option></select></label>
         <label>Depletion quantity unit<select id="setCaseUnit"><option value="PHYSICAL">Physical cases → EU 9L via pack</option><option value="EU">Already EU 9L</option></select></label>
+        <label>Plan Baseline_Units unit<select id="setPlanUnit"><option value="PHYSICAL">Physical cases → EU 9L via pack</option><option value="EU">Already EU 9L</option></select></label>
         <label>Approval hurdle (net iROI, x)<input id="setHurdle" type="number" step="0.05" value="0"></label>
         <label>Default counterfactual discount %<input id="setCf" type="number" step="0.5" min="0" value="0"></label>
         <label>Budget cap for optimizer (USD)<input id="setBudget" type="number" step="100" min="0" placeholder="none"></label>
@@ -1444,6 +1445,8 @@ label.block{margin-top:12px}
     // GSV/NSV input scale: 1000 = K USD (RD default), 1 = absolute USD
     caseUnit: "PHYSICAL",
     // depletion quantity unit: PHYSICAL cases (converted to EU 9L via pack) or EU
+    planUnit: "PHYSICAL",
+    // plan Baseline_Units unit: PHYSICAL cases (RD template V7, converted to EU in the engine) or EU
     hurdle: 0,
     // approval hurdle on net iROI (break-even is 0.00x; hurdle is separate)
     cfDiscount: 0,
@@ -1576,8 +1579,9 @@ label.block{margin-top:12px}
         upliftSource = pt ? `Observed median at ${(pt.d * 100).toFixed(1)}% (n=${pt.n}, ${pt.confidence})` : "No evidence at this depth (N.A.)";
       }
       if (mode === "D") upliftSource = "Not used (break-even only)";
-      const baselineEU = isNum(s.baselineEU) && s.baselineEU > 0 ? s.baselineEU : historyBaselineEU;
-      const baselineSource = isNum(s.baselineEU) && s.baselineEU > 0 ? "Commercial plan (Baseline_Units)" : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks` : `N.A. — ${hb.reason || "no clean history"}`;
+      const planBase = isNum(s.baselineEU) && s.baselineEU > 0;
+      const baselineEU = planBase ? s.baselineEU : s.baselineConversionError ? null : historyBaselineEU;
+      const baselineSource = planBase ? s.baselineCases != null ? `Commercial plan: ${s.baselineCases} physical cases × ${s.euPerCase.toFixed(4)} EU/case` : "Commercial plan (Baseline_Units, EU)" : s.baselineConversionError ? `N.A. — ${s.baselineConversionError}` : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks` : `N.A. — ${hb.reason || "no clean history"}`;
       const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
       const r = calc(baseInput);
       const guideline = guidelineFor(src.guideline, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
@@ -1603,7 +1607,21 @@ label.block{margin-top:12px}
       };
     }
     function scenarioFromPlan(p) {
+      let baselineEU = p.baselineEU, baselineCases = null, euPerCaseV = null, baselineConversionError = null;
+      if (settings.planUnit === "PHYSICAL" && isNum(p.baselineEU)) {
+        baselineCases = p.baselineEU;
+        euPerCaseV = euFactor(p.material);
+        if (euPerCaseV > 0) baselineEU = p.baselineEU * euPerCaseV;
+        else {
+          baselineEU = null;
+          baselineConversionError = `Baseline_Units in physical cases but SKU ${p.material} has no pack (Bottles_Per_Case × Bottle_Size_ML) in PRICE_MASTER`;
+        }
+      }
       return {
+        baselineCases,
+        euPerCase: euPerCaseV,
+        baselineConversionError,
+        planBaselineEU: baselineEU,
         uid: p.uid,
         promoId: p.promoId,
         origin: "PLAN",
@@ -1615,7 +1633,7 @@ label.block{margin-top:12px}
         skuId: p.material,
         start: p.start,
         end: p.end,
-        baselineEU: p.baselineEU,
+        baselineEU,
         discount: p.discount,
         uplift: p.uplift,
         forward: p.forward,
@@ -1881,6 +1899,7 @@ label.block{margin-top:12px}
     ["Recommended Discount %", "pct", (r) => r.evaluation.opt.best?.d ?? null],
     ["Baseline EU", "dec", (r) => r.evaluation.result.base],
     ["Baseline Source", "text", (r) => r.evaluation.input.baselineSource || ""],
+    ["Baseline Physical Cases (plan)", "dec", (r) => r.scenario.baselineCases ?? null],
     ["Expected Uplift %", "pct", (r) => r.evaluation.input.uplift ?? null],
     ["Uplift Source", "text", (r) => r.evaluation.upliftSource],
     ["Expected EU", "dec", (r) => r.evaluation.result.vol],
@@ -2135,6 +2154,7 @@ label.block{margin-top:12px}
       funding: (n("#setFunding") ?? 100) / 100,
       scale: Number($("#setScale").value),
       caseUnit: $("#setCaseUnit").value,
+      planUnit: $("#setPlanUnit").value,
       hurdle: n("#setHurdle") ?? 0,
       cfDiscount: (n("#setCf") ?? 0) / 100,
       budget: n("#setBudget"),
@@ -2192,6 +2212,13 @@ label.block{margin-top:12px}
   function applySettings() {
     if (!S.model) return;
     S.model = createModel(S.src, readSettings());
+    const planById = new Map(S.src.planning.rows.map((p) => [p.uid, p]));
+    for (const rec of S.reg.list()) {
+      const p = rec.origin === "PLAN" && planById.get(rec.uid);
+      if (!p || rec.scenario.baselineEU !== rec.scenario.planBaselineEU) continue;
+      const f = S.model.scenarioFromPlan(p);
+      Object.assign(rec.scenario, { baselineEU: f.baselineEU, baselineCases: f.baselineCases, euPerCase: f.euPerCase, baselineConversionError: f.baselineConversionError, planBaselineEU: f.planBaselineEU });
+    }
     const staled = S.reg.revalidate(S.model.evaluate);
     renderHealth();
     renderAll();
@@ -2532,7 +2559,7 @@ label.block{margin-top:12px}
     $("#loadBtn").addEventListener("click", loadAll);
     $("#exportPlan").addEventListener("click", exportPlan);
     ["#fltDecision", "#fltStatus"].forEach((s) => $(s).addEventListener("change", renderResults));
-    ["#setFx", "#setFunding", "#setScale", "#setCaseUnit", "#setHurdle", "#setCf", "#setBudget", "#setProxy", "#setProxyOther"].forEach((s) => $(s).addEventListener("change", applySettings));
+    ["#setFx", "#setFunding", "#setScale", "#setCaseUnit", "#setPlanUnit", "#setHurdle", "#setCf", "#setBudget", "#setProxy", "#setProxyOther"].forEach((s) => $(s).addEventListener("change", applySettings));
     ["#labChannel", "#labPeriod", "#labSku"].forEach((s) => $(s).addEventListener("change", onContextChange));
     ["#labStart", "#labEnd", "#labBase", "#labMode", "#labCf", "#labCannibSku"].forEach((s) => $(s).addEventListener("change", renderLab));
     ["#labDiscount", "#labUplift", "#labForward", "#labCannib"].forEach((s) => $(s).addEventListener("input", renderLab));

@@ -64,3 +64,5 @@ The original `SpendIQ_V25 (1).html` (single 205 KB file, layered v4–v25 code) 
 - Simulation Results now has a "Data readiness" panel that counts why rows lack full economics (baseline, uplift, COGS, funding base, financial history, cannibal target, mapping), listing only SKUs and no figures.
 - The cannibalized SKU is resolved like the promoted SKU: code, `Label | code`, a code inside the text, or a unique exact label. The export writes the resolved code.
 - Specific reasons are given when the cannibal target is unusable: blank, not found (showing the value received), equal to the promoted SKU, or lacking COGS / financial history. They appear in Data readiness and in the lab.
+- **Plan volume unit.** `Baseline_Units` is read as physical cases by default (business confirmation) and converted to EU 9L in the engine using the SKU pack. New setting *Plan Baseline_Units unit*. New export column `Baseline Physical Cases (plan)`. Plan rows not edited by hand are recomputed when the unit changes.
+- **Template.** The RD promo template V7 has no `Cannibalized_SKU` column, so any `Cannibalization_%` > 0 blocks net GP. A V8 test template adds it (column AU, SKU dropdown).

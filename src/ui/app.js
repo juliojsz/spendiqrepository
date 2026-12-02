@@ -48,7 +48,7 @@ function renderHistoryFiles(id) {
 function readSettings() {
   const n = (id) => { const v = $(id).value.trim(); return v === '' ? null : Number(v); };
   return {
-    fx: n('#setFx') ?? DEFAULT_SETTINGS.fx, funding: (n('#setFunding') ?? 100) / 100, scale: Number($('#setScale').value), caseUnit: $('#setCaseUnit').value,
+    fx: n('#setFx') ?? DEFAULT_SETTINGS.fx, funding: (n('#setFunding') ?? 100) / 100, scale: Number($('#setScale').value), caseUnit: $('#setCaseUnit').value, planUnit: $('#setPlanUnit').value,
     hurdle: n('#setHurdle') ?? 0, cfDiscount: (n('#setCf') ?? 0) / 100, budget: n('#setBudget'), allowProxy: $('#setProxy').checked, proxyOtherPerEU: n('#setProxyOther'),
   };
 }
@@ -88,6 +88,14 @@ async function loadAll() {
 function applySettings() {
   if (!S.model) return;
   S.model = createModel(S.src, readSettings());
+  // plan rows not edited by hand pick up unit-dependent plan fields (e.g. Baseline_Units cases → EU)
+  const planById = new Map(S.src.planning.rows.map((p) => [p.uid, p]));
+  for (const rec of S.reg.list()) {
+    const p = rec.origin === 'PLAN' && planById.get(rec.uid);
+    if (!p || rec.scenario.baselineEU !== rec.scenario.planBaselineEU) continue;
+    const f = S.model.scenarioFromPlan(p);
+    Object.assign(rec.scenario, { baselineEU: f.baselineEU, baselineCases: f.baselineCases, euPerCase: f.euPerCase, baselineConversionError: f.baselineConversionError, planBaselineEU: f.planBaselineEU });
+  }
   const staled = S.reg.revalidate(S.model.evaluate);
   renderHealth(); renderAll();
   $('#loadStatus').textContent = `Assumptions applied · ${staled} decided row(s) marked STALE`;
@@ -353,7 +361,7 @@ function wire() {
   $('#loadBtn').addEventListener('click', loadAll);
   $('#exportPlan').addEventListener('click', exportPlan);
   ['#fltDecision', '#fltStatus'].forEach((s) => $(s).addEventListener('change', renderResults));
-  ['#setFx', '#setFunding', '#setScale', '#setCaseUnit', '#setHurdle', '#setCf', '#setBudget', '#setProxy', '#setProxyOther'].forEach((s) => $(s).addEventListener('change', applySettings));
+  ['#setFx', '#setFunding', '#setScale', '#setCaseUnit', '#setPlanUnit', '#setHurdle', '#setCf', '#setBudget', '#setProxy', '#setProxyOther'].forEach((s) => $(s).addEventListener('change', applySettings));
   ['#labChannel', '#labPeriod', '#labSku'].forEach((s) => $(s).addEventListener('change', onContextChange));
   ['#labStart', '#labEnd', '#labBase', '#labMode', '#labCf', '#labCannibSku'].forEach((s) => $(s).addEventListener('change', renderLab));
   ['#labDiscount', '#labUplift', '#labForward', '#labCannib'].forEach((s) => $(s).addEventListener('input', renderLab));

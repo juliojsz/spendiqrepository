@@ -6,8 +6,9 @@ All money is in **USD** and all volume in **EU (9-litre equivalent)**. Missing i
 
 | Input | Source | Rule |
 |---|---|---|
-| Baseline EU | `Baseline_Units` (1_PROMO_PLAN) | Total EU of the **whole episode** (not weekly). If blank it stays N.A. In the lab, the clean historical baseline × duration is proposed instead. |
+| Baseline EU | `Baseline_Units` (1_PROMO_PLAN) | Total **physical cases** of the whole episode (RD template V7, confirmed by the business 2026-12-02). The engine converts to EU 9L as cases × bottles/case × ml / 9000, using the pack from PRICE_MASTER. Setting *Plan Baseline_Units unit* switches to *Already EU*. Without a pack it is N.A. (DATA REVIEW), never replaced. If blank, the clean historical baseline × duration is used and labelled. |
 | Duration | `Start_Date`, `End_Date` | Counted inclusively: days = end − start + 1, and weeks = days / 7. 2026-07-01 → 2026-07-28 = 28 days = 4 weeks. |
+| Cannibalized SKU | `Cannibalized_SKU` (template V8, column AU) | Required when `Cannibalization_%` > 0. Accepts a code, `Label \| code` (dropdown format) or an exact label. |
 | Depth, uplift, giveback, cannibalization | plan / levers | Numeric fractions with the sign kept (`fraction()`): `-15` → −0.15, `"12%"` → 0.12, and `1.2` → +120 %. This fixes V25 `rate()`, which flipped signs. |
 | GSV / EU, NSV / EU | GSV/NSV history × **scale** | Scale defaults to **K USD (×1000)** for the known RD inputs. Set it to ×1 for absolute USD, as in the synthetic pack. Scale is explicit and validated: a wrong scale inflates GSV/EU by 1000× and other deductions turn incoherent, which the tests check. |
 | Trade spend (history) | `Total_Trade_Spend_DOP` ÷ **FX** | FX defaults to 60.50 DOP/USD as an adjustable assumption. Historical trade spend is recorded company spend and is **not** scaled by the funding share. |
