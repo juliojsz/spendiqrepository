@@ -50,7 +50,7 @@
 | Req | Implementation | Test | Status |
 |---|---|---|---|
 | Unique immutable IDs; individual approval; upsert editing; clear without an arbitrary baseline; invalidation on data or assumption change | `governance.js` | U governance, E-04, E-05, E-07, E-12 | DONE |
-| Draft / Test Authorized / Approved / Rejected / Stale; TEST never approved as final | `STATUS`, `setStatus` guards | U governance, E-08, E-10 | DONE |
+| Draft / Test Authorized / Approved / Rejected / Stale. *Changed by business decision 2026-12-02:* non-compliant rows (TEST / OPTIMIZE / REDESIGN) can be approved as a COMMERCIAL OVERRIDE, with breaches recorded and exported; DATA REVIEW is never approvable | `STATUS`, `setStatus`, `policyBreaches`, export columns | U governance, E-04, E-08, E-15 | DONE |
 | Decision Home: same valid universe for Σ GP / Σ modeled spend; planned spend separate | `portfolio()` | U governance, E-09 | DONE |
 
 ## Closed loop

@@ -12,14 +12,24 @@ test('one approval approves exactly one row', () => {
   assert.equal(g.byStatus(STATUS.APPROVED).length, 1);
   assert.equal(g.get('A').status, STATUS.DRAFT);
 });
-test('approval guarded by engine decision; TEST cannot be approved', () => {
+test('non-compliant rows need an explicit commercial override; DATA REVIEW is never approvable', () => {
   const g = createRegistry();
   g.upsert(sc('T'), ev('TEST'));
-  assert.throws(() => g.setStatus('T', STATUS.APPROVED), /Approval blocked/);
+  assert.throws(() => g.setStatus('T', STATUS.APPROVED), /commercial override/);
   g.setStatus('T', STATUS.TEST);
-  assert.equal(g.byStatus(STATUS.APPROVED).length, 0);
-  g.upsert(sc('R'), ev('REDESIGN'));
+  assert.equal(g.byStatus(STATUS.APPROVED).length, 0, 'test-authorized is not approved');
+  const red = { ...ev('REDESIGN'), result: { netGP: -100, spend: 1000, netIroi: -0.1, netEU: 5 }, guideline: { status: 'EXCEEDS', depth: 0.1 }, input: { discount: 0.15, mode: 'C' } };
+  g.upsert(sc('R'), red);
   assert.throws(() => g.setStatus('R', STATUS.TEST), /blocked/);
+  const r = g.setStatus('R', STATUS.APPROVED, { override: { reason: 'Defensive JBP commitment' } });
+  assert.equal(r.status, STATUS.APPROVED); assert.equal(r.approvalType, 'COMMERCIAL_OVERRIDE'); assert.equal(r.overrideReason, 'Defensive JBP commitment');
+  assert.ok(r.breaches.some((b) => /guideline ceiling/.test(b))); assert.ok(r.breaches.some((b) => /below break-even/.test(b)));
+  g.upsert(sc('D'), ev('DATA REVIEW'));
+  assert.throws(() => g.setStatus('D', STATUS.APPROVED, { override: { reason: 'x' } }), /DATA REVIEW/);
+  g.upsert(sc('A'), ev('APPROVE'));
+  assert.equal(g.setStatus('A', STATUS.APPROVED).approvalType, 'COMPLIANT');
+  g.setStatus('R', STATUS.DRAFT);
+  assert.equal(g.get('R').approvalType, null, 'reset clears the override');
 });
 test('re-approval / edit upserts same id without duplicating', () => {
   const g = createRegistry();

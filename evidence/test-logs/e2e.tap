@@ -2,105 +2,111 @@ TAP version 13
 # Subtest: E2E-01 load error handling: missing required sources reported inline, no crash
 ok 1 - E2E-01 load error handling: missing required sources reported inline, no crash
   ---
-  duration_ms: 1806.426399
+  duration_ms: 762.010591
   type: 'test'
   ...
 # Subtest: E2E-02 Load & Match with the synthetic pack; 30 rows; no console errors
 ok 2 - E2E-02 Load & Match with the synthetic pack; 30 rows; no console errors
   ---
-  duration_ms: 1650.778528
+  duration_ms: 1720.921983
   type: 'test'
   ...
 # Subtest: E2E-03 displayed values reconcile with the independent oracle
 ok 3 - E2E-03 displayed values reconcile with the independent oracle
   ---
-  duration_ms: 409.325435
+  duration_ms: 437.586082
   type: 'test'
   ...
 # Subtest: E2E-04 single-row approval approves exactly one row
 ok 4 - E2E-04 single-row approval approves exactly one row
   ---
-  duration_ms: 180.679802
+  duration_ms: 189.545698
   type: 'test'
   ...
 # Subtest: E2E-05 open in Plan, slider edit → STALE, re-approve upserts same ID (no duplicate)
 ok 5 - E2E-05 open in Plan, slider edit → STALE, re-approve upserts same ID (no duplicate)
   ---
-  duration_ms: 1216.342698
+  duration_ms: 1375.497167
   type: 'test'
   ...
 # Subtest: E2E-06 scenario persists across navigation
 ok 6 - E2E-06 scenario persists across navigation
   ---
-  duration_ms: 293.710145
+  duration_ms: 350.50813
   type: 'test'
   ...
 # Subtest: E2E-07 context change (SKU) detaches and resets baseline from clean history; Clear has no arbitrary baseline
 ok 7 - E2E-07 context change (SKU) detaches and resets baseline from clean history; Clear has no arbitrary baseline
   ---
-  duration_ms: 406.318553
+  duration_ms: 514.114096
   type: 'test'
   ...
 # Subtest: E2E-08 new lab scenario: TEST decision → authorize test (never counted as approved)
 ok 8 - E2E-08 new lab scenario: TEST decision → authorize test (never counted as approved)
   ---
-  duration_ms: 464.728631
+  duration_ms: 419.569362
   type: 'test'
   ...
 # Subtest: E2E-09 approve remaining evidenced rows individually; Decision Home KPIs use one universe
 ok 9 - E2E-09 approve remaining evidenced rows individually; Decision Home KPIs use one universe
   ---
-  duration_ms: 1151.829197
+  duration_ms: 2561.620781
   type: 'test'
   ...
 # Subtest: E2E-10 export Approved Plan XLSX (download)
 ok 10 - E2E-10 export Approved Plan XLSX (download)
   ---
-  duration_ms: 274.902208
+  duration_ms: 190.095057
   type: 'test'
   ...
 # Subtest: E2E-11 chart export SVG and PNG 2x/4x
 ok 11 - E2E-11 chart export SVG and PNG 2x/4x
   ---
-  duration_ms: 993.296232
+  duration_ms: 911.93892
   type: 'test'
   ...
 # Subtest: E2E-12 assumption change marks decided rows STALE; export disabled until re-approval
 ok 12 - E2E-12 assumption change marks decided rows STALE; export disabled until re-approval
   ---
-  duration_ms: 1082.174963
+  duration_ms: 1133.516121
   type: 'test'
   ...
 # Subtest: E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export
 ok 13 - E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export
   ---
-  duration_ms: 837.283213
+  duration_ms: 747.785763
+  type: 'test'
+  ...
+# Subtest: E2E-15 commercial override: cancel leaves the row untouched; confirm approves with breaches visible and exported
+ok 14 - E2E-15 commercial override: cancel leaves the row untouched; confirm approves with breaches visible and exported
+  ---
+  duration_ms: 2437.183329
   type: 'test'
   ...
 # Subtest: E2E-14 no console errors across the session
-ok 14 - E2E-14 no console errors across the session
+ok 15 - E2E-14 no console errors across the session
   ---
-  duration_ms: 0.224576
+  duration_ms: 0.15637
   type: 'test'
   ...
 # Subtest: SEC-01 hostile strings in plan / SKU master / guideline are rendered inert
-ok 15 - SEC-01 hostile strings in plan / SKU master / guideline are rendered inert
+ok 16 - SEC-01 hostile strings in plan / SKU master / guideline are rendered inert
   ---
-  duration_ms: 4760.665327
+  duration_ms: 4150.547504
   type: 'test'
   ...
 # Subtest: SEC-02 no network requests; CSP blocks fetch and external resources
-ok 16 - SEC-02 no network requests; CSP blocks fetch and external resources
+ok 17 - SEC-02 no network requests; CSP blocks fetch and external resources
   ---
-  duration_ms: 11.978534
+  duration_ms: 7.737288
   type: 'test'
   ...
-1..16
-# tests 16
+1..17
+# tests 17
 # suites 0
-# pass 16
+# pass 17
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 16076.693746
+# duration_ms 18340.303023

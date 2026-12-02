@@ -61,11 +61,16 @@ Click **Load & Match**. Then check:
 
 | Decision | Meaning |
 |---|---|
-| APPROVE | Economics complete, within guideline, clears the hurdle, uplift supported by history. Can be approved. |
-| TEST | Economically positive but not evidenced (or no guideline rule). Can only be *test-authorized*. |
-| OPTIMIZE | Above the guideline ceiling or the evidenced optimum. |
-| REDESIGN | Net iROI below break-even or hurdle, or zero spend. |
-| DATA REVIEW | Missing economics, baseline, cannibal target, or an ambiguous guideline. |
+| APPROVE | Economics complete, within guideline, clears the hurdle, uplift supported by history. Approved as *compliant*. |
+| TEST | Economically positive but not evidenced (or no guideline rule). Can be test-authorized, or approved as a *commercial override*. |
+| OPTIMIZE | Above the guideline ceiling or the evidenced optimum. Approvable as a *commercial override*. |
+| REDESIGN | Net iROI below break-even or hurdle, or zero spend. Approvable as a *commercial override*. |
+| DATA REVIEW | Missing economics, baseline, cannibal target, or an ambiguous guideline. **Cannot be approved** until the data is fixed. |
+
+### Commercial override
+Rows that don't meet policy show an amber **Override** button. Clicking it opens a dialog listing the rules the promotion breaks (above guideline, negative iROI, uplift not evidenced…). Add a rationale and confirm, or cancel.
+
+The row is approved and marked **override**. Decision Home counts and lists the overrides with their breaches and rationale, and the exported plan carries `Approval Type = COMMERCIAL OVERRIDE`, `Policy Breaches` and `Override Reason`.
 
 ## 4. Plan a Promotion
 1. Pick **Channel / Period / SKU**, dates and the **baseline** (EU for the whole episode).

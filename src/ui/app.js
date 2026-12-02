@@ -1,7 +1,7 @@
 // SpendIQ UI controller. All numbers shown come from model.evaluate() results held in the registry or lab.
 import { SOURCES, HISTORY, loadSources } from '../app/loader.js';
 import { createModel, DEFAULT_SETTINGS } from '../app/model.js';
-import { createRegistry, STATUS, STATUS_LABEL, portfolio } from '../app/governance.js';
+import { createRegistry, STATUS, STATUS_LABEL, APPROVAL_TYPE_LABEL, policyBreaches, portfolio } from '../app/governance.js';
 import { approvedPlanWorkbook, ENGINE_VERSION } from '../app/export.js';
 import { calc } from '../engine/calc.js';
 import { CANONICAL_CHANNELS } from '../domain/keys.js';
@@ -152,8 +152,8 @@ function renderResults() {
     return `<tr data-uid="${esc(rec.uid)}"><td><b>${esc(rec.promoId)}</b>${rec.origin === 'LAB' ? ' <span class="muted small">lab</span>' : ''}</td><td>${esc(rec.scenario.period)}</td><td>${esc(rec.scenario.channel || rec.scenario.channelRaw || NA)}</td><td class="sku" title="SKU ${esc(rec.scenario.skuId)}">${esc(e.sku?.label || rec.scenario.skuId)}${e.sku ? ` <span class="muted small">${esc(rec.scenario.skuId)}</span>` : ''}</td>
       <td class="r">${pct(rec.scenario.discount)}</td><td class="r" title="${esc(e.guideline.reason || '')}">${pct(e.guideline.depth)} <span class="muted small">${esc(e.guideline.status)}</span></td><td class="r" title="${esc(e.opt.reason)}">${pct(e.opt.best?.d)}</td>
       <td class="r">${int(r.base)}</td><td class="r">${int(r.vol)}</td><td class="r ${sign(r.netEU)}">${int(r.netEU)}</td><td class="r">${money(rec.scenario.plannedSpend)}</td><td class="r">${money(r.spend)}</td>${spendGapCell(rec.scenario.plannedSpend, r.spend)}<td class="r">${pct(e.input.uplift)}</td><td class="r">${pct(r.beUplift)}</td>${upliftGapCell(e.input.uplift, r.beUplift)}<td class="r ${sign(r.netGP)}">${money(r.netGP)}</td><td class="r ${sign(r.netIroi)}">${mult(r.netIroi)}</td>
-      <td title="${esc(e.econ.sources?.gsv || '')}">${esc(e.econ.tierLabel)}</td><td title="${esc(e.decision.reason)}">${pill(a)}</td><td><span class="st ${rec.status}">${STATUS_LABEL[rec.status]}</span></td>
-      <td><button class="btn xs" data-act="plan">Plan</button> <button class="btn xs dark" data-act="approve" ${a !== 'APPROVE' || rec.status === STATUS.APPROVED ? 'disabled' : ''}>Approve</button> <button class="btn xs" data-act="test" ${!['TEST', 'APPROVE'].includes(a) || rec.status === STATUS.TEST ? 'disabled' : ''}>Test</button> <button class="btn xs" data-act="reject" ${rec.status === STATUS.REJECTED ? 'disabled' : ''}>Reject</button> <button class="btn xs alt" data-act="reset" ${rec.status === STATUS.DRAFT ? 'disabled' : ''}>Reset</button></td></tr>`;
+      <td title="${esc(e.econ.sources?.gsv || '')}">${esc(e.econ.tierLabel)}</td><td title="${esc(e.decision.reason)}">${pill(a)}</td><td><span class="st ${rec.status}">${STATUS_LABEL[rec.status]}</span>${rec.approvalType === 'COMMERCIAL_OVERRIDE' && rec.status === STATUS.APPROVED ? '<span class="tag-override" title="' + esc((rec.breaches || []).join(' · ')) + '">override</span>' : ''}</td>
+      <td><button class="btn xs" data-act="plan">Plan</button> <button class="btn xs ${a === 'APPROVE' ? 'dark' : 'override'}" data-act="approve" ${a === 'DATA REVIEW' || rec.status === STATUS.APPROVED ? 'disabled' : ''} title="${a === 'APPROVE' ? 'Meets policy' : a === 'DATA REVIEW' ? 'Economics incomplete — cannot be approved' : 'Approve as commercial override (policy breaches recorded)'}">${a === 'APPROVE' || a === 'DATA REVIEW' ? 'Approve' : 'Override'}</button> <button class="btn xs" data-act="test" ${!['TEST', 'APPROVE'].includes(a) || rec.status === STATUS.TEST ? 'disabled' : ''}>Test</button> <button class="btn xs" data-act="reject" ${rec.status === STATUS.REJECTED ? 'disabled' : ''}>Reject</button> <button class="btn xs alt" data-act="reset" ${rec.status === STATUS.DRAFT ? 'disabled' : ''}>Reset</button></td></tr>`;
   }).join('');
 }
 /** Why rows are N.A.: counts per cause (no figures), so real-data gaps can be diagnosed without sharing data. */
@@ -197,10 +197,29 @@ function upliftGapCell(uplift, be) {
 function rowAction(uid, act) {
   try {
     if (act === 'plan') return openInLab(uid);
-    const st = { approve: STATUS.APPROVED, test: STATUS.TEST, reject: STATUS.REJECTED, reset: STATUS.DRAFT }[act];
+    if (act === 'approve') return approveWithPolicy(uid, () => renderAll());
+    const st = { test: STATUS.TEST, reject: STATUS.REJECTED, reset: STATUS.DRAFT }[act];
     S.reg.setStatus(uid, st);
     renderAll();
   } catch (e) { toast(e.message); }
+}
+/** Approve one row: compliant rows directly; non-compliant rows (except DATA REVIEW) through the commercial-override dialog. */
+function approveWithPolicy(uid, done) {
+  const rec = S.reg.get(uid), action = rec.evaluation.decision.action;
+  if (action === 'APPROVE' || action === 'DATA REVIEW') { S.reg.setStatus(uid, STATUS.APPROVED); done?.(); return; } // DATA REVIEW throws with its reason
+  const breaches = policyBreaches(rec.evaluation);
+  $('#ovTitle').textContent = `Approve ${rec.promoId} as commercial override?`;
+  $('#ovBody').innerHTML = `<p>This promotion does not meet SpendIQ policy (engine decision <b>${esc(action)}</b>). Approving is a commercial decision; the breaches below are recorded and exported with the plan for RGM / PromoIQ visibility.</p><ul>${breaches.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`;
+  $('#ovReason').value = rec.overrideReason || '';
+  const modal = $('#overrideModal');
+  modal.hidden = false;
+  $('#ovReason').focus();
+  const close = () => { modal.hidden = true; $('#ovConfirm').onclick = null; $('#ovCancel').onclick = null; };
+  $('#ovCancel').onclick = close;
+  $('#ovConfirm').onclick = () => {
+    try { S.reg.setStatus(uid, STATUS.APPROVED, { override: { reason: $('#ovReason').value } }); close(); done?.(); }
+    catch (e) { close(); toast(e.message); }
+  };
 }
 function toast(msg) { $('#loadStatus').textContent = msg; const m = $('#labMsg'); if (m) m.textContent = msg; console.info(msg); }
 
@@ -211,7 +230,7 @@ function renderDecision() {
   const pf = portfolio(approved);
   $('#exportPlan').disabled = !approved.length;
   $('#decisionKpis').innerHTML = [
-    kpi('Approved promotions', String(approved.length), `of ${all.length} evaluated`),
+    kpi('Approved promotions', String(approved.length), `of ${all.length} evaluated · ${approved.filter((r) => r.approvalType === 'COMMERCIAL_OVERRIDE').length} commercial override(s)`, { Override: 'Approved by Commercial outside SpendIQ policy (negative result, above guideline or not evidenced); breaches exported with the plan' }),
     kpi('Approved modeled spend', money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Universe: 'APPROVED rows with net GP and spend > 0 (same as GP)', Unit: 'USD' }),
     kpi('Approved net GP', money(pf.netGP), 'same universe as spend', { Formula: 'Σ net incremental GP' }, sign(pf.netGP)),
     kpi('Approved net iROI', mult(pf.netIroi), 'Σ net GP / Σ modeled spend', null, sign(pf.netIroi)),
@@ -220,7 +239,7 @@ function renderDecision() {
   ].join('');
   const groups = [STATUS.APPROVED, STATUS.TEST, STATUS.STALE, STATUS.REJECTED].map((st) => {
     const rows = all.filter((r) => r.status === st);
-    return `<div class="status-group"><h4><span class="st ${st}">${STATUS_LABEL[st]}</span> · ${rows.length}</h4>${rows.length ? `<table class="grid"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Modeled spend</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Decided</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr data-uid="${esc(r.uid)}"><td>${esc(r.promoId)}</td><td>${esc(r.scenario.period)}</td><td>${esc(r.scenario.channel)}</td><td class="sku">${esc(r.evaluation.sku?.label || r.scenario.skuId)} <span class="muted small">${esc(r.scenario.skuId)}</span></td><td class="r">${pct(r.scenario.discount)}</td><td class="r">${money(r.evaluation.result.spend)}</td><td class="r ${sign(r.evaluation.result.netGP)}">${money(r.evaluation.result.netGP)}</td><td class="r">${mult(r.evaluation.result.netIroi)}</td><td class="small">${esc((r.decidedAt || '').replace('T', ' ').slice(0, 16))}</td><td><button class="btn xs" data-act="plan">Open</button> <button class="btn xs alt" data-act="reset">Reset</button></td></tr>`).join('')}</tbody></table>` : '<div class="muted small">None</div>'}</div>`;
+    return `<div class="status-group"><h4><span class="st ${st}">${STATUS_LABEL[st]}</span> · ${rows.length}</h4>${rows.length ? `<table class="grid"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Modeled spend</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Decided</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr data-uid="${esc(r.uid)}"><td>${esc(r.promoId)}${r.approvalType === 'COMMERCIAL_OVERRIDE' && r.status === STATUS.APPROVED ? `<span class="tag-override" title="${esc((r.breaches || []).join(' · '))}">override</span><div class="muted small" style="white-space:normal;max-width:340px">${esc((r.breaches || []).join(' · '))}${r.overrideReason ? ' — “' + esc(r.overrideReason) + '”' : ''}</div>` : ''}</td><td>${esc(r.scenario.period)}</td><td>${esc(r.scenario.channel)}</td><td class="sku">${esc(r.evaluation.sku?.label || r.scenario.skuId)} <span class="muted small">${esc(r.scenario.skuId)}</span></td><td class="r">${pct(r.scenario.discount)}</td><td class="r">${money(r.evaluation.result.spend)}</td><td class="r ${sign(r.evaluation.result.netGP)}">${money(r.evaluation.result.netGP)}</td><td class="r">${mult(r.evaluation.result.netIroi)}</td><td class="small">${esc((r.decidedAt || '').replace('T', ' ').slice(0, 16))}</td><td><button class="btn xs" data-act="plan">Open</button> <button class="btn xs alt" data-act="reset">Reset</button></td></tr>`).join('')}</tbody></table>` : '<div class="muted small">None</div>'}</div>`;
   }).join('');
   $('#decisionList').innerHTML = groups;
 }
@@ -304,14 +323,15 @@ function labDecide(status) {
   const sc = labScenario();
   const ev = S.model.evaluate(sc);
   try {
-    if (status === STATUS.APPROVED && ev.decision.action !== 'APPROVE') throw new Error(`Approval blocked: ${ev.decision.action} — ${ev.decision.reason}`);
+    if (status === STATUS.APPROVED && ev.decision.action === 'DATA REVIEW') throw new Error(`Approval blocked: DATA REVIEW — ${ev.decision.reason}`);
     if (status === STATUS.TEST && !['TEST', 'APPROVE'].includes(ev.decision.action)) throw new Error(`Test authorization blocked: ${ev.decision.action} — ${ev.decision.reason}`);
     const uid = S.reg.upsert(sc, ev);
     S.lab.uid = uid;
     S.lab.meta = { ...S.lab.meta, promoId: S.reg.get(uid).promoId, origin: S.reg.get(uid).origin };
+    const after = () => { const r = S.reg.get(uid); $('#labMsg').textContent = `${r.promoId}: ${STATUS_LABEL[r.status]}${r.approvalType === 'COMMERCIAL_OVERRIDE' && r.status === STATUS.APPROVED ? ' (commercial override)' : ''}`; renderAll(); renderLab(); };
+    if (status === STATUS.APPROVED) return approveWithPolicy(uid, after);
     if (status) S.reg.setStatus(uid, status);
-    $('#labMsg').textContent = `${S.reg.get(uid).promoId}: ${STATUS_LABEL[S.reg.get(uid).status]}`;
-    renderAll(); renderLab();
+    after();
   } catch (e) { $('#labMsg').textContent = e.message; }
 }
 function renderLab() {
@@ -353,7 +373,9 @@ function renderLab() {
   $('#labEvidence').innerHTML = resp.points.length ? `<table class="grid"><thead><tr><th class="r">Depth</th><th class="r">n weeks</th><th class="r">Customers</th><th class="r">Median uplift</th><th class="r">IQR</th><th class="r">Outliers</th><th>Confidence</th><th>Window</th></tr></thead><tbody>${resp.points.map((p) => `<tr><td class="r">${pct(p.d)}</td><td class="r">${p.n}</td><td class="r">${p.customers}</td><td class="r">${pct(p.median)}</td><td class="r">${pct(p.q1)} – ${pct(p.q3)}</td><td class="r">${p.outliers}</td><td>${p.confidence}</td><td class="small">${new Date(p.first * 864e5).toISOString().slice(0, 10)} → ${new Date(p.last * 864e5).toISOString().slice(0, 10)}</td></tr>`).join('')}</tbody></table><div class="muted small">Evidence support: ${esc(e.support?.reason || '')}. Associations, not causal estimates; no extrapolation beyond observed depths. ${resp.excludedRegime ? resp.excludedRegime + ' weeks excluded (other price regime). ' : ''}${resp.noBaseline ? resp.noBaseline + ' promo weeks without clean prior baseline.' : ''}</div>` : `<div class="muted small">${esc(resp.note || 'No evidence')}</div>`;
   const resid = waterfallChart($('#labWaterfall'), r);
   $('#labRecon').innerHTML = r.gsvTotal != null && r.nsvTotal != null ? `GSV ${money(r.gsvTotal)} − other deductions ${money(r.otherTotal)} − spend ${money(r.spend)} = NSV ${money(r.nsvTotal)}; NSV − COGS ${money(r.cogsTotal)} = promo GP ${money(r.promoGP)}. Reconciliation error ${dec(e.reconError, 6)}${resid != null ? ` · bridge residual ${dec(resid, 6)}` : ''}.` : 'Reconciliation N.A. — economics incomplete.';
-  $('#labApprove').disabled = e.decision.action !== 'APPROVE';
+  $('#labApprove').disabled = e.decision.action === 'DATA REVIEW';
+  $('#labApprove').textContent = e.decision.action === 'APPROVE' || e.decision.action === 'DATA REVIEW' ? 'Approve' : 'Approve (commercial override)';
+  $('#labApprove').className = 'btn ' + (e.decision.action === 'APPROVE' ? 'dark' : 'override');
   $('#labTest').disabled = !['TEST', 'APPROVE'].includes(e.decision.action);
 }
 const baseOf = (e, sc) => ({ baselineEU: sc.baselineEU, cfDiscount: e.input.cfDiscount, forward: sc.forward, cannib: sc.cannib, econ: e.econ, target: e.target });

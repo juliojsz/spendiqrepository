@@ -118,6 +118,27 @@ Without a valid rule a row is never approved automatically.
 6. TEST: no valid guideline rule, or uplift not evidenced.
 7. APPROVE.
 
+## 7b. Approval governance: commercial override (business decision, 2026-12-02)
+The engine decision is **advisory**. The simulator is Commercial's planning space.
+
+| Engine decision | Approval |
+|---|---|
+| APPROVE | Approved as **COMPLIANT** |
+| TEST, OPTIMIZE, REDESIGN | Approvable as a **COMMERCIAL OVERRIDE**, through an explicit confirmation dialog |
+| DATA REVIEW | **Not approvable.** Economics are incomplete, so there is no result to decide on. |
+
+A commercial override records three things:
+- **Policy Breaches**: above guideline ceiling, net iROI below break-even or hurdle, above the evidenced optimum, uplift not evidenced, no guideline rule.
+- The optional **Override Reason**.
+- An audit entry in the row history.
+
+**Visibility.** Overrides are:
+- marked in Simulation Results and Decision Home;
+- counted in the Decision Home KPI;
+- exported with `Approval Status = APPROVED`, `Approval Type = COMMERCIAL OVERRIDE`, `Policy Breaches` and `Override Reason`, so RGM and PromoIQ can see which approved promotions were outside policy.
+
+**Test authorization** remains a separate, non-approved status.
+
 ## 8. PromoIQ V26.2 contract and methodological differences
 
 The export contract is `SPENDIQ-PROMOIQ-APPROVED-PLAN v2` (`src/app/export.js`). It was verified against the **real** PromoIQ parser (`reference/PromoIQ_V26_2.html → parseApprovedPlanRows`) in E2E-13.

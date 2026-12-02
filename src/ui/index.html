@@ -107,6 +107,12 @@
     <div class="card" id="issuesCard" hidden><div class="section-title">Data issues</div><div id="issues"></div></div>
   </section>
 </main>
+<div id="overrideModal" class="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="eyebrow">Commercial decision</div><h3 id="ovTitle">Approve as commercial override?</h3>
+  <div id="ovBody" class="small"></div>
+  <label class="block">Rationale (recommended — exported with the plan)<textarea id="ovReason" rows="3" placeholder="e.g. defensive activity agreed with the account; volume commitment in JBP"></textarea></label>
+  <div class="actions"><button id="ovConfirm" class="btn gold">Approve as commercial override</button><button id="ovCancel" class="btn alt">Cancel</button></div>
+</div></div>
 <script>/*__JS__*/</script>
 </body>
 </html>

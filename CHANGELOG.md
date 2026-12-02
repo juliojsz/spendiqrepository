@@ -94,3 +94,8 @@ These fixes were driven by the structure of the real RD files: they were analyse
 - **New documentation:** ARCHITECTURE.md, USER_GUIDE.md, DEPLOYMENT_AND_ROLLBACK.md, CORPORATE_VALIDATION_CHECKLIST.md.
 - **Release package.** `npm run package` builds `release/SpendIQ_V1.0_RC/` and `SpendIQ_V1.0_RC.zip` with a SHA-256 manifest.
 - **UI.** The SKU column in Simulation Results and Decision Home now shows the product name (variant + size), with the code in small type beside it. The lab SKU dropdowns are sorted by name and show "name · code".
+- **Governance: commercial override (business decision).**
+  - The simulator no longer blocks approval of promotions with negative results, above the guideline, or without evidence. Commercial can approve them through an explicit override dialog that lists the policy breaches and accepts a rationale.
+  - Overrides are marked in Simulation Results and Decision Home and counted in the KPI.
+  - They are exported as `Approval Status = APPROVED` with `Approval Type = COMMERCIAL OVERRIDE`, `Policy Breaches` and `Override Reason` for RGM / PromoIQ visibility.
+  - DATA REVIEW (incomplete economics) stays non-approvable.

@@ -59,6 +59,9 @@ export const APPROVED_COLUMNS = [
   ['Mode', 'text', (r) => r.evaluation.input.mode],
   ['Decision', 'text', (r) => r.evaluation.decision.action],
   ['Approval Status', 'text', (r) => STATUS_LABEL[r.status].toUpperCase()],
+  ['Approval Type', 'text', (r) => (r.approvalType === 'COMMERCIAL_OVERRIDE' ? 'COMMERCIAL OVERRIDE' : r.approvalType === 'COMPLIANT' ? 'COMPLIANT' : '')],
+  ['Policy Breaches', 'text', (r) => (r.breaches || []).join(' | ')],
+  ['Override Reason', 'text', (r) => r.overrideReason || ''],
   ['Approval Date', 'text', (r) => (r.decidedAt || '').slice(0, 10)],
   ['Approval Timestamp', 'text', (r) => r.decidedAt || ''],
   ['Data Fingerprint', 'text', (r) => r.fingerprint],
@@ -75,7 +78,7 @@ export function approvedPlanSheets(records) {
   if (tests.length) sheets.push({ name: 'Test Authorized (NOT APPROVED)', columns: cols, rows: toRows(tests) });
   sheets.push({ name: 'Read Me', columns: [{ header: 'Field', type: 'text', width: 34 }, { header: 'Value', type: 'text', width: 100 }], rows: [
     ['Contract', CONTRACT_VERSION], ['Engine', ENGINE_VERSION],
-    ['Approved rows', String(approved.length)], ['Test-authorized rows (separate sheet, not approved)', String(tests.length)],
+    ['Approved rows', String(approved.length)], ['Commercial overrides (approved outside policy)', String(approved.filter((r) => r.approvalType === 'COMMERCIAL_OVERRIDE').length)], ['Test-authorized rows (separate sheet, not approved)', String(tests.length)],
     ['Spend / GP / iROI', 'Approved Spend = modeled spend (USD); Expected GP = net incremental GP (USD); Expected iROI = net GP / modeled spend'],
     ['Units', 'Volume in EU (9-litre equivalent); money in USD; percentages are numeric fractions (0.10 = 10%) formatted as %; iROI numeric multiple'],
     ['Dates', 'ISO 8601 yyyy-mm-dd, inclusive; duration weeks = days / 7'],

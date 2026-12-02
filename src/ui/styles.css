@@ -147,3 +147,11 @@ label.block{margin-top:12px}
 }
 @media(max-width:700px){.form,.masters,.kpis.two{grid-template-columns:1fr}.head h2{font-size:24px}.mainbar{position:relative;top:auto}}
 .grid td.gap-warn{color:var(--amber);font-weight:700}
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(17,24,39,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal[hidden]{display:none}
+.modal-card{width:min(560px,92vw);background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.9);border-radius:26px;box-shadow:var(--shadow);padding:22px 24px}
+.modal-card h3{margin:2px 0 10px;font-size:20px;letter-spacing:-.02em}
+.modal-card ul{margin:8px 0 12px;padding-left:18px;color:#7a5c22}
+.modal-card textarea{font:inherit;font-size:13px;border:1px solid #dfe5ec;border-radius:12px;padding:9px 11px;resize:vertical;text-transform:none;letter-spacing:0;color:var(--ink)}
+.btn.override{background:#fff7e8;color:#805e17;border-color:#eeddb6}
+.tag-override{display:inline-block;margin-left:5px;padding:2px 7px;border-radius:999px;background:#fff5df;color:#8a5d15;font-size:9.5px;font-weight:800;letter-spacing:.03em}

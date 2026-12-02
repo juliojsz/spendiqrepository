@@ -1,7 +1,23 @@
 // Governance registry: immutable IDs, per-row status, upsert, stale invalidation.
 // Statuses are distinct: a TEST_AUTHORIZED row is never counted or exported as APPROVED.
 
+export const APPROVAL_TYPE_LABEL = { COMPLIANT: 'Compliant', COMMERCIAL_OVERRIDE: 'Commercial override' };
 export const STATUS = { DRAFT: 'DRAFT', TEST: 'TEST_AUTHORIZED', APPROVED: 'APPROVED', REJECTED: 'REJECTED', STALE: 'STALE' };
+/** Policy rules a scenario does not meet (shown before a commercial override and exported with it). */
+export function policyBreaches(ev) {
+  const out = [], r = ev.result, g = ev.guideline, d = ev.decision;
+  const pctS = (x) => (x * 100).toFixed(1) + '%';
+  if (g?.status === 'EXCEEDS') out.push(`Depth ${pctS(ev.input.discount)} above guideline ceiling ${pctS(g.depth)}`);
+  if (g && ['NO_RULE', 'NO_GUIDELINE'].includes(g.status)) out.push('No guideline rule for this channel × SKU');
+  if (r?.netIroi != null && r.netIroi < 0) out.push(`Net iROI ${r.netIroi.toFixed(2)}x below break-even 0.00x`);
+  else if (r?.spend === 0) out.push('Zero modeled spend');
+  if (ev.opt?.best && ev.input.discount > ev.opt.best.d + 0.005) out.push(`Depth above evidenced optimum ${pctS(ev.opt.best.d)}`);
+  if (ev.support && !ev.support.supported && ev.input.mode !== 'A') out.push(`Uplift not evidenced: ${ev.support.reason}`);
+  if (ev.input.mode === 'D') out.push('Break-even mode: no volume assumption');
+  if (!out.length && d.action !== 'APPROVE') out.push(`${d.action}: ${d.reason}`);
+  return out;
+}
+
 export const STATUS_LABEL = { DRAFT: 'Draft', TEST_AUTHORIZED: 'Test Authorized', APPROVED: 'Approved', REJECTED: 'Rejected', STALE: 'Stale' };
 
 export function createRegistry() {
@@ -22,6 +38,7 @@ export function createRegistry() {
       uid, promoId: scenario.promoId || uid, origin: scenario.origin || 'LAB', scenario: { ...scenario, uid }, evaluation,
       status: prev?.status ?? STATUS.DRAFT, history: prev?.history ?? [], fingerprint: evaluation.fingerprint,
       decidedFingerprint: prev?.decidedFingerprint ?? null, decidedAt: prev?.decidedAt ?? null,
+      approvalType: prev?.approvalType ?? null, breaches: prev?.breaches ?? [], overrideReason: prev?.overrideReason ?? '',
     };
     // an edit to an approved/test-authorized row invalidates the decision until re-decided
     if (prev && [STATUS.APPROVED, STATUS.TEST].includes(prev.status) && prev.decidedFingerprint !== evaluation.fingerprint) {
@@ -32,17 +49,30 @@ export function createRegistry() {
     return uid;
   }
 
-  /** Set the status of ONE row. Guards: APPROVED only if engine decision is APPROVE; TEST only for TEST decisions. */
-  function setStatus(uid, status, { now = new Date() } = {}) {
+  /**
+   * Set the status of ONE row.
+   * APPROVED: compliant when the engine decision is APPROVE; any other decision except DATA REVIEW can be approved
+   * as a COMMERCIAL OVERRIDE (explicit `override` option) — the breaches are recorded and exported (visibility, not a block).
+   * DATA REVIEW is never approvable: the economics are incomplete, so there is no result to decide on.
+   */
+  function setStatus(uid, status, { now = new Date(), override = null } = {}) {
     const rec = rows.get(uid);
     if (!rec) throw new Error('Unknown promotion ' + uid);
     const action = rec.evaluation.decision.action;
-    if (status === STATUS.APPROVED && action !== 'APPROVE') throw new Error(`Approval blocked for ${uid}: engine decision is ${action} — ${rec.evaluation.decision.reason}`);
+    if (status === STATUS.APPROVED) {
+      if (action === 'DATA REVIEW') throw new Error(`Approval blocked for ${uid}: DATA REVIEW — ${rec.evaluation.decision.reason}`);
+      if (action !== 'APPROVE' && !override) throw new Error(`${uid} does not meet policy (${action}: ${rec.evaluation.decision.reason}); approve it as a commercial override.`);
+    }
     if (status === STATUS.TEST && action !== 'TEST' && action !== 'APPROVE') throw new Error(`Test authorization blocked for ${uid}: decision ${action}.`);
     rec.status = status;
+    if (status === STATUS.APPROVED) {
+      rec.approvalType = action === 'APPROVE' ? 'COMPLIANT' : 'COMMERCIAL_OVERRIDE';
+      rec.breaches = action === 'APPROVE' ? [] : policyBreaches(rec.evaluation);
+      rec.overrideReason = action === 'APPROVE' ? '' : String(override?.reason || '').trim();
+    } else { rec.approvalType = null; rec.breaches = []; rec.overrideReason = ''; }
     rec.decidedFingerprint = [STATUS.APPROVED, STATUS.TEST, STATUS.REJECTED].includes(status) ? rec.fingerprint : null;
     rec.decidedAt = status === STATUS.DRAFT ? null : now.toISOString();
-    rec.history = [...rec.history, { status, at: now.toISOString() }];
+    rec.history = [...rec.history, { status, at: now.toISOString(), ...(rec.approvalType === 'COMMERCIAL_OVERRIDE' ? { override: true, breaches: rec.breaches, reason: rec.overrideReason } : {}) }];
     return rec;
   }
 

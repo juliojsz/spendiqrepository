@@ -69,7 +69,8 @@ test('E2E-04 single-row approval approves exactly one row', async () => {
   assert.equal(await approvedCount(), 1);
   assert.equal(await statusOf('TEST-003'), 'Approved');
   assert.equal(await statusOf('TEST-008'), 'Draft');
-  assert.ok(await page.$eval('#resultsTable tr[data-uid="TEST-002"] [data-act=approve]', (b) => b.disabled), 'REDESIGN row cannot be approved');
+  assert.equal(await page.$eval('#resultsTable tr[data-uid="TEST-002"] [data-act=approve]', (b) => [b.disabled, b.textContent]).then((x) => x.join('|')), 'false|Override', 'REDESIGN row offers a commercial override');
+  assert.ok(await page.$eval('#resultsTable tr[data-uid="TEST-005"] [data-act=approve]', (b) => b.disabled), 'DATA REVIEW row cannot be approved');
 });
 
 test('E2E-05 open in Plan, slider edit → STALE, re-approve upserts same ID (no duplicate)', async () => {
@@ -114,7 +115,7 @@ test('E2E-08 new lab scenario: TEST decision → authorize test (never counted a
   await page.$eval('#labDiscount', (e) => { e.value = 5; e.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.$eval('#labUplift', (e) => { e.value = 30; e.dispatchEvent(new Event('input', { bubbles: true })); });
   assert.match(await page.textContent('#labDecision'), /TEST/);
-  assert.ok(await page.$eval('#labApprove', (b) => b.disabled), 'TEST cannot be approved');
+  assert.match(await page.textContent('#labApprove'), /commercial override/, 'TEST is only approvable as a commercial override');
   await page.click('#labTest');
   const labs = await page.evaluate(() => window.SpendIQ.state.reg.list().filter((r) => r.origin === 'LAB').map((r) => [r.uid, r.status]));
   assert.equal(labs.length, 1); assert.match(labs[0][0], /^SIQ-P01-SMI-990003-\d{3}$/); assert.equal(labs[0][1], 'TEST_AUTHORIZED');
@@ -201,6 +202,32 @@ test('E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export', a
   assert.equal(t3.period, 'P01'); assert.equal(t3.sku, '990003'); assert.equal(t3.approval_status, 'APPROVED'); assert.equal(t3.guideline_max, 20);
   assert.deepEqual(out.validation.missing_fields, []); assert.deepEqual(out.validation.missing_forecast_fields, []); assert.equal(out.validation.duplicate_ids, 0);
   await p2.close();
+});
+
+test('E2E-15 commercial override: cancel leaves the row untouched; confirm approves with breaches visible and exported', async () => {
+  await goto('results');
+  await page.click('#resultsTable tr[data-uid="TEST-004"] [data-act=approve]');
+  assert.equal(await page.$eval('#overrideModal', (m) => m.hidden), false);
+  assert.match(await page.textContent('#ovBody'), /below break-even/);
+  await page.click('#ovCancel');
+  assert.equal(await page.evaluate(() => window.SpendIQ.state.reg.get('TEST-004').status), 'DRAFT');
+  await page.click('#resultsTable tr[data-uid="TEST-002"] [data-act=approve]');
+  await page.fill('#ovReason', 'Defensive price point agreed with the account');
+  await page.click('#ovConfirm');
+  const rec = await page.evaluate(() => { const r = window.SpendIQ.state.reg.get('TEST-002'); return { status: r.status, type: r.approvalType, breaches: r.breaches, reason: r.overrideReason }; });
+  assert.equal(rec.status, 'APPROVED'); assert.equal(rec.type, 'COMMERCIAL_OVERRIDE'); assert.equal(rec.reason, 'Defensive price point agreed with the account');
+  assert.ok(rec.breaches.some((b) => /below break-even/.test(b)));
+  assert.match(await page.textContent('#resultsTable tr[data-uid="TEST-002"]'), /override/);
+  await goto('decision');
+  assert.match(await page.textContent('#decisionKpis'), /1 commercial override/);
+  assert.match(await page.textContent('#decisionList'), /Defensive price point agreed/);
+  await page.screenshot({ path: path.join(EVIDENCE, 'screenshots', '06_decision_home_commercial_override.png'), fullPage: true });
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#exportPlan')]);
+  const f = path.join(EVIDENCE, 'e2e', 'SpendIQ_Approved_Plan_override.xlsx');
+  await dl.saveAs(f);
+  const row = (await sheetObjects(f, 'Approved Plan')).find((r) => r['Promotion ID'] === 'TEST-002');
+  assert.equal(row['Approval Status'], 'APPROVED'); assert.equal(row['Approval Type'], 'COMMERCIAL OVERRIDE');
+  assert.match(row['Policy Breaches'], /below break-even/); assert.equal(row['Override Reason'], 'Defensive price point agreed with the account');
 });
 
 test('E2E-14 no console errors across the session', () => {
