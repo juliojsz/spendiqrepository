@@ -108,3 +108,13 @@ test('blank plan baseline falls back to clean history × duration, labelled (no 
   assert.equal(h.result.base, null); // habitual SKU: no clean baseline → stays N.A.
   assert.match(h.input.baselineSource, /^N\.A\./);
 });
+
+test('cannibalized SKU accepted as code, "Label | code" or exact label; specific reasons otherwise', () => {
+  const p = m.scenarioFromPlan(m.src.planning.rows.find((x) => x.promoId === 'TEST-013'));
+  for (const ref of ['990014', 'Fictional Brand 14 | 990014', '990014.0', 'Fictional Brand 14 1000ml'])
+    assert.equal(m.evaluate({ ...p, cannibSku: ref }).target.sku?.id, '990014', ref);
+  assert.match(m.evaluate({ ...p, cannibSku: '' }).target.reason, /blank/);
+  assert.match(m.evaluate({ ...p, cannibSku: '123456' }).target.reason, /not found/);
+  assert.match(m.evaluate({ ...p, cannibSku: '990013' }).target.reason, /equals/);
+  assert.match(m.evaluate({ ...p, cannibSku: '990030' }).target.reason, /lacks COGS/);
+});

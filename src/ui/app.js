@@ -163,7 +163,7 @@ function renderDiagnostics(list) {
     if (x.cogs == null && e.sku) add('COGS missing in COGS_MASTER', rec);
     if (x.fundingBase == null && e.sku) add(`Funding base missing (${x.sources?.fundingBase || 'price'})`, rec);
     if (x.gsv == null && e.sku) add('No GSV/NSV financial history for SKU (tier 4)', rec);
-    if (!r.targetOk) add('Cannibalized SKU missing or without economics', rec);
+    if (!r.targetOk) add(`Cannibalization > 0: ${e.target?.reason || 'target invalid'} (pre-cannibalization GP kept; net N.A.)`, rec);
   }
   const n = list.length, valid = list.filter((r) => r.evaluation.result.netGP != null && r.evaluation.result.spend > 0).length;
   el.hidden = !causes.size;
@@ -321,7 +321,7 @@ function renderLab() {
     m('Guideline max', pct(e.guideline.depth), `${e.guideline.status} · ${e.guideline.source || e.guideline.reason}`),
     m('Clean history baseline', e.history.baseline.weeklyEU != null ? int(e.history.baseline.weeklyEU) + ' EU/wk' : NA, e.history.baseline.weeklyEU != null ? `${e.history.baseline.cleanWeeks} clean of ${e.history.baseline.observedWeeks} wks · promo share ${pct(e.history.baseline.promoShare)}` : e.history.baseline.reason),
     m('Habitual promotion', e.history.baseline.habitual ? 'YES' : 'No', e.history.baseline.habitualDepth != null ? `habitual depth ${pct(e.history.baseline.habitualDepth)}` : ''),
-    m('Cannibal target margin', sc.cannib > 0 ? money(e.target?.margin, 2) : '—', sc.cannib > 0 ? (e.target?.valid ? `${e.target.sku.id} counterfactual GP/EU (${e.target.tierLabel})` : 'INVALID — net N.A.') : 'no cannibalization'),
+    m('Cannibal target margin', sc.cannib > 0 ? money(e.target?.margin, 2) : '—', sc.cannib > 0 ? (e.target?.valid ? `${e.target.sku.id} counterfactual GP/EU (${e.target.tierLabel})` : `INVALID — ${e.target?.reason || ''} — net N.A.`) : 'no cannibalization'),
     e.memory.length ? m('Promo Memory (context only)', mult(e.memory[0].realized), `realized iROI ${e.memory[0].fy} ${e.memory[0].period}; never used to infer uplift`) : '',
   ].join('');
   const resp = e.history.response;

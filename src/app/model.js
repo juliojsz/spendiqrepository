@@ -51,6 +51,20 @@ export function createModel(src, settingsIn = {}) {
   const dataVersion = stableHash({ files: src.files, counts: { plan: src.planning.rows.length, vol: src.history.volume.length, val: src.history.value.length, ts: src.history.trade.length } });
   const settingsVersion = stableHash(settings);
 
+  /** Resolve a SKU reference: exact id, "Label | code", a known code token, or a unique exact label. */
+  const labelIndex = new Map();
+  for (const x of skuMap.values()) for (const k of [x.label, x.variant].filter(Boolean)) { const n = k.toUpperCase().replace(/[^A-Z0-9]/g, ''); labelIndex.set(n, labelIndex.has(n) ? null : x); }
+  function resolveSku(v) {
+    const raw = String(v ?? '').trim().replace(/\.0+$/, '');
+    if (!raw) return null;
+    if (skuMap.has(raw)) return skuMap.get(raw);
+    const code = raw.match(/\|\s*(\d+)(?:\.0+)?\s*$/)?.[1];
+    if (code && skuMap.has(code)) return skuMap.get(code);
+    const tokens = (raw.match(/\d{4,}/g) || []).filter((t) => skuMap.has(t));
+    if (tokens.length === 1) return skuMap.get(tokens[0]);
+    return labelIndex.get(raw.toUpperCase().replace(/[^A-Z0-9]/g, '')) || null;
+  }
+
   function fundingBaseFor(sku, ms) {
     const p = priceAt(sku, ms);
     if (!p) return { value: null, source: 'No effective price row', price: null };
@@ -87,12 +101,17 @@ export function createModel(src, settingsIn = {}) {
     const econ = sku ? econBundle(s.skuId, s.channel, ms) : { tier: 4, tierLabel: 'T4 DATA REVIEW', sources: {}, issues: ['SKU not in SKU master'] };
     let target = null;
     if (s.cannib > 0) {
-      const tSku = s.cannibSku && s.cannibSku !== s.skuId ? skuMap.get(s.cannibSku) : null;
-      if (tSku) {
+      const raw = String(s.cannibSku ?? '').trim();
+      const tSku = raw ? resolveSku(raw) : null;
+      if (!raw) target = { exists: false, valid: false, margin: null, reason: 'Cannibalization_% > 0 but Cannibalized_SKU is blank' };
+      else if (!tSku) target = { exists: false, valid: false, margin: null, reason: `Cannibalized_SKU "${raw}" not found in SKU master` };
+      else if (tSku.id === s.skuId) target = { exists: false, valid: false, margin: null, reason: 'Cannibalized_SKU equals the promoted SKU' };
+      else {
         const te = econBundle(tSku.id, s.channel, ms);
         const margin = [te.gsv, te.other, te.cogs].every(isNum) ? te.gsv - te.other - te.cogs : null; // counterfactual (undiscounted) target GP/EU
-        target = { exists: true, valid: margin != null, margin, sku: tSku, tierLabel: te.tierLabel };
-      } else target = { exists: false, valid: false, margin: null, reason: s.cannibSku ? 'Target equals promoted SKU or unknown' : 'No target SKU' };
+        target = { exists: true, valid: margin != null, margin, sku: tSku, tierLabel: te.tierLabel,
+          reason: margin != null ? null : `Target ${tSku.id} lacks ${[te.gsv == null && 'GSV/NSV history', te.cogs == null && 'COGS'].filter(Boolean).join(' and ') || 'economics'}` };
+      }
     }
     const hb = sku && s.channel ? cleanBaseline(ev, s.skuId, s.channel, beforeWk) : { weeklyEU: null, reason: 'SKU or channel unmapped' };
     const historyBaselineEU = hb.weeklyEU != null && isNum(weeks) ? hb.weeklyEU * weeks : null;
@@ -148,5 +167,5 @@ export function createModel(src, settingsIn = {}) {
     return { status: ok ? 'OK' : 'SUSPECT', median: med, msg: ok ? `History GSV/EU ≈ ${med.toFixed(2)}× GSV list price/EU — scale ×${settings.scale} consistent.` : `History GSV/EU is ${med.toFixed(1)}× the GSV list price/EU — check the GSV/NSV scale (×${settings.scale}) and FX.` };
   })();
 
-  return { settings, src, skuMap, trade, ev, evaluate, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+  return { settings, src, skuMap, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
 }

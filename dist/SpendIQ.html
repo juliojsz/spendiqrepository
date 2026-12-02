@@ -1486,6 +1486,21 @@ label.block{margin-top:12px}
     const historyEndWk = Math.max(ev.latestFinWeek ?? -Infinity, ...[...ev.market.values()].map((m) => Math.max(...m.keys())));
     const dataVersion = stableHash({ files: src.files, counts: { plan: src.planning.rows.length, vol: src.history.volume.length, val: src.history.value.length, ts: src.history.trade.length } });
     const settingsVersion = stableHash(settings);
+    const labelIndex = /* @__PURE__ */ new Map();
+    for (const x2 of skuMap.values()) for (const k of [x2.label, x2.variant].filter(Boolean)) {
+      const n = k.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      labelIndex.set(n, labelIndex.has(n) ? null : x2);
+    }
+    function resolveSku(v) {
+      const raw = String(v ?? "").trim().replace(/\.0+$/, "");
+      if (!raw) return null;
+      if (skuMap.has(raw)) return skuMap.get(raw);
+      const code = raw.match(/\|\s*(\d+)(?:\.0+)?\s*$/)?.[1];
+      if (code && skuMap.has(code)) return skuMap.get(code);
+      const tokens = (raw.match(/\d{4,}/g) || []).filter((t) => skuMap.has(t));
+      if (tokens.length === 1) return skuMap.get(tokens[0]);
+      return labelIndex.get(raw.toUpperCase().replace(/[^A-Z0-9]/g, "")) || null;
+    }
     function fundingBaseFor(sku, ms) {
       const p = priceAt(sku, ms);
       if (!p) return { value: null, source: "No effective price row", price: null };
@@ -1531,12 +1546,23 @@ label.block{margin-top:12px}
       const econ = sku ? econBundle(s.skuId, s.channel, ms) : { tier: 4, tierLabel: "T4 DATA REVIEW", sources: {}, issues: ["SKU not in SKU master"] };
       let target = null;
       if (s.cannib > 0) {
-        const tSku = s.cannibSku && s.cannibSku !== s.skuId ? skuMap.get(s.cannibSku) : null;
-        if (tSku) {
+        const raw = String(s.cannibSku ?? "").trim();
+        const tSku = raw ? resolveSku(raw) : null;
+        if (!raw) target = { exists: false, valid: false, margin: null, reason: "Cannibalization_% > 0 but Cannibalized_SKU is blank" };
+        else if (!tSku) target = { exists: false, valid: false, margin: null, reason: `Cannibalized_SKU "${raw}" not found in SKU master` };
+        else if (tSku.id === s.skuId) target = { exists: false, valid: false, margin: null, reason: "Cannibalized_SKU equals the promoted SKU" };
+        else {
           const te2 = econBundle(tSku.id, s.channel, ms);
           const margin = [te2.gsv, te2.other, te2.cogs].every(isNum) ? te2.gsv - te2.other - te2.cogs : null;
-          target = { exists: true, valid: margin != null, margin, sku: tSku, tierLabel: te2.tierLabel };
-        } else target = { exists: false, valid: false, margin: null, reason: s.cannibSku ? "Target equals promoted SKU or unknown" : "No target SKU" };
+          target = {
+            exists: true,
+            valid: margin != null,
+            margin,
+            sku: tSku,
+            tierLabel: te2.tierLabel,
+            reason: margin != null ? null : `Target ${tSku.id} lacks ${[te2.gsv == null && "GSV/NSV history", te2.cogs == null && "COGS"].filter(Boolean).join(" and ") || "economics"}`
+          };
+        }
       }
       const hb = sku && s.channel ? cleanBaseline(ev, s.skuId, s.channel, beforeWk) : { weeklyEU: null, reason: "SKU or channel unmapped" };
       const historyBaselineEU = hb.weeklyEU != null && isNum(weeks) ? hb.weeklyEU * weeks : null;
@@ -1615,7 +1641,7 @@ label.block{margin-top:12px}
       const ok = med > 0.2 && med < 5;
       return { status: ok ? "OK" : "SUSPECT", median: med, msg: ok ? `History GSV/EU ≈ ${med.toFixed(2)}× GSV list price/EU — scale ×${settings.scale} consistent.` : `History GSV/EU is ${med.toFixed(1)}× the GSV list price/EU — check the GSV/NSV scale (×${settings.scale}) and FX.` };
     })();
-    return { settings, src, skuMap, trade, ev, evaluate, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+    return { settings, src, skuMap, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
   }
 
   // src/app/governance.js
@@ -1861,7 +1887,7 @@ label.block{margin-top:12px}
     ["Expected Incremental EU", "dec", (r) => r.evaluation.result.inc],
     ["Forward Buying %", "pct", (r) => r.scenario.forward ?? 0],
     ["Giveback EU", "dec", (r) => r.evaluation.result.giveback],
-    ["Cannibalized SKU", "text", (r) => r.scenario.cannibSku || ""],
+    ["Cannibalized SKU", "text", (r) => r.evaluation.target?.sku?.id || r.scenario.cannibSku || ""],
     ["Cannibalization %", "pct", (r) => r.scenario.cannib ?? 0],
     ["Cannibalized EU", "dec", (r) => r.evaluation.result.cannibEU],
     ["Net Incremental EU", "dec", (r) => r.evaluation.result.netEU],
@@ -2247,7 +2273,7 @@ label.block{margin-top:12px}
       if (x2.cogs == null && e.sku) add("COGS missing in COGS_MASTER", rec);
       if (x2.fundingBase == null && e.sku) add(`Funding base missing (${x2.sources?.fundingBase || "price"})`, rec);
       if (x2.gsv == null && e.sku) add("No GSV/NSV financial history for SKU (tier 4)", rec);
-      if (!r.targetOk) add("Cannibalized SKU missing or without economics", rec);
+      if (!r.targetOk) add(`Cannibalization > 0: ${e.target?.reason || "target invalid"} (pre-cannibalization GP kept; net N.A.)`, rec);
     }
     const n = list.length, valid = list.filter((r) => r.evaluation.result.netGP != null && r.evaluation.result.spend > 0).length;
     el.hidden = !causes.size;
@@ -2456,7 +2482,7 @@ label.block{margin-top:12px}
       m("Guideline max", pct(e.guideline.depth), `${e.guideline.status} · ${e.guideline.source || e.guideline.reason}`),
       m("Clean history baseline", e.history.baseline.weeklyEU != null ? int(e.history.baseline.weeklyEU) + " EU/wk" : NA, e.history.baseline.weeklyEU != null ? `${e.history.baseline.cleanWeeks} clean of ${e.history.baseline.observedWeeks} wks · promo share ${pct(e.history.baseline.promoShare)}` : e.history.baseline.reason),
       m("Habitual promotion", e.history.baseline.habitual ? "YES" : "No", e.history.baseline.habitualDepth != null ? `habitual depth ${pct(e.history.baseline.habitualDepth)}` : ""),
-      m("Cannibal target margin", sc.cannib > 0 ? money(e.target?.margin, 2) : "—", sc.cannib > 0 ? e.target?.valid ? `${e.target.sku.id} counterfactual GP/EU (${e.target.tierLabel})` : "INVALID — net N.A." : "no cannibalization"),
+      m("Cannibal target margin", sc.cannib > 0 ? money(e.target?.margin, 2) : "—", sc.cannib > 0 ? e.target?.valid ? `${e.target.sku.id} counterfactual GP/EU (${e.target.tierLabel})` : `INVALID — ${e.target?.reason || ""} — net N.A.` : "no cannibalization"),
       e.memory.length ? m("Promo Memory (context only)", mult(e.memory[0].realized), `realized iROI ${e.memory[0].fy} ${e.memory[0].period}; never used to infer uplift`) : ""
     ].join("");
     const resp = e.history.response;
