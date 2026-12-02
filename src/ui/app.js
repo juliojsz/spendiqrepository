@@ -151,7 +151,7 @@ function renderResults() {
     const e = rec.evaluation, r = e.result, a = e.decision.action;
     return `<tr data-uid="${esc(rec.uid)}"><td><b>${esc(rec.promoId)}</b>${rec.origin === 'LAB' ? ' <span class="muted small">lab</span>' : ''}</td><td>${esc(rec.scenario.period)}</td><td>${esc(rec.scenario.channel || rec.scenario.channelRaw || NA)}</td><td title="${esc(e.sku?.label || '')}">${esc(rec.scenario.skuId)}</td>
       <td class="r">${pct(rec.scenario.discount)}</td><td class="r" title="${esc(e.guideline.reason || '')}">${pct(e.guideline.depth)} <span class="muted small">${esc(e.guideline.status)}</span></td><td class="r" title="${esc(e.opt.reason)}">${pct(e.opt.best?.d)}</td>
-      <td class="r">${int(r.base)}</td><td class="r">${int(r.vol)}</td><td class="r ${sign(r.netEU)}">${int(r.netEU)}</td><td class="r">${money(r.spend)}</td><td class="r ${sign(r.netGP)}">${money(r.netGP)}</td><td class="r ${sign(r.netIroi)}">${mult(r.netIroi)}</td>
+      <td class="r">${int(r.base)}</td><td class="r">${int(r.vol)}</td><td class="r ${sign(r.netEU)}">${int(r.netEU)}</td><td class="r">${money(rec.scenario.plannedSpend)}</td><td class="r">${money(r.spend)}</td>${spendGapCell(rec.scenario.plannedSpend, r.spend)}<td class="r">${pct(e.input.uplift)}</td><td class="r">${pct(r.beUplift)}</td>${upliftGapCell(e.input.uplift, r.beUplift)}<td class="r ${sign(r.netGP)}">${money(r.netGP)}</td><td class="r ${sign(r.netIroi)}">${mult(r.netIroi)}</td>
       <td title="${esc(e.econ.sources?.gsv || '')}">${esc(e.econ.tierLabel)}</td><td title="${esc(e.decision.reason)}">${pill(a)}</td><td><span class="st ${rec.status}">${STATUS_LABEL[rec.status]}</span></td>
       <td><button class="btn xs" data-act="plan">Plan</button> <button class="btn xs dark" data-act="approve" ${a !== 'APPROVE' || rec.status === STATUS.APPROVED ? 'disabled' : ''}>Approve</button> <button class="btn xs" data-act="test" ${!['TEST', 'APPROVE'].includes(a) || rec.status === STATUS.TEST ? 'disabled' : ''}>Test</button> <button class="btn xs" data-act="reject" ${rec.status === STATUS.REJECTED ? 'disabled' : ''}>Reject</button> <button class="btn xs alt" data-act="reset" ${rec.status === STATUS.DRAFT ? 'disabled' : ''}>Reset</button></td></tr>`;
   }).join('');
@@ -180,6 +180,19 @@ function renderDiagnostics(list) {
     const rows = list.filter((rec) => skus.has(rec.scenario.skuId || rec.promoId)).length;
     return `<div class="issue warn"><b>${rows} row(s)</b> · ${esc(k)} <span class="muted">— SKU: ${esc([...skus].slice(0, 12).join(', '))}${skus.size > 12 ? '…' : ''}</span></div>`;
   }).join('');
+}
+/** Modeled vs commercial planned spend: absolute gap and % of planned (amber when |gap| > 20 %). */
+function spendGapCell(planned, modeled) {
+  if (!isNum(planned) || !isNum(modeled)) return '<td class="r">N.A.</td>';
+  const gap = modeled - planned, rel = planned ? gap / planned : null;
+  const cls = rel != null && Math.abs(rel) > 0.2 ? 'gap-warn' : '';
+  return `<td class="r ${cls}" title="Modeled ${money(modeled)} − planned ${money(planned)}">${money(gap)} <span class="muted small">${rel == null ? '' : (rel >= 0 ? '+' : '') + (rel * 100).toFixed(0) + '%'}</span></td>`;
+}
+/** Plan uplift − break-even uplift in percentage points (negative = uplift short of break-even). */
+function upliftGapCell(uplift, be) {
+  if (!isNum(uplift) || !isNum(be)) return '<td class="r">N.A.</td>';
+  const pp = (uplift - be) * 100;
+  return `<td class="r ${pp < 0 ? 'neg' : 'pos'}">${pp >= 0 ? '+' : ''}${pp.toFixed(1)} pp</td>`;
 }
 function rowAction(uid, act) {
   try {

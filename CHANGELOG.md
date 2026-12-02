@@ -82,3 +82,6 @@ These fixes were driven by the structure of the real RD files: they were analyse
 - **Trade SKUs missing from the SKU mapping** are reported as TRADE_SKU_NOT_IN_MAPPING, with their share of gross spend.
 - **Promo template V7.** Formula-prefilled empty rows (Promo_ID/Material = 0) are no longer read as promotions.
 - **Lab.** A cannibalized SKU in `Label | code` format now selects correctly when a plan row is opened.
+- **Simulation Results columns.**
+  - New columns: commercial planned spend, spend gap (modeled − planned, with % of planned, amber above ±20 %), plan uplift, break-even uplift, and uplift vs break-even (pp; red when short).
+  - They show at a glance which promotions can be rescued and where the commercial spend estimate disagrees with the engine.
