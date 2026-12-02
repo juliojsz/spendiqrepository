@@ -1,0 +1,16 @@
+{
+  "SKU_Master_Synthetic/SKU_MASTER": 30,
+  "SKU_Master_Synthetic/SKU MAP": 30,
+  "Customer_Channel_Master_Synthetic/CUSTOMER_MASTER": 100,
+  "Price_Master_Synthetic/PRICE_MASTER": 30,
+  "COGS_Master_Synthetic/COGS_MASTER": 29,
+  "Promo_Guideline_Synthetic/Descuento Regular": 7,
+  "Weekly_Depletions_Synthetic/Weekly Depletion": 56160,
+  "GSV_NSV_Synthetic/Financial History": 36192,
+  "Trade_Spend_Synthetic/TRADE_SPEND": 16920,
+  "Trade_Spend_Synthetic/EDGE_CASES": 4,
+  "Promo_Planning_Synthetic/1_PROMO_PLAN": 30,
+  "Promo_Memory_Synthetic/Promo Memory": 30,
+  "Expected_Results/Golden Absolute": 30,
+  "Expected_Results/Edge expectations": 7
+}
