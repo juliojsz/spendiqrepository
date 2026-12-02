@@ -6,14 +6,16 @@ import { buildEvidence, economicsFor, cleanBaseline, observedResponse, assumptio
 import { guidelineFor, optimize, decide } from '../engine/policy.js';
 import { matchGuidelineProducts } from '../parsers/masters.js';
 import { weekKey, parseDate, duration } from '../domain/keys.js';
-import { stableHash, isNum } from '../util/num.js';
+import { stableHash, isNum, fraction } from '../util/num.js';
+import { volumeToEU, perBottleToPerEU, perCaseToPerEU } from '../domain/units.js';
 
 export const DEFAULT_SETTINGS = Object.freeze({
   fx: 60.5,            // DOP per USD (historical assumption, adjustable)
   funding: 1,          // share of the discount funded by the company (applies to modeled spend)
   scale: 1000,         // GSV/NSV input scale: 1000 = K USD (RD default), 1 = absolute USD
   caseUnit: 'PHYSICAL',// depletion quantity unit: PHYSICAL cases (converted to EU 9L via pack) or EU
-  planUnit: 'PHYSICAL',// plan Baseline_Units unit: PHYSICAL cases (RD template V7, converted to EU in the engine) or EU
+  planUnit: '',        // plan import unit when the template has no Volume_Unit column: BOTTLES | PHYSICAL | EU — must be set explicitly
+  forwardMode: 'QUALITATIVE', // Forward_Buying_Risk: QUALITATIVE (V8 contract, no giveback) | RATE (legacy / synthetic pack: numeric giveback rate)
   hurdle: 0,           // approval hurdle on net iROI (break-even is 0.00x; hurdle is separate)
   cfDiscount: 0,       // default counterfactual discount for modes A/C
   allowProxy: false,   // tier-3 proxy (GSV list price) only when explicitly validated
@@ -111,11 +113,13 @@ export function createModel(src, settingsIn = {}) {
     const e = economicsFor(ev, sku, channel, proxy);
     const cogsRec = src.cogs.map.get(sku); // never another SKU's COGS
     const fb = fundingBaseFor(sku, ms);
-    const cogs = cogsRec?.perEU ?? null;
+    const packEU = euFactor(sku);
+    const cogs = cogsRec?.perEU ?? (cogsRec?.needsPack ? perCaseToPerEU(cogsRec.perCase, packEU) : null);
+    const cogsLineage = cogsRec?.perEU != null ? `COGS_MASTER row ${cogsRec.sourceRow}: ${cogsRec.perEU} USD/EU` : cogsRec?.needsPack ? (cogs != null ? `COGS_MASTER row ${cogsRec.sourceRow}: ${cogsRec.perCase} USD/case ÷ ${packEU.toFixed(4)} EU/case = ${cogs.toFixed(4)} USD/EU` : `COGS ${cogsRec.perCase} USD/case but SKU pack missing`) : 'Missing in COGS_MASTER';
     let tier = e.tier, tierLabel = e.tierLabel;
     if (cogs == null || fb.value == null) { tier = 4; tierLabel = 'T4 DATA REVIEW'; }
     return { sku: s, gsv: e.gsv, other: e.other, cogs, fundingBase: fb.value, tier, tierLabel, econTier: e.tier,
-      sources: { gsv: e.source, other: e.source, cogs: cogsRec ? `COGS_MASTER row ${cogsRec.sourceRow}` : 'Missing in COGS_MASTER', fundingBase: fb.source },
+      sources: { gsv: e.source, other: e.source, cogs: cogsLineage, fundingBase: fb.source },
       profile: e.profile, issues: [...(e.issues || []), cogs == null ? 'COGS missing' : null, fb.value == null ? fb.source : null].filter(Boolean) };
   }
 
@@ -154,13 +158,14 @@ export function createModel(src, settingsIn = {}) {
       upliftSource = pt ? `Observed median at ${(pt.d * 100).toFixed(1)}% (n=${pt.n}, ${pt.confidence})` : 'No evidence at this depth (N.A.)';
     }
     if (mode === 'D') upliftSource = 'Not used (break-even only)';
-    // commercial baseline (episode EU) wins; if blank, the clean historical baseline × duration is used and labelled
-    // commercial baseline wins (plan cases converted to EU at load); a failed unit conversion is N.A., never replaced by history
+    // commercial baseline (episode total, normalized to EU exactly once in scenarioFromPlan) wins. A failed unit conversion is
+    // N.A. — never replaced by history. A blank plan baseline falls back to the clean history baseline × duration (labelled).
+    // Duration is applied ONLY to the weekly history baseline, never to a plan episode total.
     const planBase = isNum(s.baselineEU) && s.baselineEU > 0;
     const baselineEU = planBase ? s.baselineEU : s.baselineConversionError ? null : historyBaselineEU;
-    const baselineSource = planBase ? (s.baselineCases != null ? `Commercial plan: ${s.baselineCases} physical cases × ${s.euPerCase.toFixed(4)} EU/case` : 'Commercial plan (Baseline_Units, EU)')
+    const baselineSource = planBase ? (s.baselineLineage || `Commercial plan / lab input: ${s.baselineEU} EU`)
       : s.baselineConversionError ? `N.A. — ${s.baselineConversionError}`
-      : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks` : `N.A. — ${hb.reason || 'no clean history'}`;
+      : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks (no plan baseline)` : `N.A. — ${hb.reason || 'no clean history'}`;
     const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
     const r = calc(baseInput);
     const guideline = guidelineFor(guide, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
@@ -176,20 +181,38 @@ export function createModel(src, settingsIn = {}) {
     };
   }
 
+  /** Pack of a SKU: size (ml) and bottles per case, SKU mapping first, PRICE_MASTER fallback. */
+  function packOf(sku) {
+    const k = skuMap.get(sku), pr = (priceBySku.get(sku) || []).find((x) => x.size > 0 || x.bpc > 0);
+    const sizeMl = k?.size || pr?.size || null;
+    const bpc = k?.bpc || pr?.bpc || (euFactor(sku) > 0 && sizeMl ? (euFactor(sku) * 9000) / sizeMl : null);
+    return { sizeMl, bpc, euPerCase: euFactor(sku) };
+  }
+
+  /**
+   * Plan row → scenario. Plan quantities are EPISODE TOTALS in the declared unit (Volume_Unit column, else the explicit
+   * import-unit setting; there is no silent default). Normalized to EU exactly once here; raw values are preserved.
+   */
   function scenarioFromPlan(p) {
-    // RD template V7: Baseline_Units are physical cases → EU 9L = cases × bottles/case × ml / 9000 (pack from PRICE_MASTER)
-    let baselineEU = p.baselineEU, baselineCases = null, euPerCaseV = null, baselineConversionError = null;
-    if (settings.planUnit === 'PHYSICAL' && isNum(p.baselineEU)) {
-      baselineCases = p.baselineEU;
-      euPerCaseV = euFactor(p.material);
-      if (euPerCaseV > 0) baselineEU = p.baselineEU * euPerCaseV;
-      else { baselineEU = null; baselineConversionError = `Baseline_Units in physical cases but SKU ${p.material} has no pack (Bottles_Per_Case × Bottle_Size_ML) in PRICE_MASTER`; }
-    }
+    const unit = p.volumeUnit || settings.planUnit || null;
+    const unitSource = p.volumeUnit ? `Volume_Unit "${p.volumeUnitRaw}"` : settings.planUnit ? 'import-unit setting' : 'no unit declared';
+    const pack = packOf(p.material);
+    if (pack.sizeMl == null && p.packMl > 0) pack.sizeMl = p.packMl;
+    const conv = volumeToEU(p.baselineQty, unit, { sizeMl: pack.sizeMl, bottlesPerCase: pack.bpc });
+    const promoConv = volumeToEU(p.promoQty, unit, { sizeMl: pack.sizeMl, bottlesPerCase: pack.bpc });
+    const baselineConversionError = p.baselineQty != null && conv.eu == null ? `Baseline_Units ${p.baselineQty}: ${conv.error || 'cannot convert'}` : null;
+    // giveback rate: explicit Giveback_% column; Forward_Buying_Risk is qualitative unless the legacy "numeric risk = rate" setting is on
+    const legacyRate = settings.forwardMode === 'RATE' ? fraction(p.forwardRaw) : null;
+    const forward = p.givebackRate ?? legacyRate ?? 0;
     return {
-      baselineCases, euPerCase: euPerCaseV, baselineConversionError, planBaselineEU: baselineEU,
       uid: p.uid, promoId: p.promoId, origin: 'PLAN', market: p.market, fy: p.fy, period: p.period, channel: p.channel, channelRaw: p.channelRaw,
-      skuId: p.material, start: p.start, end: p.end, baselineEU, discount: p.discount, uplift: p.uplift,
-      forward: p.forward, cannib: p.cannib, cannibSku: p.cannibSku, plannedSpend: p.plannedSpend, mechanic: p.mechanic, mode: 'C', cfDiscount: null,
+      skuId: p.material, start: p.start, end: p.end, discount: p.discount, uplift: p.uplift,
+      baselineEU: conv.eu, planBaselineEU: conv.eu, baselineRaw: p.baselineQty, baselineUnit: unit, baselineConversionError,
+      baselineLineage: conv.eu != null ? `Commercial plan Baseline_Units (episode total): ${conv.lineage} · unit from ${unitSource}` : null,
+      promoRaw: p.promoQty, promoEU: promoConv.eu, promoLineage: p.promoQty != null ? promoConv.lineage : null,
+      planPricesPerEU: { regular: perBottleToPerEU(p.regularPriceUnit, pack.sizeMl), promo: perBottleToPerEU(p.promoPriceUnit, pack.sizeMl), nsv: perBottleToPerEU(p.nsvPerUnit, pack.sizeMl), cogs: perBottleToPerEU(p.cogsPerUnit, pack.sizeMl) },
+      forward, forwardRisk: p.forwardRaw, forwardSource: p.givebackRate != null ? 'Giveback_% column' : legacyRate != null ? 'Forward_Buying_Risk read as numeric rate (legacy setting)' : 'Not provided (Forward_Buying_Risk is qualitative)',
+      cannib: p.cannib, cannibSku: p.cannibSku, plannedSpend: p.plannedSpend, mechanic: p.mechanic, mode: 'C', cfDiscount: null,
     };
   }
 
@@ -209,5 +232,5 @@ export function createModel(src, settingsIn = {}) {
     return { status: ok ? 'OK' : 'SUSPECT', median: med, msg: ok ? `History GSV/EU ≈ ${med.toFixed(2)}× GSV list price/EU — scale ×${settings.scale} consistent.` : `History GSV/EU is ${med.toFixed(1)}× the GSV list price/EU — check the GSV/NSV scale (×${settings.scale}) and FX.` };
   })();
 
-  return { settings, src, skuMap, tradeCoverage, packIssues, guidelineIssues, guidelineMap, guide, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+  return { settings, src, skuMap, packOf, tradeCoverage, packIssues, guidelineIssues, guidelineMap, guide, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
 }

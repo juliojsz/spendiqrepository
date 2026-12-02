@@ -62,7 +62,7 @@ export async function parseValue(wb, fileName = '') {
 
 export const TRADE_SPEC = {
   customer: ['Customer_ID', 'Customer ID'], sku: ['Internal_SKU', 'Internal SKU'], channel: ['Canonical_Channel', 'Channel'], cases: ['Cases_Unique', 'Cases Unique'],
-  spend: ['Total_Trade_Spend_DOP', 'Total Trade Spend DOP', 'Spend_DOP'], rate: ['Discount_Rate', 'Discount Rate'], date: ['Invoice_Date', 'Invoice Date'],
+  spend: ['Total_Trade_Spend_DOP', 'Total Trade Spend DOP', 'Spend_DOP'], rate: ['Discount_Rate', 'Discount Rate'], ratePP: ['Raw_Discount_Pct', 'Raw Discount Pct'], date: ['Invoice_Date', 'Invoice Date'],
   period: ['Fiscal_Period', 'Fiscal Period'], material: ['Material'], desc: ['Product_Description'], invoice: ['Invoice_ID', 'Invoice ID'],
   position: ['Invoice_Position', 'Invoice Position'], condition: ['Condition_Code', 'Condition Code'], recordId: ['Record_ID', 'Record ID'], sourceRow: ['Source_Row'],
 };
@@ -73,6 +73,7 @@ export async function parseTrade(wb, fileName = '') {
 /** Pure: rows → trade records with original sign preserved. */
 export function parseTradeRows(rows, headerRow, idx, source) {
   const out = [], issues = [];
+  let notDecimal = 0, mismatch = 0;
   for (let r = headerRow + 1; r < rows.length; r++) {
     const row = rows[r];
     if (!row || !row.length) continue;
@@ -83,10 +84,21 @@ export function parseTradeRows(rows, headerRow, idx, source) {
     out.push({
       cust: cleanId(cell(row, idx.customer)), sku: cleanId(cell(row, idx.sku)) || cleanId(cell(row, idx.material)),
       channelRaw: text(cell(row, idx.channel)), cases: num(cell(row, idx.cases)), spendDop: spend,
-      rate: fraction(cell(row, idx.rate)), date, wk: date == null ? null : weekKey(rawDate), period: text(cell(row, idx.period)),
+      // Discount_Rate is a normalized decimal (0.15); Raw_Discount_Pct is signed percentage points (−15). Never guessed.
+      ...(() => {
+        const dec = num(cell(row, idx.rate)), pp = num(cell(row, idx.ratePP));
+        if (dec != null && Math.abs(dec) > 1) notDecimal++;
+        const fromPP = pp == null ? null : Math.abs(pp) / 100;
+        const rate = dec != null && Math.abs(dec) <= 1 ? Math.abs(dec) : fromPP;
+        if (dec != null && fromPP != null && Math.abs(Math.abs(dec) - fromPP) > 0.0005) mismatch++;
+        return { rate, rateRaw: dec, ratePctPoints: pp };
+      })(),
+      date, wk: date == null ? null : weekKey(rawDate), period: text(cell(row, idx.period)),
       invoice: text(cell(row, idx.invoice)), position: text(cell(row, idx.position)), condition: text(cell(row, idx.condition)),
       recordId: text(cell(row, idx.recordId)), source, sourceRow: r + 1,
     });
   }
+  if (notDecimal) issues.push(issue('warn', 'DISCOUNT_RATE_NOT_DECIMAL', `${notDecimal} Discount_Rate values > 1 are not decimal rates; Raw_Discount_Pct (percentage points) used where available.`, source));
+  if (mismatch) issues.push(issue('warn', 'DISCOUNT_RATE_MISMATCH', `${mismatch} lines where Discount_Rate ≠ |Raw_Discount_Pct| / 100.`, source));
   return { rows: out, issues, source };
 }

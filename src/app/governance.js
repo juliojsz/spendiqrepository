@@ -107,6 +107,8 @@ export function portfolio(records) {
   const spend = valid.reduce((s, r) => s + r.evaluation.result.spend, 0);
   const planned = records.reduce((s, r) => s + (r.scenario.plannedSpend ?? 0), 0);
   const plannedKnown = records.filter((r) => r.scenario.plannedSpend != null).length;
-  return { n: records.length, validN: valid.length, netGP: valid.length ? gp : null, modeledSpend: valid.length ? spend : null, netIroi: spend > 0 ? gp / spend : null, plannedSpend: plannedKnown ? planned : null, plannedKnown,
+  const plannedValidKnown = valid.filter((r) => r.scenario.plannedSpend != null);
+  const plannedSpendValid = plannedValidKnown.length ? plannedValidKnown.reduce((s, r) => s + r.scenario.plannedSpend, 0) : null;
+  return { plannedSpendValid, plannedValidKnown: plannedValidKnown.length, n: records.length, validN: valid.length, netGP: valid.length ? gp : null, modeledSpend: valid.length ? spend : null, netIroi: spend > 0 ? gp / spend : null, plannedSpend: plannedKnown ? planned : null, plannedKnown,
     incEU: records.reduce((s, r) => s + (r.evaluation.result.netEU ?? 0), 0), incEUKnown: records.filter((r) => r.evaluation.result.netEU != null).length };
 }

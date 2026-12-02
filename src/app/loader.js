@@ -62,7 +62,7 @@ export async function loadSources(files, opts = {}) {
   for (const p of [planning, sku, price, cogs, guideline, customers]) issues.push(...(p.issues || []));
   const skuIds = new Set(sku.rows.map((s) => s.id));
   for (const p of planning.rows) if (p.material && !skuIds.has(p.material)) issues.push({ level: 'error', code: 'PLAN_SKU_UNKNOWN', msg: `${p.promoId}: SKU ${p.material} not in SKU master` });
-  for (const s of skuIds) if (!cogs.map.get(s)?.perEU && cogs.map.get(s)?.perEU !== 0) issues.push({ level: 'warn', code: 'COGS_MISSING', msg: `SKU ${s}: no COGS — DATA REVIEW (no other SKU's COGS is used).` });
+  for (const s of skuIds) if (!cogs.map.get(s)?.perEU && cogs.map.get(s)?.perEU !== 0 && !cogs.map.get(s)?.needsPack) issues.push({ level: 'warn', code: 'COGS_MISSING', msg: `SKU ${s}: no COGS — DATA REVIEW (no other SKU's COGS is used).` });
   const fileList = [...SOURCES.map((s) => files[s.id] && `${s.id}:${files[s.id].name}:${files[s.id].buffer.byteLength}`), ...HISTORY.flatMap((h) => (hFiles[h.id] || []).map((f) => `${h.id}:${f.name}:${f.buffer.byteLength}`))].filter(Boolean);
   onProgress(92, 'Building evidence…');
   return { planning, sku, price, cogs, guideline, customers, memory, history, issues, files: fileList };

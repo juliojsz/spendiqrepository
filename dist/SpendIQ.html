@@ -249,7 +249,8 @@ label.block{margin-top:12px}
         <label>Funding share %<input id="setFunding" type="number" step="1" min="0" max="100" value="100"></label>
         <label>GSV/NSV input scale<select id="setScale"><option value="1000">K USD (×1000)</option><option value="1">USD (×1)</option></select></label>
         <label>Depletion quantity unit<select id="setCaseUnit"><option value="PHYSICAL">Physical cases → EU 9L via pack</option><option value="EU">Already EU 9L</option></select></label>
-        <label>Plan Baseline_Units unit<select id="setPlanUnit"><option value="PHYSICAL">Physical cases → EU 9L via pack</option><option value="EU">Already EU 9L</option></select></label>
+        <label>Plan volume unit (if no Volume_Unit column)<select id="setPlanUnit"><option value="">— select (required) —</option><option value="BOTTLES">Bottles (template V8 contract)</option><option value="PHYSICAL">Physical cases</option><option value="EU">EU 9L</option></select></label>
+        <label>Forward_Buying_Risk<select id="setForwardMode"><option value="QUALITATIVE">Qualitative classification (no giveback)</option><option value="RATE">Numeric giveback rate (legacy / synthetic)</option></select></label>
         <label>Approval hurdle (net iROI, x)<input id="setHurdle" type="number" step="0.05" value="0"></label>
         <label>Default counterfactual discount %<input id="setCf" type="number" step="0.5" min="0" value="0"></label>
         <label>Budget cap for optimizer (USD)<input id="setBudget" type="number" step="100" min="0" placeholder="none"></label>
@@ -597,6 +598,40 @@ label.block{margin-top:12px}
     return String(v ?? "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
   }
 
+  // src/domain/units.js
+  var VOLUME_UNITS = { BOTTLES: "BOTTLES", PHYSICAL: "PHYSICAL", EU: "EU" };
+  var UNIT_LABEL = { BOTTLES: "bottles", PHYSICAL: "physical cases", EU: "EU (9L)" };
+  function parseVolumeUnit(v) {
+    const s = String(v ?? "").trim().toUpperCase();
+    if (!s) return null;
+    if (/^(EU|9L|9 ?LT|NINE|EQUIVALENT)/.test(s)) return VOLUME_UNITS.EU;
+    if (/^(BOT|BTL|UNIT|UNIDAD|BOTELLA)/.test(s)) return VOLUME_UNITS.BOTTLES;
+    if (/^(CASE|CAJA|CS|PHYS|FISIC|FÍSIC)/.test(s)) return VOLUME_UNITS.PHYSICAL;
+    return null;
+  }
+  var fmt = (x2, d = 4) => isNum(x2) ? Number(x2.toFixed(d)).toLocaleString("en-US", { maximumFractionDigits: d }) : "N.A.";
+  function volumeToEU(qty, unit, { sizeMl, bottlesPerCase } = {}) {
+    if (!isNum(qty)) return { eu: null, raw: qty, unit, lineage: "N.A. — quantity missing" };
+    if (unit === VOLUME_UNITS.EU) return { eu: qty, raw: qty, unit, lineage: `${fmt(qty)} EU (input already EU)` };
+    if (unit === VOLUME_UNITS.BOTTLES) {
+      if (!(sizeMl > 0)) return { eu: null, raw: qty, unit, error: "bottle size (ml) missing", lineage: `N.A. — ${fmt(qty)} bottles but bottle size missing` };
+      const eu = qty * sizeMl / 9e3;
+      return { eu, raw: qty, unit, lineage: `${fmt(qty)} bottles × ${fmt(sizeMl)} ml ÷ 9000 = ${fmt(eu)} EU` };
+    }
+    if (unit === VOLUME_UNITS.PHYSICAL) {
+      if (!(sizeMl > 0) || !(bottlesPerCase > 0)) return { eu: null, raw: qty, unit, error: "pack (bottles per case × ml) missing", lineage: `N.A. — ${fmt(qty)} cases but pack missing` };
+      const eu = qty * bottlesPerCase * sizeMl / 9e3;
+      return { eu, raw: qty, unit, lineage: `${fmt(qty)} cases × ${fmt(bottlesPerCase)} bottles × ${fmt(sizeMl)} ml ÷ 9000 = ${fmt(eu)} EU` };
+    }
+    return { eu: null, raw: qty, unit, error: "volume unit not specified", lineage: `N.A. — ${fmt(qty)} in an unspecified unit (set Volume_Unit or the import unit)` };
+  }
+  function perBottleToPerEU(x2, sizeMl) {
+    return isNum(x2) && sizeMl > 0 ? x2 * 9e3 / sizeMl : null;
+  }
+  function perCaseToPerEU(x2, euPerCase2) {
+    return isNum(x2) && euPerCase2 > 0 ? x2 / euPerCase2 : null;
+  }
+
   // src/parsers/masters.js
   var issue = (level, code, msg, ref) => ({ level, code, msg, ref });
   var text = (v) => v == null ? "" : String(v).trim();
@@ -622,8 +657,15 @@ label.block{margin-top:12px}
       plannedSpend: ["Planned_Trade_Spend", "Planned Trade Spend"],
       cannibSku: ["Cannibalized_SKU", "Cannibalized SKU"],
       cannib: ["Cannibalization_%", "Cannibalization %"],
-      forward: ["Forward_Buying_Risk", "Forward Buying Risk", "Forward Buying %"],
-      mechanic: ["Promo_Mechanic", "Promo Mechanic", "Mechanic"]
+      forward: ["Forward_Buying_Risk", "Forward Buying Risk"],
+      giveback: ["Giveback_%", "Giveback %", "Forward_Buying_%", "Forward Buying %"],
+      mechanic: ["Promo_Mechanic", "Promo Mechanic", "Mechanic"],
+      volumeUnit: ["Volume_Unit", "Volume Unit", "Baseline_Unit", "Units_Basis"],
+      packMl: ["Pack_ml", "Pack ML", "Pack_ML", "Bottle_Size_ML"],
+      regularPrice: ["Regular_Price_Unit", "Regular Price Unit"],
+      promoPrice: ["Proposed_Promo_Price", "Proposed Promo Price"],
+      nsvUnit: ["NSV_per_Unit", "NSV per Unit"],
+      cogsUnit: ["COGS_per_Unit", "COGS per Unit"]
     };
     const { headerRow, idx } = locateHeader(rows, spec, ["promoId", "channel", "skuSelection", "discount", "period"], { context: "Promo Planning" });
     const out = [], issues = [], seen = /* @__PURE__ */ new Map();
@@ -649,18 +691,30 @@ label.block{margin-top:12px}
         days: d.days,
         weeks: d.weeks,
         discount: fraction(c("discount")),
-        baselineEU: num(c("baseline")),
-        promoEU: num(c("promoUnits")),
+        // raw quantities are kept as entered; conversion to EU happens once, in the model, with explicit unit metadata
+        baselineQty: num(c("baseline")),
+        promoQty: num(c("promoUnits")),
+        volumeUnitRaw: text(c("volumeUnit")),
+        volumeUnit: parseVolumeUnit(c("volumeUnit")),
+        packMl: num(c("packMl")),
+        regularPriceUnit: num(c("regularPrice")),
+        promoPriceUnit: num(c("promoPrice")),
+        nsvPerUnit: num(c("nsvUnit")),
+        cogsPerUnit: num(c("cogsUnit")),
         uplift: fraction(c("uplift")),
         plannedSpend: num(c("plannedSpend")),
         cannibSku: cleanId(c("cannibSku")),
         cannib: fraction(c("cannib")) ?? 0,
-        forward: fraction(c("forward")) ?? 0,
+        // Forward_Buying_Risk is a qualitative classification in template V8; a numeric giveback rate only comes from
+        // an explicit Giveback_% column (or, for legacy/synthetic files, the "numeric risk = rate" setting in the model)
+        forwardRaw: c("forward") == null ? "" : String(c("forward")).trim(),
+        givebackRate: fraction(c("giveback")),
         mechanic: text(c("mechanic")) || "Discount",
         sourceRow: r + 1
       };
-      if (rec.uplift == null && rec.baselineEU > 0 && rec.promoEU != null) rec.uplift = rec.promoEU / rec.baselineEU - 1;
-      if (rec.uplift != null && rec.baselineEU > 0 && rec.promoEU != null && Math.abs(rec.baselineEU * (1 + rec.uplift) - rec.promoEU) > 0.5)
+      if (c("volumeUnit") != null && String(c("volumeUnit")).trim() && !rec.volumeUnit) issues.push(issue("error", "VOLUME_UNIT_UNKNOWN", `${promoId}: Volume_Unit "${c("volumeUnit")}" not recognised (use BOTTLES, CASES or EU).`, `row ${r + 1}`));
+      if (rec.uplift == null && rec.baselineQty > 0 && rec.promoQty != null) rec.uplift = rec.promoQty / rec.baselineQty - 1;
+      if (rec.uplift != null && rec.baselineQty > 0 && rec.promoQty != null && Math.abs(rec.baselineQty * (1 + rec.uplift) - rec.promoQty) > 0.5)
         issues.push(issue("warn", "UPLIFT_UNITS_MISMATCH", `${promoId}: Expected_Uplift_% and Expected_Promo_Units disagree; uplift % used.`, `row ${r + 1}`));
       if (!rec.channel) issues.push(issue("warn", "CHANNEL_UNMAPPED", `${promoId}: channel "${rec.channelRaw}" has no canonical mapping.`, `row ${r + 1}`));
       if (rec.days == null) issues.push(issue("warn", "DATES_INVALID", `${promoId}: start/end dates missing or inverted.`, `row ${r + 1}`));
@@ -817,6 +871,11 @@ label.block{margin-top:12px}
       let perEU = num(cell(row, idx.perEU));
       const perCase = num(cell(row, idx.perCase)), epc = num(cell(row, idx.euPerCase));
       if (perEU == null && perCase != null && epc > 0) perEU = perCase / epc;
+      if (perEU == null && perCase != null && perCase >= 0) {
+        map.set(id, { id, perEU: null, perCase, needsPack: true, sourceRow: r + 1 });
+        continue;
+      }
+      if (perEU != null && perCase != null && epc > 0 && Math.abs(perEU - perCase / epc) > 0.01) issues.push(issue("warn", "COGS_UNIT_MISMATCH", `SKU ${id}: COGS_USD_Per_EU ${perEU} ≠ COGS_USD_Per_Case ${perCase} ÷ EU_Per_Case ${epc}; per-EU value used.`, `row ${r + 1}`));
       if (perEU == null || perEU < 0) {
         issues.push(issue("warn", "COGS_INVALID", `SKU ${id}: COGS missing/negative; SKU will be DATA REVIEW.`, `row ${r + 1}`));
         continue;
@@ -1016,6 +1075,7 @@ label.block{margin-top:12px}
     cases: ["Cases_Unique", "Cases Unique"],
     spend: ["Total_Trade_Spend_DOP", "Total Trade Spend DOP", "Spend_DOP"],
     rate: ["Discount_Rate", "Discount Rate"],
+    ratePP: ["Raw_Discount_Pct", "Raw Discount Pct"],
     date: ["Invoice_Date", "Invoice Date"],
     period: ["Fiscal_Period", "Fiscal Period"],
     material: ["Material"],
@@ -1032,6 +1092,7 @@ label.block{margin-top:12px}
   }
   function parseTradeRows(rows, headerRow, idx, source) {
     const out = [], issues = [];
+    let notDecimal = 0, mismatch = 0;
     for (let r = headerRow + 1; r < rows.length; r++) {
       const row = rows[r];
       if (!row || !row.length) continue;
@@ -1045,7 +1106,15 @@ label.block{margin-top:12px}
         channelRaw: text2(cell(row, idx.channel)),
         cases: num(cell(row, idx.cases)),
         spendDop: spend,
-        rate: fraction(cell(row, idx.rate)),
+        // Discount_Rate is a normalized decimal (0.15); Raw_Discount_Pct is signed percentage points (−15). Never guessed.
+        ...(() => {
+          const dec2 = num(cell(row, idx.rate)), pp = num(cell(row, idx.ratePP));
+          if (dec2 != null && Math.abs(dec2) > 1) notDecimal++;
+          const fromPP = pp == null ? null : Math.abs(pp) / 100;
+          const rate = dec2 != null && Math.abs(dec2) <= 1 ? Math.abs(dec2) : fromPP;
+          if (dec2 != null && fromPP != null && Math.abs(Math.abs(dec2) - fromPP) > 5e-4) mismatch++;
+          return { rate, rateRaw: dec2, ratePctPoints: pp };
+        })(),
         date,
         wk: date == null ? null : weekKey(rawDate),
         period: text2(cell(row, idx.period)),
@@ -1057,6 +1126,8 @@ label.block{margin-top:12px}
         sourceRow: r + 1
       });
     }
+    if (notDecimal) issues.push(issue2("warn", "DISCOUNT_RATE_NOT_DECIMAL", `${notDecimal} Discount_Rate values > 1 are not decimal rates; Raw_Discount_Pct (percentage points) used where available.`, source));
+    if (mismatch) issues.push(issue2("warn", "DISCOUNT_RATE_MISMATCH", `${mismatch} lines where Discount_Rate ≠ |Raw_Discount_Pct| / 100.`, source));
     return { rows: out, issues, source };
   }
 
@@ -1125,7 +1196,7 @@ label.block{margin-top:12px}
     for (const p of [planning, sku, price, cogs, guideline, customers]) issues.push(...p.issues || []);
     const skuIds = new Set(sku.rows.map((s) => s.id));
     for (const p of planning.rows) if (p.material && !skuIds.has(p.material)) issues.push({ level: "error", code: "PLAN_SKU_UNKNOWN", msg: `${p.promoId}: SKU ${p.material} not in SKU master` });
-    for (const s of skuIds) if (!cogs.map.get(s)?.perEU && cogs.map.get(s)?.perEU !== 0) issues.push({ level: "warn", code: "COGS_MISSING", msg: `SKU ${s}: no COGS — DATA REVIEW (no other SKU's COGS is used).` });
+    for (const s of skuIds) if (!cogs.map.get(s)?.perEU && cogs.map.get(s)?.perEU !== 0 && !cogs.map.get(s)?.needsPack) issues.push({ level: "warn", code: "COGS_MISSING", msg: `SKU ${s}: no COGS — DATA REVIEW (no other SKU's COGS is used).` });
     const fileList = [...SOURCES.map((s) => files[s.id] && `${s.id}:${files[s.id].name}:${files[s.id].buffer.byteLength}`), ...HISTORY.flatMap((h) => (hFiles[h.id] || []).map((f) => `${h.id}:${f.name}:${f.buffer.byteLength}`))].filter(Boolean);
     onProgress(92, "Building evidence…");
     return { planning, sku, price, cogs, guideline, customers, memory, history, issues, files: fileList };
@@ -1557,8 +1628,10 @@ label.block{margin-top:12px}
     // GSV/NSV input scale: 1000 = K USD (RD default), 1 = absolute USD
     caseUnit: "PHYSICAL",
     // depletion quantity unit: PHYSICAL cases (converted to EU 9L via pack) or EU
-    planUnit: "PHYSICAL",
-    // plan Baseline_Units unit: PHYSICAL cases (RD template V7, converted to EU in the engine) or EU
+    planUnit: "",
+    // plan import unit when the template has no Volume_Unit column: BOTTLES | PHYSICAL | EU — must be set explicitly
+    forwardMode: "QUALITATIVE",
+    // Forward_Buying_Risk: QUALITATIVE (V8 contract, no giveback) | RATE (legacy / synthetic pack: numeric giveback rate)
     hurdle: 0,
     // approval hurdle on net iROI (break-even is 0.00x; hurdle is separate)
     cfDiscount: 0,
@@ -1658,7 +1731,9 @@ label.block{margin-top:12px}
       const e = economicsFor(ev, sku, channel, proxy);
       const cogsRec = src.cogs.map.get(sku);
       const fb = fundingBaseFor(sku, ms);
-      const cogs = cogsRec?.perEU ?? null;
+      const packEU = euFactor(sku);
+      const cogs = cogsRec?.perEU ?? (cogsRec?.needsPack ? perCaseToPerEU(cogsRec.perCase, packEU) : null);
+      const cogsLineage = cogsRec?.perEU != null ? `COGS_MASTER row ${cogsRec.sourceRow}: ${cogsRec.perEU} USD/EU` : cogsRec?.needsPack ? cogs != null ? `COGS_MASTER row ${cogsRec.sourceRow}: ${cogsRec.perCase} USD/case ÷ ${packEU.toFixed(4)} EU/case = ${cogs.toFixed(4)} USD/EU` : `COGS ${cogsRec.perCase} USD/case but SKU pack missing` : "Missing in COGS_MASTER";
       let tier = e.tier, tierLabel = e.tierLabel;
       if (cogs == null || fb.value == null) {
         tier = 4;
@@ -1673,7 +1748,7 @@ label.block{margin-top:12px}
         tier,
         tierLabel,
         econTier: e.tier,
-        sources: { gsv: e.source, other: e.source, cogs: cogsRec ? `COGS_MASTER row ${cogsRec.sourceRow}` : "Missing in COGS_MASTER", fundingBase: fb.source },
+        sources: { gsv: e.source, other: e.source, cogs: cogsLineage, fundingBase: fb.source },
         profile: e.profile,
         issues: [...e.issues || [], cogs == null ? "COGS missing" : null, fb.value == null ? fb.source : null].filter(Boolean)
       };
@@ -1720,7 +1795,7 @@ label.block{margin-top:12px}
       if (mode === "D") upliftSource = "Not used (break-even only)";
       const planBase = isNum(s.baselineEU) && s.baselineEU > 0;
       const baselineEU = planBase ? s.baselineEU : s.baselineConversionError ? null : historyBaselineEU;
-      const baselineSource = planBase ? s.baselineCases != null ? `Commercial plan: ${s.baselineCases} physical cases × ${s.euPerCase.toFixed(4)} EU/case` : "Commercial plan (Baseline_Units, EU)" : s.baselineConversionError ? `N.A. — ${s.baselineConversionError}` : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks` : `N.A. — ${hb.reason || "no clean history"}`;
+      const baselineSource = planBase ? s.baselineLineage || `Commercial plan / lab input: ${s.baselineEU} EU` : s.baselineConversionError ? `N.A. — ${s.baselineConversionError}` : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks (no plan baseline)` : `N.A. — ${hb.reason || "no clean history"}`;
       const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
       const r = calc(baseInput);
       const guideline = guidelineFor(guide, { channel: s.channel, sku: sku || { id: s.skuId, label: s.skuId }, period: s.period, discount: s.discount, mechanic: s.mechanic });
@@ -1745,22 +1820,23 @@ label.block{margin-top:12px}
         fingerprint: stableHash({ dataVersion, settingsVersion, s: { ...s, uid: void 0, status: void 0 } })
       };
     }
+    function packOf(sku) {
+      const k = skuMap.get(sku), pr = (priceBySku.get(sku) || []).find((x2) => x2.size > 0 || x2.bpc > 0);
+      const sizeMl = k?.size || pr?.size || null;
+      const bpc = k?.bpc || pr?.bpc || (euFactor(sku) > 0 && sizeMl ? euFactor(sku) * 9e3 / sizeMl : null);
+      return { sizeMl, bpc, euPerCase: euFactor(sku) };
+    }
     function scenarioFromPlan(p) {
-      let baselineEU = p.baselineEU, baselineCases = null, euPerCaseV = null, baselineConversionError = null;
-      if (settings.planUnit === "PHYSICAL" && isNum(p.baselineEU)) {
-        baselineCases = p.baselineEU;
-        euPerCaseV = euFactor(p.material);
-        if (euPerCaseV > 0) baselineEU = p.baselineEU * euPerCaseV;
-        else {
-          baselineEU = null;
-          baselineConversionError = `Baseline_Units in physical cases but SKU ${p.material} has no pack (Bottles_Per_Case × Bottle_Size_ML) in PRICE_MASTER`;
-        }
-      }
+      const unit = p.volumeUnit || settings.planUnit || null;
+      const unitSource = p.volumeUnit ? `Volume_Unit "${p.volumeUnitRaw}"` : settings.planUnit ? "import-unit setting" : "no unit declared";
+      const pack = packOf(p.material);
+      if (pack.sizeMl == null && p.packMl > 0) pack.sizeMl = p.packMl;
+      const conv = volumeToEU(p.baselineQty, unit, { sizeMl: pack.sizeMl, bottlesPerCase: pack.bpc });
+      const promoConv = volumeToEU(p.promoQty, unit, { sizeMl: pack.sizeMl, bottlesPerCase: pack.bpc });
+      const baselineConversionError = p.baselineQty != null && conv.eu == null ? `Baseline_Units ${p.baselineQty}: ${conv.error || "cannot convert"}` : null;
+      const legacyRate = settings.forwardMode === "RATE" ? fraction(p.forwardRaw) : null;
+      const forward = p.givebackRate ?? legacyRate ?? 0;
       return {
-        baselineCases,
-        euPerCase: euPerCaseV,
-        baselineConversionError,
-        planBaselineEU: baselineEU,
         uid: p.uid,
         promoId: p.promoId,
         origin: "PLAN",
@@ -1772,10 +1848,21 @@ label.block{margin-top:12px}
         skuId: p.material,
         start: p.start,
         end: p.end,
-        baselineEU,
         discount: p.discount,
         uplift: p.uplift,
-        forward: p.forward,
+        baselineEU: conv.eu,
+        planBaselineEU: conv.eu,
+        baselineRaw: p.baselineQty,
+        baselineUnit: unit,
+        baselineConversionError,
+        baselineLineage: conv.eu != null ? `Commercial plan Baseline_Units (episode total): ${conv.lineage} · unit from ${unitSource}` : null,
+        promoRaw: p.promoQty,
+        promoEU: promoConv.eu,
+        promoLineage: p.promoQty != null ? promoConv.lineage : null,
+        planPricesPerEU: { regular: perBottleToPerEU(p.regularPriceUnit, pack.sizeMl), promo: perBottleToPerEU(p.promoPriceUnit, pack.sizeMl), nsv: perBottleToPerEU(p.nsvPerUnit, pack.sizeMl), cogs: perBottleToPerEU(p.cogsPerUnit, pack.sizeMl) },
+        forward,
+        forwardRisk: p.forwardRaw,
+        forwardSource: p.givebackRate != null ? "Giveback_% column" : legacyRate != null ? "Forward_Buying_Risk read as numeric rate (legacy setting)" : "Not provided (Forward_Buying_Risk is qualitative)",
         cannib: p.cannib,
         cannibSku: p.cannibSku,
         plannedSpend: p.plannedSpend,
@@ -1798,7 +1885,7 @@ label.block{margin-top:12px}
       const ok = med > 0.2 && med < 5;
       return { status: ok ? "OK" : "SUSPECT", median: med, msg: ok ? `History GSV/EU ≈ ${med.toFixed(2)}× GSV list price/EU — scale ×${settings.scale} consistent.` : `History GSV/EU is ${med.toFixed(1)}× the GSV list price/EU — check the GSV/NSV scale (×${settings.scale}) and FX.` };
     })();
-    return { settings, src, skuMap, tradeCoverage, packIssues, guidelineIssues, guidelineMap, guide, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+    return { settings, src, skuMap, packOf, tradeCoverage, packIssues, guidelineIssues, guidelineMap, guide, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
   }
 
   // src/app/governance.js
@@ -1908,7 +1995,11 @@ label.block{margin-top:12px}
     const spend = valid.reduce((s, r) => s + r.evaluation.result.spend, 0);
     const planned = records.reduce((s, r) => s + (r.scenario.plannedSpend ?? 0), 0);
     const plannedKnown = records.filter((r) => r.scenario.plannedSpend != null).length;
+    const plannedValidKnown = valid.filter((r) => r.scenario.plannedSpend != null);
+    const plannedSpendValid = plannedValidKnown.length ? plannedValidKnown.reduce((s, r) => s + r.scenario.plannedSpend, 0) : null;
     return {
+      plannedSpendValid,
+      plannedValidKnown: plannedValidKnown.length,
       n: records.length,
       validN: valid.length,
       netGP: valid.length ? gp : null,
@@ -2066,7 +2157,11 @@ label.block{margin-top:12px}
     ["Recommended Discount %", "pct", (r) => r.evaluation.opt.best?.d ?? null],
     ["Baseline EU", "dec", (r) => r.evaluation.result.base],
     ["Baseline Source", "text", (r) => r.evaluation.input.baselineSource || ""],
-    ["Baseline Physical Cases (plan)", "dec", (r) => r.scenario.baselineCases ?? null],
+    ["Baseline Units (raw)", "dec", (r) => r.scenario.baselineRaw ?? null],
+    ["Baseline Unit (raw)", "text", (r) => r.scenario.baselineUnit || ""],
+    ["Baseline Lineage", "text", (r) => r.evaluation.input.baselineSource || ""],
+    ["Expected Promo Units (raw)", "dec", (r) => r.scenario.promoRaw ?? null],
+    ["Forward Buying Risk (qualitative)", "text", (r) => r.scenario.forwardRisk || ""],
     ["Expected Uplift %", "pct", (r) => r.evaluation.input.uplift ?? null],
     ["Uplift Source", "text", (r) => r.evaluation.upliftSource],
     ["Expected EU", "dec", (r) => r.evaluation.result.vol],
@@ -2326,6 +2421,7 @@ label.block{margin-top:12px}
       scale: Number($("#setScale").value),
       caseUnit: $("#setCaseUnit").value,
       planUnit: $("#setPlanUnit").value,
+      forwardMode: $("#setForwardMode").value,
       hurdle: n("#setHurdle") ?? 0,
       cfDiscount: (n("#setCf") ?? 0) / 100,
       budget: n("#setBudget"),
@@ -2354,6 +2450,8 @@ label.block{margin-top:12px}
       files.history = {};
       for (const h of HISTORY) files.history[h.id] = await Promise.all(S.history[h.id].map(buf));
       const src = await loadSources(files, { onProgress: setProgress });
+      const undeclared = src.planning.rows.filter((r) => !r.volumeUnit).length;
+      if (undeclared && !readSettings().planUnit) throw new Error(`Promo plan: ${undeclared} row(s) have no Volume_Unit column/value. Select "Plan volume unit" (Bottles, Physical cases or EU) in Assumptions before Load & Match — SpendIQ never assumes the unit.`);
       await new Promise((r) => setTimeout(r, 0));
       const model = createModel(src, readSettings());
       S.src = src;
@@ -2388,7 +2486,7 @@ label.block{margin-top:12px}
       const p = rec.origin === "PLAN" && planById.get(rec.uid);
       if (!p || rec.scenario.baselineEU !== rec.scenario.planBaselineEU) continue;
       const f = S.model.scenarioFromPlan(p);
-      Object.assign(rec.scenario, { baselineEU: f.baselineEU, baselineCases: f.baselineCases, euPerCase: f.euPerCase, baselineConversionError: f.baselineConversionError, planBaselineEU: f.planBaselineEU });
+      for (const k of ["baselineEU", "planBaselineEU", "baselineRaw", "baselineUnit", "baselineConversionError", "baselineLineage", "promoRaw", "promoEU", "promoLineage", "forward", "forwardRisk", "forwardSource", "planPricesPerEU"]) rec.scenario[k] = f[k];
     }
     const staled = S.reg.revalidate(S.model.evaluate);
     renderHealth();
@@ -2434,7 +2532,7 @@ label.block{margin-top:12px}
     const pf = portfolio(list);
     const approved = list.filter((r) => r.status === STATUS.APPROVED).length;
     $("#resultsKpis").innerHTML = S.model ? [
-      kpi("Commercial planned spend", money(pf.plannedSpend), `${pf.plannedKnown}/${pf.n} rows with planned spend`, { Source: "Planned_Trade_Spend (1_PROMO_PLAN)", Unit: "USD", Note: "Separate from modeled spend" }),
+      kpi("Commercial planned spend", money(pf.plannedSpendValid), `same universe ${pf.validN}/${pf.n} · all rows ${money(pf.plannedSpend)}`, { Source: "Planned_Trade_Spend (1_PROMO_PLAN), absolute USD", Universe: "Same eligible rows as modeled spend and net GP", Gap: pf.plannedSpendValid != null && pf.modeledSpend != null ? `Modeled − planned = ${money(pf.modeledSpend - pf.plannedSpendValid)}` : null }),
       kpi("Modeled spend", money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Formula: "Σ Expected EU × funding base/EU × depth", Universe: "rows with net GP and spend > 0", Unit: "USD" }),
       kpi("Net incremental GP", money(pf.netGP), `valid universe ${pf.validN}/${pf.n}`, { Formula: "Σ (promo GP − counterfactual GP − giveback GP − cannibalization GP)", Unit: "USD" }, sign(pf.netGP)),
       kpi("Portfolio net iROI", mult(pf.netIroi), "Σ net GP / Σ modeled spend (same universe)", { "Break-even": "0.00x", Hurdle: `${S.model.settings.hurdle.toFixed(2)}x` }, sign(pf.netIroi)),
@@ -2550,7 +2648,7 @@ label.block{margin-top:12px}
       kpi("Approved modeled spend", money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Universe: "APPROVED rows with net GP and spend > 0 (same as GP)", Unit: "USD" }),
       kpi("Approved net GP", money(pf.netGP), "same universe as spend", { Formula: "Σ net incremental GP" }, sign(pf.netGP)),
       kpi("Approved net iROI", mult(pf.netIroi), "Σ net GP / Σ modeled spend", null, sign(pf.netIroi)),
-      kpi("Commercial planned spend", money(pf.plannedSpend), "separate from modeled spend"),
+      kpi("Commercial planned spend", money(pf.plannedSpendValid), `same universe as modeled spend · all approved ${money(pf.plannedSpend)}`),
       kpi("Net incremental EU", int(pf.incEUKnown ? pf.incEU : null), `${pf.incEUKnown}/${pf.n} rows with net EU`)
     ].join("");
     const groups = [STATUS.APPROVED, STATUS.TEST, STATUS.STALE, STATUS.REJECTED].map((st) => {
@@ -2598,7 +2696,23 @@ label.block{margin-top:12px}
     $("#labForward").value = (sc.forward ?? 0) * 100;
     $("#labCannib").value = (sc.cannib ?? 0) * 100;
     $("#labCannibSku").value = sc.cannibSku && S.model?.resolveSku(sc.cannibSku)?.id || sc.cannibSku || "";
-    S.lab.meta = { promoId: sc.promoId, origin: sc.origin, market: sc.market, fy: sc.fy, plannedSpend: sc.plannedSpend, mechanic: sc.mechanic, channelRaw: sc.channelRaw };
+    S.lab.meta = {
+      promoId: sc.promoId,
+      origin: sc.origin,
+      market: sc.market,
+      fy: sc.fy,
+      plannedSpend: sc.plannedSpend,
+      mechanic: sc.mechanic,
+      channelRaw: sc.channelRaw,
+      planBaselineEU: sc.planBaselineEU,
+      baselineLineage: sc.baselineLineage,
+      baselineRaw: sc.baselineRaw,
+      baselineUnit: sc.baselineUnit,
+      forwardRisk: sc.forwardRisk,
+      forwardSource: sc.forwardSource,
+      planPricesPerEU: sc.planPricesPerEU,
+      promoLineage: sc.promoLineage
+    };
     S.lab.context = ctxKey();
   }
   function openInLab(uid) {
@@ -2634,7 +2748,12 @@ label.block{margin-top:12px}
       cannibSku: $("#labCannibSku").value,
       plannedSpend: S.lab.uid ? meta.plannedSpend ?? null : null,
       mechanic: meta.mechanic || "Discount",
-      channelRaw: meta.channelRaw
+      channelRaw: meta.channelRaw,
+      // plan lineage survives only while the lab baseline still equals the converted plan baseline
+      ...S.lab.uid && meta.baselineLineage && Math.abs((n("#labBase") ?? NaN) - meta.planBaselineEU) < 1e-6 ? { baselineLineage: meta.baselineLineage, baselineRaw: meta.baselineRaw, baselineUnit: meta.baselineUnit, planBaselineEU: meta.planBaselineEU, promoLineage: meta.promoLineage } : {},
+      forwardRisk: meta.forwardRisk,
+      forwardSource: meta.forwardSource,
+      planPricesPerEU: meta.planPricesPerEU
     };
   }
   function onContextChange(e) {
@@ -2712,7 +2831,7 @@ label.block{margin-top:12px}
     $("#labBanner").innerHTML = rec && rec.status !== STATUS.DRAFT && rec.decidedFingerprint !== e.fingerprint ? `<div class="banner">Editing ${esc(rec.promoId)} — saving or deciding replaces the existing row (no duplicate). Current edits differ from the ${STATUS_LABEL[rec.status]} version.</div>` : "";
     const prov = (formula, extra = {}) => ({ Formula: formula, Tier: econ.tierLabel, Period: `${sc.start || NA} → ${sc.end || NA} (${dec(e.input.weeks)} wks)`, Mode: sc.mode, ...extra });
     $("#labKpis").innerHTML = [
-      kpi("Expected EU", int(r.vol), `baseline ${int(r.base)} · uplift ${pct(e.input.uplift)}`, prov("Baseline EU × (1 + uplift)", { Unit: "EU 9L", "Baseline source": e.input.baselineSource, "Uplift source": e.upliftSource })),
+      kpi("Expected EU", int(r.vol), `baseline ${int(r.base)} · uplift ${pct(e.input.uplift)}`, prov("Baseline EU × (1 + uplift)", { Unit: "EU 9L", "Baseline source": e.input.baselineSource, "Plan expected units": sc.promoLineage || null, "Uplift source": e.upliftSource, "Time basis": "Episode total (no duration multiplication on plan quantities)" })),
       kpi("Modeled spend", money(r.spend), `planned ${money(sc.plannedSpend)}`, prov("Expected EU × funding base/EU × depth", { Source: econ.sources?.fundingBase, Unit: "USD" })),
       kpi("Net incremental GP", money(r.netGP), `pre-cannibalization ${money(r.preGP)}`, prov("Promo GP − counterfactual GP − giveback GP − cannibalization GP", { Unit: "USD", Limitation: r.targetOk ? null : "Cannibal target invalid: net N.A." }), sign(r.netGP)),
       kpi("Net iROI", mult(r.netIroi), `pre-cannib ${mult(r.preIroi)} · break-even 0.00x · hurdle ${S.model.settings.hurdle.toFixed(2)}x`, prov("Net GP / modeled spend (N.A. if spend = 0)"), sign(r.netIroi)),
@@ -2728,6 +2847,9 @@ label.block{margin-top:12px}
       m("Funding base / EU", money(econ.fundingBase, 2), econ.sources?.fundingBase),
       m("Guideline max", pct(e.guideline.depth), `${e.guideline.status} · ${e.guideline.source || e.guideline.reason}`),
       m("Clean history baseline", e.history.baseline.weeklyEU != null ? int(e.history.baseline.weeklyEU) + " EU/wk" : NA, e.history.baseline.weeklyEU != null ? `${e.history.baseline.cleanWeeks} clean of ${e.history.baseline.observedWeeks} wks · promo share ${pct(e.history.baseline.promoShare)}` : e.history.baseline.reason),
+      sc.baselineRaw != null ? m("Plan volume (raw → EU)", `${int(sc.baselineRaw)} ${esc(UNIT_LABEL[sc.baselineUnit] || "?")}`, sc.baselineLineage || sc.baselineConversionError || "") : "",
+      sc.planPricesPerEU?.nsv != null ? m("Template NSV / EU (info)", money(sc.planPricesPerEU.nsv, 2), `NSV_per_Unit per bottle × 9000 / ml; engine uses history NSV ${money(econ.gsv != null ? econ.gsv - econ.other : null, 2)}`) : "",
+      sc.forwardRisk ? m("Forward buying risk", esc(sc.forwardRisk), sc.forwardSource || "") : "",
       m("Habitual promotion", e.history.baseline.habitual ? "YES" : "No", e.history.baseline.habitualDepth != null ? `habitual depth ${pct(e.history.baseline.habitualDepth)}` : ""),
       m("Cannibal target margin", sc.cannib > 0 ? money(e.target?.margin, 2) : "—", sc.cannib > 0 ? e.target?.valid ? `${e.target.sku.id} counterfactual GP/EU (${e.target.tierLabel})` : `INVALID — ${e.target?.reason || ""} — net N.A.` : "no cannibalization"),
       e.memory.length ? m("Promo Memory (context only)", mult(e.memory[0].realized), `realized iROI ${e.memory[0].fy} ${e.memory[0].period}; never used to infer uplift`) : ""
@@ -2781,7 +2903,7 @@ label.block{margin-top:12px}
     $("#loadBtn").addEventListener("click", loadAll);
     $("#exportPlan").addEventListener("click", exportPlan);
     ["#fltDecision", "#fltStatus"].forEach((s) => $(s).addEventListener("change", renderResults));
-    ["#setFx", "#setFunding", "#setScale", "#setCaseUnit", "#setPlanUnit", "#setHurdle", "#setCf", "#setBudget", "#setProxy", "#setProxyOther"].forEach((s) => $(s).addEventListener("change", applySettings));
+    ["#setFx", "#setFunding", "#setScale", "#setCaseUnit", "#setPlanUnit", "#setForwardMode", "#setHurdle", "#setCf", "#setBudget", "#setProxy", "#setProxyOther"].forEach((s) => $(s).addEventListener("change", applySettings));
     ["#labChannel", "#labPeriod", "#labSku"].forEach((s) => $(s).addEventListener("change", onContextChange));
     ["#labStart", "#labEnd", "#labBase", "#labMode", "#labCf", "#labCannibSku"].forEach((s) => $(s).addEventListener("change", renderLab));
     ["#labDiscount", "#labUplift", "#labForward", "#labCannib"].forEach((s) => $(s).addEventListener("input", renderLab));

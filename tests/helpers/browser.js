@@ -37,6 +37,8 @@ export async function loadPackInUi(page, { withMemory = true } = {}) {
   await page.fill('#setFunding', '100');
   await page.selectOption('#setScale', '1');
   await page.selectOption('#setCaseUnit', 'PHYSICAL');
+  await page.selectOption('#setPlanUnit', 'EU'); // synthetic pack: Baseline_Units are EU (9 L packs)
+  await page.selectOption('#setForwardMode', 'RATE'); // synthetic pack: numeric giveback rate
   await page.$eval('#loadStatus', (e) => { e.textContent = 'starting'; });
   const t0 = Date.now();
   await page.click('#loadBtn');

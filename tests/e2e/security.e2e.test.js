@@ -41,7 +41,7 @@ test('SEC-01 hostile strings in plan / SKU master / guideline are rendered inert
   await page.click('[data-page=data]');
   for (const [k, v] of Object.entries(PACK_FILES)) if (k !== 'history') await page.setInputFiles(`input[data-src=${k}]`, k === 'planning' ? plan : k === 'sku' ? sku : path.join(PACK, v));
   for (const [k, list] of Object.entries(PACK_FILES.history)) await page.setInputFiles(`input[data-hist=${k}]`, list.map((f) => path.join(PACK, f)));
-  await page.fill('#setFx', '50'); await page.selectOption('#setScale', '1');
+  await page.fill('#setFx', '50'); await page.selectOption('#setScale', '1'); await page.selectOption('#setPlanUnit', 'EU'); await page.selectOption('#setForwardMode', 'RATE');
   await page.click('#loadBtn');
   await page.waitForFunction(() => /complete|failed/i.test(document.querySelector('#loadStatus').textContent), null, { timeout: 120000 });
   for (const p of ['results', 'plan', 'decision', 'data']) { await page.click(`[data-page=${p}]`); await page.waitForTimeout(200); }

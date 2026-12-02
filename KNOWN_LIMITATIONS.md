@@ -44,3 +44,7 @@ Synthetic testing establishes **technical readiness only**. Corporate data valid
 - **COGS.** Not shared (confidential). Any GP computed with synthetic COGS is illustrative only.
 - **Guideline matching.** Labels without a size (e.g. "BUCH 12", "SMICE") apply to every size of that variant. The Calendario Activaciones period calendar and the PSMT sheet are still not parsed.
 - **Material codes.** 27 Trade Spend materials have no Internal_SKU in the SKU mapping (about 15 % of gross spend). They count only as unmapped spend.
+
+## Units (P0 fix, 2026-12-02)
+- Plans exported before V8 have no `Volume_Unit`, so the user must select the import unit. A wrong selection is not detectable from the plan alone. Cross-check against history with the plan/history volume comparison described in the corporate checklist.
+- The bottle size comes from the SKU mapping (or PRICE_MASTER). If the plan's `Pack_ml` disagrees with the master, the master is used.

@@ -54,6 +54,6 @@ test('duplicate Promo_ID and blank baseline are reported, baseline stays null (n
   const cols = ['Promo_ID', 'Period', 'Channel', 'SKU_Selection', 'Proposed_Discount_%', 'Baseline_Units'].map((header) => ({ header }));
   const b = buildWorkbook([{ name: '1_PROMO_PLAN', columns: cols, rows: [['X1', 'P01', 'SMI', 'B | 990001', 0.1, null], ['X1', 'P01', 'SMI', 'B | 990001', 0.1, 500]] }]);
   const r = await parsePlanning(await openWorkbook(b, { inflateRaw }));
-  assert.equal(r.rows[0].baselineEU, null); assert.equal(r.rows[1].uid, 'X1#3');
+  assert.equal(r.rows[0].baselineQty, null); assert.equal(r.rows[1].uid, 'X1#3');
   assert.ok(r.issues.some((i) => i.code === 'DUPLICATE_PROMO_ID'));
 });

@@ -36,17 +36,17 @@
 ## Results
 
 <!-- AUTO:BEGIN (scripts/test-report.mjs — do not edit by hand) -->
-Generated 2026-12-02T19:22:38.317Z · Node v22.23.5 · build: dist/SpendIQ.html 173.5 KB sha256 a95db33f62926897…
+Generated 2026-12-02T21:06:38.668Z · Node v22.23.5 · build: dist/SpendIQ.html 183.4 KB sha256 9efd79bfe363b53d…
 
 | Suite | Scope | Pass | Fail | Exit | Duration |
 |---|---|---:|---:|---:|---:|
-| UNIT | Unit (engine, parsers, governance, policy, xlsx) | 71 | 0 | 0 | 0.4 s |
-| INT | Integration (real synthetic workbooks, export, V25 regression) | 85 | 0 | 0 | 2.7 s |
-| E2E | Browser E2E (Chromium/Playwright, dist/SpendIQ.html, PromoIQ V26.2) | 17 | 0 | 0 | 18.4 s |
+| UNIT | Unit (engine, parsers, governance, policy, xlsx) | 71 | 0 | 0 | 0.5 s |
+| INT | Integration (real synthetic workbooks, export, V25 regression) | 97 | 0 | 0 | 3.5 s |
+| E2E | Browser E2E (Chromium/Playwright, dist/SpendIQ.html, PromoIQ V26.2) | 19 | 0 | 0 | 21.0 s |
 | ORACLE | Independent Python/openpyxl verification of exported XLSX vs Expected_Results | 140 | 0 | 0 | 0.2 s |
-| GENERATOR | Synthetic generator reproduces all fixtures cell by cell (generate.py, seed 731) | 12 | 0 | 0 | 23.6 s |
+| GENERATOR | Synthetic generator reproduces all fixtures cell by cell (generate.py, seed 731) | 12 | 0 | 0 | 21.1 s |
 
-Browser metrics (E2E-02): Load & Match 1422 ms for the full synthetic pack (4.4 MB, 109k history rows); JS heap 133 MB; SpendIQ console errors: 0. PromoIQ pre-existing page errors on open (not caused by SpendIQ): 1.
+Browser metrics (E2E-02): Load & Match 1155 ms for the full synthetic pack (4.4 MB, 109k history rows); JS heap 133 MB; SpendIQ console errors: 0. PromoIQ pre-existing page errors on open (not caused by SpendIQ): 1.
 
 ### Test case results
 
@@ -173,41 +173,53 @@ Browser metrics (E2E-02): Load & Match 1422 ms for the full synthetic pack (4.4 
 | INT-048 | performance: 30 evaluations < 2 s | PASS | evidence/test-logs/int.tap |
 | INT-049 | blank plan baseline falls back to clean history × duration, labelled (no arbitrary value) | PASS | evidence/test-logs/int.tap |
 | INT-050 | cannibalized SKU accepted as code, "Label \| code" or exact label; specific reasons otherwise | PASS | evidence/test-logs/int.tap |
-| INT-051 | plan Baseline_Units in physical cases are converted to EU with the SKU pack (bottles × ml / 9000) | PASS | evidence/test-logs/int.tap |
-| INT-052 | SKU mapping Package Configuration drives EU/case (priority over PRICE_MASTER) for plan cases and funding base | PASS | evidence/test-logs/int.tap |
-| INT-053 | trade coverage: weeks outside the Trade Spend window are never clean, and economics use covered weeks only | PASS | evidence/test-logs/int.tap |
-| INT-054 | PERF-01 model build + 30 evaluations on 4× history within budget | PASS | evidence/test-logs/int.tap |
-| INT-055 | legacy snapshot has 30 rows and no errors | PASS | evidence/test-logs/int.tap |
-| INT-056 | regression TEST-001 | PASS | evidence/test-logs/int.tap |
-| INT-057 | regression TEST-002 | PASS | evidence/test-logs/int.tap |
-| INT-058 | regression TEST-003 | PASS | evidence/test-logs/int.tap |
-| INT-059 | regression TEST-004 | PASS | evidence/test-logs/int.tap |
-| INT-060 | regression TEST-005 | PASS | evidence/test-logs/int.tap |
-| INT-061 | regression TEST-006 | PASS | evidence/test-logs/int.tap |
-| INT-062 | regression TEST-007 | PASS | evidence/test-logs/int.tap |
-| INT-063 | regression TEST-008 | PASS | evidence/test-logs/int.tap |
-| INT-064 | regression TEST-009 | PASS | evidence/test-logs/int.tap |
-| INT-065 | regression TEST-010 | PASS | evidence/test-logs/int.tap |
-| INT-066 | regression TEST-011 | PASS | evidence/test-logs/int.tap |
-| INT-067 | regression TEST-012 | PASS | evidence/test-logs/int.tap |
-| INT-068 | regression TEST-013 | PASS | evidence/test-logs/int.tap |
-| INT-069 | regression TEST-014 | PASS | evidence/test-logs/int.tap |
-| INT-070 | regression TEST-015 | PASS | evidence/test-logs/int.tap |
-| INT-071 | regression TEST-016 | PASS | evidence/test-logs/int.tap |
-| INT-072 | regression TEST-017 | PASS | evidence/test-logs/int.tap |
-| INT-073 | regression TEST-018 | PASS | evidence/test-logs/int.tap |
-| INT-074 | regression TEST-019 | PASS | evidence/test-logs/int.tap |
-| INT-075 | regression TEST-020 | PASS | evidence/test-logs/int.tap |
-| INT-076 | regression TEST-021 | PASS | evidence/test-logs/int.tap |
-| INT-077 | regression TEST-022 | PASS | evidence/test-logs/int.tap |
-| INT-078 | regression TEST-023 | PASS | evidence/test-logs/int.tap |
-| INT-079 | regression TEST-024 | PASS | evidence/test-logs/int.tap |
-| INT-080 | regression TEST-025 | PASS | evidence/test-logs/int.tap |
-| INT-081 | regression TEST-026 | PASS | evidence/test-logs/int.tap |
-| INT-082 | regression TEST-027 | PASS | evidence/test-logs/int.tap |
-| INT-083 | regression TEST-028 | PASS | evidence/test-logs/int.tap |
-| INT-084 | regression TEST-029 | PASS | evidence/test-logs/int.tap |
-| INT-085 | regression TEST-030 | PASS | evidence/test-logs/int.tap |
+| INT-051 | P0-UNITS-01 bottles → EU: 1,397 bottles × 700 ml / 9000 = 108.65555556 EU; expected 141.25222222 EU | PASS | evidence/test-logs/int.tap |
+| INT-052 | P0-UNITS-02 the old defect value (bottles read as cases = 1,303.86666667 EU) only appears when cases are declared | PASS | evidence/test-logs/int.tap |
+| INT-053 | P0-UNITS-03 Volume_Unit column overrides the import setting; EU input is not converted again | PASS | evidence/test-logs/int.tap |
+| INT-054 | P0-UNITS-04 no silent default: undeclared unit → baseline N.A. (DATA REVIEW), never history-substituted | PASS | evidence/test-logs/int.tap |
+| INT-055 | P0-UNITS-05 plan episode totals are never multiplied by duration | PASS | evidence/test-logs/int.tap |
+| INT-056 | P0-UNITS-06 Forward_Buying_Risk is qualitative by default (no giveback); numeric rate only under the legacy setting | PASS | evidence/test-logs/int.tap |
+| INT-057 | SKU mapping Package Configuration drives EU/case (priority over PRICE_MASTER) for plan cases and funding base | PASS | evidence/test-logs/int.tap |
+| INT-058 | trade coverage: weeks outside the Trade Spend window are never clean, and economics use covered weeks only | PASS | evidence/test-logs/int.tap |
+| INT-059 | PERF-01 model build + 30 evaluations on 4× history within budget | PASS | evidence/test-logs/int.tap |
+| INT-060 | legacy snapshot has 30 rows and no errors | PASS | evidence/test-logs/int.tap |
+| INT-061 | regression TEST-001 | PASS | evidence/test-logs/int.tap |
+| INT-062 | regression TEST-002 | PASS | evidence/test-logs/int.tap |
+| INT-063 | regression TEST-003 | PASS | evidence/test-logs/int.tap |
+| INT-064 | regression TEST-004 | PASS | evidence/test-logs/int.tap |
+| INT-065 | regression TEST-005 | PASS | evidence/test-logs/int.tap |
+| INT-066 | regression TEST-006 | PASS | evidence/test-logs/int.tap |
+| INT-067 | regression TEST-007 | PASS | evidence/test-logs/int.tap |
+| INT-068 | regression TEST-008 | PASS | evidence/test-logs/int.tap |
+| INT-069 | regression TEST-009 | PASS | evidence/test-logs/int.tap |
+| INT-070 | regression TEST-010 | PASS | evidence/test-logs/int.tap |
+| INT-071 | regression TEST-011 | PASS | evidence/test-logs/int.tap |
+| INT-072 | regression TEST-012 | PASS | evidence/test-logs/int.tap |
+| INT-073 | regression TEST-013 | PASS | evidence/test-logs/int.tap |
+| INT-074 | regression TEST-014 | PASS | evidence/test-logs/int.tap |
+| INT-075 | regression TEST-015 | PASS | evidence/test-logs/int.tap |
+| INT-076 | regression TEST-016 | PASS | evidence/test-logs/int.tap |
+| INT-077 | regression TEST-017 | PASS | evidence/test-logs/int.tap |
+| INT-078 | regression TEST-018 | PASS | evidence/test-logs/int.tap |
+| INT-079 | regression TEST-019 | PASS | evidence/test-logs/int.tap |
+| INT-080 | regression TEST-020 | PASS | evidence/test-logs/int.tap |
+| INT-081 | regression TEST-021 | PASS | evidence/test-logs/int.tap |
+| INT-082 | regression TEST-022 | PASS | evidence/test-logs/int.tap |
+| INT-083 | regression TEST-023 | PASS | evidence/test-logs/int.tap |
+| INT-084 | regression TEST-024 | PASS | evidence/test-logs/int.tap |
+| INT-085 | regression TEST-025 | PASS | evidence/test-logs/int.tap |
+| INT-086 | regression TEST-026 | PASS | evidence/test-logs/int.tap |
+| INT-087 | regression TEST-027 | PASS | evidence/test-logs/int.tap |
+| INT-088 | regression TEST-028 | PASS | evidence/test-logs/int.tap |
+| INT-089 | regression TEST-029 | PASS | evidence/test-logs/int.tap |
+| INT-090 | regression TEST-030 | PASS | evidence/test-logs/int.tap |
+| INT-091 | UNITS-FIX-01 plan V8 declares Volume_Unit = Bottles on every row; no import-unit setting needed | PASS | evidence/test-logs/int.tap |
+| INT-092 | UNITS-FIX UNIT-001 (700 ml × 12) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-093 | UNITS-FIX UNIT-002 (1000 ml × 12) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-094 | UNITS-FIX UNIT-003 (375 ml × 24) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-095 | UNITS-FIX UNIT-004 (200 ml × 48) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-096 | UNITS-FIX UNIT-005 (750 ml × 6) matches the independent oracle | PASS | evidence/test-logs/int.tap |
+| INT-097 | UNITS-FIX-REC before/after reconciliation over the same eligible universe | PASS | evidence/test-logs/int.tap |
 | E2E-001 | E2E-01 load error handling: missing required sources reported inline, no crash | PASS | evidence/test-logs/e2e.tap |
 | E2E-002 | E2E-02 Load & Match with the synthetic pack; 30 rows; no console errors | PASS | evidence/test-logs/e2e.tap |
 | E2E-003 | E2E-03 displayed values reconcile with the independent oracle | PASS | evidence/test-logs/e2e.tap |
@@ -225,4 +237,6 @@ Browser metrics (E2E-02): Load & Match 1422 ms for the full synthetic pack (4.4 
 | E2E-015 | E2E-14 no console errors across the session | PASS | evidence/test-logs/e2e.tap |
 | E2E-016 | SEC-01 hostile strings in plan / SKU master / guideline are rendered inert | PASS | evidence/test-logs/e2e.tap |
 | E2E-017 | SEC-02 no network requests; CSP blocks fetch and external resources | PASS | evidence/test-logs/e2e.tap |
+| E2E-018 | UNITS-E2E-01 legacy plan without Volume_Unit is rejected until the import unit is selected | PASS | evidence/test-logs/e2e.tap |
+| E2E-019 | UNITS-E2E-02 V8 plan in bottles: 1,397 bottles × 700 ml → 108.66 EU, expected 141.25 EU, lineage shown | PASS | evidence/test-logs/e2e.tap |
 <!-- AUTO:END -->

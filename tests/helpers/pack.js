@@ -10,7 +10,7 @@ export const PACK_FILES = {
   history: { volume: ['Weekly_Depletions_Synthetic.xlsx'], trade: ['Trade_Spend_Synthetic.xlsx'], value: ['GSV_NSV_Synthetic.xlsx'] },
 };
 // README settings for the synthetic pack
-export const PACK_SETTINGS = { fx: 50, funding: 1, scale: 1, caseUnit: 'PHYSICAL' };
+export const PACK_SETTINGS = { fx: 50, funding: 1, scale: 1, caseUnit: 'PHYSICAL', planUnit: 'EU', forwardMode: 'RATE' }; // synthetic pack: Baseline_Units are EU (9 L packs), numeric giveback
 const f = (n) => ({ name: n, buffer: new Uint8Array(readFileSync(path.join(PACK, n))) });
 let cached = null;
 export async function loadPack(extra = {}) {

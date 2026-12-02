@@ -5,6 +5,7 @@ import { createRegistry, STATUS, STATUS_LABEL, APPROVAL_TYPE_LABEL, policyBreach
 import { approvedPlanWorkbook, ENGINE_VERSION } from '../app/export.js';
 import { calc } from '../engine/calc.js';
 import { CANONICAL_CHANNELS } from '../domain/keys.js';
+import { UNIT_LABEL } from '../domain/units.js';
 import { money, pct, mult, int, dec, esc, NA } from '../util/format.js';
 import { isNum } from '../util/num.js';
 import { responseChart, waterfallChart, exportSvg, exportPng, download } from './charts.js';
@@ -48,7 +49,7 @@ function renderHistoryFiles(id) {
 function readSettings() {
   const n = (id) => { const v = $(id).value.trim(); return v === '' ? null : Number(v); };
   return {
-    fx: n('#setFx') ?? DEFAULT_SETTINGS.fx, funding: (n('#setFunding') ?? 100) / 100, scale: Number($('#setScale').value), caseUnit: $('#setCaseUnit').value, planUnit: $('#setPlanUnit').value,
+    fx: n('#setFx') ?? DEFAULT_SETTINGS.fx, funding: (n('#setFunding') ?? 100) / 100, scale: Number($('#setScale').value), caseUnit: $('#setCaseUnit').value, planUnit: $('#setPlanUnit').value, forwardMode: $('#setForwardMode').value,
     hurdle: n('#setHurdle') ?? 0, cfDiscount: (n('#setCf') ?? 0) / 100, budget: n('#setBudget'), allowProxy: $('#setProxy').checked, proxyOtherPerEU: n('#setProxyOther'),
   };
 }
@@ -67,6 +68,8 @@ async function loadAll() {
     files.history = {};
     for (const h of HISTORY) files.history[h.id] = await Promise.all(S.history[h.id].map(buf));
     const src = await loadSources(files, { onProgress: setProgress });
+    const undeclared = src.planning.rows.filter((r) => !r.volumeUnit).length;
+    if (undeclared && !readSettings().planUnit) throw new Error(`Promo plan: ${undeclared} row(s) have no Volume_Unit column/value. Select "Plan volume unit" (Bottles, Physical cases or EU) in Assumptions before Load & Match — SpendIQ never assumes the unit.`);
     await new Promise((r) => setTimeout(r, 0));
     const model = createModel(src, readSettings());
     S.src = src; S.model = model;
@@ -94,7 +97,7 @@ function applySettings() {
     const p = rec.origin === 'PLAN' && planById.get(rec.uid);
     if (!p || rec.scenario.baselineEU !== rec.scenario.planBaselineEU) continue;
     const f = S.model.scenarioFromPlan(p);
-    Object.assign(rec.scenario, { baselineEU: f.baselineEU, baselineCases: f.baselineCases, euPerCase: f.euPerCase, baselineConversionError: f.baselineConversionError, planBaselineEU: f.planBaselineEU });
+    for (const k of ['baselineEU', 'planBaselineEU', 'baselineRaw', 'baselineUnit', 'baselineConversionError', 'baselineLineage', 'promoRaw', 'promoEU', 'promoLineage', 'forward', 'forwardRisk', 'forwardSource', 'planPricesPerEU']) rec.scenario[k] = f[k];
   }
   const staled = S.reg.revalidate(S.model.evaluate);
   renderHealth(); renderAll();
@@ -139,7 +142,7 @@ function renderResults() {
   const pf = portfolio(list);
   const approved = list.filter((r) => r.status === STATUS.APPROVED).length;
   $('#resultsKpis').innerHTML = S.model ? [
-    kpi('Commercial planned spend', money(pf.plannedSpend), `${pf.plannedKnown}/${pf.n} rows with planned spend`, { Source: 'Planned_Trade_Spend (1_PROMO_PLAN)', Unit: 'USD', Note: 'Separate from modeled spend' }),
+    kpi('Commercial planned spend', money(pf.plannedSpendValid), `same universe ${pf.validN}/${pf.n} · all rows ${money(pf.plannedSpend)}`, { Source: 'Planned_Trade_Spend (1_PROMO_PLAN), absolute USD', Universe: 'Same eligible rows as modeled spend and net GP', Gap: pf.plannedSpendValid != null && pf.modeledSpend != null ? `Modeled − planned = ${money(pf.modeledSpend - pf.plannedSpendValid)}` : null }),
     kpi('Modeled spend', money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Formula: 'Σ Expected EU × funding base/EU × depth', Universe: 'rows with net GP and spend > 0', Unit: 'USD' }),
     kpi('Net incremental GP', money(pf.netGP), `valid universe ${pf.validN}/${pf.n}`, { Formula: 'Σ (promo GP − counterfactual GP − giveback GP − cannibalization GP)', Unit: 'USD' }, sign(pf.netGP)),
     kpi('Portfolio net iROI', mult(pf.netIroi), 'Σ net GP / Σ modeled spend (same universe)', { 'Break-even': '0.00x', Hurdle: `${S.model.settings.hurdle.toFixed(2)}x` }, sign(pf.netIroi)),
@@ -234,7 +237,7 @@ function renderDecision() {
     kpi('Approved modeled spend', money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Universe: 'APPROVED rows with net GP and spend > 0 (same as GP)', Unit: 'USD' }),
     kpi('Approved net GP', money(pf.netGP), 'same universe as spend', { Formula: 'Σ net incremental GP' }, sign(pf.netGP)),
     kpi('Approved net iROI', mult(pf.netIroi), 'Σ net GP / Σ modeled spend', null, sign(pf.netIroi)),
-    kpi('Commercial planned spend', money(pf.plannedSpend), 'separate from modeled spend'),
+    kpi('Commercial planned spend', money(pf.plannedSpendValid), `same universe as modeled spend · all approved ${money(pf.plannedSpend)}`),
     kpi('Net incremental EU', int(pf.incEUKnown ? pf.incEU : null), `${pf.incEUKnown}/${pf.n} rows with net EU`),
   ].join('');
   const groups = [STATUS.APPROVED, STATUS.TEST, STATUS.STALE, STATUS.REJECTED].map((st) => {
@@ -276,7 +279,8 @@ function openScenario(sc, uid) {
   $('#labMode').value = sc.mode || 'C'; $('#labCf').value = isNum(sc.cfDiscount) ? +(sc.cfDiscount * 100).toFixed(4) : '';
   $('#labDiscount').value = (sc.discount ?? 0) * 100; $('#labUplift').value = (sc.uplift ?? 0) * 100;
   $('#labForward').value = (sc.forward ?? 0) * 100; $('#labCannib').value = (sc.cannib ?? 0) * 100; $('#labCannibSku').value = (sc.cannibSku && S.model?.resolveSku(sc.cannibSku)?.id) || sc.cannibSku || '';
-  S.lab.meta = { promoId: sc.promoId, origin: sc.origin, market: sc.market, fy: sc.fy, plannedSpend: sc.plannedSpend, mechanic: sc.mechanic, channelRaw: sc.channelRaw };
+  S.lab.meta = { promoId: sc.promoId, origin: sc.origin, market: sc.market, fy: sc.fy, plannedSpend: sc.plannedSpend, mechanic: sc.mechanic, channelRaw: sc.channelRaw,
+    planBaselineEU: sc.planBaselineEU, baselineLineage: sc.baselineLineage, baselineRaw: sc.baselineRaw, baselineUnit: sc.baselineUnit, forwardRisk: sc.forwardRisk, forwardSource: sc.forwardSource, planPricesPerEU: sc.planPricesPerEU, promoLineage: sc.promoLineage };
   S.lab.context = ctxKey();
 }
 function openInLab(uid) {
@@ -294,6 +298,10 @@ function labScenario() {
     baselineEU: n('#labBase'), mode: $('#labMode').value, cfDiscount: $('#labCf').value === '' ? null : n('#labCf') / 100,
     discount: n('#labDiscount') / 100, uplift: n('#labUplift') / 100, forward: n('#labForward') / 100, cannib: n('#labCannib') / 100, cannibSku: $('#labCannibSku').value,
     plannedSpend: S.lab.uid ? meta.plannedSpend ?? null : null, mechanic: meta.mechanic || 'Discount', channelRaw: meta.channelRaw,
+    // plan lineage survives only while the lab baseline still equals the converted plan baseline
+    ...(S.lab.uid && meta.baselineLineage && Math.abs((n('#labBase') ?? NaN) - meta.planBaselineEU) < 1e-6
+      ? { baselineLineage: meta.baselineLineage, baselineRaw: meta.baselineRaw, baselineUnit: meta.baselineUnit, planBaselineEU: meta.planBaselineEU, promoLineage: meta.promoLineage } : {}),
+    forwardRisk: meta.forwardRisk, forwardSource: meta.forwardSource, planPricesPerEU: meta.planPricesPerEU,
   };
 }
 /** Context change (SKU / channel / period) detaches from the origin row and resets baseline from history (or blank). */
@@ -347,7 +355,7 @@ function renderLab() {
   $('#labBanner').innerHTML = rec && rec.status !== STATUS.DRAFT && rec.decidedFingerprint !== e.fingerprint ? `<div class="banner">Editing ${esc(rec.promoId)} — saving or deciding replaces the existing row (no duplicate). Current edits differ from the ${STATUS_LABEL[rec.status]} version.</div>` : '';
   const prov = (formula, extra = {}) => ({ Formula: formula, Tier: econ.tierLabel, Period: `${sc.start || NA} → ${sc.end || NA} (${dec(e.input.weeks)} wks)`, Mode: sc.mode, ...extra });
   $('#labKpis').innerHTML = [
-    kpi('Expected EU', int(r.vol), `baseline ${int(r.base)} · uplift ${pct(e.input.uplift)}`, prov('Baseline EU × (1 + uplift)', { Unit: 'EU 9L', 'Baseline source': e.input.baselineSource, 'Uplift source': e.upliftSource })),
+    kpi('Expected EU', int(r.vol), `baseline ${int(r.base)} · uplift ${pct(e.input.uplift)}`, prov('Baseline EU × (1 + uplift)', { Unit: 'EU 9L', 'Baseline source': e.input.baselineSource, 'Plan expected units': sc.promoLineage || null, 'Uplift source': e.upliftSource, 'Time basis': 'Episode total (no duration multiplication on plan quantities)' })),
     kpi('Modeled spend', money(r.spend), `planned ${money(sc.plannedSpend)}`, prov('Expected EU × funding base/EU × depth', { Source: econ.sources?.fundingBase, Unit: 'USD' })),
     kpi('Net incremental GP', money(r.netGP), `pre-cannibalization ${money(r.preGP)}`, prov('Promo GP − counterfactual GP − giveback GP − cannibalization GP', { Unit: 'USD', Limitation: r.targetOk ? null : 'Cannibal target invalid: net N.A.' }), sign(r.netGP)),
     kpi('Net iROI', mult(r.netIroi), `pre-cannib ${mult(r.preIroi)} · break-even 0.00x · hurdle ${S.model.settings.hurdle.toFixed(2)}x`, prov('Net GP / modeled spend (N.A. if spend = 0)'), sign(r.netIroi)),
@@ -362,6 +370,9 @@ function renderLab() {
     m('COGS / EU', money(econ.cogs, 2), econ.sources?.cogs), m('Funding base / EU', money(econ.fundingBase, 2), econ.sources?.fundingBase),
     m('Guideline max', pct(e.guideline.depth), `${e.guideline.status} · ${e.guideline.source || e.guideline.reason}`),
     m('Clean history baseline', e.history.baseline.weeklyEU != null ? int(e.history.baseline.weeklyEU) + ' EU/wk' : NA, e.history.baseline.weeklyEU != null ? `${e.history.baseline.cleanWeeks} clean of ${e.history.baseline.observedWeeks} wks · promo share ${pct(e.history.baseline.promoShare)}` : e.history.baseline.reason),
+    sc.baselineRaw != null ? m('Plan volume (raw → EU)', `${int(sc.baselineRaw)} ${esc(UNIT_LABEL[sc.baselineUnit] || '?')}`, sc.baselineLineage || sc.baselineConversionError || '') : '',
+    sc.planPricesPerEU?.nsv != null ? m('Template NSV / EU (info)', money(sc.planPricesPerEU.nsv, 2), `NSV_per_Unit per bottle × 9000 / ml; engine uses history NSV ${money(econ.gsv != null ? econ.gsv - econ.other : null, 2)}`) : '',
+    sc.forwardRisk ? m('Forward buying risk', esc(sc.forwardRisk), sc.forwardSource || '') : '',
     m('Habitual promotion', e.history.baseline.habitual ? 'YES' : 'No', e.history.baseline.habitualDepth != null ? `habitual depth ${pct(e.history.baseline.habitualDepth)}` : ''),
     m('Cannibal target margin', sc.cannib > 0 ? money(e.target?.margin, 2) : '—', sc.cannib > 0 ? (e.target?.valid ? `${e.target.sku.id} counterfactual GP/EU (${e.target.tierLabel})` : `INVALID — ${e.target?.reason || ''} — net N.A.`) : 'no cannibalization'),
     e.memory.length ? m('Promo Memory (context only)', mult(e.memory[0].realized), `realized iROI ${e.memory[0].fy} ${e.memory[0].period}; never used to infer uplift`) : '',
@@ -397,7 +408,7 @@ function wire() {
   $('#loadBtn').addEventListener('click', loadAll);
   $('#exportPlan').addEventListener('click', exportPlan);
   ['#fltDecision', '#fltStatus'].forEach((s) => $(s).addEventListener('change', renderResults));
-  ['#setFx', '#setFunding', '#setScale', '#setCaseUnit', '#setPlanUnit', '#setHurdle', '#setCf', '#setBudget', '#setProxy', '#setProxyOther'].forEach((s) => $(s).addEventListener('change', applySettings));
+  ['#setFx', '#setFunding', '#setScale', '#setCaseUnit', '#setPlanUnit', '#setForwardMode', '#setHurdle', '#setCf', '#setBudget', '#setProxy', '#setProxyOther'].forEach((s) => $(s).addEventListener('change', applySettings));
   ['#labChannel', '#labPeriod', '#labSku'].forEach((s) => $(s).addEventListener('change', onContextChange));
   ['#labStart', '#labEnd', '#labBase', '#labMode', '#labCf', '#labCannibSku'].forEach((s) => $(s).addEventListener('change', renderLab));
   ['#labDiscount', '#labUplift', '#labForward', '#labCannib'].forEach((s) => $(s).addEventListener('input', renderLab));

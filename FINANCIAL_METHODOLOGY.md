@@ -6,7 +6,7 @@ All money is in **USD** and all volume in **EU (9-litre equivalent)**. Missing i
 
 | Input | Source | Rule |
 |---|---|---|
-| Baseline EU | `Baseline_Units` (1_PROMO_PLAN) | Total **physical cases** of the whole episode (RD template V7, confirmed by the business 2026-12-02). The engine converts to EU 9L as cases × bottles/case × ml / 9000, using the pack from PRICE_MASTER. Setting *Plan Baseline_Units unit* switches to *Already EU*. Without a pack it is N.A. (DATA REVIEW), never replaced. If blank, the clean historical baseline × duration is used and labelled. |
+| Baseline EU | `Baseline_Units` (1_PROMO_PLAN) | **Episode total in the declared unit** (see §1b). V8 contract: **bottles**, so EU = bottles × ml / 9000. The value is converted once, never multiplied by duration, and the raw value is kept alongside the EU figure. With no declared unit the baseline is N.A. If the plan baseline is blank, the clean historical baseline × duration is used and labelled. |
 | Duration | `Start_Date`, `End_Date` | Counted inclusively: days = end − start + 1, and weeks = days / 7. 2026-07-01 → 2026-07-28 = 28 days = 4 weeks. |
 | Cannibalized SKU | `Cannibalized_SKU` (template V8, column AU) | Required when `Cannibalization_%` > 0. Accepts a code, `Label \| code` (dropdown format) or an exact label. |
 | Depth, uplift, giveback, cannibalization | plan / levers | Numeric fractions with the sign kept (`fraction()`): `-15` → −0.15, `"12%"` → 0.12, and `1.2` → +120 %. This fixes V25 `rate()`, which flipped signs. |
@@ -16,6 +16,31 @@ All money is in **USD** and all volume in **EU (9-litre equivalent)**. Missing i
 | EU per physical case | SKU mapping `Package Configuration` (e.g. `06X01 STANDARD` = 6 × 1 bottles) × `Volume` (`0.75L` = 750 ml) / 9000 | Takes priority over the PRICE_MASTER pack. It is used for plan cases → EU, depletion cases → EU, and distributor price per case → funding base per EU. A PACK_MISMATCH warning is shown when the two masters disagree. |
 | Funding base / EU | PRICE_MASTER `Distributor_List_Price` per case ÷ EU per case × funding share | Used **only** as the base for funding the discount. It is never used as GSV or NSV. |
 | COGS / EU | COGS_MASTER `COGS_USD_Per_EU`, or per case ÷ `EU_Per_Case` | Only the promoted SKU's own COGS is used, never another SKU's. If missing → DATA REVIEW. |
+
+## 1b. Input unit contract (P0, 2026-12-02)
+| Source | Field | Unit | Normalization |
+|---|---|---|---|
+| Weekly Depletion | Depletion Volume | Physical cases | EU = cases × bottles/case × ml / 9000 (pack from SKU mapping, PRICE_MASTER fallback) |
+| Trade Spend | Cases_Unique | Physical cases | Same as above |
+| Trade Spend | Total_Trade_Spend_DOP | Absolute local currency (DOP) | ÷ FX |
+| Trade Spend | Discount_Rate / Raw_Discount_Pct | Decimal rate / signed percentage points | Rate = Discount_Rate; Raw_Discount_Pct is used as \|pp\| / 100 only when Discount_Rate is absent. Mismatches are flagged. |
+| GSV / NSV history | Depletion GSV / NSV | Configurable scale | Production: thousands of USD (×1000). Synthetic Pack V1: absolute USD (×1). |
+| Price Master | Distributor / Diageo GSV list price | USD per physical case | USD/EU = USD/case ÷ EU per case. The funding base uses the distributor price. |
+| COGS Master | COGS_USD_Per_Case / COGS_USD_Per_EU | USD per case / USD per EU | The per-EU value is used when present. Otherwise USD/case ÷ EU per case (SKU pack). A mismatch between the two is flagged. |
+| Promo Planning V8 | Baseline_Units, Expected_Promo_Units | **Bottles**, episode total | EU = bottles × ml / 9000 |
+| Promo Planning V8 | Regular_Price_Unit, Proposed_Promo_Price, NSV_per_Unit, COGS_per_Unit | USD per bottle | USD/EU = USD/bottle × 9000 / ml. Shown for information only; the engine uses masters and history. |
+| Promo Planning V8 | Planned_Trade_Spend | Absolute USD | Compared with modeled spend over the same eligible universe |
+| Promo Planning V8 | Forward_Buying_Risk | Qualitative classification | **Not** a giveback rate. A numeric giveback comes only from a `Giveback_%` column, or from the explicit legacy setting used by the synthetic pack. |
+
+**Unit declaration.**
+- Template V8 declares its unit per row in `Volume_Unit` (Bottles / Cases / EU).
+- Legacy templates without that column require an explicit import unit in Data & Settings ("Plan volume unit"). Load & Match is refused until one is selected; there is no silent default.
+- Every converted figure keeps its raw value and a lineage string (e.g. "1,397 bottles × 700 ml ÷ 9000 = 108.6556 EU · unit from Volume_Unit "Bottles""). The lineage appears in "source · formula" and in the export (`Baseline Lineage`).
+
+**Regression fixture** (12 × 700 ml, 1,397 bottles, uplift 30 %, discount 10 %):
+- baseline **108.65555556 EU**;
+- expected **141.25222222 EU**;
+- the defect value 1,303.86666667 EU (bottles read as cases) is reproduced only when cases are declared explicitly.
 
 ## 2. Economics tiers
 

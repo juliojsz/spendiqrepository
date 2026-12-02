@@ -119,21 +119,55 @@ test('cannibalized SKU accepted as code, "Label | code" or exact label; specific
   assert.match(m.evaluate({ ...p, cannibSku: '990030' }).target.reason, /lacks COGS/);
 });
 
-test('plan Baseline_Units in physical cases are converted to EU with the SKU pack (bottles × ml / 9000)', async () => {
-  const src = await loadPack();
-  const row = src.planning.rows[2];
-  const scaledPrice = { ...src.price, rows: src.price.rows.map((r) => (r.id === row.material ? { ...r, bpc: 12, size: 700, euFactor: (12 * 700) / 9000 } : r)) };
-  const mm = createModel({ ...src, price: scaledPrice }, { ...m.settings, planUnit: 'PHYSICAL' });
+// P0 unit contract regression: Promo Planning V8 Baseline_Units are BOTTLES (episode total).
+function unitFixture(src, extra = {}) {
+  const row = { ...src.planning.rows[2], baselineQty: 1397, promoQty: null, uplift: 0.3, discount: 0.1, volumeUnit: null, volumeUnitRaw: '', ...extra };
+  const sku = { ...src.sku, rows: src.sku.rows.map((s) => (s.id === row.material ? { ...s, size: 700, bpc: 12, packRaw: '12X01', euFactor: (12 * 700) / 9000 } : s)) };
+  return { row, src: { ...src, sku } };
+}
+test('P0-UNITS-01 bottles → EU: 1,397 bottles × 700 ml / 9000 = 108.65555556 EU; expected 141.25222222 EU', async () => {
+  const { row, src } = unitFixture(await loadPack());
+  const mm = createModel(src, { ...m.settings, planUnit: 'BOTTLES' });
   const e = mm.evaluate(mm.scenarioFromPlan(row));
-  assert.ok(Math.abs(e.result.base - 1000 * 12 * 0.7 / 9) < 1e-9);
-  assert.match(e.input.baselineSource, /1000 physical cases × 0\.9333 EU\/case/);
-  const eu = createModel({ ...src, price: scaledPrice }, { ...m.settings, planUnit: 'EU' });
-  assert.equal(eu.evaluate(eu.scenarioFromPlan(row)).result.base, 1000);
-  const noPack = createModel({ ...src, price: { ...src.price, rows: src.price.rows.filter((r) => r.id !== row.material) } }, { ...m.settings, planUnit: 'PHYSICAL' });
-  const n = noPack.evaluate(noPack.scenarioFromPlan(row));
-  assert.equal(n.result.base, null); assert.match(n.input.baselineSource, /no pack/);
+  assert.ok(Math.abs(e.result.base - 108.65555556) < 1e-8, `baseline ${e.result.base}`);
+  assert.ok(Math.abs(e.result.vol - 141.25222222) < 1e-8, `expected ${e.result.vol}`);
+  assert.match(e.input.baselineSource, /1,397 bottles × 700 ml ÷ 9000 = 108\.6556 EU/);
+  assert.equal(mm.scenarioFromPlan(row).baselineRaw, 1397, 'raw value preserved');
 });
-
+test('P0-UNITS-02 the old defect value (bottles read as cases = 1,303.86666667 EU) only appears when cases are declared', async () => {
+  const { row, src } = unitFixture(await loadPack());
+  const asCases = createModel(src, { ...m.settings, planUnit: 'PHYSICAL' });
+  assert.ok(Math.abs(asCases.evaluate(asCases.scenarioFromPlan(row)).result.base - 1303.86666667) < 1e-7);
+  const asBottles = createModel(src, { ...m.settings, planUnit: 'BOTTLES' });
+  assert.ok(Math.abs(asBottles.evaluate(asBottles.scenarioFromPlan(row)).result.base - 1303.86666667) > 1000);
+});
+test('P0-UNITS-03 Volume_Unit column overrides the import setting; EU input is not converted again', async () => {
+  const pack = await loadPack();
+  const { row, src } = unitFixture(pack, { volumeUnit: 'BOTTLES', volumeUnitRaw: 'Bottles' });
+  const mm = createModel(src, { ...m.settings, planUnit: 'PHYSICAL' });
+  assert.ok(Math.abs(mm.evaluate(mm.scenarioFromPlan(row)).result.base - 108.65555556) < 1e-8);
+  const eu = unitFixture(pack, { volumeUnit: 'EU', volumeUnitRaw: 'EU', baselineQty: 108.65555556 });
+  const me = createModel(eu.src, m.settings);
+  assert.equal(me.evaluate(me.scenarioFromPlan(eu.row)).result.base, 108.65555556);
+});
+test('P0-UNITS-04 no silent default: undeclared unit → baseline N.A. (DATA REVIEW), never history-substituted', async () => {
+  const { row, src } = unitFixture(await loadPack());
+  const mm = createModel(src, { ...m.settings, planUnit: '' });
+  const e = mm.evaluate(mm.scenarioFromPlan(row));
+  assert.equal(e.result.base, null); assert.match(e.input.baselineSource, /unspecified unit|not specified/); assert.equal(e.decision.action, 'DATA REVIEW');
+});
+test('P0-UNITS-05 plan episode totals are never multiplied by duration', async () => {
+  const { row, src } = unitFixture(await loadPack());
+  const mm = createModel(src, { ...m.settings, planUnit: 'BOTTLES' });
+  for (const end of ['2026-07-07', '2026-07-28', '2026-09-30']) assert.ok(Math.abs(mm.evaluate({ ...mm.scenarioFromPlan(row), end }).result.base - 108.65555556) < 1e-8, end);
+});
+test('P0-UNITS-06 Forward_Buying_Risk is qualitative by default (no giveback); numeric rate only under the legacy setting', async () => {
+  const src = await loadPack();
+  const p = src.planning.rows.find((x) => x.promoId === 'TEST-007');
+  const q = createModel(src, { ...m.settings, forwardMode: 'QUALITATIVE' });
+  assert.equal(q.scenarioFromPlan(p).forward, 0); assert.equal(q.evaluate(q.scenarioFromPlan(p)).result.giveback, 0);
+  assert.equal(m.scenarioFromPlan(p).forward, 0.2);
+});
 test('SKU mapping Package Configuration drives EU/case (priority over PRICE_MASTER) for plan cases and funding base', async () => {
   const src = await loadPack();
   const row = src.planning.rows[2];

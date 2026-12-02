@@ -2,6 +2,7 @@
 import { locateHeader, locateInWorkbook, pickSheet, cell } from './headers.js';
 import { num, fraction } from '../util/num.js';
 import { canonicalChannel, cleanId, parseDate, isoDate, duration, euPerCase, normText } from '../domain/keys.js';
+import { parseVolumeUnit } from '../domain/units.js';
 
 const issue = (level, code, msg, ref) => ({ level, code, msg, ref });
 const text = (v) => (v == null ? '' : String(v).trim());
@@ -18,7 +19,10 @@ export async function parsePlanning(wb) {
     baseline: ['Baseline_Units', 'Baseline Units', 'Baseline EU'], promoUnits: ['Expected_Promo_Units', 'Expected Promo Units'],
     uplift: ['Expected_Uplift_%', 'Expected Uplift %', 'Expected Uplift'], plannedSpend: ['Planned_Trade_Spend', 'Planned Trade Spend'],
     cannibSku: ['Cannibalized_SKU', 'Cannibalized SKU'], cannib: ['Cannibalization_%', 'Cannibalization %'],
-    forward: ['Forward_Buying_Risk', 'Forward Buying Risk', 'Forward Buying %'], mechanic: ['Promo_Mechanic', 'Promo Mechanic', 'Mechanic'],
+    forward: ['Forward_Buying_Risk', 'Forward Buying Risk'], giveback: ['Giveback_%', 'Giveback %', 'Forward_Buying_%', 'Forward Buying %'],
+    mechanic: ['Promo_Mechanic', 'Promo Mechanic', 'Mechanic'], volumeUnit: ['Volume_Unit', 'Volume Unit', 'Baseline_Unit', 'Units_Basis'],
+    packMl: ['Pack_ml', 'Pack ML', 'Pack_ML', 'Bottle_Size_ML'], regularPrice: ['Regular_Price_Unit', 'Regular Price Unit'], promoPrice: ['Proposed_Promo_Price', 'Proposed Promo Price'],
+    nsvUnit: ['NSV_per_Unit', 'NSV per Unit'], cogsUnit: ['COGS_per_Unit', 'COGS per Unit'],
   };
   const { headerRow, idx } = locateHeader(rows, spec, ['promoId', 'channel', 'skuSelection', 'discount', 'period'], { context: 'Promo Planning' });
   const out = [], issues = [], seen = new Map();
@@ -35,13 +39,22 @@ export async function parsePlanning(wb) {
       channelRaw: text(c('channel')), channel: canonicalChannel(c('channel')),
       skuSelection: text(c('skuSelection')), material, brand: text(c('brand')),
       start: isoDate(parseDate(c('start'))), end: isoDate(parseDate(c('end'))), days: d.days, weeks: d.weeks,
-      discount: fraction(c('discount')), baselineEU: num(c('baseline')), promoEU: num(c('promoUnits')),
+      discount: fraction(c('discount')),
+      // raw quantities are kept as entered; conversion to EU happens once, in the model, with explicit unit metadata
+      baselineQty: num(c('baseline')), promoQty: num(c('promoUnits')),
+      volumeUnitRaw: text(c('volumeUnit')), volumeUnit: parseVolumeUnit(c('volumeUnit')), packMl: num(c('packMl')),
+      regularPriceUnit: num(c('regularPrice')), promoPriceUnit: num(c('promoPrice')), nsvPerUnit: num(c('nsvUnit')), cogsPerUnit: num(c('cogsUnit')),
       uplift: fraction(c('uplift')), plannedSpend: num(c('plannedSpend')),
-      cannibSku: cleanId(c('cannibSku')), cannib: fraction(c('cannib')) ?? 0, forward: fraction(c('forward')) ?? 0,
+      cannibSku: cleanId(c('cannibSku')), cannib: fraction(c('cannib')) ?? 0,
+      // Forward_Buying_Risk is a qualitative classification in template V8; a numeric giveback rate only comes from
+      // an explicit Giveback_% column (or, for legacy/synthetic files, the "numeric risk = rate" setting in the model)
+      forwardRaw: c('forward') == null ? '' : String(c('forward')).trim(), givebackRate: fraction(c('giveback')),
       mechanic: text(c('mechanic')) || 'Discount', sourceRow: r + 1,
     };
-    if (rec.uplift == null && rec.baselineEU > 0 && rec.promoEU != null) rec.uplift = rec.promoEU / rec.baselineEU - 1;
-    if (rec.uplift != null && rec.baselineEU > 0 && rec.promoEU != null && Math.abs(rec.baselineEU * (1 + rec.uplift) - rec.promoEU) > 0.5)
+    if (c('volumeUnit') != null && String(c('volumeUnit')).trim() && !rec.volumeUnit) issues.push(issue('error', 'VOLUME_UNIT_UNKNOWN', `${promoId}: Volume_Unit "${c('volumeUnit')}" not recognised (use BOTTLES, CASES or EU).`, `row ${r + 1}`));
+    // uplift from units is unit-independent (same unit in numerator and denominator)
+    if (rec.uplift == null && rec.baselineQty > 0 && rec.promoQty != null) rec.uplift = rec.promoQty / rec.baselineQty - 1;
+    if (rec.uplift != null && rec.baselineQty > 0 && rec.promoQty != null && Math.abs(rec.baselineQty * (1 + rec.uplift) - rec.promoQty) > 0.5)
       issues.push(issue('warn', 'UPLIFT_UNITS_MISMATCH', `${promoId}: Expected_Uplift_% and Expected_Promo_Units disagree; uplift % used.`, `row ${r + 1}`));
     if (!rec.channel) issues.push(issue('warn', 'CHANNEL_UNMAPPED', `${promoId}: channel "${rec.channelRaw}" has no canonical mapping.`, `row ${r + 1}`));
     if (rec.days == null) issues.push(issue('warn', 'DATES_INVALID', `${promoId}: start/end dates missing or inverted.`, `row ${r + 1}`));
@@ -186,6 +199,9 @@ export async function parseCogs(wb) {
     let perEU = num(cell(row, idx.perEU));
     const perCase = num(cell(row, idx.perCase)), epc = num(cell(row, idx.euPerCase));
     if (perEU == null && perCase != null && epc > 0) perEU = perCase / epc;
+    // per-case COGS without EU_Per_Case: converted later in the model with the SKU pack (USD/case ÷ EU/case)
+    if (perEU == null && perCase != null && perCase >= 0) { map.set(id, { id, perEU: null, perCase, needsPack: true, sourceRow: r + 1 }); continue; }
+    if (perEU != null && perCase != null && epc > 0 && Math.abs(perEU - perCase / epc) > 0.01) issues.push(issue('warn', 'COGS_UNIT_MISMATCH', `SKU ${id}: COGS_USD_Per_EU ${perEU} ≠ COGS_USD_Per_Case ${perCase} ÷ EU_Per_Case ${epc}; per-EU value used.`, `row ${r + 1}`));
     if (perEU == null || perEU < 0) { issues.push(issue('warn', 'COGS_INVALID', `SKU ${id}: COGS missing/negative; SKU will be DATA REVIEW.`, `row ${r + 1}`)); continue; }
     if (map.has(id) && Math.abs(map.get(id).perEU - perEU) > 1e-9) { issues.push(issue('error', 'COGS_CONFLICT', `SKU ${id}: conflicting COGS rows; SKU excluded (DATA REVIEW).`, `row ${r + 1}`)); map.set(id, { id, perEU: null, conflict: true }); continue; }
     map.set(id, { id, perEU, status: text(cell(row, idx.status)), sourceRow: r + 1 });

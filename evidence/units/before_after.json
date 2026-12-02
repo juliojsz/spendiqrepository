@@ -1,0 +1,132 @@
+{
+  "fixture": "tests/fixtures/units (synthetic)",
+  "settings": {
+    "fx": 60,
+    "scale": 1,
+    "funding": 1,
+    "caseUnit": "PHYSICAL",
+    "planUnit": "",
+    "forwardMode": "QUALITATIVE"
+  },
+  "rows": [
+    {
+      "promoId": "UNIT-001",
+      "pack": "12 × 700 ml",
+      "baselineBottles": 1397,
+      "before": {
+        "baselineEU": 1303.8666666666666,
+        "expectedEU": 1695.0266666666666,
+        "modeledSpend": 23972.52,
+        "netGP": -5113.019999999931,
+        "netIroi": -0.21328671328671042
+      },
+      "after": {
+        "baselineEU": 108.65555555555555,
+        "expectedEU": 141.25222222222223,
+        "modeledSpend": 1997.71,
+        "netGP": -426.0849999999946,
+        "netIroi": -0.21328671328671056
+      },
+      "plannedSpend": 1997.7100000000003,
+      "inflation": 12
+    },
+    {
+      "promoId": "UNIT-002",
+      "pack": "12 × 1000 ml",
+      "baselineBottles": 2400,
+      "before": {
+        "baselineEU": 3200,
+        "expectedEU": 3679.9999999999995,
+        "modeledSpend": 39743.99999999999,
+        "netGP": -17280.00000000003,
+        "netIroi": -0.434782608695653
+      },
+      "after": {
+        "baselineEU": 266.6666666666667,
+        "expectedEU": 306.6666666666667,
+        "modeledSpend": 3312,
+        "netGP": -1440.0000000000036,
+        "netIroi": -0.43478260869565327
+      },
+      "plannedSpend": 3312,
+      "inflation": 12
+    },
+    {
+      "promoId": "UNIT-003",
+      "pack": "24 × 375 ml",
+      "baselineBottles": 4800,
+      "before": {
+        "baselineEU": 4800,
+        "expectedEU": 6000,
+        "modeledSpend": 107136.00000000001,
+        "netGP": -44640.00000000035,
+        "netIroi": -0.41666666666666985
+      },
+      "after": {
+        "baselineEU": 200,
+        "expectedEU": 250,
+        "modeledSpend": 4464,
+        "netGP": -1860.0000000000146,
+        "netIroi": -0.4166666666666699
+      },
+      "plannedSpend": 4464,
+      "inflation": 24
+    },
+    {
+      "promoId": "UNIT-004",
+      "pack": "48 × 200 ml",
+      "baselineBottles": 9600,
+      "before": {
+        "baselineEU": 10240,
+        "expectedEU": 11264,
+        "modeledSpend": 98841.6,
+        "netGP": -35251.20000000007,
+        "netIroi": -0.35664335664335733
+      },
+      "after": {
+        "baselineEU": 213.33333333333334,
+        "expectedEU": 234.66666666666669,
+        "modeledSpend": 2059.2000000000003,
+        "netGP": -734.4000000000015,
+        "netIroi": -0.3566433566433573
+      },
+      "plannedSpend": 2059.2000000000003,
+      "inflation": 48
+    },
+    {
+      "promoId": "UNIT-005",
+      "pack": "6 × 750 ml",
+      "baselineBottles": 300,
+      "before": {
+        "baselineEU": 150,
+        "expectedEU": 210,
+        "modeledSpend": 20160,
+        "netGP": -8927.999999999996,
+        "netIroi": -0.44285714285714267
+      },
+      "after": {
+        "baselineEU": 25,
+        "expectedEU": 35,
+        "modeledSpend": 3360,
+        "netGP": -1487.999999999999,
+        "netIroi": -0.44285714285714256
+      },
+      "plannedSpend": 3360,
+      "inflation": 6
+    }
+  ],
+  "totals": {
+    "before": {
+      "modeledSpend": 289854.12,
+      "netGP": -111212.22000000038,
+      "netIroi": -0.3836834197837187
+    },
+    "after": {
+      "modeledSpend": 15192.91,
+      "netGP": -5948.485000000013,
+      "netIroi": -0.3915303256584824
+    },
+    "plannedSpend": 15192.91,
+    "universe": 5
+  }
+}

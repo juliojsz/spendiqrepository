@@ -14,7 +14,7 @@ Click **Choose** on each card.
 
 | # | Source | Expected content |
 |---|---|---|
-| 01 | Promo Planning Template | Sheet `1_PROMO_PLAN` (template V8 recommended: includes `Cannibalized_SKU`) |
+| 01 | Promo Planning Template | Sheet `1_PROMO_PLAN`. Template V8 recommended: `Cannibalized_SKU`, plus `Volume_Unit` (Bottles). Quantities are bottles per episode, prices USD per bottle, planned spend absolute USD. |
 | 02 | SKU Mapping | `SKU_MASTER`, `SKU MAP`, or the BW export (SKU, Individual Variant, Volume `0.75L`, Package Configuration `12X01`) |
 | 03 | COGS | `COGS_MASTER` (USD per EU or per case) |
 | 04 | Price List | `PRICE_MASTER` (distributor list price per case, effective dates) |
@@ -33,7 +33,8 @@ Click **+ Add** on each card. Several files per layer are allowed: Weekly Deplet
 | Funding share % (share of the discount Diageo funds) | confirm with Finance | 100 |
 | GSV/NSV input scale | K USD (×1000) | USD (×1) |
 | Depletion quantity unit | Physical cases | Physical cases |
-| Plan Baseline_Units unit | Physical cases | Physical cases (all synthetic packs = 1 EU) |
+| Plan volume unit (only if the plan has no `Volume_Unit` column) | **Bottles** (V8 contract); Load & Match refuses to run until it is set | EU |
+| Forward_Buying_Risk | Qualitative (no giveback) | Numeric giveback rate (legacy) |
 | Approval hurdle (net iROI) | 0.00x (break-even) | 0.00x |
 
 ### Load & Match

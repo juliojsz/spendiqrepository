@@ -99,3 +99,24 @@ These fixes were driven by the structure of the real RD files: they were analyse
   - Overrides are marked in Simulation Results and Decision Home and counted in the KPI.
   - They are exported as `Approval Status = APPROVED` with `Approval Type = COMMERCIAL OVERRIDE`, `Policy Breaches` and `Override Reason` for RGM / PromoIQ visibility.
   - DATA REVIEW (incomplete economics) stays non-approvable.
+
+### P0 — Input unit normalization fix (2026-12-02)
+- **DEF-15 (critical).** Promo Planning `Baseline_Units` / `Expected_Promo_Units` are **bottles** (V8 contract), but they were read as physical cases. The baseline was inflated × bottles per case: 12× for 12-packs, 24× for 375 ml × 24, 48× for 200 ml × 48. On the regression fixture this gave 1,303.87 EU instead of 108.66 EU. The fix converts EU = bottles × ml / 9000. Financial formulas are unchanged.
+- **Unit metadata.**
+  - `src/domain/units.js` centralizes the conversions (bottles / cases / EU → EU; USD per bottle / case → USD per EU) and returns raw value, normalized value and lineage.
+  - Plan `Volume_Unit` column (Bottles / Cases / EU). Without it, an explicit import unit is mandatory: no silent default, and Load & Match is refused.
+  - Each quantity is converted once. Plan episode totals are never multiplied by duration (P0-UNITS-05).
+  - Raw values are preserved (`baselineRaw`, `baselineUnit`, `promoRaw`) and exported (`Baseline Units (raw)`, `Baseline Unit (raw)`, `Baseline Lineage`, `Expected Promo Units (raw)`).
+  - Lineage is shown in every baseline "source · formula" detail, plus a "Plan volume (raw → EU)" card in the lab. The template's per-bottle NSV is shown per EU for information.
+- **Forward_Buying_Risk** is qualitative: it no longer drives giveback. A numeric giveback comes from `Giveback_%`, or from the explicit legacy setting "Numeric giveback rate" (used by Synthetic Pack V1).
+- **Trade Spend.** `Discount_Rate` (decimal) and `Raw_Discount_Pct` (percentage points) are read as distinct fields. Values > 1 in Discount_Rate and mismatches between the two are flagged.
+- **COGS.** `COGS_USD_Per_Case` without `EU_Per_Case` is now converted with the SKU pack instead of being dropped. Per-EU vs per-case inconsistencies are flagged.
+- **Spend reconciliation.** Commercial planned spend is reported over the same eligible universe as modeled spend and net GP; the all-rows total is shown as secondary.
+- **Extended synthetic UNIT fixture** (`tests/fixtures/units/generate_units.py`): five packs (12×700, 12×1000, 24×375, 48×200, 6×750 ml), a V8 plan in bottles, per-case masters and Trade Spend with both rate fields. Expected results are computed independently in Python.
+- **Before/after reconciliation:** `evidence/units/before_after.md`.
+- **Templates.** V8 blank and the BW / Old Parr test plan gain column AV `Volume_Unit` (dropdown Bottles / Cases / EU). The test plan is filled with "Bottles".
+- **New tests:**
+  - P0-UNITS-01…06 (integration);
+  - UNITS-FIX (5 packs vs the Python oracle, plus before/after);
+  - UNITS-E2E-01/02 (browser: refusal without a unit; bottles lineage).
+- **Synthetic Pack V1** is run with an explicit plan unit of EU (its 9 L packs make cases = EU) and the legacy numeric giveback setting. Its oracle results are unchanged.

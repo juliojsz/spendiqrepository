@@ -11,7 +11,7 @@ Technical QA on synthetic data is complete (see TEST_REPORT.md). The items below
 | A2 | Row counts match the source systems | Compare "Session loaded" counts with BW / SAP extracts | ☐ |
 | A3 | **GSV/NSV scale** confirmed (K USD) | Scale check = OK; GSV/EU ≈ GSV list price/EU | ☐ |
 | A4 | **Depletion quantity unit** confirmed (physical cases vs EU) | Owner confirmation, plus one SKU recomputed by hand | ☐ |
-| A5 | **Plan `Baseline_Units` unit** = physical cases (confirmed 2026-12-02); `Package Configuration` gives bottles per case | Recompute 2 SKUs: cases × bottles × ml / 9000 | ☐ |
+| A5 | **Plan unit contract**: `Baseline_Units` / `Expected_Promo_Units` = bottles per episode (V8, P0 fix 2026-12-02); `Volume_Unit` filled; prices USD per bottle; planned spend absolute USD | Recompute 2 promotions by hand: bottles × ml / 9000; compare modeled vs planned spend | ☐ |
 | A6 | Customer master coverage | Share of Trade Spend mapped vs unmapped (Food Services out of scope) | ☐ |
 | A7 | Trade Spend materials without Internal_SKU resolved (27 materials, about 15 % of gross spend on the files seen) | Review the TRADE_SKU_NOT_IN_MAPPING list and MATERIAL_REVIEW | ☐ |
 | A8 | **Trade Spend history** long enough for evidence (FY25–FY27, ≥ 26 weeks) | TRADE_COVERAGE info / no TRADE_COVERAGE_SHORT | ☐ |
