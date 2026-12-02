@@ -1,0 +1,119 @@
+# SpendIQ V1.0 RC — User Guide
+
+SpendIQ simulates and governs promotions at **Channel × SKU × Period**. Everything runs inside your browser: no installation, no internet, and no data leaves your computer.
+
+## 1. Start
+1. Open **`SpendIQ_V1.0_RC.html`** in Google Chrome or Microsoft Edge (double-click).
+2. The sidebar has four workspaces: **Simulation Results**, **Plan a Promotion**, **Decision Home** and **Data & Settings**.
+3. The grey dot in the top bar turns **green** once a session is loaded.
+
+## 2. Load data (Data & Settings)
+
+### Masters
+Click **Choose** on each card.
+
+| # | Source | Expected content |
+|---|---|---|
+| 01 | Promo Planning Template | Sheet `1_PROMO_PLAN` (template V8 recommended: includes `Cannibalized_SKU`) |
+| 02 | SKU Mapping | `SKU_MASTER`, `SKU MAP`, or the BW export (SKU, Individual Variant, Volume `0.75L`, Package Configuration `12X01`) |
+| 03 | COGS | `COGS_MASTER` (USD per EU or per case) |
+| 04 | Price List | `PRICE_MASTER` (distributor list price per case, effective dates) |
+| 05 | Promo Guideline | `Descuento …` / `Escalonados …` sheets (RD chart supported) |
+| 06 | Customer Channel Master | `CUSTOMER_MASTER` (only `OBSERVED_UNIQUE` customers are mapped to a channel) |
+| 07 | Promo Memory *(optional)* | Realized iROI. Shown as context only. |
+
+### History
+Click **+ Add** on each card. Several files per layer are allowed: Weekly Depletion, Trade Spend, GSV / NSV.
+
+### Assumptions
+
+| Setting | RD default | Synthetic pack |
+|---|---|---|
+| FX (DOP per USD) | 60.50 | 50 |
+| Funding share % (share of the discount Diageo funds) | confirm with Finance | 100 |
+| GSV/NSV input scale | K USD (×1000) | USD (×1) |
+| Depletion quantity unit | Physical cases | Physical cases |
+| Plan Baseline_Units unit | Physical cases | Physical cases (all synthetic packs = 1 EU) |
+| Approval hurdle (net iROI) | 0.00x (break-even) | 0.00x |
+
+### Load & Match
+Click **Load & Match**. Then check:
+- **Session loaded**: row counts and the **Scale check**. "SUSPECT" means the scale or FX is wrong.
+- **Trade spend reconciliation**: gross, reversals, net, duplicates, coverage window, effective vs maximum discount.
+- **Data issues**: every warning has a code, for example TRADE_COVERAGE_SHORT, GUIDELINE_PRODUCT_UNMATCHED, PACK_MISMATCH, COGS_MISSING.
+
+> Changing an assumption after loading recomputes every row. Approved or test-authorized rows whose result changes become **STALE** and must be decided again.
+
+## 3. Simulation Results
+- **KPIs**: planned spend (commercial), modeled spend and net GP over one consistent *valid universe*, and portfolio net iROI.
+- **Data readiness**: why rows lack full economics, counted by cause, with the SKUs affected.
+- **Table columns**:
+  - promotion details;
+  - depth vs guideline, and the evidenced recommended depth;
+  - volumes;
+  - **Planned spend**, **Modeled spend** and **Spend gap** (amber above ±20 %);
+  - **Plan uplift**, **Break-even uplift** and **Uplift vs BE** (red when the plan uplift is short);
+  - net GP and net iROI;
+  - economics tier, **Decision**, **Status**.
+- **Actions per row**: **Plan** (open in the lab), **Approve**, **Test**, **Reject**, **Reset**. Each action affects only that row.
+
+### Decisions
+
+| Decision | Meaning |
+|---|---|
+| APPROVE | Economics complete, within guideline, clears the hurdle, uplift supported by history. Can be approved. |
+| TEST | Economically positive but not evidenced (or no guideline rule). Can only be *test-authorized*. |
+| OPTIMIZE | Above the guideline ceiling or the evidenced optimum. |
+| REDESIGN | Net iROI below break-even or hurdle, or zero spend. |
+| DATA REVIEW | Missing economics, baseline, cannibal target, or an ambiguous guideline. |
+
+## 4. Plan a Promotion
+1. Pick **Channel / Period / SKU**, dates and the **baseline** (EU for the whole episode).
+   - Changing SKU, channel or period starts a *new* scenario, and the baseline resets from clean history.
+2. Choose a **mode**:
+
+| Mode | Use |
+|---|---|
+| C · Commercial assumption | Default: the uplift entered by Commercial |
+| A · Absolute (historical evidence) | Uplift taken from observed promoted weeks |
+| B · Marginal vs habitual discount | Compare against the usual discount |
+| D · Break-even only | No volume assumption; shows the uplift required |
+
+3. Move the levers: **Discount depth** and **Expected uplift**. **Advanced levers** holds forward buying / giveback and cannibalization (with the target SKU).
+4. Read the outputs:
+   - KPI cards, each with **ⓘ source · formula**;
+   - the decision and its reason;
+   - the masters panel: GSV, other deductions, COGS, funding base, guideline, clean baseline, habitual flag;
+   - **Response evidence**: observed points with the break-even line;
+   - **Net GP bridge**, which reconciles to net GP.
+5. Act:
+   - **Approve** (only when the decision is APPROVE), **Authorize test**, **Save draft** or **Clear**;
+   - edits to an existing row update the same ID, with no duplicates;
+   - export any chart as **SVG** or **PNG 2x/4x**.
+
+## 5. Decision Home
+- **KPIs**: approved spend and GP over the same valid universe. Planned spend is shown separately.
+- **Lists by status**: Approved, Test Authorized, Stale, Rejected.
+- **Export Approved Plan** creates `SpendIQ_Approved_Plan_<date>.xlsx`:
+  - sheet **Approved Plan**: only APPROVED rows, in the PromoIQ V26.2 contract;
+  - sheet **Test Authorized (NOT APPROVED)**;
+  - sheet **Read Me**: units and definitions.
+- Load that file into PromoIQ as the *SpendIQ Approved Plan*.
+
+## 6. Reading the numbers
+- **N.A.** means unavailable, never zero.
+- **Money** is USD; **volume** is EU (9-litre cases); percentages are fractions in the export.
+- **Net GP** = promo GP − counterfactual GP − giveback GP − cannibalization GP.
+- **Net iROI** = net GP ÷ modeled spend.
+
+See FINANCIAL_METHODOLOGY.md for the full formulas.
+
+## 7. Troubleshooting
+
+| Message | Action |
+|---|---|
+| `required column(s) not found … Closest header row N contains: …` | Rename the column or ask for an alias to be added. The message lists the accepted names. |
+| Scale check SUSPECT | Switch the GSV/NSV scale (K USD vs USD) or check the FX. |
+| TRADE_COVERAGE_SHORT | Load more Trade Spend periods; evidence is sparse. |
+| All rows DATA REVIEW · cannibalization | Fill `Cannibalized_SKU` (template V8) or set `Cannibalization_%` to 0. |
+| GUIDELINE_PRODUCT_UNMATCHED | A guideline product name maps to no SKU. Check the SKU mapping or the alias table. |

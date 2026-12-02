@@ -85,3 +85,11 @@ These fixes were driven by the structure of the real RD files: they were analyse
 - **Simulation Results columns.**
   - New columns: commercial planned spend, spend gap (modeled − planned, with % of planned, amber above ±20 %), plan uplift, break-even uplift, and uplift vs break-even (pp; red when short).
   - They show at a glance which promotions can be rescued and where the commercial spend estimate disagrees with the engine.
+
+### Final release build (2026-12-02)
+- **DEF-14 (high, security).** The plan `Period` value was written unescaped into the lab's period dropdown, so a crafted workbook could inject HTML/JS. Fixed with `esc()`. SEC-01 now loads hostile strings in plan IDs, periods, brands, mechanics and SKU variants and verifies that nothing executes.
+- **Content-Security-Policy.** Added `default-src 'none'; connect-src 'none'; …`. The page cannot make network requests or load external resources. SEC-02 verifies that only `file:`, `data:` and `blob:` URLs are ever requested.
+- **Performance test.** PERF-01 runs the engine on 4× the synthetic history: about 225k depletion, 145k GSV/NSV and 68k trade rows.
+- **Generator reproducibility.** `generate.py` reproduces all 11 synthetic workbooks cell for cell (evidence/release/generator_reproducibility.json).
+- **New documentation:** ARCHITECTURE.md, USER_GUIDE.md, DEPLOYMENT_AND_ROLLBACK.md, CORPORATE_VALIDATION_CHECKLIST.md.
+- **Release package.** `npm run package` builds `release/SpendIQ_V1.0_RC/` and `SpendIQ_V1.0_RC.zip` with a SHA-256 manifest.

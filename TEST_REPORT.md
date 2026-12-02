@@ -36,16 +36,17 @@
 ## Results
 
 <!-- AUTO:BEGIN (scripts/test-report.mjs — do not edit by hand) -->
-Generated 2026-12-02T18:39:17.099Z · Node v22.23.5 · build: dist/SpendIQ.html 166.3 KB sha256 0ad0d37598bbc508…
+Generated 2026-12-02T18:47:42.370Z · Node v22.23.5 · build: dist/SpendIQ.html 166.6 KB sha256 432a644f3e5fb541…
 
 | Suite | Scope | Pass | Fail | Exit | Duration |
 |---|---|---:|---:|---:|---:|
 | UNIT | Unit (engine, parsers, governance, policy, xlsx) | 71 | 0 | 0 | 0.4 s |
-| INT | Integration (real synthetic workbooks, export, V25 regression) | 84 | 0 | 0 | 2.4 s |
-| E2E | Browser E2E (Chromium/Playwright, dist/SpendIQ.html, PromoIQ V26.2) | 14 | 0 | 0 | 10.6 s |
-| ORACLE | Independent Python/openpyxl verification of exported XLSX vs Expected_Results | 140 | 0 | 0 | 0.5 s |
+| INT | Integration (real synthetic workbooks, export, V25 regression) | 85 | 0 | 0 | 2.9 s |
+| E2E | Browser E2E (Chromium/Playwright, dist/SpendIQ.html, PromoIQ V26.2) | 16 | 0 | 0 | 14.4 s |
+| ORACLE | Independent Python/openpyxl verification of exported XLSX vs Expected_Results | 140 | 0 | 0 | 0.2 s |
+| GENERATOR | Synthetic generator reproduces all fixtures cell by cell (generate.py, seed 731) | 12 | 0 | 0 | 22.1 s |
 
-Browser metrics (E2E-02): Load & Match 1258 ms for the full synthetic pack (4.4 MB, 109k history rows); JS heap 125 MB; SpendIQ console errors: 0. PromoIQ pre-existing page errors on open (not caused by SpendIQ): 1.
+Browser metrics (E2E-02): Load & Match 1356 ms for the full synthetic pack (4.4 MB, 109k history rows); JS heap 125 MB; SpendIQ console errors: 0. PromoIQ pre-existing page errors on open (not caused by SpendIQ): 1.
 
 ### Test case results
 
@@ -175,37 +176,38 @@ Browser metrics (E2E-02): Load & Match 1258 ms for the full synthetic pack (4.4 
 | INT-051 | plan Baseline_Units in physical cases are converted to EU with the SKU pack (bottles × ml / 9000) | PASS | evidence/test-logs/int.tap |
 | INT-052 | SKU mapping Package Configuration drives EU/case (priority over PRICE_MASTER) for plan cases and funding base | PASS | evidence/test-logs/int.tap |
 | INT-053 | trade coverage: weeks outside the Trade Spend window are never clean, and economics use covered weeks only | PASS | evidence/test-logs/int.tap |
-| INT-054 | legacy snapshot has 30 rows and no errors | PASS | evidence/test-logs/int.tap |
-| INT-055 | regression TEST-001 | PASS | evidence/test-logs/int.tap |
-| INT-056 | regression TEST-002 | PASS | evidence/test-logs/int.tap |
-| INT-057 | regression TEST-003 | PASS | evidence/test-logs/int.tap |
-| INT-058 | regression TEST-004 | PASS | evidence/test-logs/int.tap |
-| INT-059 | regression TEST-005 | PASS | evidence/test-logs/int.tap |
-| INT-060 | regression TEST-006 | PASS | evidence/test-logs/int.tap |
-| INT-061 | regression TEST-007 | PASS | evidence/test-logs/int.tap |
-| INT-062 | regression TEST-008 | PASS | evidence/test-logs/int.tap |
-| INT-063 | regression TEST-009 | PASS | evidence/test-logs/int.tap |
-| INT-064 | regression TEST-010 | PASS | evidence/test-logs/int.tap |
-| INT-065 | regression TEST-011 | PASS | evidence/test-logs/int.tap |
-| INT-066 | regression TEST-012 | PASS | evidence/test-logs/int.tap |
-| INT-067 | regression TEST-013 | PASS | evidence/test-logs/int.tap |
-| INT-068 | regression TEST-014 | PASS | evidence/test-logs/int.tap |
-| INT-069 | regression TEST-015 | PASS | evidence/test-logs/int.tap |
-| INT-070 | regression TEST-016 | PASS | evidence/test-logs/int.tap |
-| INT-071 | regression TEST-017 | PASS | evidence/test-logs/int.tap |
-| INT-072 | regression TEST-018 | PASS | evidence/test-logs/int.tap |
-| INT-073 | regression TEST-019 | PASS | evidence/test-logs/int.tap |
-| INT-074 | regression TEST-020 | PASS | evidence/test-logs/int.tap |
-| INT-075 | regression TEST-021 | PASS | evidence/test-logs/int.tap |
-| INT-076 | regression TEST-022 | PASS | evidence/test-logs/int.tap |
-| INT-077 | regression TEST-023 | PASS | evidence/test-logs/int.tap |
-| INT-078 | regression TEST-024 | PASS | evidence/test-logs/int.tap |
-| INT-079 | regression TEST-025 | PASS | evidence/test-logs/int.tap |
-| INT-080 | regression TEST-026 | PASS | evidence/test-logs/int.tap |
-| INT-081 | regression TEST-027 | PASS | evidence/test-logs/int.tap |
-| INT-082 | regression TEST-028 | PASS | evidence/test-logs/int.tap |
-| INT-083 | regression TEST-029 | PASS | evidence/test-logs/int.tap |
-| INT-084 | regression TEST-030 | PASS | evidence/test-logs/int.tap |
+| INT-054 | PERF-01 model build + 30 evaluations on 4× history within budget | PASS | evidence/test-logs/int.tap |
+| INT-055 | legacy snapshot has 30 rows and no errors | PASS | evidence/test-logs/int.tap |
+| INT-056 | regression TEST-001 | PASS | evidence/test-logs/int.tap |
+| INT-057 | regression TEST-002 | PASS | evidence/test-logs/int.tap |
+| INT-058 | regression TEST-003 | PASS | evidence/test-logs/int.tap |
+| INT-059 | regression TEST-004 | PASS | evidence/test-logs/int.tap |
+| INT-060 | regression TEST-005 | PASS | evidence/test-logs/int.tap |
+| INT-061 | regression TEST-006 | PASS | evidence/test-logs/int.tap |
+| INT-062 | regression TEST-007 | PASS | evidence/test-logs/int.tap |
+| INT-063 | regression TEST-008 | PASS | evidence/test-logs/int.tap |
+| INT-064 | regression TEST-009 | PASS | evidence/test-logs/int.tap |
+| INT-065 | regression TEST-010 | PASS | evidence/test-logs/int.tap |
+| INT-066 | regression TEST-011 | PASS | evidence/test-logs/int.tap |
+| INT-067 | regression TEST-012 | PASS | evidence/test-logs/int.tap |
+| INT-068 | regression TEST-013 | PASS | evidence/test-logs/int.tap |
+| INT-069 | regression TEST-014 | PASS | evidence/test-logs/int.tap |
+| INT-070 | regression TEST-015 | PASS | evidence/test-logs/int.tap |
+| INT-071 | regression TEST-016 | PASS | evidence/test-logs/int.tap |
+| INT-072 | regression TEST-017 | PASS | evidence/test-logs/int.tap |
+| INT-073 | regression TEST-018 | PASS | evidence/test-logs/int.tap |
+| INT-074 | regression TEST-019 | PASS | evidence/test-logs/int.tap |
+| INT-075 | regression TEST-020 | PASS | evidence/test-logs/int.tap |
+| INT-076 | regression TEST-021 | PASS | evidence/test-logs/int.tap |
+| INT-077 | regression TEST-022 | PASS | evidence/test-logs/int.tap |
+| INT-078 | regression TEST-023 | PASS | evidence/test-logs/int.tap |
+| INT-079 | regression TEST-024 | PASS | evidence/test-logs/int.tap |
+| INT-080 | regression TEST-025 | PASS | evidence/test-logs/int.tap |
+| INT-081 | regression TEST-026 | PASS | evidence/test-logs/int.tap |
+| INT-082 | regression TEST-027 | PASS | evidence/test-logs/int.tap |
+| INT-083 | regression TEST-028 | PASS | evidence/test-logs/int.tap |
+| INT-084 | regression TEST-029 | PASS | evidence/test-logs/int.tap |
+| INT-085 | regression TEST-030 | PASS | evidence/test-logs/int.tap |
 | E2E-001 | E2E-01 load error handling: missing required sources reported inline, no crash | PASS | evidence/test-logs/e2e.tap |
 | E2E-002 | E2E-02 Load & Match with the synthetic pack; 30 rows; no console errors | PASS | evidence/test-logs/e2e.tap |
 | E2E-003 | E2E-03 displayed values reconcile with the independent oracle | PASS | evidence/test-logs/e2e.tap |
@@ -220,4 +222,6 @@ Browser metrics (E2E-02): Load & Match 1258 ms for the full synthetic pack (4.4 
 | E2E-012 | E2E-12 assumption change marks decided rows STALE; export disabled until re-approval | PASS | evidence/test-logs/e2e.tap |
 | E2E-013 | E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export | PASS | evidence/test-logs/e2e.tap |
 | E2E-014 | E2E-14 no console errors across the session | PASS | evidence/test-logs/e2e.tap |
+| E2E-015 | SEC-01 hostile strings in plan / SKU master / guideline are rendered inert | PASS | evidence/test-logs/e2e.tap |
+| E2E-016 | SEC-02 no network requests; CSP blocks fetch and external resources | PASS | evidence/test-logs/e2e.tap |
 <!-- AUTO:END -->

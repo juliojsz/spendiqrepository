@@ -238,7 +238,7 @@ function setupLabOptions() {
   const chans = [...new Set([...CANONICAL_CHANNELS, ...m.src.planning.rows.map((p) => p.channel).filter(Boolean)])];
   $('#labChannel').innerHTML = chans.map((c) => `<option>${esc(c)}</option>`).join('');
   const periods = [...new Set(m.src.planning.rows.map((p) => p.period).filter(Boolean)), ...Array.from({ length: 12 }, (_, i) => 'P' + String(i + 1).padStart(2, '0'))];
-  $('#labPeriod').innerHTML = [...new Set(periods)].sort().map((p) => `<option>${p}</option>`).join('');
+  $('#labPeriod').innerHTML = [...new Set(periods)].sort().map((p) => `<option>${esc(p)}</option>`).join('');
   const skus = [...m.skuMap.values()];
   $('#labSku').innerHTML = skus.map((s) => `<option value="${esc(s.id)}">${esc(s.id)} · ${esc(s.label)}</option>`).join('');
   $('#labCannibSku').innerHTML = '<option value="">None</option>' + skus.map((s) => `<option value="${esc(s.id)}">${esc(s.id)} · ${esc(s.label)}</option>`).join('');

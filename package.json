@@ -13,7 +13,10 @@
     "oracle": "python3 -I tests/oracle/verify_export.py",
     "all": "npm run build && npm test && node --test --test-concurrency=1 \"tests/e2e/*.test.js\" && npm run oracle",
     "report": "node scripts/test-report.mjs",
-    "legacy": "node tests/legacy/run_legacy.mjs"
+    "legacy": "node tests/legacy/run_legacy.mjs",
+    "package": "node scripts/package.mjs",
+    "release": "npm run report && node scripts/package.mjs --verify && node scripts/package.mjs",
+    "generator": "python3 -I tests/oracle/verify_generator.py"
   },
   "devDependencies": {
     "esbuild": "0.25.10"

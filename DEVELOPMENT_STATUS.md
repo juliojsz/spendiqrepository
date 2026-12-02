@@ -10,6 +10,8 @@
 | 2 | UI for the 4 workspaces, esbuild build to `dist/SpendIQ.html`; unit + integration tests; 30/30 oracle | done |
 | 3 | Playwright E2E, PromoIQ closed loop (real parser), Python oracle, V25 regression | done |
 | 4 | Docs, scale check, generated TEST_REPORT, release checklist | done |
+| 5 | Real-file parsing pass (RD exports): guideline chart, trade coverage, SKU pack, plan cases → EU, template V8 | done |
+| 6 | Final release build: security (XSS fix, CSP), performance, generator check, release package and artifact verification | done |
 
 ## Next steps (in priority order)
 1. Add `MASTER_BUILD_V25.txt`, `SpendIQ_V24.html` and `BW_OldParr_Test.xlsx`, then run the blocked gates (KNOWN_LIMITATIONS).

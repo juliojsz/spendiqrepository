@@ -11,7 +11,7 @@ function loadPlaywright() {
   return createRequire(path.join(g, '/'))('playwright');
 }
 export const { chromium } = loadPlaywright();
-export const DIST = 'file://' + path.join(ROOT, 'dist/SpendIQ.html');
+export const DIST = 'file://' + (process.env.SPENDIQ_HTML ? path.resolve(process.env.SPENDIQ_HTML) : path.join(ROOT, 'dist/SpendIQ.html'));
 export const EVIDENCE = path.join(ROOT, 'evidence');
 
 /** Opens the built app and collects console errors / page errors. */

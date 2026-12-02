@@ -45,6 +45,7 @@ npm run report
 | `npm run e2e` | Builds, then runs the Chromium browser E2E suite, including the PromoIQ closed loop |
 | `npm run oracle` | Independent Python check of the exported XLSX |
 | `npm run report` | Runs everything and regenerates `TEST_REPORT.md` from the logs |
+| `npm run package` | Builds the release folder and zip with a SHA-256 manifest (`release/`) |
 
 `npm run legacy` re-captures the V25 characterization snapshot.
 
@@ -63,6 +64,7 @@ SpendIQ_Synthetic_Testing_Pack_V1/   fictional fixtures + Expected_Results oracl
 Copy `dist/SpendIQ.html` to the user's machine or a shared drive and check its SHA-256 against `dist/SpendIQ.html.sha256`. Nothing needs to be installed, and the page makes no network calls. Do not host it publicly with corporate data. External deployment requires explicit approval.
 
 ## Documents
+- `USER_GUIDE.md`, `ARCHITECTURE.md`, `DEPLOYMENT_AND_ROLLBACK.md`, `CORPORATE_VALIDATION_CHECKLIST.md`
 - `FINANCIAL_METHODOLOGY.md`: formulas, tiers, modes, PromoIQ contract
 - `REQUIREMENTS_TRACEABILITY.md`
 - `TEST_REPORT.md`

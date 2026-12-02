@@ -14,8 +14,8 @@ const c = (ref, s) => `<c r="${ref}" t="s"><v>${s}</v></c>`, n = (ref, v) => `<c
 const rows = [
   `<row r="2">${c('A2', 1)}${c('B2', 2)}</row>`,
   `<row r="8">${c('A8', 3)}${c('B8', 4)}${c('C8', 4)}${c('D8', 5)}${c('E8', 6)}${c('F8', 7)}${c('G8', 8)}${c('H8', 9)}${c('I8', 10)}${c('J8', 11)}</row>`,
-  `<row r="9">${c('A9', 12)}${c('B9', 13)}${n('C9', 28)}${c('D9', 14)}${n('E9', 1064036)}${c('F9', 15)}${n('G9', 763617)}${c('H9', 16)}${c('I9', 17)}${n('J9', 0)}</row>`,
-  `<row r="10"><c r="A10" t="s"><v>0</v></c>${n('E10', 1041625)}${n('G10', 735183)}${c('I10', 17)}${n('J10', 10)}</row>`,
+  `<row r="9">${c('A9', 12)}${c('B9', 13)}${n('C9', 28)}${c('D9', 14)}${n('E9', 9100001)}${c('F9', 15)}${n('G9', 9900701)}${c('H9', 16)}${c('I9', 17)}${n('J9', 0)}</row>`,
+  `<row r="10"><c r="A10" t="s"><v>0</v></c>${n('E10', 9100002)}${n('G10', 9900702)}${c('I10', 17)}${n('J10', 10)}</row>`,
   `<row r="11">${c('A11', 18)}${n('J11', 10)}</row>`,
 ];
 const sheet = `<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows.join('')}</sheetData></worksheet>`;
@@ -34,7 +34,7 @@ test('empty <si/> keeps shared-string indices; phonetic text excluded', async ()
 test('BW-style export parses: header row 8, "WC dd/mm/yyyy" week, carried labels, total row skipped', async () => {
   const { rows: out, issues } = await parseVolume(await openWorkbook(bytes, { inflateRaw }), 'bw.xlsx');
   assert.equal(out.length, 2);
-  assert.equal(out[0].wk, weekKey('2023-07-03')); assert.equal(out[0].cust, '1064036'); assert.equal(out[0].sku, '763617'); assert.equal(out[0].qty, 0);
+  assert.equal(out[0].wk, weekKey('2023-07-03')); assert.equal(out[0].cust, '9100001'); assert.equal(out[0].sku, '9900701'); assert.equal(out[0].qty, 0);
   assert.equal(out[1].wk, weekKey('2023-07-03')); assert.equal(out[1].period, 'FY24 P01'); assert.equal(out[1].qty, 10);
   assert.ok(issues.some((i) => i.code === 'VOLUME_TOTAL_ROWS'));
 });

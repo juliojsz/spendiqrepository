@@ -39,8 +39,8 @@ Synthetic testing establishes **technical readiness only**. Corporate data valid
 
 ## Findings from the real RD file structure (2026-12-02)
 - **Trade Spend covers only FY27 P01–P03** (14 weeks). Clean baselines and response curves are therefore sparse, and most rows show "recommended depth N.A.". Load FY25–FY26 Trade Spend to build evidence.
-- **Large "other deductions".** GSV − NSV on the RD exports is about 50 % of GSV for B&W, well beyond trade spend (about 4 %/EU). This is probably excise/ISC. Finance must confirm that NSV is the right margin base.
-- **Funding base.** The distributor list price per case is above the Diageo GSV list price (B&W 700: 127.55 vs 107.14 USD/case). With funding share 100 %, the modeled discount cost is high. Finance must confirm the funding base and share.
+- **Large "other deductions".** On the RD exports, GSV − NSV is a large share of GSV, far beyond the matched trade spend. This is probably excise/ISC. Finance must confirm that NSV is the right margin base.
+- **Funding base.** On the RD price master, the distributor list price per case is above the Diageo GSV list price. With funding share 100 %, the modeled discount cost is high. Finance must confirm the funding base and share.
 - **COGS.** Not shared (confidential). Any GP computed with synthetic COGS is illustrative only.
 - **Guideline matching.** Labels without a size (e.g. "BUCH 12", "SMICE") apply to every size of that variant. The Calendario Activaciones period calendar and the PSMT sheet are still not parsed.
 - **Material codes.** 27 Trade Spend materials have no Internal_SKU in the SKU mapping (about 15 % of gross spend). They count only as unmapped spend.

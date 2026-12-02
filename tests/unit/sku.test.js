@@ -14,10 +14,10 @@ test('units per case from Package Configuration', () => {
 });
 test('BW SKU export parses from any sheet name; EU per case = bottles × ml / 9000', async () => {
   const cols = ['SKU', 'Individual Variant', 'Volume', 'Package Configuration', 'Depletion Volume'].map((header) => ({ header }));
-  const b = buildWorkbook([{ name: 'Sheet1', columns: [{ header: 'x' }], rows: [] }, { name: 'BW', columns: cols, rows: [['207134', 'Fictional Malt 15YO', '0.75L', '06X01 STANDARD', 6], ['209679', 'Fictional Whisky', '0.75L', '12X01 STANDARD', 358], ['Grand Total', null, null, null, 364]] }]);
+  const b = buildWorkbook([{ name: 'Sheet1', columns: [{ header: 'x' }], rows: [] }, { name: 'BW', columns: cols, rows: [['9900801', 'Fictional Malt 15YO', '0.75L', '06X01 STANDARD', 6], ['9900802', 'Fictional Whisky', '0.75L', '12X01 STANDARD', 358], ['Grand Total', null, null, null, 364]] }]);
   const r = await parseSku(await openWorkbook(b, { inflateRaw }));
   assert.equal(r.sheet, 'BW'); assert.equal(r.rows.length, 2);
-  assert.deepEqual(r.rows.map((x) => [x.id, x.size, x.bpc]), [['207134', 750, 6], ['209679', 750, 12]]);
+  assert.deepEqual(r.rows.map((x) => [x.id, x.size, x.bpc]), [['9900801', 750, 6], ['9900802', 750, 12]]);
   assert.equal(r.rows[0].euFactor, 0.5); assert.equal(r.rows[1].euFactor, 1);
   assert.ok(r.issues.some((i) => i.code === 'SKU_TOTAL_ROWS'));
 });
