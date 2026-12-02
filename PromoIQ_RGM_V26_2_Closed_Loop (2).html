@@ -1,0 +1,891 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PromoIQ V26.2 — Scope · Measure · Explain · Decide · Learn</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#14233d;--muted:#718096;--line:#e4e9f0;--blue:#2c5aa0;--gold:#b88a3a;--green:#1f7a57;--red:#aa4050;--amber:#a56c18;--glass:rgba(255,255,255,.72);--shadow:0 18px 46px rgba(34,55,88,.10),inset 0 1px 0 rgba(255,255,255,.86);--r:22px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 0%,#e8f0ff 0,transparent 30%),radial-gradient(circle at 95% 10%,#f8edda 0,transparent 24%),var(--bg)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{padding:22px 16px;border-right:1px solid rgba(206,216,230,.65);background:rgba(248,250,253,.78);backdrop-filter:blur(24px);position:sticky;top:0;height:100vh}.brand{display:flex;gap:12px;align-items:center;padding:8px 8px 24px}.orb{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#264b82,#152b4f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 10px 24px rgba(32,57,97,.22)}.brand b{font-size:18px}.brand span{display:block;color:var(--muted);font-size:10px;margin-top:2px}.nav-group{margin:18px 0 8px;padding:0 10px;font-size:10px;letter-spacing:.12em;color:#8a94a5;font-weight:800}.nav-btn{width:100%;border:0;background:transparent;text-align:left;padding:12px 12px;border-radius:14px;color:#566276;display:flex;gap:10px;align-items:center;font-weight:700}.nav-btn.active{background:#e9f0fb;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}.nav-icon{width:18px;text-align:center}.sidebar-foot{position:absolute;bottom:20px;left:16px;right:16px;font-size:10px;color:#8c96a7}.main{min-width:0;padding:22px 28px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.title-block h1{margin:0;font-size:28px;letter-spacing:-.04em}.title-block p{margin:4px 0 0;color:var(--muted);font-size:12px}.scope{padding:9px 13px;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,.85);box-shadow:var(--shadow);font-size:11px;color:#556175}.glass{background:var(--glass);border:1px solid rgba(255,255,255,.88);box-shadow:var(--shadow);backdrop-filter:blur(22px);border-radius:var(--r)}.toolbar{padding:16px}.toolbar-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.toolbar-head b{font-size:14px}.toolbar-head span{font-size:11px;color:var(--muted)}.source-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.source{padding:14px;border:1px solid var(--line);background:#fff;border-radius:16px}.source.primary{border-color:#aec4e6;background:#f7faff}.source.optional{background:#fbfcfe}.source .tag{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);font-weight:800}.source h4{margin:5px 0 4px;font-size:13px}.source p{margin:0 0 10px;font-size:10px;color:var(--muted);min-height:30px}.source input{display:none}.choose{display:inline-flex;align-items:center;gap:6px;border:1px solid #d8e0ea;background:#f8fafc;border-radius:11px;padding:7px 10px;font-size:10px;font-weight:700}.source.ready{border-color:#bcdacb;background:#f4fbf7}.source.ready .choose{background:#e7f5ed;color:#17643e;border-color:#c4e1d0}.primary-cta{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.primary-cta button{border:0;border-radius:14px;padding:12px 18px;color:#fff;background:linear-gradient(145deg,#294d86,#142b4f);box-shadow:0 10px 24px rgba(30,58,100,.2);font-weight:800}.primary-cta .status{font-size:11px;color:var(--muted)}.progress{margin-top:12px;padding:12px 14px;display:none}.progress.show{display:block}.progress-line{height:10px;border-radius:99px;background:#e8edf4;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2f67ae,#b88a3a);transition:width .2s}.progress-meta{display:flex;justify-content:space-between;margin-top:7px;font-size:10px;color:var(--muted)}.filters{margin:14px 0;padding:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filters.hidden .filter-controls{display:none}.filter-controls{display:flex;gap:8px;flex-wrap:wrap;flex:1}.filters select,.filters input{border:1px solid #d8e0ea;background:#fff;border-radius:11px;padding:8px 10px;font-size:10px;min-width:120px}.toggle{border:1px solid #d8e0ea;background:#fff;border-radius:11px;padding:8px 11px;font-size:10px;font-weight:800}.content{margin-top:12px}.workspace{display:none}.workspace.active{display:block}.hero{padding:18px;margin-bottom:14px}.hero .eyebrow{color:#8b6a2b;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero h2{margin:6px 0 6px;font-size:26px;letter-spacing:-.035em}.hero p{margin:0;color:var(--muted);font-size:12px;max-width:850px}.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}.kpi{padding:16px;background:#fff;border:1px solid var(--line);border-radius:18px}.kpi small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.07em;font-weight:800}.kpi strong{display:block;margin-top:7px;font-size:24px;letter-spacing:-.03em}.kpi em{display:block;margin-top:4px;font-size:10px;color:var(--muted);font-style:normal}.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.panel{padding:16px;background:#fff;border:1px solid var(--line);border-radius:20px}.panel h3{margin:0;font-size:14px}.panel p.sub{margin:4px 0 12px;font-size:10px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.decision{padding:16px;background:#fff;border:1px solid var(--line);border-radius:18px}.decision b{font-size:10px;color:#8b6a2b;letter-spacing:.1em}.decision h4{margin:7px 0;font-size:14px}.decision .big{font-size:24px;font-weight:800}.decision p{font-size:10px;color:var(--muted);line-height:1.4}.btnline{display:flex;gap:8px;flex-wrap:wrap}.secondary{border:1px solid #d8e0ea;background:#fff;border-radius:11px;padding:8px 10px;font-size:10px;font-weight:800}.primary{border:0;background:#19365f;color:#fff;border-radius:11px;padding:8px 10px;font-size:10px;font-weight:800}.tablewrap{overflow:auto;max-height:560px;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:10px}th{position:sticky;top:0;background:#fff;padding:9px;text-align:left;color:#7b8597;font-size:9px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line);z-index:1}td{padding:9px;border-bottom:1px solid #eef1f5;vertical-align:top}td.num{text-align:right;font-variant-numeric:tabular-nums}.pill{display:inline-flex;padding:3px 7px;border-radius:999px;font-size:8px;font-weight:800}.good{background:#e7f5ed;color:#17643e}.warn{background:#fff2d9;color:#8a5700}.bad{background:#fbe6e6;color:#8d3030}.neutral{background:#eef1f5;color:#596478}.bluepill{background:#e8eef8;color:#294b7a}.qa-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.qa{padding:12px;background:#fff;border:1px solid var(--line);border-radius:16px}.qa b{font-size:18px}.qa span{display:block;color:var(--muted);font-size:9px;margin-top:4px}.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.drawer{position:fixed;inset:0;background:rgba(20,35,61,.26);display:none;align-items:flex-end;justify-content:center;z-index:100;backdrop-filter:blur(3px)}.drawer.open{display:flex}.drawer-sheet{width:min(1180px,96vw);max-height:82vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:20px;box-shadow:0 -18px 60px rgba(23,42,72,.22)}.drawer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.close{border:0;background:#eef2f7;border-radius:10px;padding:8px 10px}.exhibit{padding:12px;border:1px solid var(--line);border-radius:15px;background:#fbfcfe}.muted{color:var(--muted)}.small{font-size:10px}.right{text-align:right}.learning-banner{padding:14px 16px;background:linear-gradient(135deg,#f2f7ff,#fffaf0);border:1px solid #dfe6f0;border-radius:18px}.learning-banner b{font-size:18px}.learning-banner p{margin:5px 0 0;color:var(--muted);font-size:10px}.footer-note{margin-top:14px;font-size:9px;color:#8993a3}.nowrap{white-space:nowrap}
+@media(max-width:1200px){.source-grid{grid-template-columns:repeat(3,1fr)}.kpis{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid #dde4ee}.sidebar-foot{position:static;margin:18px 8px 0}.grid2{grid-template-columns:1fr}.source-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.main{padding:16px}.source-grid,.kpis,.cards,.qa-grid,.detail-grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}}
+</style>
+<style id="v26-scope">.scope-panel{background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(247,250,255,.72));}.scope-panel .qa{background:rgba(255,255,255,.82)}.scope-ready{border-color:#bcdacb!important}.scope-warning{border-color:#ead3a8!important;background:#fff8e9!important}.source.multi .choose:after{content:" · multiple files supported";font-weight:500;color:var(--muted)}.mode-pill{padding:4px 8px;border-radius:999px;font-size:9px;font-weight:800}.quality-block{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.quality-card{padding:12px;border:1px solid var(--line);border-radius:15px;background:#fbfcfe}.quality-card b{font-size:16px}.quality-card span{display:block;font-size:9px;color:var(--muted);margin-top:4px}@media(max-width:900px){.quality-block{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div class="app">
+<aside class="sidebar"><div class="brand"><div class="orb">P</div><div><b>PromoIQ</b><span>Measure · Explain · Decide · Learn</span></div></div>
+<div class="nav-group">WORKSPACES</div>
+<button class="nav-btn active" data-ws="results"><span class="nav-icon">◉</span> Promo Results</button>
+<button class="nav-btn" data-ws="detail"><span class="nav-icon">↳</span> Promotion Detail</button>
+<button class="nav-btn" data-ws="learning"><span class="nav-icon">✦</span> Decision & Learning</button>
+<button class="nav-btn" data-ws="data"><span class="nav-icon">▦</span> Data & Settings</button>
+<div class="nav-group">SCOPE</div><div class="qa"><b id="navReady">0</b><span>Promotions measured</span></div><div class="qa" style="margin-top:8px"><b id="navQuality">N.A.</b><span>Data quality readiness</span></div>
+<div class="sidebar-foot">Local browser processing · Session-based · No cloud persistence</div></aside>
+<main class="main">
+<div class="topbar"><div class="title-block"><h1>PromoIQ</h1><p>RGM post-promotion measurement & learning engine</p></div><div class="scope" id="scopeText">All brands · All periods · All channels</div></div>
+<section class="toolbar glass"><div class="toolbar-head"><div><b>Data Import Center</b><span> · SpendIQ Approved Plan is the planning benchmark</span></div><span id="loadStatus">No session loaded · V26</span></div>
+<div class="source-grid">
+<div class="source primary" id="src-plan"><div class="tag">Required · Planning benchmark</div><h4>SpendIQ Approved Plan</h4><p>Expected discount, spend, EU, GP and iROI at Channel × SKU × Period.</p><input type="file" id="planFile" accept=".xlsx"><label class="choose" for="planFile">Choose file</label><div class="small muted" id="planName">No file selected</div></div>
+<div class="source multi" id="src-promo"><div class="tag">Required · Actual</div><h4>Actual Trade Spend</h4><p>Executed promotional investment and discount activity.</p><input type="file" id="promoFile" accept=".xlsx" multiple><label class="choose" for="promoFile">Choose file</label><div class="small muted" id="promoName">No file selected</div></div>
+<div class="source multi" id="src-hist"><div class="tag">Required · Actual</div><h4>Weekly Depletion</h4><p>Weekly volume used to build the no-promo counterfactual.</p><input type="file" id="histFile" accept=".xlsx" multiple><label class="choose" for="histFile">Choose file</label><div class="small muted" id="histName">No file selected</div></div>
+<div class="source" id="src-mapping"><div class="tag">Required · Mapping</div><h4>SKU Mapping</h4><p>Material → internal SKU → brand / variant / size.</p><input type="file" id="mappingFile" accept=".xlsx"><label class="choose" for="mappingFile">Choose file</label><div class="small muted" id="mappingName">No file selected</div></div>
+<div class="source" id="src-price"><div class="tag">Required · Economics</div><h4>Price List</h4><p>Price, pack and FX context for validated economics.</p><input type="file" id="priceFile" accept=".xlsx"><label class="choose" for="priceFile">Choose file</label><div class="small muted" id="priceName">No file selected</div></div>
+<div class="source" id="src-cogs"><div class="tag">Required · Economics</div><h4>COGS</h4><p>Cost basis for incremental contribution and iROI.</p><input type="file" id="cogsFile" accept=".xlsx"><label class="choose" for="cogsFile">Choose file</label><div class="small muted" id="cogsName">No file selected</div></div>
+<div class="source optional multi" id="src-value"><div class="tag">Recommended · Finance</div><h4>GSV / NSV History</h4><p>Realized economics when available; missing values remain N.A.</p><input type="file" id="valueFile" accept=".xlsx" multiple><label class="choose" for="valueFile">Choose file</label><div class="small muted" id="valueName">No file selected</div></div>
+<div class="source optional" id="src-calendar"><div class="tag">Optional · Execution context</div><h4>Promo Calendar</h4><p>Timing and activation context. Approved Plan remains the benchmark.</p><input type="file" id="calendarFile" accept=".xlsx"><label class="choose" for="calendarFile">Choose file</label><div class="small muted" id="calendarName">No file selected</div></div>
+<div class="source optional" id="src-learning"><div class="tag">Optional · Learning</div><h4>Prior Promo Memory</h4><p>Historical learning evidence; never blocks measurement.</p><input type="file" id="learningFile" accept=".xlsx"><label class="choose" for="learningFile">Choose file</label><div class="small muted" id="learningName">No file selected</div></div>
+</div>
+<div class="primary-cta"><div class="status" id="inputHint">Load the SpendIQ Approved Plan first to define the measurement scope, then load the actual measurement sources.</div><button id="loadBtn">Load & Match</button></div>
+<div class="progress glass" id="progress"><div class="progress-line"><div class="progress-fill" id="progressFill"></div></div><div class="progress-meta"><span id="progressText">Preparing</span><span id="progressPct">0%</span></div></div></section>
+<section class="panel scope-panel" id="scopePanel" style="margin-top:12px;display:none"><div class="toolbar-head"><div><b>Measurement Scope Ready</b><span> · defined by the SpendIQ Approved Plan</span></div><span class="pill bluepill" id="scopeModePill">SCOPE</span></div><div class="qa-grid" style="margin-top:12px"><div class="qa"><b id="scopePromos">0</b><span>Approved promotions</span></div><div class="qa"><b id="scopeSkus">0</b><span>Promoted SKUs</span></div><div class="qa"><b id="scopeCannibals">0</b><span>Cannibalized SKUs</span></div><div class="qa"><b id="scopeChannels">0</b><span>Relevant channels</span></div><div class="qa"><b id="scopePeriods">0</b><span>Periods</span></div><div class="qa"><b id="scopeHistory">—</b><span>Historical window</span></div><div class="qa"><b id="scopePost">8</b><span>Post-promo weeks</span></div><div class="qa"><b id="scopeStatus">READY</b><span>Scope status</span></div></div><div class="small muted" id="scopeDetail" style="margin-top:10px">Load the SpendIQ Approved Plan to calculate the measurement universe.</div></section>
+
+<section class="filters glass" id="filters"><div class="filter-controls"><select id="periodF"><option value="">All periods</option></select><select id="brandF"><option value="">All brands</option></select><select id="skuF"><option value="">All products</option></select><select id="channelF"><option value="">All channels</option></select><select id="decisionF"><option value="">All decisions</option><option value="KEEP">KEEP</option><option value="OPTIMIZE">OPTIMIZE</option><option value="REDUCE">REDUCE</option><option value="STOP">STOP</option><option value="TEST">TEST</option><option value="SCALE">SCALE</option><option value="DATA REVIEW">DATA REVIEW</option></select><select id="confidenceF"><option value="">All confidence</option><option value="HIGH">HIGH</option><option value="MEDIUM">MEDIUM</option><option value="LOW">LOW</option></select><input id="customerF" placeholder="Customer"><input id="minSpendF" type="number" min="0" step="100" placeholder="Min spend USD"></div><button class="toggle" id="toggleFilters">Hide Filters</button></section>
+
+<div class="content">
+<section class="workspace active" id="ws-results"><div class="hero glass"><div class="eyebrow">Workspace 01</div><h2>What actually happened?</h2><p>Promo Results is the post-promotion equivalent of SpendIQ Simulation Results: compare approved plan, actual execution, incrementality, economics and sustainability at Channel × SKU × Period.</p></div><div class="kpis"><div class="kpi"><small>Actual Trade Spend</small><strong id="kSpend">N.A.</strong><em>USD</em></div><div class="kpi"><small>Incremental EU</small><strong id="kEU">N.A.</strong><em>Net after standard giveback</em></div><div class="kpi"><small>Incremental GP</small><strong id="kGP">N.A.</strong><em>Economics-ready</em></div><div class="kpi"><small>Realized iROI</small><strong id="kROI">N.A.</strong><em>Incremental GP / Trade Spend</em></div><div class="kpi"><small>Persistent iROI</small><strong id="kPIROI">N.A.</strong><em>Conservative post-promo view</em></div></div><div class="cards"><div class="decision"><b>INCREMENTALITY</b><h4>How much volume was really incremental?</h4><div class="big" id="rInc">N.A.</div><p id="rIncSub">Load data to evaluate.</p></div><div class="decision"><b>ECONOMICS</b><h4>Did the promotion create value?</h4><div class="big" id="rValue">N.A.</div><p id="rValueSub">Realized contribution and iROI.</p></div><div class="decision"><b>SUSTAINABILITY</b><h4>Did the value persist?</h4><div class="big" id="rPersist">N.A.</div><p id="rPersistSub">Giveback, persistence and forward-buying risk.</p></div><div class="decision"><b>EXECUTION</b><h4>Did we execute what was approved?</h4><div class="big" id="rExec">N.A.</div><p id="rExecSub">Plan vs Actual variance.</p></div></div><div class="grid2" style="margin-top:12px"><div class="panel"><h3>Promo Results</h3><p class="sub">Channel × SKU × Period / Promotion</p><div class="tablewrap" id="resultsTable"></div></div><div class="panel"><h3>Where should we look first?</h3><p class="sub">Highest sustainable return and greatest review exposure</p><div id="topActions"></div></div></div></section>
+
+<section class="workspace" id="ws-detail"><div class="hero glass"><div class="eyebrow">Workspace 02</div><h2>Why did this promotion perform this way?</h2><p>Select a promotion from Promo Results to open a consolidated diagnostic: plan vs actual, counterfactual, incremental economics, persistence, customer performance and execution.</p></div><div class="panel" id="detailEmpty"><div class="small muted">Select a promotion in Promo Results to open Promotion Detail.</div></div><div class="panel" id="detailPanel" style="display:none"></div></section>
+
+<section class="workspace" id="ws-learning"><div class="hero glass"><div class="eyebrow">Workspace 03</div><h2>What should we do next — and what should SpendIQ learn?</h2><p>PromoIQ converts measured outcomes into a standardized Channel × SKU × Period learning object. Customer detail stays available underneath the planning grain.</p></div><div class="learning-banner"><b>Promo Memory</b><p id="learningSummary">Load data to generate the next planning-cycle learning output.</p></div><div class="btnline" style="margin:12px 0"><button class="primary" id="exportLearning">Export Promo Memory XLSX</button><span class="small muted" id="learningExportStatus"></span></div><div class="grid2"><div class="panel"><h3>Decision</h3><p class="sub">Keep · Optimize · Reduce · Stop · Test · Scale</p><div id="decisionList"></div></div><div class="panel"><h3>Forecast Accuracy</h3><p class="sub">Only shown when SpendIQ provides expected forecast fields</p><div id="forecastPanel"></div></div></div><div class="panel" style="margin-top:12px"><h3>Promo Memory</h3><p class="sub">Canonical learning grain: Channel × SKU × Period</p><div class="tablewrap" id="learningTable"></div></div></section>
+
+<section class="workspace" id="ws-data"><div class="hero glass"><div class="eyebrow">Workspace 04</div><h2>Data & Settings</h2><p>Validate source readiness, mapping, economics coverage and plan availability before interpreting results.</p></div><div class="qa-grid"><div class="qa"><b id="qaPlan">N.A.</b><span>Approved plan coverage</span></div><div class="qa"><b id="qaMap">N.A.</b><span>SKU mapping coverage</span></div><div class="qa"><b id="qaVolume">N.A.</b><span>Activation / volume match</span></div><div class="qa"><b id="qaEcon">N.A.</b><span>Economics-ready spend</span></div></div><div class="quality-block"><div class="quality-card"><b id="qaPlanMatch">N.A.</b><span>Plan Match Rate</span></div><div class="quality-card"><b id="qaBlocking">0</b><span>Blocking issues</span></div><div class="quality-card"><b id="qaMode">N.A.</b><span>Measurement mode</span></div></div><div class="grid2" style="margin-top:12px"><div class="panel"><h3>Data Quality</h3><div id="dataQuality"></div></div><div class="panel"><h3>Methodology</h3><div id="methodology"><div class="small muted">Counterfactual Ensemble v2: seasonal history + recent run-rate + purchase cadence + matched-control proxy. Directional dispersion, not a formal confidence interval.</div></div></div></div></section>
+</div><div class="footer-note">PromoIQ V26.2 · Local browser processing · USD presentation · EU = 9-liter equivalent · Missing economics remain N.A. · measurement scope is defined from the approved plan.</div>
+</main></div>
+<div class="drawer" id="detailDrawer"><div class="drawer-sheet"><div class="drawer-head"><div><b id="drawerTitle">Promotion Detail</b><div class="small muted" id="drawerSubtitle"></div></div><button class="close" id="closeDrawer">Close</button></div><div id="drawerBody" style="margin-top:14px"></div></div></div>
+<script id="promoiq-engine">
+let MONTHLY_FX=new Map();
+let FILTERS_ACTIVE=false;
+let VALUE_SCALE=1;
+let FX_SOURCE_STATUS="UNKNOWN";
+let DIRECT_MATERIAL_MAP={};
+let VALUE_SOURCE_STATUS="WAITING",VALUE_SOURCE_MESSAGE="";
+let PROMO_RAW=[],PROMO_EVENTS=[],HIST=[],WEEKLY=[],FILTERED=[],SKU_MAP={},QA={},CALENDAR_PLAN=[],CALENDAR_SOURCE_STATUS="NOT_LOADED",CALENDAR_SOURCE_MESSAGE="",CALENDAR_MATCHES=new Map(),CALENDAR_SUMMARY={},CALENDAR_PARSER_META={},CALENDAR_PERIOD_WEEK_HALF=new Map(),PRICE_MAP={},PRICE_SIZE_MAP={},PRICE_VARIANT_SIZE_MAP=new Map(),COGS_MAP={},COGS_SIZE_MAP={},COGS_VARIANT_SIZE_MAP=new Map(),EPISODES=[],HIST_WEEK_IDX=new Map(),HIST_YEAR_WEEK_IDX=new Map(),HIST_YEARS=[],COMBO_PROFILE=new Map(),WEEKLY_IDX=new Map(),VALUE_WEEK_IDX=new Map(),VALUE_ROWS=[],VALUE_PROFILE=new Map(),VALUE_SKU_PROFILE=new Map(),VALUE_COVERAGE={},MASTER_SKUS=[],MATERIAL_MAP_META={},GLOBAL_FX=null,RECENT_DEP_BY_SKU=new Map();
+const $=id=>document.getElementById(id);
+
+function u16(v,o){return v.getUint16(o,true)}function u32(v,o){return v.getUint32(o,true)}
+async function inflateRaw(bytes){if(!("DecompressionStream"in window))throw new Error("Use a current Chrome or Edge browser.");const ds=new DecompressionStream("deflate-raw");return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer())}
+async function unzip(buffer){const v=new DataView(buffer),b=new Uint8Array(buffer);let e=-1;for(let i=b.length-22;i>=Math.max(0,b.length-66000);i--){if(u32(v,i)===0x06054b50){e=i;break}}if(e<0)throw new Error("Invalid XLSX.");const count=u16(v,e+10),off=u32(v,e+16),dec=new TextDecoder;let p=off,out={};for(let n=0;n<count;n++){if(u32(v,p)!==0x02014b50)throw new Error("Invalid XLSX directory.");const method=u16(v,p+10),size=u32(v,p+20),nl=u16(v,p+28),xl=u16(v,p+30),cl=u16(v,p+32),lo=u32(v,p+42),name=dec.decode(b.slice(p+46,p+46+nl)),ln=u16(v,lo+26),lx=u16(v,lo+28),st=lo+30+ln+lx,comp=b.slice(st,st+size);out[name]=method===0?comp:await inflateRaw(comp);p+=46+nl+xl+cl}return out}
+function xml(bytes){return new DOMParser().parseFromString(new TextDecoder().decode(bytes),"application/xml")}
+function txt(n,t){return[...n.getElementsByTagName(t)].map(x=>x.textContent||"").join("")}
+function col(ref){let s=(ref.match(/[A-Z]+/i)||["A"])[0].toUpperCase(),n=0;for(const c of s)n=n*26+c.charCodeAt(0)-64;return n-1}
+async function parseXlsx(file,sheetName){const e=await unzip(await file.arrayBuffer()),wb=xml(e["xl/workbook.xml"]),rels=xml(e["xl/_rels/workbook.xml.rels"]),rm={};for(const r of rels.getElementsByTagName("Relationship"))rm[r.getAttribute("Id")]=r.getAttribute("Target");const sh=[...wb.getElementsByTagName("sheet")],cands=Array.isArray(sheetName)?sheetName:[sheetName],chosen=sh.find(s=>cands.includes(s.getAttribute("name")))||sh[0],rid=chosen.getAttribute("r:id")||chosen.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");let target=rm[rid].replace(/^\/?/,"");if(!target.startsWith("xl/"))target="xl/"+target;const sst=[];if(e["xl/sharedStrings.xml"]){const sx=xml(e["xl/sharedStrings.xml"]);for(const si of sx.getElementsByTagName("si"))sst.push(txt(si,"t"))}const sx=xml(e[target]),rows=[];for(const row of sx.getElementsByTagName("row")){const a=[];for(const c of row.getElementsByTagName("c")){const i=col(c.getAttribute("r")||"A1"),t=c.getAttribute("t")||"";let val="";if(t==="inlineStr")val=txt(c,"t");else{const vn=c.getElementsByTagName("v")[0],raw=vn?vn.textContent:"";if(t==="s")val=sst[Number(raw)]??"";else if(raw!==""&&!isNaN(Number(raw)))val=Number(raw);else val=raw}a[i]=val}rows.push(a)}return rows}
+const str=x=>x==null?"":String(x),num=x=>isFinite(Number(x))?Number(x):0,uniq=a=>[...new Set(a.filter(x=>x!==""&&x!=null))],sum=(a,f)=>a.reduce((s,x)=>s+num(x[f]),0);
+function validNumber(x){return x!==null&&x!==undefined&&x!==""&&isFinite(Number(x))}
+function sumValid(a,f){let found=false,total=0;for(const x of a){const v=x[f];if(validNumber(v)){total+=Number(v);found=true}}return found?total:null}
+function weightedCoverage(a,flagField,weightField="spend"){let den=0,numr=0;for(const x of a){const w=Math.max(0,num(x[weightField]));den+=w;if(x[flagField]===true)numr+=w}return den>0?numr/den:0}
+function medianEarly(a){if(!a||!a.length)return null;const x=[...a].sort((a,b)=>a-b),m=Math.floor(x.length/2);return x.length%2?x[m]:(x[m-1]+x[m])/2}
+function esc(x){return str(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmt(x,d=0){return num(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}function moneyDOP(x){return x==null?"N.A.":"RD$"+Math.round(num(x)).toLocaleString("en-US")}function money(x){return x==null?"N.A.":"$"+Math.round(num(x)).toLocaleString("en-US")}function pct(x){return fmt(x,1)+"%"}
+function monthKey(d){return d?`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}`:""}
+function monthlyFx(d){const k=monthKey(d),v=MONTHLY_FX.get(k);return v&&v>0?v:(GLOBAL_FX||null)}
+function initMonthlyFx(){if(MONTHLY_FX.size)return;MONTHLY_FX.clear();FX_SOURCE_STATUS=GLOBAL_FX?"GLOBAL_FALLBACK":"UNAVAILABLE";for(const r of PROMO_EVENTS){const k=monthKey(r.week_start);if(k&&!MONTHLY_FX.has(k)&&GLOBAL_FX)MONTHLY_FX.set(k,GLOBAL_FX)}}
+function usdFromDop(v,d){if(v==null)return null;const fx=monthlyFx(d);return fx?Number(v)/fx:null}
+function euFactorRow(r){const ml=(r.price_info&&r.price_info.size_ml)||((volL(r.variant_volume)||0)*1000),bpc=r.bpc||0;return ml>0&&bpc>0?(ml/1000*bpc/9):null}
+function euFromCases(cases,r){if(cases==null)return null;const f=euFactorRow(r);return f==null?null:Number(cases)*f}
+function fmtEU(x,d=1){return x==null?"—":fmt(x,d)+" EU"}
+function excelDate(n){return new Date(Date.UTC(1899,11,30)+Number(n)*86400000)}function dateObj(x){if(x instanceof Date)return x;if(typeof x==="number")return excelDate(x);const d=new Date(x);return isNaN(d)?null:d}
+function monday(d){const z=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));const day=(z.getUTCDay()+6)%7;z.setUTCDate(z.getUTCDate()-day);return z}
+function ds(d){return d?d.toISOString().slice(0,10):""}
+function addDays(d,n){const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x}
+function group(arr,keys){const m=new Map;for(const r of arr){const k=keys.map(x=>r[x]).join("¦");if(!m.has(k))m.set(k,{key:keys.map(x=>r[x]),rows:[]});m.get(k).rows.push(r)}return[...m.values()]}
+function occ(h,name,n=1){let c=0;for(let i=0;i<h.length;i++)if(h[i]===name&&++c===n)return i;throw new Error(`Missing column ${name} (${n})`)}
+function idxAny(h,names,n=1){for(const name of names){let c=0;for(let i=0;i<h.length;i++)if(h[i]===name&&++c===n)return i}return-1}
+function fiscalPeriodFromDate(d){if(!d)return"";const y=d.getUTCFullYear(),m=d.getUTCMonth()+1,p=((m-7+12)%12)+1,fy=m>=7?y+1:y;return`FY${String(fy).slice(-2)} P${String(p).padStart(2,"0")}`}
+function normalizePromoPeriod(raw,d){const z=str(raw).trim().toUpperCase();let m=z.match(/^FY(\d{2})\s*P(\d{1,2})$/);if(m)return`FY${m[1]} P${String(Number(m[2])).padStart(2,"0")}`;m=z.match(/^P(\d{1,2})$/);if(m&&d){const fp=fiscalPeriodFromDate(d);return fp.replace(/P\d{2}$/,`P${String(Number(m[1])).padStart(2,"0")}`)}return fiscalPeriodFromDate(d)}
+function promoPackBpc(desc){const m=str(desc).toUpperCase().replace(/\s+/g,"").match(/(?:^|\s)(\d{1,3})X\d+(?:\.\d+)?(?:CL|ML|L)/);return m?Number(m[1]):null}
+
+function parsePromo(rows){
+ const h=rows[0],amtI=idxAny(h,["ImporteCond (DOP)","ImporteCond"]),perI=idxAny(h,["MONTH","PERIOD","PERIODO"]),pctI=idxAny(h,["%Cond."]);
+ const I={cid:idxAny(h,["Solicitant"]),cname:idxAny(h,["Nombre 1"]),channel:idxAny(h,["Canal BI"],2),invoice:idxAny(h,["Factura"]),pos:idxAny(h,["Pos."],1),material:idxAny(h,["Material"]),desc:idxAny(h,["Denominación"],1),qty:idxAny(h,["Cant-factura UME"]),date:idxAny(h,["Fecha factura"]),amt:amtI,pct:pctI,period:perI};
+ for(const [k,v] of Object.entries(I))if(v<0&&!["pct","period"].includes(k))throw new Error(`Trade Spend column not found: ${k}`);
+ PROMO_RAW=rows.slice(1).filter(r=>r&&r.some(v=>v!==""&&v!=null)).map(r=>{const d=dateObj(r[I.date]),rawPer=I.period>=0?r[I.period]:"";return{customer_id:str(r[I.cid]),customer_name:str(r[I.cname]),channel:str(r[I.channel]),invoice:str(r[I.invoice]),position:str(r[I.pos]),material:str(r[I.material]),promo_desc:str(r[I.desc]),invoice_cases:num(r[I.qty]),invoice_date:d,week_start:d?monday(d):null,spend:Math.abs(num(r[I.amt])),promo_depth:I.pct>=0?Math.abs(num(r[I.pct])):0,period:normalizePromoPeriod(rawPer,d),pack_bpc:promoPackBpc(r[I.desc])}}).filter(r=>r.week_start&&r.material);
+ const m=new Map;for(const r of PROMO_RAW){const k=[r.customer_id,r.invoice,r.position,r.material].join("¦");if(!m.has(k))m.set(k,{...r,promo_invoice_cases:r.invoice_cases,spend:0,promo_depth:0,conditions:0});const g=m.get(k);g.spend+=r.spend;g.promo_depth=Math.max(g.promo_depth,r.promo_depth);g.conditions++}
+ PROMO_EVENTS=[...m.values()];
+}
+function parseHist(rows){
+ let hr=-1;
+ for(let i=0;i<Math.min(20,rows.length);i++){
+   if((rows[i]||[]).includes("Fiscal Period Name")&&(rows[i]||[]).includes("Calendar Week")){hr=i;break}
+ }
+ if(hr<0)throw new Error("Historical weekly header not found.");
+ const h=rows[hr],I={
+   per:h.indexOf("Fiscal Period Name"),cw:h.indexOf("Calendar Week"),cwn:h.indexOf("Calendar Week Number"),
+   seg:h.indexOf("Segment"),cid:h.indexOf("Point Of Purchase Code"),cname:h.indexOf("Point Of Purchase Name"),
+   sku:h.indexOf("SKU"),variant:h.indexOf("Individual Variant"),vol:h.indexOf("Volume"),dep:h.indexOf("Depletion Volume")
+ };
+ HIST=[]; HIST_WEEK_IDX=new Map(); HIST_YEAR_WEEK_IDX=new Map();
+ for(const r of rows.slice(hr+1)){
+   if(!r)continue;
+   const per=str(r[I.per]);
+   if(!/^FY\d{2} P\d{2}$/.test(per))continue;
+   const m=str(r[I.cw]).match(/(\d{2})\/(\d{2})\/(\d{4})/);
+   if(!m)continue;
+   const w=new Date(Date.UTC(Number(m[3]),Number(m[2])-1,Number(m[1])));
+   const obj={
+     period:per,week_start:w,calendar_week_num:Number(r[I.cwn]),segment:str(r[I.seg]),
+     customer_id:str(r[I.cid]),customer_name:str(r[I.cname]),hist_sku:str(r[I.sku]),
+     variant:str(r[I.variant]),variant_volume:str(r[I.vol]),depletion:num(r[I.dep])
+   };
+   HIST.push(obj);
+   const wkKey=[obj.customer_id,obj.hist_sku,ds(obj.week_start)].join("¦");
+   HIST_WEEK_IDX.set(wkKey,(HIST_WEEK_IDX.get(wkKey)||0)+obj.depletion);
+   const ywKey=[obj.customer_id,obj.hist_sku,obj.week_start.getUTCFullYear(),obj.calendar_week_num].join("¦");
+   HIST_YEAR_WEEK_IDX.set(ywKey,(HIST_YEAR_WEEK_IDX.get(ywKey)||0)+obj.depletion);
+ }
+ HIST_YEARS=uniq(HIST.map(x=>x.week_start.getUTCFullYear())).map(Number).sort((a,b)=>a-b);if(typeof PRIOR_YEARS_CACHE!=="undefined")PRIOR_YEARS_CACHE.clear();
+}
+function parsePriceList(rows){
+ PRICE_MAP={};PRICE_SIZE_MAP={};PRICE_VARIANT_SIZE_MAP=new Map();GLOBAL_FX=null;
+ let hr=-1,mode="";
+ for(let i=0;i<Math.min(40,rows.length);i++){
+   const h=(rows[i]||[]).map(normHeader);
+   if(h.includes("CÓDIGO SKU")&&h.some(x=>x==="PRECIO DE LISTA USD"||x==="PRECIO DE LISTA")){hr=i;mode="legacy";break}
+   if(h.includes("BRAND")&&h.includes("SIZE")&&h.includes("BOTTLES PER CASE")&&h.includes("LIST PRICE")){hr=i;mode="simple";break}
+ }
+ if(hr<0)throw new Error("Price list header not found. Supported: legacy price list or Brand / Size / Bottles per Case / List Price format.");
+ const h=rows[hr],records=[];
+ if(mode==="legacy"){
+   const idx=(aliases)=>headerIndexByAliases(h,aliases),I={sku:idx(["Código SKU","SKU Code","SKU"]),desc:idx(["Descripción SKU","SKU Description"]),variant:idx(["L5L6 Descripción","Brand","Variant"]),size:idx(["Tamaño","Size"]),bpc:idx(["BPC","Bottles per Case"]),usd:idx(["Precio de Lista USD","List Price USD","Precio de Lista"]),dop:idx(["Precio de Lista DOP","List Price DR","List Price DOP"])};
+   for(const r of rows.slice(hr+1)){
+     const sku=str(r[I.sku]).trim().replace(/\.0$/,"");if(!sku||!/^[0-9]+$/.test(sku))continue;
+     const usd=num(r[I.usd]),dop=I.dop>=0?num(r[I.dop]):0,size=num(r[I.size]),bpc=num(r[I.bpc]);if(!usd||!size)continue;
+     records.push({sku,description:I.desc>=0?str(r[I.desc]):"",variant:I.variant>=0?str(r[I.variant]):str(r[I.desc]),size_ml:size,bpc,list_usd_case:usd,list_dop_case:dop,implied_fx:dop&&usd?dop/usd:null,source_month:I.date>=0?monthKey(dateObj(r[I.date])):""});
+   }
+ }else{
+   const I={brand:headerIndexByAliases(h,["Brand","Variant","Product"]),size:headerIndexByAliases(h,["Size","Bottle Size"]),bpc:headerIndexByAliases(h,["Bottles per Case","BPC","Units per Case"]),usd:headerIndexByAliases(h,["List Price","List Price USD"]),dop:headerIndexByAliases(h,["List Price DR","List Price DOP"]),date:headerIndexByAliases(h,["Effective Date","Date","Fecha","Vigencia","Month"])};
+   for(const r of rows.slice(hr+1)){
+     const variant=str(r[I.brand]).trim(),usd=num(r[I.usd]),dop=I.dop>=0?num(r[I.dop]):0,size=num(r[I.size]),bpc=num(r[I.bpc]);if(!variant||!usd||!size)continue;
+     records.push({sku:"",description:variant,variant,size_ml:size,bpc,list_usd_case:usd,list_dop_case:dop,implied_fx:dop&&usd?dop/usd:null,source_month:I.date>=0?monthKey(dateObj(r[I.date])):""});
+   }
+ }
+ const fxVals=records.map(x=>x.implied_fx).filter(x=>x&&x>20&&x<100);
+ const fxByMonth=new Map();for(const rec of records){if(rec.source_month&&rec.implied_fx&&rec.implied_fx>20&&rec.implied_fx<100){if(!fxByMonth.has(rec.source_month))fxByMonth.set(rec.source_month,[]);fxByMonth.get(rec.source_month).push(rec.implied_fx)}}
+ MONTHLY_FX.clear();for(const [m,vals] of fxByMonth)MONTHLY_FX.set(m,medianEarly(vals));
+ GLOBAL_FX=fxVals.length?medianEarly(fxVals):null;FX_SOURCE_STATUS=MONTHLY_FX.size?"MONTHLY":"GLOBAL_FALLBACK";
+ for(const rec of records){
+   if(!rec.list_dop_case&&GLOBAL_FX)rec.list_dop_case=rec.list_usd_case*GLOBAL_FX;
+   if(!rec.implied_fx)rec.implied_fx=GLOBAL_FX;
+   if(rec.sku)PRICE_MAP[rec.sku]=rec;
+   const key=variantSizeKey(rec.variant,rec.size_ml);if(key&&!PRICE_VARIANT_SIZE_MAP.has(key))PRICE_VARIANT_SIZE_MAP.set(key,rec);
+ }
+}
+function priceForSku(sku,variantVolume,variantName){
+ if(PRICE_MAP[sku])return PRICE_MAP[sku];
+ const ml=volL(variantVolume),key=variantSizeKey(variantName,ml==null?null:Math.round(ml*1000));
+ return key?PRICE_VARIANT_SIZE_MAP.get(key)||null:null;
+}
+
+function normalizeProductName(s){return str(s).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z0-9.]+/g," ").replace(/\s+/g," ").trim()}
+function sizeMlFromName(s){let m=str(s).match(/(\d+(?:\.\d+)?)\s*L\b/i);if(m)return Math.round(Number(m[1])*1000);m=str(s).match(/(\d+(?:\.\d+)?)\s*ML\b/i);if(m)return Math.round(Number(m[1]));m=str(s).match(/(\d+(?:\.\d+)?)\s*CL\b/i);return m?Math.round(Number(m[1])*10):null}
+function baseVariantName(s){return normalizeProductName(str(s).replace(/\b\d+(?:\.\d+)?\s*(?:ML|CL|L)\b/ig," "))}
+function variantSizeKey(name,sizeMl){const b=baseVariantName(name),sz=sizeMl==null?null:Math.round(Number(sizeMl));return b&&sz?`${b}¦${sz}`:""}
+function parseCOGS(rows){
+ let hr=-1;for(let i=0;i<Math.min(40,rows.length);i++){const nh=(rows[i]||[]).map(normHeader);if(nh.includes("COGS CS")||nh.includes("COGS CASE")||nh.includes("COGS PER CASE")){hr=i;break}}
+ if(hr<0)throw new Error("COGS header not found.");
+ const h=rows[hr],cogsCol=headerIndexByAliases(h,["COGS/CS","COGS CASE","COGS/CASE","COGS PER CASE","COGS_CS"]);let nameCol=headerIndexByAliases(h,["Product","Product Description","Variant","Individual Variant","SKU Description"]);if(nameCol<0)nameCol=Math.max(0,cogsCol-3);
+ COGS_MAP={};COGS_SIZE_MAP={};COGS_VARIANT_SIZE_MAP=new Map();
+ for(const r of rows.slice(hr+1)){
+   const name=str(r[nameCol]).trim();if(!name)continue;const cogs=Math.abs(num(r[cogsCol]));if(!cogs)continue;
+   const rec={variant:name,cogs_usd_case:cogs,size_ml:sizeMlFromName(name),norm:normalizeProductName(name)};COGS_MAP[name]=rec;COGS_MAP[rec.norm]=rec;
+   const key=variantSizeKey(name,rec.size_ml);if(key&&!COGS_VARIANT_SIZE_MAP.has(key))COGS_VARIANT_SIZE_MAP.set(key,rec);
+ }
+}
+function cogsForSku(sku,variantVolume,variantName,priceInfo=null){
+ const names=[priceInfo?.variant,variantName].filter(Boolean),ml=volL(variantVolume),size=ml==null?(priceInfo?.size_ml??null):Math.round(ml*1000);
+ for(const n of names){const exact=COGS_MAP[n]||COGS_MAP[normalizeProductName(n)];if(exact)return exact;const key=variantSizeKey(n,size);if(key&&COGS_VARIANT_SIZE_MAP.has(key))return COGS_VARIANT_SIZE_MAP.get(key)}
+ return null;
+}
+
+function normHeader(x){return str(x).toUpperCase().trim().replace(/[\n\r_\-\/]+/g," ").replace(/\s+/g," ")}
+function headerIndexByAliases(h,aliases){const nh=h.map(normHeader),aa=aliases.map(normHeader);for(let i=0;i<nh.length;i++)if(aa.includes(nh[i]))return i;return -1}
+function parseValueHistory(rows){
+ VALUE_WEEK_IDX=new Map();VALUE_ROWS=[];VALUE_COVERAGE={rows:0,years:[],start:null,end:null};VALUE_SOURCE_STATUS="UNKNOWN";VALUE_SOURCE_MESSAGE="";
+ let hr=-1,mode="";
+ for(let i=0;i<Math.min(50,rows.length);i++){
+   const h=rows[i]||[],nh=h.map(normHeader);
+   const hasWeek=nh.includes("CALENDAR WEEK"),hasSku=nh.includes("SKU"),hasCid=nh.includes("POINT OF PURCHASE CODE");
+   const hasGsv=nh.some(x=>["DEPLETION GSV","GSV","DEPLETION GSV USD","GSV USD"].includes(x));
+   const hasNsv=nh.some(x=>["DEPLETION NSV","NSV","DEPLETION NSV USD","NSV USD"].includes(x));
+   const hasDep=nh.includes("DEPLETION VOLUME");
+   if(hasWeek&&hasSku&&hasCid&&hasGsv&&hasNsv){hr=i;mode="FINANCIAL";break}
+   if(hr<0&&hasWeek&&hasSku&&hasCid&&hasDep){hr=i;mode="DEPLETION_ONLY"}
+ }
+ if(hr<0){VALUE_SOURCE_STATUS="INVALID";VALUE_SOURCE_MESSAGE="No recognizable weekly financial or depletion-history schema found in the selected worksheet.";return}
+ const h=rows[hr];
+ const unitHeader=h.map(normHeader).join(" ");
+ VALUE_SCALE=/(000|\bK\b|THOUSAND|000S)/i.test(unitHeader)?1000:1;
+ if(mode==="DEPLETION_ONLY"){
+   VALUE_SOURCE_STATUS="DEPLETION_ONLY";VALUE_SOURCE_MESSAGE=`Depletion history detected at header row ${hr+1}; no GSV/NSV fields are present. Financial KPIs will remain N.A.`;return
+ }
+ const I={
+   per:headerIndexByAliases(h,["Fiscal Period Name","Fiscal Period"]),cw:headerIndexByAliases(h,["Calendar Week","Week"]),cwn:headerIndexByAliases(h,["Calendar Week Number","Week Number"]),seg:headerIndexByAliases(h,["Segment","Channel"]),
+   cid:headerIndexByAliases(h,["Point Of Purchase Code","Customer ID","Customer Code"]),cname:headerIndexByAliases(h,["Point Of Purchase Name","Customer Name"]),sku:headerIndexByAliases(h,["SKU","Internal SKU"]),
+   gsv:headerIndexByAliases(h,["Depletion GSV","GSV","Depletion GSV USD","GSV USD"]),nsv:headerIndexByAliases(h,["Depletion NSV","NSV","Depletion NSV USD","NSV USD"])
+ };
+ if(I.cw<0||I.cid<0||I.sku<0||I.gsv<0||I.nsv<0){VALUE_SOURCE_STATUS="INVALID";VALUE_SOURCE_MESSAGE=`Financial header detected at row ${hr+1}, but required Customer / SKU / Week / GSV / NSV fields are incomplete.`;return}
+ for(const r of rows.slice(hr+1)){const per=I.per>=0?str(r[I.per]):"";let w=null,rawW=r[I.cw];if(rawW instanceof Date&&!isNaN(rawW))w=monday(rawW);else{const txt=str(rawW).trim(),m=txt.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);if(m)w=monday(new Date(Date.UTC(Number(m[3]),Number(m[2])-1,Number(m[1]))));else{const d=new Date(txt);if(!isNaN(d))w=monday(d)}}if(!w)continue;const cid=str(r[I.cid]).trim().replace(/\.0$/,""),sku=str(r[I.sku]).trim().replace(/\.0$/,""),gsv_usd=num(r[I.gsv])*VALUE_SCALE,nsv_usd=num(r[I.nsv])*VALUE_SCALE,key=[cid,sku,ds(w)].join("¦");const obj={period:per,week_start:w,calendar_week_num:I.cwn>=0?Number(r[I.cwn]):null,segment:I.seg>=0?str(r[I.seg]):"",customer_id:cid,customer_name:I.cname>=0?str(r[I.cname]):"",hist_sku:sku,gsv_usd,nsv_usd};VALUE_ROWS.push(obj);if(!VALUE_WEEK_IDX.has(key))VALUE_WEEK_IDX.set(key,{gsv_usd:0,nsv_usd:0});const z=VALUE_WEEK_IDX.get(key);z.gsv_usd+=gsv_usd;z.nsv_usd+=nsv_usd}
+ VALUE_SOURCE_STATUS=VALUE_ROWS.length?"FINANCIAL":"INVALID";VALUE_SOURCE_MESSAGE=VALUE_ROWS.length?`Valid GSV/NSV history detected at header row ${hr+1}.`:`Financial schema found at row ${hr+1}, but no valid weekly records were parsed.`;
+ VALUE_COVERAGE={rows:VALUE_ROWS.length,years:uniq(VALUE_ROWS.map(x=>x.week_start.getUTCFullYear())).sort(),start:VALUE_ROWS.length?new Date(VALUE_ROWS.reduce((m,x)=>Math.min(m,x.week_start.getTime()),Infinity)):null,end:VALUE_ROWS.length?new Date(VALUE_ROWS.reduce((m,x)=>Math.max(m,x.week_start.getTime()),-Infinity)):null};
+}
+function valueAt(cid,sku,d){return VALUE_WEEK_IDX.get([cid,sku,ds(d)].join("¦"))||null}
+function buildValueProfiles(){
+ VALUE_PROFILE=new Map();VALUE_SKU_PROFILE=new Map();if(!WEEKLY.length)return;let anchorMs=Infinity;for(const x of WEEKLY)anchorMs=Math.min(anchorMs,x.week_start.getTime());const anchor=new Date(anchorMs),tmp=new Map(),skuTmp=new Map();
+ for(const x of VALUE_ROWS){if(x.week_start>=anchor)continue;const dep=histActual(x.customer_id,x.hist_sku,x.week_start);if(dep<=0||x.nsv_usd<=0)continue;const pc=x.nsv_usd/dep,k=[x.customer_id,x.hist_sku].join("¦");if(!tmp.has(k))tmp.set(k,[]);tmp.get(k).push({t:x.week_start.getTime(),pc});if(!skuTmp.has(x.hist_sku))skuTmp.set(x.hist_sku,[]);skuTmp.get(x.hist_sku).push(pc)}
+ for(const [k,a] of tmp){a.sort((x,y)=>y.t-x.t);VALUE_PROFILE.set(k,{hist_nsv_pc_usd:median(a.slice(0,52).map(x=>x.pc)),hist_obs:Math.min(a.length,52)})}
+ for(const [sku,a] of skuTmp)VALUE_SKU_PROFILE.set(sku,{hist_nsv_pc_usd:median(a),hist_obs:a.length});
+}
+function attachRealizedEconomics(){
+ buildValueProfiles();const cleanByCombo=new Map(),cleanBySkuChannel=new Map();
+ for(const r of WEEKLY){
+   const v=valueAt(r.customer_id,r.hist_sku,r.week_start),fx=r.implied_fx||GLOBAL_FX||null;
+   r.financial_source_matched=!!v;
+   r.actual_gsv_usd=v?v.gsv_usd:(r.actual===0?0:null);r.actual_nsv_usd=v?v.nsv_usd:(r.actual===0?0:null);
+   r.actual_gsv_dop=r.actual_gsv_usd!=null?(r.actual_gsv_usd===0?0:(fx?r.actual_gsv_usd*fx:null)):null;
+   r.actual_nsv_dop=r.actual_nsv_usd!=null?(r.actual_nsv_usd===0?0:(fx?r.actual_nsv_usd*fx:null)):null;
+   r.actual_gsv_per_case_usd=(v&&r.actual>0)?v.gsv_usd/r.actual:null;r.actual_nsv_per_case_usd=(v&&r.actual>0)?v.nsv_usd/r.actual:null;
+   r.actual_nsv_per_case_dop=(r.actual_nsv_per_case_usd!=null&&fx)?r.actual_nsv_per_case_usd*fx:null;
+   r.total_ts_implied_dop=(r.actual_gsv_dop!=null&&r.actual_nsv_dop!=null)?r.actual_gsv_dop-r.actual_nsv_dop:null;r.other_ts_implied_dop=(r.total_ts_implied_dop!=null)?r.total_ts_implied_dop-r.spend:null;
+   if(!r.activated&&!r.post_promo&&r.actual_nsv_per_case_usd!=null&&r.actual>0){const k=[r.customer_id,r.hist_sku].join("¦");if(!cleanByCombo.has(k))cleanByCombo.set(k,[]);cleanByCombo.get(k).push(r.actual_nsv_per_case_usd);const sk=[r.hist_sku,r.channel].join("¦");if(!cleanBySkuChannel.has(sk))cleanBySkuChannel.set(sk,[]);cleanBySkuChannel.get(sk).push(r.actual_nsv_per_case_usd)}
+ }
+ for(const r of WEEKLY){
+   const k=[r.customer_id,r.hist_sku].join("¦"),prof=VALUE_PROFILE.get(k),skuProf=VALUE_SKU_PROFILE.get(r.hist_sku),clean=cleanByCombo.get(k)||[],fallback=cleanBySkuChannel.get([r.hist_sku,r.channel].join("¦"))||[],signals=[];
+   if(clean.length)signals.push(median(clean));if(prof&&prof.hist_nsv_pc_usd!=null)signals.push(prof.hist_nsv_pc_usd);if(!signals.length&&fallback.length)signals.push(median(fallback));if(!signals.length&&skuProf&&skuProf.hist_nsv_pc_usd!=null)signals.push(skuProf.hist_nsv_pc_usd);
+   r.expected_nsv_per_case_usd=signals.length?median(signals):null;const fx=r.implied_fx||GLOBAL_FX||null;r.expected_nsv_per_case_dop=(r.expected_nsv_per_case_usd!=null&&fx)?r.expected_nsv_per_case_usd*fx:null;
+   r.expected_no_promo_nsv_dop=(r.expected_nsv_per_case_dop!=null)?r.baseline*r.expected_nsv_per_case_dop:null;
+   r.economics_ready=r.actual_nsv_dop!=null&&r.expected_no_promo_nsv_dop!=null&&r.cogs_dop_case!=null;
+   r.actual_contribution_dop=r.economics_ready?r.actual_nsv_dop-r.actual*r.cogs_dop_case:null;
+   r.counterfactual_contribution_dop=r.economics_ready?r.expected_no_promo_nsv_dop-r.baseline*r.cogs_dop_case:null;
+   r.incremental_contribution_dop=r.economics_ready?r.actual_contribution_dop-r.counterfactual_contribution_dop:null;
+   r.incremental_nsv_dop=r.economics_ready?r.actual_nsv_dop-r.expected_no_promo_nsv_dop:null;
+   r.nsv_dilution_pct=(r.actual_nsv_per_case_dop!=null&&r.expected_nsv_per_case_dop>0)?r.actual_nsv_per_case_dop/r.expected_nsv_per_case_dop-1:null;
+   r.value_data_available=r.actual_nsv_dop!=null&&r.expected_nsv_per_case_dop!=null;
+   r.economics_ready_reason=r.economics_ready?"READY":r.actual_nsv_dop==null?"NSV/FX MISSING":r.expected_no_promo_nsv_dop==null?"EXPECTED NSV/CASE MISSING":r.cogs_dop_case==null?"COGS MISSING":"NOT READY";
+ }
+}
+function financialAudit(rows=WEEKLY){
+ const a={weekly_rows:rows.length,exact_matches:0,customer_found:0,sku_found:0,combo_found:0,cases_total:0,cases_matched:0,spend_total:0,spend_matched:0,econ_cases:0,econ_spend:0,econ_rows:0};
+ const customers=new Set(VALUE_ROWS.map(x=>x.customer_id)),skus=new Set(VALUE_ROWS.map(x=>x.hist_sku)),combos=new Set(VALUE_ROWS.map(x=>[x.customer_id,x.hist_sku].join("¦")));
+ for(const r of rows){const v=valueAt(r.customer_id,r.hist_sku,r.week_start);a.cases_total+=r.actual||0;a.spend_total+=r.spend||0;if(customers.has(r.customer_id))a.customer_found++;if(skus.has(r.hist_sku))a.sku_found++;if(combos.has([r.customer_id,r.hist_sku].join("¦")))a.combo_found++;if(v){a.exact_matches++;a.cases_matched+=r.actual||0;a.spend_matched+=r.spend||0}if(r.economics_ready){a.econ_rows++;a.econ_cases+=r.actual||0;a.econ_spend+=r.spend||0}}
+ a.row_coverage=a.weekly_rows?a.exact_matches/a.weekly_rows:0;a.case_coverage=a.cases_total?a.cases_matched/a.cases_total:0;a.spend_coverage=a.spend_total?a.spend_matched/a.spend_total:0;a.econ_case_coverage=a.cases_total?a.econ_cases/a.cases_total:0;a.econ_spend_coverage=a.spend_total?a.econ_spend/a.spend_total:0;return a;
+}
+function hasFinancialCoverage(rows){const a=financialAudit(rows);return VALUE_SOURCE_STATUS==="FINANCIAL"&&a.econ_spend_coverage>=0.95}
+function attachFinancials(){
+ for(const r of WEEKLY){
+   const p=priceForSku(r.hist_sku,r.variant_volume,r.variant)||null,c=cogsForSku(r.hist_sku,r.variant_volume,r.variant,p),fx=(p&&p.implied_fx)||GLOBAL_FX||null;
+   r.price_info=p;r.cogs_info=c;r.bpc=p?p.bpc:null;r.list_price_dop_case=p?p.list_dop_case:null;r.list_price_usd_case=p?p.list_usd_case:null;r.implied_fx=fx;
+   r.plu_unit=(p&&p.bpc&&p.list_dop_case!=null)?p.list_dop_case/p.bpc:null;r.cogs_usd_case=c?c.cogs_usd_case:null;r.cogs_usd_unit=(c&&p&&p.bpc)?c.cogs_usd_case/p.bpc:null;
+   r.cogs_dop_case=(c&&fx)?c.cogs_usd_case*fx:null;r.cogs_dop_unit=(r.cogs_dop_case!=null&&p&&p.bpc)?r.cogs_dop_case/p.bpc:null;r.margin_unit=(r.plu_unit!=null&&r.cogs_dop_unit!=null)?r.plu_unit-r.cogs_dop_unit:null;
+   r.gp_per_case_before_ts=(r.list_price_dop_case!=null&&r.cogs_dop_case!=null)?r.list_price_dop_case-r.cogs_dop_case:null;r.trade_spend_per_promo_case=r.promo_invoice_cases>0?r.spend/r.promo_invoice_cases:null;
+   r.effective_net_price_case=r.list_price_dop_case!=null&&r.trade_spend_per_promo_case!=null?r.list_price_dop_case-r.trade_spend_per_promo_case:null;r.incremental_gp_before_ts=(r.estimated_incremental>0&&r.gp_per_case_before_ts!=null)?r.estimated_incremental*r.gp_per_case_before_ts:null;r.net_promo_value=(r.incremental_gp_before_ts!=null)?r.incremental_gp_before_ts-r.spend:null;r.gp_return_on_spend=(r.spend>0&&r.incremental_gp_before_ts!=null)?r.incremental_gp_before_ts/r.spend:null;
+ }
+ attachRealizedEconomics();
+}
+
+function liters(desc){let s=str(desc).toUpperCase().replace(/\s+/g,""),m=s.match(/X(\d+(?:\.\d+)?)CL/);if(m)return Number(m[1])/100;m=s.match(/X(\d+(?:\.\d+)?)ML/);if(m)return Number(m[1])/1000;m=s.match(/X(\d+(?:\.\d+)?)L/);return m?Number(m[1]):null}
+function volL(s){const m=str(s).match(/(\d+(?:\.\d+)?)L/i);return m?Number(m[1]):null}
+
+function inferBrand(v){const n=str(v).toUpperCase();const rules=[["JOHNNIE WALKER",["JW ","JOHNNIE WALKER"]],["OLD PARR",["OLD PARR"]],["BUCHANAN'S",["BUCHANAN"]],["DON JULIO",["DON JULIO"]],["SMIRNOFF ICE",["SMIRNOFF ICE"]],["SMIRNOFF",["SMIRNOFF"]],["BAILEYS",["BAILEYS"]],["TANQUERAY",["TANQUERAY"]],["GORDON'S",["GORDON"]],["BLACK & WHITE",["BLACK & WHITE","BLACK AND WHITE"]],["KETEL ONE",["KETEL ONE"]],["CROWN ROYAL",["CROWN ROYAL"]],["CIROC",["CIROC"]],["CASAMIGOS",["CASAMIGOS"]],["ZACAPA",["ZACAPA"]],["BULLEIT",["BULLEIT"]],["CLYNELISH",["CLYNELISH"]],["GLENKINCHIE",["GLENKINCHIE"]],["DALWHINNIE",["DALWHINNIE"]],["TALISKER",["TALISKER"]]];for(const [b,ks] of rules)if(ks.some(k=>n.includes(k)))return b;return (n.split(/\s+/)[0]||"OTHER")}
+function inferCategory(v){const n=str(v).toUpperCase();if(n.includes("DON JULIO")||n.includes("CASAMIGOS"))return"Tequila";if(n.includes("SMIRNOFF ICE"))return"RTD/FMB";if(n.includes("SMIRNOFF")||n.includes("CIROC")||n.includes("KETEL ONE"))return"Vodka";if(n.includes("TANQUERAY")||n.includes("GORDON"))return"Gin";if(n.includes("BAILEYS"))return"Liqueur";if(n.includes("ZACAPA"))return"Rum";return"Whisky"}
+function parseSKUMap(rows){
+ DIRECT_MATERIAL_MAP={};MASTER_SKUS=[];
+ let hr=-1,mode="";
+ for(let i=0;i<Math.min(30,rows.length);i++){
+   const r=rows[i]||[];
+   if(r.includes("Distributor Material")&&r.includes("Internal SKU")){hr=i;mode="PRODUCT_MASTER";break}
+   if(r.includes("SKU")&&r.includes("Individual Variant")&&r.includes("Volume")){hr=i;mode="SKU_MAP";break}
+ }
+ if(hr<0)throw new Error("SKU mapping header not found. Supported formats: SKU / Individual Variant / Volume, or Distributor Material / Internal SKU Product Master.");
+ const h=rows[hr];
+ if(mode==="SKU_MAP"){
+   const si=h.indexOf("SKU"),vi=h.indexOf("Individual Variant"),voli=h.indexOf("Volume"),di=h.indexOf("Depletion Volume");
+   MASTER_SKUS=rows.slice(hr+1).filter(r=>r&&r[si]!==""&&r[si]!=null&&str(r[si]).toUpperCase()!=="GRAND TOTAL").map(r=>({sku:str(r[si]),variant:str(r[vi]),volume:str(r[voli]),dep:di>=0?num(r[di]):0,brand:inferBrand(r[vi]),category:inferCategory(r[vi])}));
+ }else{
+   const mi=h.indexOf("Distributor Material"),mdi=h.indexOf("Distributor Description"),si=h.indexOf("Internal SKU"),vi=h.indexOf("Individual Variant"),voli=h.indexOf("Volume"),bi=h.indexOf("Brand"),ci=h.indexOf("Category"),cfi=h.indexOf("Confidence"),spi=h.indexOf("Promo Spend RD$");
+   const uniqSku=new Map();
+   for(const r of rows.slice(hr+1)){
+     if(!r||r[mi]==null||r[mi]==="")continue;
+     const material=str(r[mi]),sku=str(r[si]),variant=str(r[vi]),volume=str(r[voli]),brand=bi>=0?str(r[bi]):inferBrand(variant),category=ci>=0?str(r[ci]):inferCategory(variant),confidence=cfi>=0?str(r[cfi]):"HIGH";
+     if(sku){
+       DIRECT_MATERIAL_MAP[material]={sku,variant,volume,brand,category,confidence:confidence||"HIGH",reason:"Product Master direct mapping",promo_spend:spi>=0?num(r[spi]):0,desc:mdi>=0?str(r[mdi]):""};
+       if(!uniqSku.has(sku))uniqSku.set(sku,{sku,variant,volume,dep:0,brand,category});
+     }
+   }
+   MASTER_SKUS=[...uniqSku.values()];
+ }
+ if(!MASTER_SKUS.length)throw new Error("No SKUs found in mapping file.");
+}
+function canonDesc(desc){const n=str(desc).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");if(n.includes("JW BLACK RUBY"))return"JW Black Ruby";if(n.includes("JW DOUBLE BLACK"))return"JW Double Black";if(n.includes("JW GOLD"))return"JW Gold Label Reserve";if(n.includes("JW GREEN"))return"JW Green Label";if(n.includes("JW BLUE"))return"JW Blue Label";if(/\bJW 18\b/.test(n))return"JW Aged 18 Years";if(n.includes("JW ET. NEGRA")||n.includes("JW ET NEGRA"))return"JW Black Label";if(n.includes("JW ET. ROJA")||n.includes("JW ET ROJA"))return"JW Red Label";if(n.includes("OLD PARR")){if(n.includes("TROPICAL"))return"Old Parr Tropical";if(n.includes("SILVER"))return"Old Parr Silver";if(n.includes("18Y")||n.includes("18 Y"))return"Old Parr Aged 18 Years";return"Old Parr Aged 12 Years"}if(n.includes("BUCHANAN")){if(n.includes("PINEAPPLE"))return"Buchanan's Pineapple";if(n.includes("MASTER"))return"Buchanan's Master";if(n.includes("18"))return"Buchanan's Special Reserve Aged 18 Years";return"Buchanan's DeLuxe Aged 12 Years"}if(n.includes("SMIRNOFF ICE")){const can=n.includes("350ML")||n.includes("LATA");if(n.includes("GREEN APP"))return can?"Smirnoff Ice Green Apple(RTD)":"Smirnoff Ice Green Apple Bite (FMB)";if(n.includes("BLUE RASP"))return"Smirnoff Ice Blue Raspberry Lemonade";if(n.includes("RASPBERRY"))return"Smirnoff Ice Raspberry (FMB)";return can?"Smirnoff Ice(RTD)":"Smirnoff Ice (FMB)"}if(n.includes("SMIRNOFF RED"))return"Smirnoff No.21 Red Vodka";if(n.includes("DON JULIO")||n.includes("TEQUILA DJ")){if(n.includes("ALMA MIEL"))return"Don Julio Alma Miel";if(n.includes("PRIMAVERA"))return"Don Julio Primavera";if(n.includes("ROSADO"))return"Don Julio Rosado";if(n.includes("1942"))return"Don Julio 1942";if(/\b70\b/.test(n))return"Don Julio 70 Anejo";if(n.includes("REPOSADO"))return"Don Julio Reposado";if(n.includes("BLANCO"))return"Don Julio Blanco";if(n.includes("ANEJO")||n.includes("AÑEJO"))return"Don Julio Anejo"}if(n.includes("BAILEYS")){if(n.includes("COLADA"))return"Baileys Colada";if(n.includes("ESPRESSO"))return"Baileys Espresso Creme";if(n.includes("CHOCOLATE"))return"Baileys Chocolate";return"Baileys Original"}if(n.includes("TANQUERAY")){if(n.includes("FLOR")||n.includes("SEVILLA"))return"Tanqueray Flor De Sevilla Gin";if(n.includes("TEN"))return"Tanqueray No. Ten Gin";return"Tanqueray London Dry Gin"}if(n.includes("GORDON"))return"Gordon's Dry Gin";if(n.includes("BLACK")&&n.includes("WHITE"))return"Black & White Blended Whisky";if(n.includes("KETEL ONE"))return"Ketel One Vodka";if(n.includes("CROWN ROYAL"))return"Crown Royal Canadian Whisky";if(n.includes("CIROC"))return"Ciroc Vodka";if(n.includes("CASAMIGOS")){if(n.includes("REPOSADO"))return"Casamigos Reposado";if(n.includes("ANEJO")||n.includes("AÑEJO"))return"Casamigos Anejo";return"Casamigos Blanco"}if(n.includes("ZACAPA"))return n.includes("XO")?"Zacapa Centenario XO Rum":"Zacapa Solera Gran Reserva (Rum)";if(n.includes("BULLEIT"))return"Bulleit Bourbon";if(n.includes("CLYNELISH"))return"Clynelish 14YO";if(n.includes("GLENKINCHIE"))return"Glenkinchie 12YO";if(n.includes("DALWHINNIE"))return"Dalwhinnie 15YO";if(n.includes("TALISKER"))return"Talisker 10YO";return""}
+function buildRecentDepletionIndex(){
+ RECENT_DEP_BY_SKU=new Map();let latest=-Infinity;for(const r of HIST){const m=str(r.period).match(/^FY(\d{2})/);if(m)latest=Math.max(latest,Number(m[1]))}for(const r of HIST){const m=str(r.period).match(/^FY(\d{2})/);if(!m||Number(m[1])!==latest)continue;RECENT_DEP_BY_SKU.set(r.hist_sku,(RECENT_DEP_BY_SKU.get(r.hist_sku)||0)+r.depletion)}
+}
+function buildMapping(){
+ SKU_MAP={};MATERIAL_MAP_META={};buildRecentDepletionIndex();const mats=group(PROMO_EVENTS,["material","promo_desc"]);
+ for(const g of mats){
+   const material=g.key[0],desc=g.key[1],direct=DIRECT_MATERIAL_MAP[material];
+   if(direct&&direct.sku){SKU_MAP[material]=direct.sku;MATERIAL_MAP_META[material]={...direct,target:direct.variant||"",method:"DIRECT PRODUCT MASTER",recent_dep:RECENT_DEP_BY_SKU.get(direct.sku)||0};continue}
+   const target=canonDesc(desc),L=liters(desc),targetNorm=normalizeProductName(target);let cand=MASTER_SKUS.filter(x=>targetNorm&&normalizeProductName(x.variant)===targetNorm);
+   if(L!=null)cand=cand.filter(x=>volL(x.volume)!=null&&Math.abs(volL(x.volume)-L)<.011);
+   cand=cand.map(x=>({...x,recent_dep:RECENT_DEP_BY_SKU.get(x.sku)||0})).sort((a,b)=>b.recent_dep-a.recent_dep||b.dep-a.dep);
+   const best=cand[0]||null,multi=cand.length>1,confidence=best?(multi?"MEDIUM":"HIGH"):"UNMAPPED",reason=best?(multi?"Active-SKU Resolution · exact variant + size":"Exact variant + size"):"No exact normalized variant + size match";
+   if(best){SKU_MAP[material]=best.sku;MATERIAL_MAP_META[material]={...best,confidence,reason,target,method:multi?"ACTIVE SKU RESOLUTION":"EXACT VARIANT + SIZE"}}else MATERIAL_MAP_META[material]={sku:"",variant:"",volume:"",brand:"",category:"",confidence,reason,target,method:"UNMAPPED",recent_dep:0};
+ }
+}
+
+function buildWeekly(){
+ const meta=new Map();
+ for(const r of HIST){
+   const k=[r.customer_id,r.hist_sku,ds(r.week_start)].join("¦");
+   if(!meta.has(k))meta.set(k,r);
+ }
+ const pAgg=new Map();
+ for(const r of PROMO_EVENTS){
+   const hs=SKU_MAP[r.material]; if(!hs)continue;
+   const k=[r.customer_id,hs,ds(r.week_start)].join("¦");
+   if(!pAgg.has(k))pAgg.set(k,{
+     spend:0,promo_invoice_cases:0,events:0,promo_depth:0,channel:r.channel,
+     customer_name:r.customer_name,material:r.material,promo_desc:r.promo_desc,week_start:r.week_start
+   });
+   const g=pAgg.get(k);
+   g.spend+=r.spend; g.promo_invoice_cases+=r.promo_invoice_cases; g.events++;
+   g.promo_depth=Math.max(g.promo_depth,r.promo_depth);
+ }
+ const mappedPromo=[...pAgg.values()];if(!mappedPromo.length)throw new Error("No promotional events could be mapped to historical SKUs.");
+ let minPromo=Infinity,maxPromo=-Infinity;for(const p of mappedPromo){const t=p.week_start.getTime();if(t<minPromo)minPromo=t;if(t>maxPromo)maxPromo=t}
+ const startDate=new Date(minPromo),requestedEnd=addDays(new Date(maxPromo),28),histWindow=HIST.filter(x=>x.week_start>=startDate&&x.week_start<=requestedEnd),analysisWeeks=uniq(histWindow.map(x=>ds(x.week_start))).sort();
+ if(!analysisWeeks.length)throw new Error(`Weekly depletion history does not cover the uploaded promo window starting ${ds(startDate)}. Load an updated weekly history containing the FY27 weeks.`);
+ const wkDates=analysisWeeks.map(x=>new Date(x+"T00:00:00Z")),wkMeta=new Map();for(const r of histWindow)if(!wkMeta.has(ds(r.week_start)))wkMeta.set(ds(r.week_start),{period:r.period,cwn:r.calendar_week_num});
+ QA.analysis_start=ds(startDate);QA.analysis_end=analysisWeeks[analysisWeeks.length-1];
+
+ // Only build Customer × SKU combinations that were actually activated in the uploaded Trade Spend window.
+ const combos=new Map();
+ for(const [k,p] of pAgg){
+   const [cid,sku]=k.split("¦");
+   const ck=[cid,sku].join("¦");
+   if(combos.has(ck))continue;
+   // Find one historical row for metadata, if available.
+   let hm=null;
+   for(const w of wkDates){
+     const cand=meta.get([cid,sku,ds(w)].join("¦"));
+     if(cand){hm=cand;break}
+   }
+   combos.set(ck,{
+     customer_id:cid,hist_sku:sku,brand:(MASTER_SKUS.find(x=>x.sku===sku)||{}).brand||"",category:(MASTER_SKUS.find(x=>x.sku===sku)||{}).category||"",customer_name:p.customer_name,
+     segment:hm?hm.segment:p.channel,variant:hm?hm.variant:p.promo_desc,
+     variant_volume:hm?hm.variant_volume:""
+   });
+ }
+
+ WEEKLY=[];
+ for(const c of combos.values()){
+   for(const w of wkDates){
+     const wk=ds(w),key=[c.customer_id,c.hist_sku,wk].join("¦"),
+           hm=meta.get(key),p=pAgg.get(key),actual=HIST_WEEK_IDX.get(key)||0,wm=wkMeta.get(wk);
+     WEEKLY.push({
+       ...c,period:wm?wm.period:(hm?hm.period:""),calendar_week_num:wm?wm.cwn:(hm?hm.calendar_week_num:null),
+       week_start:w,actual,activated:!!p,spend:p?p.spend:0,promo_invoice_cases:p?p.promo_invoice_cases:0,
+       promo_depth:p?p.promo_depth:0,channel:p?p.channel:(hm?hm.segment:c.segment),promo_desc:p?p.promo_desc:""
+     });
+   }
+ }
+
+ const byCombo=group(WEEKLY,["customer_id","hist_sku"]);
+ for(const g of byCombo){
+   g.rows.sort((a,b)=>a.week_start-b.week_start);
+   for(let i=0;i<g.rows.length;i++){
+     g.rows[i].post_promo=!g.rows[i].activated&&i>0&&g.rows[i-1].activated;
+     g.rows[i].activation_status=g.rows[i].activated?"Activated":g.rows[i].post_promo?"Post-Promo":"Non-Activated";
+   }
+ }
+ WEEKLY_IDX=new Map();
+ for(const r of WEEKLY){WEEKLY_IDX.set([r.customer_id,r.hist_sku,ds(r.week_start)].join("¦"),r)}
+ for(const r of WEEKLY){
+   if(!r.activated){r.match_quality="N/A";r.match_diff_pct=null;r.implied_nonpromo=r.actual;continue}
+   const den=Math.max(Math.abs(r.actual),Math.abs(r.promo_invoice_cases),1e-9),
+         diff=Math.abs(r.actual-r.promo_invoice_cases)/den;
+   r.match_diff_pct=diff;
+   r.match_quality=diff<=.01?"HIGH":diff<=.10?"MEDIUM":"LOW";
+   r.implied_nonpromo=Math.max(r.actual-r.promo_invoice_cases,0);
+ }
+ computeBaselines();
+ QA={analysis_start:QA.analysis_start,analysis_end:QA.analysis_end,
+   promo_keys:pAgg.size,
+   matched:[...pAgg.keys()].filter(k=>HIST_WEEK_IDX.has(k)).length,
+   total_spend:[...pAgg.values()].reduce((s,x)=>s+x.spend,0),
+   matched_spend:[...pAgg.entries()].filter(([k])=>HIST_WEEK_IDX.has(k)).reduce((s,[k,x])=>s+x.spend,0),
+   high:WEEKLY.filter(x=>x.activated&&x.match_quality==="HIGH").length,
+   medium:WEEKLY.filter(x=>x.activated&&x.match_quality==="MEDIUM").length,
+   low:WEEKLY.filter(x=>x.activated&&x.match_quality==="LOW").length,
+   activated_combos:combos.size,
+   weekly_rows:WEEKLY.length
+ };
+}
+const PRIOR_YEARS_CACHE=new Map();
+function priorYearsFor(r){const yr=r.week_start.getUTCFullYear();if(!PRIOR_YEARS_CACHE.has(yr))PRIOR_YEARS_CACHE.set(yr,HIST_YEARS.filter(y=>y<yr).sort((a,b)=>b-a));return PRIOR_YEARS_CACHE.get(yr)}
+function seasonalBaseline(r){const vals=[];for(const y of priorYearsFor(r)){const k=[r.customer_id,r.hist_sku,y,r.calendar_week_num].join("¦");if(HIST_YEAR_WEEK_IDX.has(k))vals.push(HIST_YEAR_WEEK_IDX.get(k))}return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null}
+function histActual(cid,sku,d){return HIST_WEEK_IDX.get([cid,sku,ds(d)].join("¦"))||0}
+function median(a){if(!a.length)return null;const x=[...a].sort((a,b)=>a-b),m=Math.floor(x.length/2);return x.length%2?x[m]:(x[m-1]+x[m])/2}
+function stddev(a){if(a.length<2)return 0;const m=a.reduce((s,x)=>s+x,0)/a.length;return Math.sqrt(a.reduce((s,x)=>s+(x-m)*(x-m),0)/a.length)}
+function knownWeeklyRow(cid,sku,d){return WEEKLY_IDX.get([cid,sku,ds(d)].join("¦"))||null}
+function recentBaseline(r){let vals=[],weights=[];for(let k=1;k<=8;k++){const d=addDays(r.week_start,-7*k),wr=knownWeeklyRow(r.customer_id,r.hist_sku,d);if(wr&&(wr.activated||wr.post_promo))continue;vals.push(histActual(r.customer_id,r.hist_sku,d));weights.push(9-k)}if(vals.length<3)return null;const den=weights.reduce((a,b)=>a+b,0);return vals.reduce((s,x,i)=>s+x*weights[i],0)/den}
+function cadenceStatsAt(cid,sku,anchor,weeks=52){const vals=[];for(let k=1;k<=weeks;k++)vals.push(histActual(cid,sku,addDays(anchor,-7*k)));const positive=vals.filter(x=>x>0),total=vals.reduce((a,b)=>a+b,0),prob=positive.length/weeks,order=positive.length?positive.reduce((a,b)=>a+b,0)/positive.length:0;return{baseline:prob*order,purchase_probability:prob,expected_order_size:order,positive_weeks:positive.length,weeks,total}}
+function buildComboProfiles(){
+ COMBO_PROFILE=new Map();if(!WEEKLY.length)return;
+ let anchorMs=Infinity;for(const x of WEEKLY){const t=x.week_start.getTime();if(t<anchorMs)anchorMs=t}const anchor=new Date(anchorMs);
+ const histYearsByCombo=new Map();
+ for(const x of HIST){if(x.week_start>=anchor)continue;const k=[x.customer_id,x.hist_sku].join("¦");if(!histYearsByCombo.has(k))histYearsByCombo.set(k,new Set());histYearsByCombo.get(k).add(x.week_start.getUTCFullYear())}
+ for(const g of group(WEEKLY,["customer_id","hist_sku"])){
+   const first=g.rows[0],key=[first.customer_id,first.hist_sku].join("¦"),c=cadenceStatsAt(first.customer_id,first.hist_sku,anchor,52),yrs=histYearsByCombo.get(key);
+   COMBO_PROFILE.set(key,{...c,history_years:yrs?yrs.size:0,channel:first.channel,hist_sku:first.hist_sku})
+ }
+}
+function controlFactors(){const pools=new Map();for(const r of WEEKLY){if(r.activated||r.post_promo)continue;const p=COMBO_PROFILE.get([r.customer_id,r.hist_sku].join("¦"));if(!p||p.baseline<=0)continue;const key=[ds(r.week_start),r.hist_sku,r.channel].join("¦"),ratio=Math.max(0,Math.min(3,r.actual/p.baseline));if(!pools.has(key))pools.set(key,[]);pools.get(key).push(ratio)}const out=new Map();for(const [k,a] of pools)out.set(k,{factor:median(a),peers:a.length});return out}
+function ensembleWeights(){return{seasonal:Math.max(0,num($("wSeasonal")?.value||30)),recent:Math.max(0,num($("wRecent")?.value||25)),cadence:Math.max(0,num($("wCadence")?.value||25)),control:Math.max(0,num($("wControl")?.value||20))}}
+function computeBaselines(){
+ const method=$("baselineMethod")?.value||"ensemble";buildComboProfiles();const controls=controlFactors(),weights=ensembleWeights(),groups=group(WEEKLY,["customer_id","hist_sku"]);
+ for(const g of groups){g.rows.sort((a,b)=>a.week_start-b.week_start);for(let i=0;i<g.rows.length;i++){
+   const r=g.rows[i],clean=[];for(let j=Math.max(0,i-4);j<=Math.min(g.rows.length-1,i+4);j++){if(j===i)continue;const z=g.rows[j];if(!z.activated&&!z.post_promo)clean.push(z.actual)}
+   const local=clean.length>=2?median(clean):null,seasonal=seasonalBaseline(r),recent=recentBaseline(r),cad=cadenceStatsAt(r.customer_id,r.hist_sku,r.week_start,52),profile=COMBO_PROFILE.get([r.customer_id,r.hist_sku].join("¦"));
+   const ck=[ds(r.week_start),r.hist_sku,r.channel].join("¦"),ctrl=controls.get(ck),control=(ctrl&&profile&&profile.baseline>0)?profile.baseline*ctrl.factor:null;
+   r.clean_reference_weeks=clean.length;r.local_baseline=local;r.seasonal_baseline=seasonal;r.recent_baseline=recent;r.cadence_baseline=cad.baseline;r.purchase_probability=cad.purchase_probability;r.expected_order_size=cad.expected_order_size;r.control_baseline=control;r.control_peer_count=ctrl?ctrl.peers:0;r.history_years=profile?profile.history_years:0;
+   const components=[['seasonal',seasonal],['recent',recent],['cadence',cad.baseline],['control',control]].filter(x=>x[1]!=null&&isFinite(x[1]));let ensemble=0,den=0;for(const [k,v] of components){const w=weights[k]||0;ensemble+=v*w;den+=w}ensemble=den>0?ensemble/den:(local??0);
+   const vals=components.map(x=>x[1]),sd=stddev(vals);r.counterfactual_method_count=components.length;r.counterfactual_sd=sd;r.counterfactual_cv=ensemble>0?sd/ensemble:(sd>0?1:0);r.counterfactual_low=Math.max(0,ensemble-sd);r.counterfactual_high=ensemble+sd;r.ensemble_baseline=ensemble;
+   if(method==='seasonal')r.baseline=seasonal??ensemble;else if(method==='recent')r.baseline=recent??ensemble;else if(method==='cadence')r.baseline=cad.baseline;else if(method==='control')r.baseline=control??ensemble;else if(method==='legacy')r.baseline=local??ensemble;else r.baseline=ensemble;
+   r.baseline_source=method==='seasonal'?"Historical seasonality":method==='recent'?"Recent observed run-rate":method==='cadence'?"Purchase cadence":method==='control'?"Matched-control proxy":method==='legacy'?"Legacy local median":"Counterfactual Ensemble v2";
+   r.volume_vs_baseline=r.actual-r.baseline;r.estimated_incremental=r.activated?Math.max(r.actual-r.baseline,0):0;r.spend_per_est_inc=r.estimated_incremental>0?r.spend/r.estimated_incremental:null;r.est_inc_per_1k=r.spend>0?r.estimated_incremental/(r.spend/1000):null;r.post_promo_dip=r.post_promo?Math.min(r.actual-r.baseline,0):0;
+ }}
+ attachFinancials();buildEpisodes();
+}
+function verdictFromIROI(x){if(x==null)return "NO DATA";if(x<0)return "NEGATIVO";if(x<0.25)return "INEFICIENTE";if(x<1)return "EFICIENTE";return "ALTO RETORNO"}
+function confidenceLabel(x){return x>=75?"HIGH":x>=50?"MEDIUM":"LOW"}
+function valueVerdict(netCases,incContribution,iROI){if(incContribution==null)return "NO DATA";if(netCases<=0&&incContribution<=0)return "OVERINVESTMENT";if(netCases>0&&incContribution<=0)return "VOLUME BUYING / VALUE DESTRUCTIVE";if(incContribution>0&&(iROI==null||iROI<0.5))return "VOLUME LED / OPTIMIZE";return "VALUE ACCRETIVE"}
+function valueVerdictPill(x){const cls=x==="VALUE ACCRETIVE"?"p-positive":x==="VOLUME LED / OPTIMIZE"?"p-ineff":x==="NO DATA"?"p-maint":"p-negative";return `<span class="pill ${cls}">${esc(x)}</span>`}
+function buildEpisodes(){
+ EPISODES=[];const ppw=8;
+ for(const g of group(WEEKLY,["customer_id","hist_sku"])){
+   const rows=[...g.rows].sort((a,b)=>a.week_start-b.week_start);let epn=0,i=0;
+   while(i<rows.length){
+     if(!rows[i].activated){i++;continue}epn++;const active=[];while(i<rows.length&&rows[i].activated){active.push(rows[i]);i++}const end=i-1,post=[];for(let k=1;k<=ppw;k++){const z=rows[end+k];if(!z||z.activated)break;post.push(z)}
+     const first=active[0],sp=sum(active,"spend"),gross=sum(active,"estimated_incremental"),giveback=post.reduce((s,z)=>s+Math.max(z.baseline-z.actual,0),0),net=Math.max(gross-giveback,0),actual=sum(active,"actual"),base=sum(active,"baseline"),promoCases=sum(active,"promo_invoice_cases"),bpc=first.bpc||0,netUnits=net*bpc,grossUnits=gross*bpc,marginUnit=first.margin_unit,legacyMargin=marginUnit!=null?netUnits*marginUnit:null;
+     const activeEconSpend=active.filter(z=>z.economics_ready).reduce((s,z)=>s+z.spend,0),econCoverage=sp>0?activeEconSpend/sp:0,activeEconomicsReady=econCoverage>=0.95;
+     const activeIncContribution=activeEconomicsReady?sumValid(active,"incremental_contribution_dop"):null,activeIncNSV=activeEconomicsReady?sumValid(active,"incremental_nsv_dop"):null;
+     const standardPostReady=post.every(z=>z.economics_ready),postContributionGiveback=(activeEconomicsReady&&standardPostReady)?post.reduce((s,z)=>s+((z.incremental_contribution_dop!=null&&z.incremental_contribution_dop<0)?-z.incremental_contribution_dop:0),0):null;
+     const netIncContribution=(activeIncContribution!=null&&postContributionGiveback!=null)?activeIncContribution-postContributionGiveback:null;
+     const postNSVGiveback=(activeEconomicsReady&&standardPostReady)?post.reduce((s,z)=>s+((z.incremental_nsv_dop!=null&&z.incremental_nsv_dop<0)?-z.incremental_nsv_dop:0),0):null,incrementalNSV=(activeIncNSV!=null&&postNSVGiveback!=null)?activeIncNSV-postNSVGiveback:null;
+     const actualNSV=activeEconomicsReady?sumValid(active,"actual_nsv_dop"):null,actualGSV=activeEconomicsReady?sumValid(active,"actual_gsv_dop"):null,expectedNSV=activeEconomicsReady?sumValid(active,"expected_no_promo_nsv_dop"):null,iROI=(sp>0&&netIncContribution!=null)?netIncContribution/sp:null,netValue=netIncContribution,totalTS=activeEconomicsReady?sumValid(active,"total_ts_implied_dop"):null,otherTS=totalTS!=null?totalTS-sp:null,actualNsvPc=(actualNSV!=null&&actual>0)?actualNSV/actual:null,expectedNsvPc=(expectedNSV!=null&&base>0)?expectedNSV/base:null,nsvDilution=(actualNsvPc!=null&&expectedNsvPc>0)?actualNsvPc/expectedNsvPc-1:null,valueVerdictLabel=valueVerdict(net,netIncContribution,iROI);
+     const high=active.filter(x=>x.match_quality==="HIGH").length,med=active.filter(x=>x.match_quality==="MEDIUM").length,matchScore=active.length?25*(high/active.length)+12.5*(med/active.length):0,avgYears=active.reduce((s,x)=>s+(x.history_years||0),0)/(active.length||1),historyScore=20*Math.min(avgYears/3,1),methodCoverage=active.reduce((s,x)=>s+Math.min((x.counterfactual_method_count||0)/4,1),0)/(active.length||1),methodScore=20*methodCoverage,peerAvg=active.reduce((s,x)=>s+(x.control_peer_count||0),0)/(active.length||1),controlScore=15*Math.min(peerAvg/5,1),cvAvg=active.reduce((s,x)=>s+Math.min(x.counterfactual_cv||0,1),0)/(active.length||1),agreementScore=10*(1-cvAvg),finScore=activeEconomicsReady?10:0,confidence=Math.round(Math.min(100,matchScore+historyScore+methodScore+controlScore+agreementScore+finScore));
+     const pre=[];for(let k=1;k<=4;k++){const z=rows[Math.max(0,(rows.indexOf(active[0])-k))];if(z&&!z.activated)pre.push(z.actual)}const pre4=pre.length?pre.reduce((a,b)=>a+b,0)/pre.length:null,postAvg=post.length?post.reduce((s,z)=>s+z.actual,0)/post.length:null;
+     const post8=[];for(let k=1;k<=8;k++){const z=rows[end+k];if(!z)break;if(z.activated)break;post8.push(z)}const cleanPost8=post8,cleanCoverage=Math.min(post8.length/8,1),postGiveback8=cleanPost8.reduce((s,z)=>s+Math.max((z.baseline||0)-(z.actual||0),0),0),persistentNet=Math.max(gross-postGiveback8,0),persistentGiveback=Math.min(postGiveback8,gross),grossPersistenceRatio=gross>0?persistentNet/gross:null,volumePersistenceRatio=net>0?Math.min(persistentNet/net,1):null;
+     const persistentPostReady=cleanPost8.every(z=>z.economics_ready),postContributionGiveback8=(activeEconomicsReady&&persistentPostReady)?cleanPost8.reduce((s,z)=>s+((z.incremental_contribution_dop!=null&&z.incremental_contribution_dop<0)?-z.incremental_contribution_dop:0),0):null,persistentContribution=(activeIncContribution!=null&&postContributionGiveback8!=null)?activeIncContribution-postContributionGiveback8:null,persistentIROI=(sp>0&&persistentContribution!=null)?persistentContribution/sp:null,postVolumeDelta=-postGiveback8,postContributionDelta=postContributionGiveback8==null?null:-postContributionGiveback8;
+     const displayFxReady=active.every(z=>monthlyFx(z.week_start));
+     const spendUsd=displayFxReady?active.reduce((s,z)=>s+(usdFromDop(z.spend,z.week_start)||0),0):null;
+     const activeIncContributionUsd=(activeEconomicsReady&&displayFxReady)?active.reduce((s,z)=>s+(usdFromDop(z.incremental_contribution_dop,z.week_start)||0),0):null;
+     const postContributionGivebackUsd=(activeEconomicsReady&&standardPostReady)?post.reduce((s,z)=>s+((z.incremental_contribution_dop!=null&&z.incremental_contribution_dop<0)?-(usdFromDop(z.incremental_contribution_dop,z.week_start)||0):0),0):null;
+     const netIncContributionUsd=(activeIncContributionUsd!=null&&postContributionGivebackUsd!=null)?activeIncContributionUsd-postContributionGivebackUsd:null;
+     const activeIncNsvUsd=(activeEconomicsReady&&displayFxReady)?active.reduce((s,z)=>s+(usdFromDop(z.incremental_nsv_dop,z.week_start)||0),0):null;
+     const postNsvGivebackUsd=(activeEconomicsReady&&standardPostReady)?post.reduce((s,z)=>s+((z.incremental_nsv_dop!=null&&z.incremental_nsv_dop<0)?-(usdFromDop(z.incremental_nsv_dop,z.week_start)||0):0),0):null;
+     const incrementalNsvUsd=(activeIncNsvUsd!=null&&postNsvGivebackUsd!=null)?activeIncNsvUsd-postNsvGivebackUsd:null;
+     const postContributionGiveback8Usd=(activeEconomicsReady&&persistentPostReady)?cleanPost8.reduce((s,z)=>s+((z.incremental_contribution_dop!=null&&z.incremental_contribution_dop<0)?-(usdFromDop(z.incremental_contribution_dop,z.week_start)||0):0),0):null;
+     const persistentContributionUsd=(activeIncContributionUsd!=null&&postContributionGiveback8Usd!=null)?activeIncContributionUsd-postContributionGiveback8Usd:null;
+     const euFactor=euFactorRow(first),grossEu=euFactor==null?null:gross*euFactor,netEu=euFactor==null?null:net*euFactor,persistentEu=euFactor==null?null:persistentNet*euFactor,promoEu=euFactor==null?null:promoCases*euFactor;
+     const id=`${first.customer_id}-${first.hist_sku}-E${epn}`;for(const z of active)z.episode_id=id;for(const z of post)z.post_episode_id=id;
+     EPISODES.push({episode_id:id,customer_id:first.customer_id,customer_name:first.customer_name,channel:first.channel,hist_sku:first.hist_sku,commercial_sku:commercialSkuLabel(first),start_week:first.week_start,end_week:active.at(-1).week_start,duration_weeks:active.length,post_weeks:post.length,spend:sp,spend_usd:spendUsd,actual_cases:actual,baseline_cases:base,promo_invoice_cases:promoCases,promo_eu:promoEu,gross_incremental_cases:gross,gross_incremental_eu:grossEu,post_promo_giveback_cases:giveback,net_incremental_cases:net,net_incremental_eu:netEu,bpc,promo_units:promoCases*bpc,gross_incremental_units:grossUnits,net_incremental_units:netUnits,list_price_dop_case:first.list_price_dop_case,plu_unit:first.plu_unit,cogs_usd_case:first.cogs_usd_case,cogs_usd_unit:first.cogs_usd_unit,cogs_dop_unit:first.cogs_dop_unit,margin_unit:marginUnit,legacy_incremental_margin:legacyMargin,actual_gsv_dop:actualGSV,actual_nsv_dop:actualNSV,expected_no_promo_nsv_dop:expectedNSV,incremental_nsv_dop:incrementalNSV,incremental_nsv_usd_display:incrementalNsvUsd,incremental_contribution:netIncContribution,incremental_contribution_usd_display:netIncContributionUsd,active_incremental_contribution:activeIncContribution,post_contribution_giveback:postContributionGiveback,total_ts_implied_dop:totalTS,other_ts_implied_dop:otherTS,actual_nsv_per_case_dop:actualNsvPc,expected_nsv_per_case_dop:expectedNsvPc,nsv_dilution_pct:nsvDilution,incremental_margin:netIncContribution,net_value:netValue,iROI,verdict:valueVerdictLabel,value_verdict:valueVerdictLabel,economics_ready:activeEconomicsReady&&standardPostReady,economics_coverage:econCoverage,confidence_score:confidence,confidence:confidenceLabel(confidence),avg_depth:active.reduce((s,x)=>s+x.promo_depth,0)/(active.length||1),pre4_avg_cases:pre4,promo_avg_cases:actual/(active.length||1),post_avg_cases:postAvg,persistent_post_weeks:post8.length,clean_post_weeks_8:cleanPost8.length,clean_post_coverage:cleanCoverage,post_promo_giveback_eu:euFactor==null?null:giveback*euFactor,persistent_giveback_eu:euFactor==null?null:persistentGiveback*euFactor,persistent_giveback_cases:persistentGiveback,persistent_incremental_cases:persistentNet,persistent_incremental_eu:persistentEu,persistence_ratio:grossPersistenceRatio,gross_uplift_persistence:grossPersistenceRatio,volume_persistence_ratio:volumePersistenceRatio,persistent_post_volume_delta:postVolumeDelta,persistent_post_contribution_delta:postContributionDelta,persistent_incremental_contribution:persistentContribution,persistent_incremental_contribution_usd_display:persistentContributionUsd,persistent_iROI:persistentIROI,persistent_economics_ready:activeEconomicsReady&&persistentPostReady,history_years:avgYears,control_peers:peerAvg,counterfactual_cv:cvAvg});
+   }
+ }
+}
+
+function currentEpisodeSet(){const keys=new Set(FILTERED.filter(x=>x.activated).map(x=>x.episode_id).filter(Boolean));return EPISODES.filter(e=>keys.has(e.episode_id))}
+function scorecardData(){
+ const eps=currentEpisodeSet();const weeklyGroups=new Map();for(const r of FILTERED){const k=[r.customer_id,r.hist_sku].join("¦");if(!weeklyGroups.has(k))weeklyGroups.set(k,[]);weeklyGroups.get(k).push(r)}
+ return group(eps,["customer_id","customer_name","channel","hist_sku"]).map(g=>{
+   const e=g.rows,k=[g.key[0],g.key[2],g.key[3]].join("¦"),wr=weeklyGroups.get(k)||[],act=wr.filter(x=>x.activated),first=e[0],sp=sum(e,"spend"),promoCases=sum(e,"promo_invoice_cases"),gross=sum(e,"gross_incremental_cases"),give=sum(e,"post_promo_giveback_cases"),net=sum(e,"net_incremental_cases"),ready=e.filter(x=>x.economics_ready),readySpend=sum(ready,"spend"),readySpendUsd=sumValid(ready,"spend_usd"),econCoverage=sp>0?readySpend/sp:0,financialReady=econCoverage>=0.95,incContribution=financialReady?sumValid(ready,"incremental_contribution"):null,incContributionUsd=financialReady?sumValid(ready,"incremental_contribution_usd_display"):null,incNSV=financialReady?sumValid(ready,"incremental_nsv_dop"):null,incNSVUsd=financialReady?sumValid(ready,"incremental_nsv_usd_display"):null,actualNSV=financialReady?sumValid(ready,"actual_nsv_dop"):null,actualGSV=financialReady?sumValid(ready,"actual_gsv_dop"):null,expectedNSV=financialReady?sumValid(ready,"expected_no_promo_nsv_dop"):null,totalTS=financialReady?sumValid(ready,"total_ts_implied_dop"):null,otherTS=totalTS==null?null:totalTS-readySpend,iROI=(financialReady&&readySpend>0&&incContribution!=null)?incContribution/readySpend:null,bpc=first.bpc||0,totalActual=sum(wr,"actual"),actActual=sum(act,"actual"),freq=wr.length?act.length/wr.length:0,dependency=totalActual?actActual/totalActual:0,response=act.length?act.filter(x=>x.estimated_incremental>0).length/act.length:0,conf=e.reduce((s,x)=>s+x.confidence_score,0)/(e.length||1),persistentCases=sum(e,"persistent_incremental_cases"),netEU=sumValid(e,"net_incremental_eu"),persistentEU=sumValid(e,"persistent_incremental_eu"),pReady=e.filter(x=>x.persistent_economics_ready),pReadySpend=sum(pReady,"spend"),pReadySpendUsd=sumValid(pReady,"spend_usd"),pCoverage=sp>0?pReadySpend/sp:0,persistentFinancialReady=pCoverage>=0.95,persistentContribution=persistentFinancialReady?sumValid(pReady,"persistent_incremental_contribution"):null,persistentContributionUsd=persistentFinancialReady?sumValid(pReady,"persistent_incremental_contribution_usd_display"):null,persistentIROI=(persistentFinancialReady&&pReadySpend>0&&persistentContribution!=null)?persistentContribution/pReadySpend:null,persistentGross=sum(e,"gross_incremental_cases"),persistenceRatio=persistentGross>0?persistentCases/persistentGross:null,volumePersistenceRatio=net>0?Math.min(persistentCases/net,1):null,cleanPostCoverage=e.reduce((ss,x)=>ss+(x.clean_post_coverage||0),0)/(e.length||1),baseMed=median(act.map(x=>x.baseline).filter(x=>x!=null))||0,actualCases=sum(e,"actual_cases"),baseCases=sum(e,"baseline_cases"),actualNsvPc=(actualNSV!=null&&actualCases>0)?actualNSV/actualCases:null,expectedNsvPc=(expectedNSV!=null&&baseCases>0)?expectedNSV/baseCases:null,nsvDilution=(actualNsvPc!=null&&expectedNsvPc>0)?actualNsvPc/expectedNsvPc-1:null,verdict=valueVerdict(net,incContribution,iROI);
+   return{customer_id:g.key[0],customer_name:g.key[1],channel:g.key[2],hist_sku:g.key[3],commercial_sku:commercialSkuLabel(wr[0]||{}),brand:(wr[0]?.brand||""),category:(wr[0]?.category||""),channel:first.channel,bpc,activated_weeks:act.length,episodes:e.length,promo_invoice_cases:promoCases,promo_units:promoCases*bpc,base_weekly_cases:baseMed,base_weekly_units:baseMed*bpc,list_price_dop_case:first.list_price_dop_case,plu_unit:first.plu_unit,cogs_usd_case:first.cogs_usd_case,cogs_usd_unit:first.cogs_usd_unit,cogs_dop_unit:first.cogs_dop_unit,margin_unit:first.margin_unit,gross_incremental_cases:gross,post_promo_giveback_cases:give,net_incremental_cases:net,net_incremental_eu:netEU,net_incremental_units:net*bpc,actual_gsv_dop:actualGSV,actual_nsv_dop:actualNSV,expected_no_promo_nsv_dop:expectedNSV,incremental_nsv_dop:incNSV,incremental_nsv_usd_display:incNSVUsd,incremental_contribution:incContribution,incremental_contribution_usd_display:incContributionUsd,incremental_margin:incContribution,spend:sp,spend_usd:sumValid(e,"spend_usd"),financial_spend:readySpend,financial_spend_usd:readySpendUsd,economics_coverage:econCoverage,iROI,verdict,value_verdict:verdict,net_value:incContribution,total_ts_implied_dop:totalTS,other_ts_implied_dop:otherTS,actual_nsv_per_case_dop:actualNsvPc,expected_nsv_per_case_dop:expectedNsvPc,nsv_dilution_pct:nsvDilution,activation_frequency:freq,promo_dependency:dependency,structural_promo_dependency:0.5*freq+0.5*dependency,response_consistency:response,persistent_incremental_cases:persistentCases,persistent_incremental_eu:persistentEU,persistent_incremental_contribution:persistentContribution,persistent_incremental_contribution_usd_display:persistentContributionUsd,persistent_iROI:persistentIROI,persistent_financial_spend:pReadySpend,persistent_economics_coverage:pCoverage,persistence_ratio:persistenceRatio,gross_uplift_persistence:persistenceRatio,volume_persistence_ratio:volumePersistenceRatio,clean_post_coverage:cleanPostCoverage,confidence_score:conf,confidence:confidenceLabel(conf),financial_ready:financialReady,persistent_financial_ready:persistentFinancialReady}
+ }).filter(x=>x.spend>0)
+}
+
+function actionFromScore(x){if(x.financial_ready===false)return "DATA REVIEW";
+ if(x.confidence==="LOW")return "MAINTAIN / LEARN";
+ const grossPersist=x.gross_uplift_persistence==null?0:x.gross_uplift_persistence,volPersist=x.volume_persistence_ratio==null?0:x.volume_persistence_ratio,dep=x.structural_promo_dependency||0,sat=x.activation_frequency||0,coverage=x.clean_post_coverage||0,pi=x.persistent_iROI;
+ if(x.value_verdict==="OVERINVESTMENT"||x.value_verdict==="VOLUME BUYING / VALUE DESTRUCTIVE")return "REVIEW / REDUCE";
+ if(pi!=null&&pi<0)return "REVIEW / REDUCE";
+ if(sat>=0.80&&volPersist<0.70)return "REVIEW / REDUCE";
+ if(dep>=0.75&&grossPersist<0.55)return "REVIEW / REDUCE";
+ if(sat>=0.70||dep>=0.70||coverage<0.50||volPersist<0.80||grossPersist<0.65)return "OPTIMIZE / MAINTAIN";
+ if(x.value_verdict==="VALUE ACCRETIVE"&&pi!=null&&pi>=1.0&&x.response_consistency>=0.5&&x.confidence==="HIGH")return "SCALE / TEST MORE";
+ return "OPTIMIZE / MAINTAIN";
+}
+
+function fillSelect(id,vals,label){document.getElementById(id).innerHTML=`<option value="">All ${label}</option>`+vals.map(x=>`<option>${esc(x)}</option>`).join("")}
+function setupFilters(){fillSelect("periodF",uniq(WEEKLY.map(x=>x.period)).sort(),"periods");fillSelect("weekF",uniq(WEEKLY.map(x=>ds(x.week_start))).sort(),"weeks");fillSelect("channelF",uniq(WEEKLY.map(x=>x.channel)).sort(),"channels");fillSelect("brandF",uniq(WEEKLY.map(x=>x.brand)).sort(),"brands");fillSelect("skuF",uniq(WEEKLY.map(x=>x.hist_sku)).sort(),"SKUs")}
+function applyFilters(){FILTERS_ACTIVE=true;const p=$("periodF").value,w=$("weekF").value,c=$("channelF").value,b=$("brandF").value,s=$("skuF").value,a=$("activationF").value,q=$("customerF").value.toLowerCase().trim();FILTERED=WEEKLY.filter(x=>(!p||x.period===p)&&(!w||ds(x.week_start)===w)&&(!c||x.channel===c)&&(!b||x.brand===b)&&(!s||x.hist_sku===s)&&(!a||x.activation_status===a)&&(!q||x.customer_name.toLowerCase().includes(q)||x.customer_id.toLowerCase().includes(q)));renderAll()}
+function calPeriod(v){const m=str(v).toUpperCase().match(/\bP\s*0?(\d{1,2})\b/);if(!m)return"";const n=Number(m[1]);return n>=1&&n<=13?`P${String(n).padStart(2,"0")}`:""}
+function normalizeCalProduct(v){
+ let n=str(v).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\bB\s*&\s*W\b/g,"BLACK WHITE").replace(/\bB\s+AND\s+W\b/g,"BLACK WHITE").replace(/&/g," AND ").replace(/[^A-Z0-9.]+/g," ").trim();
+ n=n.replace(/\bJW\s+DOUBLE\s+BLACK\b/g,"JOHNNIE WALKER DOUBLE BLACK").replace(/\bJW\s+BLACK\b/g,"JOHNNIE WALKER BLACK").replace(/\bJW\s+RED\b/g,"JOHNNIE WALKER RED").replace(/\bJW\s+GOLD\b/g,"JOHNNIE WALKER GOLD").replace(/\bJW\s+RUBY\b/g,"JOHNNIE WALKER RUBY").replace(/\bJW\s+18\b/g,"JOHNNIE WALKER 18");
+ n=n.replace(/\bBUCHANAN\s+S\b/g,"BUCHANANS").replace(/\bOLD\s+TROPICAL\b/g,"OLD PARR TROPICAL").replace(/\bOP\s+18\b/g,"OLD PARR 18").replace(/\bDJ\s+/g,"DON JULIO ").replace(/\bBUCH\s+/g,"BUCHANANS ").replace(/\bSMICE\b/g,"SMIRNOFF ICE");
+ return n.replace(/\s+/g," ").trim()
+}
+function calSize(v){const raw=str(v).toUpperCase().replace(/,/g,".");let m=raw.match(/(\d+(?:\.\d+)?)\s*ML\b/);if(m)return Number(m[1]);m=raw.match(/(\d+(?:\.\d+)?)\s*CL\b/);if(m)return Number(m[1])*10;m=raw.match(/(\d+(?:\.\d+)?)\s*L(?:T)?\b/);if(m)return Number(m[1])*1000;if(/\bLT\b/.test(raw))return 1000;return null}
+function calProductKey(v){let n=normalizeCalProduct(v);n=n.replace(/\b\d+(?:\.\d+)?\s*(?:ML|CL|L|LT)\b/g," ").replace(/\b(LABEL|BLENDED|WHISKY|TEQUILA|VODKA|AGED|YEARS?|YEAR|YO)\b/g," ").replace(/\s+/g," ").trim();return n}
+function calProductTokens(v){return calProductKey(v).split(/\s+/).filter(x=>x&&x!=="AND")}
+function calendarActivityType(raw){const n=str(raw).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const out=[];if(/DESC|DISCOUNT|DEPLETION/.test(n))out.push("Discount");if(/BUNDLE/.test(n))out.push("Bundle");if(/\bVAP/.test(n))out.push("VAP");if(/BONIF|\b\d+\s*\+\s*\d+\b|\b\d+\s*X\s*\d+\b/.test(n))out.push("Bonification");return out.length?[...new Set(out)].join(" + "):"Other"}
+function calendarDiscountPct(raw){if(typeof raw==="number"&&isFinite(raw)){const x=Math.abs(raw);return x<=1?x*100:x}const s=str(raw).replace(",",".");const m=s.match(/(-?\d+(?:\.\d+)?)\s*%/);if(m)return Math.abs(Number(m[1]));const n=Number(s);return isFinite(n)&&n!==0?(Math.abs(n)<=1?Math.abs(n)*100:Math.abs(n)):null}
+function calBroadChannel(c){const n=str(c).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");if(!n)return"";if(n.includes("PSMT")||n.includes("PRICESMART"))return"PSMT";if(n.includes("MODERNO")||/\bMT\b/.test(n))return"MODERNO";if(n.includes("WHOLE")||n.includes("MAYORISTA")||n.includes("WHS")||n.includes("CEB"))return"WHS";if(n.includes("SMI"))return"SMI";if(n.includes("DDR"))return"DDR";if(n.includes("VENTA DIRECTA"))return"VENTA DIRECTA";return n.trim()}
+function isCalendarSectionRow(row){const a=str(row?.[0]).toUpperCase();return /SELL\s*IN\s*CHANNELS|SELL\s*OUT\s*CHANNELS/.test(a)&&row.filter(x=>calPeriod(x)).length>=2}
+function findCalendarProductRow(rows,patterns){for(let i=0;i<rows.length;i++){const a=str(rows[i]?.[0]);if(patterns.some(rx=>rx.test(a)))return i}for(let i=0;i<rows.length-1;i++){const non=(rows[i]||[]).slice(1).filter(x=>str(x).trim()).length;if(non<3)continue;for(let j=i+1;j<=Math.min(i+3,rows.length-1);j++)if(isCalendarSectionRow(rows[j]))return i}return-1}
+function calendarProductStarts(rows,productRow,periodRow){const starts=[];const pr=rows[productRow]||[],per=rows[periodRow]||[],mx=Math.max(pr.length,per.length);for(let c=1;c<mx;c++){const v=str(pr[c]).trim();if(v&&calPeriod(per[c]))starts.push({start:c,product:v})}return starts}
+function calendarProductForCol(starts,c){let out=null;for(const s of starts){if(s.start<=c)out=s;else break}return out}
+function calendarGridRows(rows,productPatterns,source,detailMode=false){
+ const productRow=findCalendarProductRow(rows,productPatterns);if(productRow<0)return[];let boundary=rows.length;for(let r=productRow+1;r<rows.length;r++){const a=str(rows[r]?.[0]).trim();if(/^CALENDARIO/i.test(a)){boundary=r;break}}const out=[],sectionRows=[];for(let r=productRow+1;r<boundary;r++)if(isCalendarSectionRow(rows[r]))sectionRows.push(r);if(!sectionRows.length)return[];
+ for(let si=0;si<sectionRows.length;si++){const pr=sectionRows[si],next=si+1<sectionRows.length?sectionRows[si+1]:boundary,scope=/SELL\s*OUT/i.test(str(rows[pr]?.[0]))?"SELL OUT":"SELL IN",starts=calendarProductStarts(rows,productRow,pr);for(let r=pr+1;r<next;r++){const channelRaw=str(rows[r]?.[0]).trim();if(!channelRaw||/^CALENDARIO/i.test(channelRaw))continue;for(let c=1;c<(rows[pr]||[]).length;c++){const period=calPeriod(rows[pr]?.[c]);if(!period)continue;const raw=rows[r]?.[c];if(raw===null||raw===undefined||str(raw).trim()==="")continue;const prod=calendarProductForCol(starts,c);if(!prod)continue;const rawText=str(raw).trim();out.push({source,scope,channel:calBroadChannel(channelRaw),channel_raw:channelRaw,product:prod.product,product_key:calProductKey(prod.product),size_ml:calSize(prod.product)||calSize(rawText),period,half:"",mechanic:rawText,activity_type:detailMode?"Discount":calendarActivityType(rawText),planned_discount_pct:calendarDiscountPct(raw),detail_only:detailMode,planned:true})}}}
+ return out
+}
+function calendarPlanKey(p){const raw=str(p.channel_raw||p.channel).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();return [p.scope||"",raw,p.product_key||calProductKey(p.product),p.period||"",p.half||""].join("¦")}
+function mergeCalendarMasterAndDetails(master,details){const dmap=new Map;for(const d of details){const k=calendarPlanKey({...d,half:""});if(!dmap.has(k))dmap.set(k,[]);dmap.get(k).push(d)}const used=new Set,out=[];for(const p of master){const k=calendarPlanKey({...p,half:""}),ds=dmap.get(k)||[],d=ds[0]||null;if(d)used.add(d);out.push({...p,event_detail:d?.mechanic||"",planned_discount_pct:p.planned_discount_pct??d?.planned_discount_pct??null})}for(const d of details)if(!used.has(d))out.push({...d,source:"Calendario Activaciones · Discount detail",event_detail:d.mechanic,activity_type:"Discount"});return out}
+function fillForwardPeriods(row,targetLen=null){const out=[];let cur="",mx=targetLen==null?(row||[]).length:Math.max((row||[]).length,targetLen);for(let c=0;c<mx;c++){const p=calPeriod(row?.[c]);if(p)cur=p;out[c]=cur}return out}
+function fillForwardEvents(row,targetLen=null){const out=[];let cur="",mx=targetLen==null?(row||[]).length:Math.max((row||[]).length,targetLen);for(let c=0;c<mx;c++){const v=str(row?.[c]).trim();if(v)cur=v;out[c]=cur}return out}
+function parseCalendarActivaciones(rows){const master=calendarGridRows(rows,[/CALENDARIO\s+PROMOS?\s+TOTAL/i,/CALENDARIO.*ACTIV/i],"Calendario Activaciones",false),details=calendarGridRows(rows,[/CALENDARIO\s+DESCUENTOS?/i],"Calendario Activaciones · Discount detail",true);return mergeCalendarMasterAndDetails(master,details)}
+function parseCalendarPSMT(rows){
+ const out=[];let hHalf=-1;for(let i=0;i<Math.min(20,rows.length);i++){const r=rows[i]||[],hits=r.filter(x=>/QUINCENA/i.test(str(x))).length;if(hits>=2){hHalf=i;break}}if(hHalf<0)return out;let hPer=-1;for(let i=hHalf-1;i>=Math.max(0,hHalf-4);i--){if((rows[i]||[]).filter(x=>calPeriod(x)).length>=2){hPer=i;break}}if(hPer<0)return out;const psmtWidth=Math.max((rows[hPer]||[]).length,(rows[hHalf]||[]).length,...rows.slice(hHalf+1).map(r=>(r||[]).length));const periods=fillForwardPeriods(rows[hPer],psmtWidth);let eventRow=-1;for(let i=hPer-1;i>=Math.max(0,hPer-4);i--){if((rows[i]||[]).slice(2).some(x=>str(x).trim())){eventRow=i;break}}const events=eventRow>=0?fillForwardEvents(rows[eventRow],psmtWidth):[];
+ for(let r=hHalf+1;r<rows.length;r++){const product=str(rows[r]?.[1]).trim();if(!product)continue;for(let c=2;c<Math.max((rows[r]||[]).length,periods.length);c++){const raw=rows[r]?.[c];if(raw===null||raw===undefined||str(raw).trim()==="")continue;const period=periods[c]||"",halfRaw=str(rows[hHalf]?.[c]).trim();if(!period||!halfRaw)continue;const mechanic=str(raw).trim();out.push({source:"PSMT",scope:"SELL OUT",channel:"PSMT",channel_raw:"PSMT",product,product_key:calProductKey(product),size_ml:calSize(product)||calSize(mechanic),period,half:/^1/.test(halfRaw)?"1H":"2H",mechanic,activity_type:calendarActivityType(mechanic),planned_discount_pct:calendarDiscountPct(mechanic),event_detail:events[c]||"",planned:true})}}
+ return out
+}
+function dedupeCalendarPlans(plans){const m=new Map;for(const p of plans){const raw=str(p.channel_raw||p.channel).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim(),k=[p.scope||"",raw,p.product_key||calProductKey(p.product),p.size_ml||"",p.period||"",p.half||"",p.activity_type||"",p.mechanic||"",p.event_detail||""].join("¦");if(!m.has(k))m.set(k,p)}return[...m.values()]}
+async function parseXlsxOptionalSheet(file,names,matcher){const e=await unzip(await file.arrayBuffer()),wb=xml(e["xl/workbook.xml"]),rels=xml(e["xl/_rels/workbook.xml.rels"]),rm={};for(const r of rels.getElementsByTagName("Relationship"))rm[r.getAttribute("Id")]=r.getAttribute("Target");const sh=[...wb.getElementsByTagName("sheet")],norm=x=>str(x).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim(),wanted=(names||[]).map(norm);let chosen=sh.find(s=>wanted.includes(norm(s.getAttribute("name"))));if(!chosen&&matcher)chosen=sh.find(s=>matcher(norm(s.getAttribute("name"))));if(!chosen)return[];const rid=chosen.getAttribute("r:id")||chosen.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");let target=rm[rid].replace(/^\/?/,"");if(!target.startsWith("xl/"))target="xl/"+target;const sst=[];if(e["xl/sharedStrings.xml"]){const sx=xml(e["xl/sharedStrings.xml"]);for(const si of sx.getElementsByTagName("si"))sst.push(txt(si,"t"))}const sx=xml(e[target]),rows=[];for(const row of sx.getElementsByTagName("row")){const a=[];for(const c of row.getElementsByTagName("c")){const i=col(c.getAttribute("r")||"A1"),t=c.getAttribute("t")||"";let val="";if(t==="inlineStr")val=txt(c,"t");else{const vn=c.getElementsByTagName("v")[0],raw=vn?vn.textContent:"";if(t==="s")val=sst[Number(raw)]??"";else if(raw!==""&&!isNaN(Number(raw)))val=Number(raw);else val=raw}a[i]=val}rows.push(a)}return rows}
+async function parseCalendarWorkbook(file){const a=await parseXlsxOptionalSheet(file,["Calendario Activaciones","Calendario de Activaciones"],n=>n.includes("CALENDARIO")&&n.includes("ACTIV")),b=await parseXlsxOptionalSheet(file,["PSMT"],n=>n.includes("PSMT"));const act=parseCalendarActivaciones(a),psmt=parseCalendarPSMT(b),p=dedupeCalendarPlans([...act,...psmt]);CALENDAR_PLAN=p;CALENDAR_SOURCE_STATUS=p.length?"LOADED":"EMPTY";CALENDAR_PARSER_META={activation_windows:act.length,psmt_windows:psmt.length,total_windows:p.length,products:new Set(act.map(x=>normalizeCalProduct(x.product))).size,periods:[...new Set(p.map(x=>x.period))].sort(),activity_types:[...new Set(p.map(x=>x.activity_type))].sort(),activation_sheet_rows:a.length,psmt_sheet_rows:b.length};CALENDAR_SOURCE_MESSAGE=p.length?`Promo Plan parsed: ${fmt(p.length)} windows · ${fmt(CALENDAR_PARSER_META.products)} products · ${CALENDAR_PARSER_META.periods.join(", ")} · ${CALENDAR_PARSER_META.activity_types.join(" / ")}.`:"No recognizable Promo Plan windows found in Calendario Activaciones / PSMT.";return p}
+function commercialSkuLabel(r){const brand=r.brand||"";const variant=r.variant||r.individual_variant||"";const vol=r.variant_volume||r.volume||"";const parts=[brand,variant,vol].map(x=>str(x).trim()).filter(Boolean);return parts.join(" · ")||r.hist_sku||"—"}
+function plannedProductMatches(row,plan){const rowLabel=row.commercial_sku||commercialSkuLabel(row)||row.variant_volume||row.volume||"",rs=calSize(rowLabel),ps=plan.size_ml||calSize(plan.product)||calSize(plan.mechanic);if(rs!=null&&ps!=null&&Math.abs(rs-ps)>15)return false;const a=calProductTokens(plan.product),b=new Set(calProductTokens(rowLabel));if(!a.length||!b.size)return false;const hit=a.filter(x=>b.has(x)).length;return hit===a.length||hit/Math.max(1,a.length)>=.75}
+function buildCalendarHalfIndex(){CALENDAR_PERIOD_WEEK_HALF=new Map();const m=new Map;for(const r of WEEKLY){const p=calPeriod(r.period||fiscalPeriodFromDate(r.week_start)),w=ds(r.week_start);if(!p||!w)continue;if(!m.has(p))m.set(p,new Set);m.get(p).add(w)}for(const [p,set] of m){const weeks=[...set].sort(),cut=Math.ceil(weeks.length/2);weeks.forEach((w,i)=>CALENDAR_PERIOD_WEEK_HALF.set(`${p}¦${w}`,i<cut?"1H":"2H"))}}
+function calHalfForRow(r){const p=calPeriod(r.period||fiscalPeriodFromDate(r.week_start)),w=ds(r.week_start);return CALENDAR_PERIOD_WEEK_HALF.get(`${p}¦${w}`)||(r.week_start&&r.week_start.getUTCDate()<=15?"1H":"2H")}
+function calendarMatchForRow(r){if(!CALENDAR_PLAN.length||!r.activated)return{status:"NO CALENDAR",plan:null};const period=calPeriod(r.period||fiscalPeriodFromDate(r.week_start)),half=calHalfForRow(r),candidates=CALENDAR_PLAN.filter(p=>p.period===period&&plannedProductMatches(r,p));if(!candidates.length)return{status:"OFF-CALENDAR",plan:null};const ch=calBroadChannel(r.channel),chPlans=candidates.filter(p=>!p.channel||p.channel===ch||(p.channel==="WHS"&&ch==="WHS"));if(!chPlans.length)return{status:"PLANNED-CHANNEL MISMATCH",plan:candidates[0]};const precise=chPlans.filter(p=>p.half);if(precise.length){const exact=precise.find(p=>p.half===half);return exact?{status:"PLANNED",plan:exact}:{status:"PLANNED-WINDOW MISMATCH",plan:precise[0]}}const preferred=[...chPlans].sort((a,b)=>(a.source==="PSMT"?-1:1)-(b.source==="PSMT"?-1:1));return{status:"PLANNED",plan:preferred[0]}}
+function buildCalendarMatches(){buildCalendarHalfIndex();CALENDAR_MATCHES=new Map();for(const r of WEEKLY){if(!r.activated)continue;const m=calendarMatchForRow(r),k=[r.customer_id,r.hist_sku,ds(r.week_start)].join("¦");CALENDAR_MATCHES.set(k,m);r.calendar_status=m.status;r.planned_activity_type=m.plan?.activity_type||"";r.planned_mechanic=m.plan?.mechanic||"";r.planned_event=m.plan?.event_detail||"";r.planned_discount_pct=m.plan?.planned_discount_pct??null;r.planned_half=m.plan?.half||"";r.planned_product=m.plan?.product||"";r.calendar_source=m.plan?.source||"";r.execution_variance_class=!m.plan?"DESIGN":m.status==="PLANNED-CHANNEL MISMATCH"?"MIX":m.status==="PLANNED-WINDOW MISMATCH"?"TIMING":(m.plan?.planned_discount_pct!=null&&r.promo_depth!=null&&Math.abs(Number(r.promo_depth)-Number(m.plan.planned_discount_pct))>0.01)?"EXECUTION":"NONE"}}
+
+let APPROVED_PLAN=[];
+let LEARNING_INPUT=[];
+let PLAN_SOURCE_STATUS="NOT_LOADED", PLAN_SOURCE_MESSAGE="";
+function canonicalPlanHeader(v){return str(v).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z0-9]+/g," ").trim()}
+function findPlanIndex(h, aliases){const H=h.map(canonicalPlanHeader);for(const a of aliases){const z=canonicalPlanHeader(a);const i=H.indexOf(z);if(i>=0)return i}return -1}
+function parseApprovedPlanRows(rows){
+  if(!rows||!rows.length)return [];
+  let hr=0;
+  for(let i=0;i<Math.min(20,rows.length);i++){
+    const h=rows[i]||[];
+    const matches=["CHANNEL","SKU","PERIOD","APPROVED DISCOUNT","APPROVED SPEND","EXPECTED EU","EXPECTED INCREMENTAL EU"].filter(x=>findPlanIndex(h,[x])>=0).length;
+    if(matches>=2){hr=i;break}
+  }
+  const h=rows[hr]||[];
+  const I={
+    promoId:findPlanIndex(h,["Promotion ID","Promo ID","Promo_ID","Promotion"]),
+    market:findPlanIndex(h,["Market","Country"]), fy:findPlanIndex(h,["Fiscal Year","FY"]), period:findPlanIndex(h,["Period","Fiscal Period","Fiscal Period Name"]),
+    channel:findPlanIndex(h,["Channel","Canal","Channel BI"]), sku:findPlanIndex(h,["SKU","Internal SKU","Material","Material Number"]),
+    brand:findPlanIndex(h,["Brand","Marca"]), variant:findPlanIndex(h,["Variant","Subbrand","Sub-Brand"]), size:findPlanIndex(h,["Size","Volume","Bottle Size"]),
+    mechanic:findPlanIndex(h,["Mechanic","Activity Type","Activity","Promo Type"]),
+    approvedDiscount:findPlanIndex(h,["Approved Discount","Plan Discount","Discount","Depth","Promo Depth"]),
+    expectedUplift:findPlanIndex(h,["Expected Uplift","Uplift","Expected % Uplift"]), approvedSpend:findPlanIndex(h,["Approved Spend","Planned Spend","Trade Spend"]),
+    expectedEU:findPlanIndex(h,["Expected EU","Expected Volume EU","Plan EU"]), expectedIncEU:findPlanIndex(h,["Expected Incremental EU","Expected Inc EU","Expected Incremental Volume"]),
+    expectedGP:findPlanIndex(h,["Expected GP","Expected Contribution","Expected Incremental GP"]), expectedIROI:findPlanIndex(h,["Expected iROI","Expected ROI","Plan iROI"]),
+    guidelineMax:findPlanIndex(h,["Guideline Max","Desc Max","Max Discount"]), guidelineStatus:findPlanIndex(h,["Guideline Status","Compliance"]), approvalStatus:findPlanIndex(h,["Approval Status","Status"]), source:findPlanIndex(h,["Source"]),
+    cannibalizedSku:findPlanIndex(h,["Cannibalized SKU","Cannibalized SKU Code","Cannibal SKU"]), cannibalizationPct:findPlanIndex(h,["Cannibalization %","Cannibalization Pct","Cannib %"]), approvalDate:findPlanIndex(h,["Approval Date","Approved Date"])
+  };
+  const out=[];
+  PLAN_VALIDATION.total_rows=Math.max(0,rows.length-hr-1);
+  const seenIds=new Set();
+  PLAN_VALIDATION.duplicate_id_values=[];
+  for(const r of rows.slice(hr+1)){
+    if(!r||!r.some(v=>v!==null&&v!==undefined&&str(v).trim()!==""))continue;
+    const d=dateObj(I.period>=0&&typeof r[I.period]==="number"?r[I.period]:null);
+    const rawPeriod=I.period>=0?str(r[I.period]):"";
+    const periodMatch=rawPeriod.match(/P\s*0?(\d{1,2})/i);
+    const period=periodMatch?`P${String(Number(periodMatch[1])).padStart(2,"0")}`:(d?fiscalPeriodFromDate(d).split(" ").pop():rawPeriod);
+    const sku=str(I.sku>=0?r[I.sku]:"").trim();
+    const product=[I.brand>=0?r[I.brand]:"",I.variant>=0?r[I.variant]:"",I.size>=0?r[I.size]:""].filter(x=>str(x).trim()).join(" · ");
+    if(!sku&&!product&&!period)continue;
+    const approval=str(I.approvalStatus>=0?r[I.approvalStatus]:"").trim().toUpperCase();
+    if(I.approvalStatus<0)continue;
+    if(approval!=="APPROVED")continue;
+    const pid=str(I.promoId>=0?r[I.promoId]:"").trim();
+    if(pid){ if(seenIds.has(pid)){PLAN_VALIDATION.duplicate_id_values.push(pid); continue;} seenIds.add(pid); }
+    out.push({
+      promotion_id:pid,market:str(I.market>=0?r[I.market]:"DR"),fy:str(I.fy>=0?r[I.fy]:""),period,
+      channel:str(I.channel>=0?r[I.channel]:""),sku,brand:str(I.brand>=0?r[I.brand]:""),variant:str(I.variant>=0?r[I.variant]:""),size:str(I.size>=0?r[I.size]:""),
+      mechanic:str(I.mechanic>=0?r[I.mechanic]:""),approved_discount:calendarDiscountPct(I.approvedDiscount>=0?r[I.approvedDiscount]:null),expected_uplift:validNumber(I.expectedUplift>=0?r[I.expectedUplift]:null)?Number(r[I.expectedUplift]):null,
+      approved_spend:validNumber(I.approvedSpend>=0?r[I.approvedSpend]:null)?Number(r[I.approvedSpend]):null,expected_eu:validNumber(I.expectedEU>=0?r[I.expectedEU]:null)?Number(r[I.expectedEU]):null,
+      expected_incremental_eu:validNumber(I.expectedIncEU>=0?r[I.expectedIncEU]:null)?Number(r[I.expectedIncEU]):null,expected_gp:validNumber(I.expectedGP>=0?r[I.expectedGP]:null)?Number(r[I.expectedGP]):null,
+      expected_iroi:validNumber(I.expectedIROI>=0?r[I.expectedIROI]:null)?Number(r[I.expectedIROI]):null,guideline_max:calendarDiscountPct(I.guidelineMax>=0?r[I.guidelineMax]:null),
+      guideline_status:str(I.guidelineStatus>=0?r[I.guidelineStatus]:""),approval_status:approval,source:str(I.source>=0?r[I.source]:"SpendIQ Approved Plan"),product_label:product||sku,
+      cannibalized_sku:str(I.cannibalizedSku>=0?r[I.cannibalizedSku]:"").trim(),cannibalization_pct:calendarDiscountPct(I.cannibalizationPct>=0?r[I.cannibalizationPct]:null),approval_date:I.approvalDate>=0?dateObj(r[I.approvalDate]):null
+    });
+  }
+  PLAN_VALIDATION.approved_rows=out.length;
+  PLAN_VALIDATION.duplicate_ids=PLAN_VALIDATION.duplicate_id_values.length;
+  const required=["period","channel","sku"];
+  const forecastFields=["approved_discount","approved_spend","expected_eu","expected_incremental_eu","expected_gp","expected_iroi"];
+  PLAN_VALIDATION.missing_fields=[];
+  PLAN_VALIDATION.missing_forecast_fields=[];
+  for(const f of required){if(!out.length || out.every(r=>r[f]==null||r[f]===""))PLAN_VALIDATION.missing_fields.push(f)}
+  for(const f of forecastFields){if(out.length && out.every(r=>r[f]==null||r[f]===""))PLAN_VALIDATION.missing_forecast_fields.push(f)}
+  if(I.approvalStatus<0)PLAN_VALIDATION.missing_fields.push("approval_status");
+  return out;
+}
+async function parseApprovedPlan(file){
+  const names=["Approved Plan","Approved Promotional Plan","SpendIQ Approved Plan","Simulation Results","Plan","Promotion Plan"];
+  let rows=await parseXlsxOptionalSheet(file,names,n=>/APPROVED|PLAN|SIMULATION|PROMO/.test(n));
+  const parsed=parseApprovedPlanRows(rows);
+  APPROVED_PLAN=parsed;STATE.approvedPlan=parsed;PLAN_SOURCE_STATUS=parsed.length?"LOADED":"EMPTY";PLAN_SOURCE_MESSAGE=parsed.length?`Approved plan parsed: ${fmt(parsed.length)} records at Channel × SKU × Period planning grain.`:"No recognized approved-plan rows found.";return parsed;
+}
+function buildMeasurementScope(){
+  const plans=APPROVED_PLAN||[];
+  const skus=new Set(plans.map(p=>str(p.sku)).filter(Boolean));
+  const cann=new Set(plans.map(p=>str(p.cannibalized_sku||"")).filter(Boolean));
+  const channels=new Set(plans.map(p=>calBroadChannel(p.channel)).filter(Boolean));
+  const periods=new Set(plans.map(p=>calPeriod(p.period)).filter(Boolean));
+  const years=plans.map(p=>Number(String(p.fy||"").replace(/\D/g,""))).filter(Boolean);
+  const maxFy=years.length?Math.max(...years):null;
+  const historyYears=[];
+  if(maxFy) for(let y=maxFy;y>=Math.max(0,maxFy-2);y--) historyYears.push(y);
+  MEASUREMENT_SCOPE={approved_promotions:plans,promoted_skus:skus,cannibalized_skus:cann,channels,periods,customers:new Set(),history_years:historyYears,post_weeks:8,status:plans.length?"READY":"NOT_READY",blocking_issues:[],warnings:[]};
+  if(!plans.length)MEASUREMENT_SCOPE.blocking_issues.push("No approved promotions found.");
+  if(PLAN_VALIDATION.missing_fields.length)MEASUREMENT_SCOPE.blocking_issues.push("Missing approved-plan structural fields: "+PLAN_VALIDATION.missing_fields.join(", "));
+  if(PLAN_VALIDATION.duplicate_ids)MEASUREMENT_SCOPE.blocking_issues.push(`Duplicate Promotion IDs detected: ${PLAN_VALIDATION.duplicate_ids}`);
+  if(PLAN_VALIDATION.missing_forecast_fields.length)MEASUREMENT_SCOPE.warnings.push("Forecast fields unavailable: "+PLAN_VALIDATION.missing_forecast_fields.join(", ")+". Forecast accuracy will remain N.A. where not supplied.");
+  if(!plans.some(p=>p.promotion_id))MEASUREMENT_SCOPE.warnings.push("Promotion ID not provided; deterministic matching will be used where possible.");
+  if(FX_SOURCE_STATUS==="GLOBAL_FALLBACK")MEASUREMENT_SCOPE.warnings.push("Monthly FX source not detected; using source-level FX fallback where available.");
+  STATE.measurementScope=MEASUREMENT_SCOPE;
+  return MEASUREMENT_SCOPE;
+}
+function applyMeasurementScope(){
+  const s=MEASUREMENT_SCOPE;
+  if(!s.promoted_skus.size)return;
+  const eligible=new Set([...s.promoted_skus,...s.cannibalized_skus]);
+  PROMO_EVENTS=PROMO_EVENTS.filter(r=>{const sku=SKU_MAP[r.material]||r.hist_sku||"";const ch=calBroadChannel(r.channel);const per=calPeriod(fiscalPeriodFromDate(r.week_start||new Date()).split(" ").pop());return eligible.has(String(sku))&&(s.channels.size===0||s.channels.has(ch))&&(s.periods.size===0||s.periods.has(per));});
+  HIST=HIST.filter(r=>{const sku=String(r.hist_sku||r.sku||"");return eligible.has(sku);});
+  VALUE_ROWS=VALUE_ROWS.filter(r=>eligible.has(String(r.hist_sku||"")) && (s.channels.size===0 || s.channels.has(calBroadChannel(r.segment))) && (s.periods.size===0 || s.periods.has(calPeriod(r.period))));
+  VALUE_WEEK_IDX=new Map();for(const r of VALUE_ROWS){const key=[r.customer_id,r.hist_sku,ds(r.week_start)].join("¦");if(!VALUE_WEEK_IDX.has(key))VALUE_WEEK_IDX.set(key,{gsv_usd:0,nsv_usd:0});const z=VALUE_WEEK_IDX.get(key);z.gsv_usd+=(r.gsv_usd||0);z.nsv_usd+=(r.nsv_usd||0);}
+}
+function renderScopePanel(){const s=MEASUREMENT_SCOPE;D('scopePanel').style.display='block';D('scopePromos').textContent=fmt(s.approved_promotions.length);D('scopeSkus').textContent=fmt(s.promoted_skus.size);D('scopeCannibals').textContent=fmt(s.cannibalized_skus.size);D('scopeChannels').textContent=fmt(s.channels.size);D('scopePeriods').textContent=[...s.periods].sort().join('–')||'N.A.';D('scopeHistory').textContent=s.history_years.length?`${Math.min(...s.history_years)}–${Math.max(...s.history_years)}`:'N.A.';D('scopePost').textContent=fmt(s.post_weeks);const blocking=s.blocking_issues.length;D('scopeStatus').textContent=blocking?'REVIEW':'READY';D('scopeDetail').textContent=blocking?s.blocking_issues.join(' · '):`Measurement universe ready: ${fmt(s.approved_promotions.length)} approved promotions, ${fmt(s.promoted_skus.size)} promoted SKUs, ${fmt(s.cannibalized_skus.size)} cannibalized SKUs, ${fmt(s.channels.size)} channels. Historical evidence will be retained for ${fmt(s.history_years.length||0)} years where available and ${fmt(s.post_weeks)} clean post-promo weeks.`;D('scopePanel').classList.toggle('scope-warning',!!blocking);D('scopePanel').classList.toggle('scope-ready',!blocking);D('scopeModePill').textContent=VALUE_SOURCE_STATUS==='FINANCIAL'?'FULL ECONOMICS':'VOLUME MODE';}
+
+async function parseLearningInput(file){
+  const rows=await parseXlsxOptionalSheet(file,["Promo Memory","Learning","PromoIQ Learning"],n=>/PROMO MEMORY|LEARNING/.test(n));
+  LEARNING_INPUT=parseApprovedLearningRows(rows);return LEARNING_INPUT;
+}
+function parseApprovedLearningRows(rows){if(!rows||!rows.length)return[];const h=rows[0]||[],I={channel:findPlanIndex(h,["Channel"]),sku:findPlanIndex(h,["SKU"]),period:findPlanIndex(h,["Period"]),roi:findPlanIndex(h,["Realized iROI"]),pi:findPlanIndex(h,["Persistent iROI"]),action:findPlanIndex(h,["Recommended Action"])};return rows.slice(1).filter(r=>r&&r.some(v=>v!==""&&v!=null)).map(r=>({channel:str(r[I.channel]),sku:str(r[I.sku]),period:str(r[I.period]),realized_iROI:validNumber(I.roi>=0?r[I.roi]:null)?Number(r[I.roi]):null,persistent_iROI:validNumber(I.pi>=0?r[I.pi]:null)?Number(r[I.pi]):null,recommended_action:str(I.action>=0?r[I.action]:"")}))}
+function planMatchForResult(x){
+  if(x.approved_promotion_id){const direct=APPROVED_PLAN.find(p=>p.promotion_id===x.approved_promotion_id);if(direct)return direct;}
+  const period=calPeriod(x.period||"")||fiscalPeriodFromDate(x.start_week||x.week_start).split(" ").pop();
+  const ch=calBroadChannel(x.channel), sku=str(x.hist_sku||"");
+  let c=APPROVED_PLAN.filter(p=>calPeriod(p.period||"")===period&&(!p.channel||calBroadChannel(p.channel)===ch)&&(!p.sku||p.sku===sku));
+  if(c.length>1){const mech=str(x.promo_desc||x.planned_activity_type||"").toUpperCase();const exact=c.filter(p=>!p.mechanic || mech.includes(str(p.mechanic).toUpperCase()) || str(p.mechanic).toUpperCase().includes(mech));if(exact.length===1)c=exact;}
+  if(c.length>1){const sizeMatches=c.filter(p=>plannedProductMatches(x,{product:p.product_label,size_ml:calSize(p.size)}));if(sizeMatches.length===1)c=sizeMatches;}
+  if(!c.length)c=APPROVED_PLAN.filter(p=>calPeriod(p.period||"")===period&&(!p.channel||calBroadChannel(p.channel)===ch)&&p.product_label&&plannedProductMatches(x,{product:p.product_label,size_ml:calSize(p.size)}));
+  return c.length===1?c[0]:null;
+}
+function attachApprovedPlanToWeekly(){
+  for(const r of WEEKLY){
+    const p=planMatchForResult(r);r.approved_plan_match=p||null;r.approved_promotion_id=p?.promotion_id||"";r.approved_discount=p?.approved_discount??null;r.approved_spend=p?.approved_spend??null;r.expected_eu=p?.expected_eu??null;r.expected_incremental_eu=p?.expected_incremental_eu??null;r.expected_gp=p?.expected_gp??null;r.expected_iroi=p?.expected_iroi??null;r.guideline_max=p?.guideline_max??null;r.guideline_status=p?.guideline_status||"";r.approved_mechanic=p?.mechanic||"";
+  }
+}
+function planVsActualForResult(x){
+  const p=x.approved_plan_match;
+  if(!p)return {variance:"DESIGN",plan:p};
+  const chPlan=calBroadChannel(p.channel),chAct=calBroadChannel(x.channel);if(chPlan&&chAct&&chPlan!==chAct)return{variance:"MIX",plan:p};
+  if(p.approved_discount!=null&&x.promo_depth!=null&&Math.abs(Number(p.approved_discount)-Number(x.promo_depth))>0.01)return{variance:"EXECUTION",plan:p};
+  const plannedMechanic=str(p.mechanic).toUpperCase(),actualActivity=str(x.promo_desc||x.planned_activity_type||"").toUpperCase();
+  if(plannedMechanic&&actualActivity&&!actualActivity.includes(plannedMechanic)&&!plannedMechanic.includes(actualActivity))return{variance:"EXECUTION",plan:p};
+  return{variance:"NONE",plan:p};
+}
+function buildPlanExecutionVariance(){
+  for(const r of WEEKLY){if(!r.activated)continue;const m=planVsActualForResult(r);r.execution_variance_class=m.variance;r.plan_status=m.plan?"PLANNED":"NO APPROVED PLAN";if(!r.planned_activity_type&&m.plan)r.planned_activity_type=m.plan.mechanic||"";r.expected_iROI=m.plan?.expected_iroi??null;r.expected_incremental_eu=m.plan?.expected_incremental_eu??null;r.expected_gp=m.plan?.expected_gp??null;r.approved_spend=m.plan?.approved_spend??null;r.approved_discount=m.plan?.approved_discount??null;r.guideline_max=m.plan?.guideline_max??null;}
+}
+</script>
+<script>
+function learningRows(){
+ const eps=currentEpisodeSet();
+ const buckets=new Map();
+ for(const e of eps){
+   const period=fiscalPeriodFromDate(e.start_week)||"N.A.";
+   const k=[e.channel||"N.A.",e.hist_sku||"N.A.",period].join("¦");
+   if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(e)
+ }
+ return [...buckets.values()].map(rows=>{
+   const first=rows[0], period=fiscalPeriodFromDate(first.start_week)||"N.A.", weeklyRows=WEEKLY.filter(w=>w.channel===first.channel&&w.hist_sku===first.hist_sku&&w.period===period),
+     spend=rows.reduce((s,x)=>s+(x.spend_usd||0),0), netEU=rows.reduce((s,x)=>s+(x.net_incremental_eu||0),0), persistentEU=rows.reduce((s,x)=>s+(x.persistent_incremental_eu||0),0),
+     incNsv=rows.reduce((s,x)=>s+(x.incremental_nsv_usd_display||0),0), incCont=rows.reduce((s,x)=>s+(x.incremental_contribution_usd_display||0),0), pCont=rows.reduce((s,x)=>s+(x.persistent_incremental_contribution_usd_display||0),0),
+     iROI=spend>0&&incCont!=null?incCont/spend:null, piROI=spend>0&&pCont!=null?pCont/spend:null, gross=rows.reduce((s,x)=>s+(x.gross_incremental_cases||0),0), give=rows.reduce((s,x)=>s+(x.post_promo_giveback_cases||0),0),
+     freq=weeklyRows.length?weeklyRows.filter(x=>x.activated).length/weeklyRows.length:null, dependency=(weeklyRows.reduce((s,x)=>s+(x.actual||0),0)>0)?weeklyRows.filter(x=>x.activated).reduce((s,x)=>s+(x.actual||0),0)/weeklyRows.reduce((s,x)=>s+(x.actual||0),0):null,
+     structural=(freq!=null&&dependency!=null)?0.5*freq+0.5*dependency:null, response=weeklyRows.length?weeklyRows.filter(x=>x.activated&&Number(x.estimated_incremental||0)>0).length/Math.max(1,weeklyRows.filter(x=>x.activated).length):null,
+     volPersistence=netEU>0?Math.min(persistentEU/netEU,1):null, fwd=gross>0?Math.max(0,give/gross):null,
+     planRows=weeklyRows.filter(x=>x.planned_activity_type||x.planned_product), planTypes=[...new Set(planRows.map(x=>x.planned_activity_type).filter(Boolean))], planDiscounts=planRows.map(x=>Number(x.planned_discount_pct)).filter(Number.isFinite), approvedDiscount=planDiscounts.length?planDiscounts.reduce((a,b)=>a+b,0)/planDiscounts.length:null,
+     actualDiscount=weeklyRows.filter(x=>x.activated).map(x=>Number(x.promo_depth)).filter(Number.isFinite), actualAvg=actualDiscount.length?actualDiscount.reduce((a,b)=>a+b,0)/actualDiscount.length:null,
+     varianceRows=weeklyRows.filter(x=>x.activated).map(x=>x.execution_variance_class).filter(Boolean), variance=varianceRows.some(v=>v==='DESIGN')?'DESIGN':varianceRows.some(v=>v==='MIX')?'MIX':varianceRows.some(v=>v==='TIMING')?'TIMING':varianceRows.some(v=>v==='EXECUTION')?'EXECUTION':'NONE',
+     confidenceScores=rows.flatMap(x=>weeklyRows.filter(w=>w.activated&&w.confidence_score!=null).map(w=>Number(w.confidence_score))).filter(Number.isFinite), conf=confidenceScores.length?confidenceScores.reduce((a,b)=>a+b,0)/confidenceScores.length:null,
+     verdict=incCont==null?"DATA REVIEW":iROI!=null&&iROI<1?"REVIEW / REDUCE":(piROI!=null&&piROI>=1?"VALUE ACCRETIVE":"MAINTAIN / LEARN"),
+     actualSpend=weeklyRows.reduce((s,x)=>s+(usdFromDop(x.spend,x.week_start)||0),0);
+   return {
+     market:"DR",fy:first.start_week?`FY${String(first.start_week.getUTCFullYear()+(first.start_week.getUTCMonth()>=6?1:0)).slice(-2)}`:"N.A.",period,
+     channel:first.channel||"N.A.",sku:first.hist_sku||"N.A.",product:first.commercial_sku||"N.A.",brand:first.brand||"N.A.",activity_type:planTypes.join(" / ")||"N.A.",
+     trade_spend_usd:spend,net_incremental_eu:netEU,persistent_incremental_eu:persistentEU,incremental_nsv_usd:incNsv,incremental_contribution_usd:incCont,persistent_contribution_usd:pCont,
+     realized_iROI:iROI,persistent_iROI:piROI,spend_per_incremental_eu:netEU>0?spend/netEU:null,promo_frequency:freq,promo_dependency:dependency,structural_dependency:structural,response_consistency:response,
+     volume_persistence:volPersistence,gross_uplift_persistence:rows.reduce((s,x)=>s+(x.gross_uplift_persistence||0),0)/(rows.length||1),forward_buying_risk:fwd,cannibalization_risk:"N.A.",
+     confidence_score:conf,confidence:conf==null?"N.A.":confidenceLabel(conf),value_verdict:verdict,recommended_action:piROI!=null&&piROI>=1?"SCALE / TEST MORE":iROI!=null&&iROI<1?"REVIEW / REDUCE":"MAINTAIN / LEARN",
+     approved_discount:approvedDiscount,actual_discount:actualAvg,approved_spend_usd:null,actual_spend_usd:actualSpend,execution_variance_class:variance,customer_detail_count:new Set(rows.map(x=>x.customer_id)).size
+   };
+ }).sort((a,b)=>(b.trade_spend_usd||0)-(a.trade_spend_usd||0));
+}
+
+
+(function(global){
+  'use strict';
+  const encoder=new TextEncoder();
+  const MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;})();
+  function cleanXmlText(v){let s=String(v??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g,' ');if(s.length>32767)s=s.slice(0,32767);return s;}
+  const xmlEsc=v=>cleanXmlText(v).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&apos;'}[c]));
+  function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
+  function dosStamp(d=new Date()){const year=Math.max(1980,d.getFullYear()),time=((d.getHours()&31)<<11)|((d.getMinutes()&63)<<5)|((Math.floor(d.getSeconds()/2))&31),date=(((year-1980)&127)<<9)|(((d.getMonth()+1)&15)<<5)|(d.getDate()&31);return{time,date};}
+  function concat(parts){const len=parts.reduce((s,p)=>s+p.length,0),out=new Uint8Array(len);let o=0;for(const p of parts){out.set(p,o);o+=p.length;}return out;}
+  function zipStore(files){
+    const local=[],central=[];let offset=0;const stamp=dosStamp();
+    for(const f of files){
+      const name=encoder.encode(f.name),data=typeof f.data==='string'?encoder.encode(f.data):f.data,crc=crc32(data);
+      const lh=new Uint8Array(30+name.length),lv=new DataView(lh.buffer);
+      lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);lv.setUint16(8,0,true);lv.setUint16(10,stamp.time,true);lv.setUint16(12,stamp.date,true);lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,name.length,true);lv.setUint16(28,0,true);lh.set(name,30);
+      local.push(lh,data);
+      const ch=new Uint8Array(46+name.length),cv=new DataView(ch.buffer);
+      cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);cv.setUint16(10,0,true);cv.setUint16(12,stamp.time,true);cv.setUint16(14,stamp.date,true);cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,name.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);ch.set(name,46);central.push(ch);
+      offset+=lh.length+data.length;
+    }
+    const centralBytes=concat(central),localBytes=concat(local),e=new Uint8Array(22),ev=new DataView(e.buffer);
+    ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,centralBytes.length,true);ev.setUint32(16,localBytes.length,true);ev.setUint16(20,0,true);
+    return new Blob([localBytes,centralBytes,e],{type:MIME});
+  }
+  function colName(n){let s='';for(let x=n;x>0;x=Math.floor((x-1)/26))s=String.fromCharCode(65+((x-1)%26))+s;return s;}
+  function safeSheetName(name,index,used){let s=cleanXmlText(name||`Sheet ${index+1}`).replace(/[\\\/?*\[\]:]/g,' ').trim().slice(0,31)||`Sheet ${index+1}`,base=s,n=2;while(used.has(s)){const suffix=` ${n++}`;s=(base.slice(0,31-suffix.length)+suffix);}used.add(s);return s;}
+  function styleFor(type){return({currency:4,number:5,multiple:6,percent:7,integer:8,text:9,status:10}[type]||9);}
+  function cellXml(value,row,col,style){const ref=`${colName(col)}${row}`,s=` s="${style}"`;if(value==null||value==='')return`<c r="${ref}"${s}/>`;if(typeof value==='number'&&Number.isFinite(value))return`<c r="${ref}"${s}><v>${value}</v></c>`;if(typeof value==='boolean')return`<c r="${ref}"${s} t="b"><v>${value?1:0}</v></c>`;return`<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${xmlEsc(value)}</t></is></c>`;}
+  function sheetXml(sheet){
+    const cols=sheet.columns||[],rows=sheet.rows||[],lastCol=colName(Math.max(cols.length,1)),headerRow=5,startRow=6,lastRow=Math.max(headerRow,rows.length+5),title=sheet.title||sheet.name,subtitle=sheet.subtitle||'',note=sheet.note||'';
+    const colXml=cols.map((c,i)=>`<col min="${i+1}" max="${i+1}" width="${Math.max(8,Math.min(60,c.width||14))}" customWidth="1"/>`).join('');
+    let data=`<row r="1" ht="28" customHeight="1">${cellXml(title,1,1,1)}</row><row r="2" ht="20" customHeight="1">${cellXml(subtitle,2,1,2)}</row><row r="3" ht="30" customHeight="1">${cellXml(note,3,1,2)}</row><row r="4"></row>`;
+    data+=`<row r="${headerRow}" ht="30" customHeight="1">${cols.map((c,i)=>cellXml(c.header,headerRow,i+1,3)).join('')}</row>`;
+    rows.forEach((r,ri)=>{const rr=startRow+ri;data+=`<row r="${rr}">${cols.map((c,ci)=>cellXml(typeof c.value==='function'?c.value(r):r[c.key],rr,ci+1,styleFor(c.type))).join('')}</row>`;});
+    const merges=[`A1:${lastCol}1`,`A2:${lastCol}2`,`A3:${lastCol}3`].map(x=>`<mergeCell ref="${x}"/>`).join('');
+    return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:${lastCol}${lastRow}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="5" topLeftCell="A6" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${colXml}</cols><sheetData>${data}</sheetData><autoFilter ref="A5:${lastCol}${lastRow}"/><mergeCells count="3">${merges}</mergeCells><pageMargins left="0.3" right="0.3" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+  }
+  const stylesXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<numFmts count="5"><numFmt numFmtId="164" formatCode="$#,##0.00;[Red]($#,##0.00);-"/><numFmt numFmtId="165" formatCode="0.0"/><numFmt numFmtId="166" formatCode="0.00&quot;x&quot;"/><numFmt numFmtId="167" formatCode="0.0%"/><numFmt numFmtId="168" formatCode="0"/></numFmts>
+<fonts count="4"><font><sz val="11"/><name val="Aptos"/><family val="2"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="10"/><name val="Aptos"/></font><font><b/><color rgb="FF14294B"/><sz val="18"/><name val="Aptos Display"/></font><font><i/><color rgb="FF66738A"/><sz val="10"/><name val="Aptos"/></font></fonts>
+<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14294B"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF7EF"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDECEC"/><bgColor indexed="64"/></patternFill></fill></fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFDCE3ED"/></left><right style="thin"><color rgb="FFDCE3ED"/></right><top style="thin"><color rgb="FFDCE3ED"/></top><bottom style="thin"><color rgb="FFDCE3ED"/></bottom><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="11"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="167" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="168" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFill="1" applyBorder="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="0"/><tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/></styleSheet>`;
+  function buildWorkbookBlob(sheets,props={}){
+    const used=new Set(),safeSheets=sheets.map((s,i)=>({...s,name:safeSheetName(s.name,i,used)})),files=[];
+    const overrides=safeSheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('');
+    files.push({name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${overrides}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>`});
+    files.push({name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>`});
+    const sheetEntries=safeSheets.map((s,i)=>`<sheet name="${xmlEsc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('');
+    files.push({name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView xWindow="0" yWindow="0" windowWidth="28000" windowHeight="16000"/></bookViews><sheets>${sheetEntries}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`});
+    const relEntries=safeSheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('');
+    files.push({name:'xl/_rels/workbook.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${relEntries}<Relationship Id="rId${safeSheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`});
+    files.push({name:'xl/styles.xml',data:stylesXml});
+    safeSheets.forEach((s,i)=>files.push({name:`xl/worksheets/sheet${i+1}.xml`,data:sheetXml(s)}));
+    const now=new Date().toISOString(),creator=props.creator||'PromoIQ',title=props.title||'PromoIQ Customer Performance Export';
+    files.push({name:'docProps/core.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xmlEsc(title)}</dc:title><dc:creator>${xmlEsc(creator)}</dc:creator><cp:lastModifiedBy>${xmlEsc(creator)}</cp:lastModifiedBy><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified></cp:coreProperties>`});
+    files.push({name:'docProps/app.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>PromoIQ</Application><DocSecurity>0</DocSecurity><ScaleCrop>false</ScaleCrop><HeadingPairs><vt:vector size="2" baseType="variant"><vt:variant><vt:lpstr>Worksheets</vt:lpstr></vt:variant><vt:variant><vt:i4>${safeSheets.length}</vt:i4></vt:variant></vt:vector></HeadingPairs><TitlesOfParts><vt:vector size="${safeSheets.length}" baseType="lpstr">${safeSheets.map(s=>`<vt:lpstr>${xmlEsc(s.name)}</vt:lpstr>`).join('')}</vt:vector></TitlesOfParts><Company>Diageo</Company><LinksUpToDate>false</LinksUpToDate><SharedDoc>false</SharedDoc><HyperlinksChanged>false</HyperlinksChanged><AppVersion>1.0</AppVersion></Properties>`});
+    return zipStore(files);
+  }
+  async function validateWorkbookBlob(blob,sheets){
+    if(!(blob instanceof Blob)||blob.size<4096)throw new Error('The XLSX workbook could not be assembled correctly.');
+    const head=new Uint8Array(await blob.slice(0,4).arrayBuffer());
+    if(head[0]!==0x50||head[1]!==0x4B||head[2]!==0x03||head[3]!==0x04)throw new Error('The generated file is not a valid XLSX/ZIP package.');
+    const counts=(sheets||[]).map(s=>({name:s.name,rows:Array.isArray(s.rows)?s.rows.length:0}));
+    if(!counts.some(x=>x.rows>0))throw new Error('No export rows were generated for the current selection.');
+    return{size:blob.size,counts};
+  }
+  function downloadBlob(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+  global.PromoIQXlsx={buildWorkbookBlob,validateWorkbookBlob,downloadBlob,MIME};
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script>
+"use strict";
+let MEASUREMENT_SCOPE={approved_promotions:[],promoted_skus:new Set(),cannibalized_skus:new Set(),channels:new Set(),periods:new Set(),customers:new Set(),history_years:[],post_weeks:8,status:'NOT_READY',blocking_issues:[],warnings:[]};
+let PLAN_VALIDATION={required_fields:[],missing_fields:[],duplicate_ids:0,approved_rows:0,total_rows:0};
+const STATE={sources:{},approvedPlan:[],measurementScope:MEASUREMENT_SCOPE,tradeSpend:PROMO_EVENTS,history:HIST,skuMaster:MASTER_SKUS,priceList:PRICE_MAP,cogs:COGS_MAP,economics:{},calendar:CALENDAR_PLAN,weekly:WEEKLY,episodes:EPISODES,promoResults:[],decisions:[],learning:[],filters:{},selectedPromotionId:null,selectedPromotion:null,activeWorkspace:"results"};
+
+const D=id=>document.getElementById(id), esc2=esc;
+const wsMap={results:"ws-results",detail:"ws-detail",learning:"ws-learning",data:"ws-data"};
+function setWorkspace(name){STATE.activeWorkspace=name;document.querySelectorAll('.workspace').forEach(x=>x.classList.toggle('active',x.id===wsMap[name]));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.ws===name));renderWorkspace();}
+function renderWorkspace(){if(STATE.activeWorkspace==="results")renderResults();else if(STATE.activeWorkspace==="detail")renderDetail();else if(STATE.activeWorkspace==="learning")renderLearningV26();else renderDataSettings();}
+function populateFilters(){const sets={period:new Set(),brand:new Set(),sku:new Set(),channel:new Set()};for(const r of WEEKLY){if(r.period)sets.period.add(r.period);if(r.brand)sets.brand.add(r.brand);if(r.commercial_sku)sets.sku.add(r.commercial_sku);if(r.channel)sets.channel.add(r.channel)};for(const [id,set] of Object.entries(sets)){const el=D(id+"F");if(!el)continue;const old=el.value;const opts=[...set].sort();el.innerHTML='<option value="">All '+(id==='sku'?'products':id+'s')+'</option>'+opts.map(x=>`<option value="${esc2(x)}">${esc2(x)}</option>`).join('');if(opts.includes(old))el.value=old}}
+function filteredRows(){const p=D('periodF')?.value||'',b=D('brandF')?.value||'',s=D('skuF')?.value||'',c=D('channelF')?.value||'',cust=(D('customerF')?.value||'').toLowerCase(),min=Number(D('minSpendF')?.value||0);return WEEKLY.filter(r=>(!p||r.period===p)&&(!b||r.brand===b)&&(!s||r.commercial_sku===s)&&(!c||r.channel===c)&&(!cust||str(r.customer_name).toLowerCase().includes(cust))&&(min<=0||(usdFromDop(r.spend,r.week_start)||0)>=min))}
+function scoreFiltered(){const rows=filteredRows();FILTERED=rows;return scorecardData().filter(x=>{const d=D('decisionF')?.value||'',c=D('confidenceF')?.value||'';if(c&&x.confidence!==c)return false;if(!d)return true;const a=mapAction(x);return a===d})}
+function determineVerdict(x){if(x.confidence==='LOW'||x.financial_ready===false)return'INCONCLUSIVE';const pi=x.persistent_iROI,ri=x.iROI,gi=x.giveback_pct;const variance=x.execution_variance_class;if(variance&&variance!=='NONE'&&ri!=null&&ri>=1)return'EXECUTION GAP';if(ri!=null&&ri<1&&x.net_incremental_eu>0)return'VALUE DILUTIVE';if(ri!=null&&ri<0.5)return'WEAK RESPONSE';if(pi!=null&&pi<0.75)return'TEMPORARY';if(pi!=null&&pi>=1)return'SUSTAINABLE';if(x.value_verdict==='VALUE ACCRETIVE')return'VALUE ACCRETIVE';return'INCONCLUSIVE'}
+function mapAction(x){const v=determineVerdict(x);if(v==='INCONCLUSIVE')return'DATA REVIEW';if(v==='VALUE ACCRETIVE'||v==='SUSTAINABLE'){if(x.persistent_iROI!=null&&x.persistent_iROI>=2&&x.confidence==='HIGH')return'SCALE';return'KEEP'}if(v==='EXECUTION GAP')return'OPTIMIZE';if(v==='VALUE DILUTIVE')return x.persistent_iROI!=null&&x.persistent_iROI<0.5?'STOP':'REDUCE';if(v==='WEAK RESPONSE')return'REDUCE';if(v==='TEMPORARY')return'OPTIMIZE';return'TEST'}
+function money2(x){return x==null?'N.A.':'$'+Math.round(num(x)).toLocaleString('en-US')}
+function renderKpis(d){const sp=d.reduce((s,x)=>s+(x.spend_usd||0),0),eu=sumValid(d,'net_incremental_eu'),gp=sumValid(d,'incremental_contribution_usd_display'),roi=sp>0&&gp!=null?gp/sp:null,pd=sumValid(d,'persistent_incremental_contribution_usd_display'),pi=sp>0&&pd!=null?pd/sp:null;D('kSpend').textContent=money2(sp);D('kEU').textContent=eu==null?'N.A.':fmt(eu,1)+' EU';D('kGP').textContent=gp==null?'N.A.':money2(gp);D('kROI').textContent=roi==null?'N.A.':fmt(roi,2)+'x';D('kPIROI').textContent=pi==null?'N.A.':fmt(pi,2)+'x';return{sp,eu,gp,roi,pi}}
+function pill(text,kind='neutral'){return`<span class="pill ${kind}">${esc2(text)}</span>`}
+function resultRows(){const d=scoreFiltered();return d.sort((a,b)=>(b.spend_usd||0)-(a.spend_usd||0)).slice(0,500)}
+
+function promoResultsV26(){
+ const sourceRows=FILTERS_ACTIVE?FILTERED:WEEKLY;
+ const rows=sourceRows.filter(r=>r.activated);
+ const by=new Map();
+ for(const r of rows){
+   const period=r.period||fiscalPeriodFromDate(r.week_start).split(" ").pop(),k=[r.channel||"N.A.",r.hist_sku||"N.A.",period].join("¦");
+   if(!by.has(k))by.set(k,{channel:r.channel||"N.A.",hist_sku:r.hist_sku||"N.A.",period,rows:[]});by.get(k).rows.push(r);
+ }
+ const epMap=new Map();
+ for(const e of EPISODES){const period=fiscalPeriodFromDate(e.start_week).split(" ").pop(),k=[e.channel||"N.A.",e.hist_sku||"N.A.",period].join("¦");if(!epMap.has(k))epMap.set(k,[]);epMap.get(k).push(e)}
+ const out=[];
+ for(const [k,g] of by){const rr=g.rows,eps=epMap.get(k)||[],plan=APPROVED_PLAN.filter(p=>calPeriod(p.period||"")===g.period&&(!p.channel||calBroadChannel(p.channel)===calBroadChannel(g.channel))&&(p.sku===g.hist_sku||plannedProductMatches(rr[0],{product:p.product_label,size_ml:calSize(p.size)})));
+   const spend=rr.reduce((s,x)=>s+(usdFromDop(x.spend,x.week_start)||0),0),gross=eps.reduce((s,x)=>s+(x.gross_incremental_eu||0),0),give=eps.reduce((s,x)=>s+(x.post_promo_giveback_eu||0),0),net=eps.reduce((s,x)=>s+(x.net_incremental_eu||0),0),cont=eps.reduce((s,x)=>s+(x.incremental_contribution_usd_display||0),0),pcont=eps.reduce((s,x)=>s+(x.persistent_incremental_contribution_usd_display||0),0),roi=spend>0&&Number.isFinite(cont)?cont/spend:null,pi=spend>0&&Number.isFinite(pcont)?pcont/spend:null;
+   const approvedSpend=plan.reduce((s,x)=>s+(x.approved_spend||0),0),expectedInc=plan.reduce((s,x)=>s+(x.expected_incremental_eu||0),0),expectedGP=plan.reduce((s,x)=>s+(x.expected_gp||0),0),expectedROI=approvedSpend>0&&plan.some(x=>x.expected_gp!=null)?expectedGP/approvedSpend:null,ad=plan.map(x=>x.approved_discount).filter(validNumber),approvedDiscount=ad.length?ad.reduce((a,b)=>a+b,0)/ad.length:null,act=rr.map(x=>x.promo_depth).filter(validNumber),actualDiscount=act.length?act.reduce((a,b)=>a+b,0)/act.length:null;
+   const varianceRows=rr.map(x=>x.execution_variance_class).filter(Boolean),variance=varianceRows.some(x=>x==='DESIGN')?'DESIGN':varianceRows.some(x=>x==='MIX')?'MIX':varianceRows.some(x=>x==='TIMING')?'TIMING':varianceRows.some(x=>x==='EXECUTION')?'EXECUTION':'NONE';
+   const confidence=eps.length?eps.reduce((s,x)=>s+(x.confidence_score||0),0)/eps.length:null,confLabel=confidence==null?'LOW':confidence>=75?'HIGH':confidence>=50?'MEDIUM':'LOW',givePct=gross>0?Math.min(give/gross,1):null;
+   let verdict='INCONCLUSIVE';if(!eps.length)verdict='INCONCLUSIVE';else if(cont!=null&&cont<0)verdict='VALUE DILUTIVE';else if(net<=0)verdict='WEAK RESPONSE';else if(variance!=='NONE'&&roi!=null&&roi>=1)verdict='EXECUTION GAP';else if(pi!=null&&pi>=1)verdict='SUSTAINABLE';else if(roi!=null&&roi>=1)verdict='TEMPORARY';
+   let action='TEST';if(verdict==='SUSTAINABLE'&&confLabel==='HIGH')action='SCALE';else if(verdict==='SUSTAINABLE'||verdict==='VALUE ACCRETIVE')action='KEEP';else if(verdict==='TEMPORARY'||verdict==='EXECUTION GAP')action='OPTIMIZE';else if(verdict==='VALUE DILUTIVE'||verdict==='WEAK RESPONSE')action='REDUCE';else if(verdict==='INCONCLUSIVE')action='TEST';
+   const first=rr[0];
+   out.push({key:k,period:g.period,channel:g.channel,hist_sku:g.hist_sku,commercial_sku:first.commercial_sku||commercialSkuLabel(first),brand:first.brand||'',variant_volume:first.variant_volume||first.volume||'',approved_discount:approvedDiscount,actual_discount:actualDiscount,approved_spend_usd:approvedSpend||null,actual_spend_usd:spend,expected_incremental_eu:expectedInc||null,actual_eu:rr.reduce((s,x)=>s+(euFromCases(x.actual,x)||0),0),net_incremental_eu:net,gross_incremental_eu:gross,giveback_pct:givePct,expected_gp_usd:plan.some(x=>x.expected_gp!=null)?expectedGP:null,incremental_gp_usd:cont,persistent_gp_usd:pcont,expected_iROI:expectedROI,realized_iROI:roi,persistent_iROI:pi,execution_variance_class:variance,confidence:confLabel,confidence_score:confidence,verdict,action,plan_match:plan.length>0,plan_records:plan.length,approved_promotion_id:plan.length?plan[0].promotion_id:"",result_key:k,customer_count:new Set(rr.map(x=>x.customer_id)).size,spend_forecast_error:approvedSpend>0?spend/approvedSpend-1:null,eu_forecast_error:expectedInc>0?net/expectedInc-1:null,incremental_eu_forecast_error:expectedInc>0?net/expectedInc-1:null,gp_forecast_error:(expectedGP!=null&&expectedGP!==0&&cont!=null)?cont/expectedGP-1:null,iroi_forecast_error:(expectedROI!=null&&roi!=null)?roi/expectedROI-1:null});
+ }
+ return out.filter(x=>x.actual_spend_usd>0);
+}
+function renderResults(){
+ const d=promoResultsV26();
+ const sp=d.reduce((s,x)=>s+x.actual_spend_usd,0),eu=d.reduce((s,x)=>s+x.net_incremental_eu,0),gp=sumValid(d,'incremental_gp_usd'),roi=sp>0&&gp!=null?gp/sp:null,pgp=sumValid(d,'persistent_gp_usd'),pi=sp>0&&pgp!=null?pgp/sp:null,exec=d.filter(x=>x.execution_variance_class!=='NONE').reduce((s,x)=>s+x.actual_spend_usd,0);
+ D('kSpend').textContent=money2(sp);D('kEU').textContent=fmt(eu,1)+' EU';D('kGP').textContent=gp==null?'N.A.':money2(gp);D('kROI').textContent=roi==null?'N.A.':fmt(roi,2)+'x';D('kPIROI').textContent=pi==null?'N.A.':fmt(pi,2)+'x';
+ D('rInc').textContent=fmt(eu,1)+' EU';D('rIncSub').textContent=sp>0?`${money2(sp/(eu||1))} spend per incremental EU`:'N.A.';D('rValue').textContent=roi==null?'N.A.':fmt(roi,2)+'x';D('rValueSub').textContent=gp==null?'Economics not ready':'Incremental GP / Trade Spend';D('rPersist').textContent=pi==null?'N.A.':fmt(pi,2)+'x';D('rPersistSub').textContent=pi==null?'Persistent economics unavailable':'Persistent GP / Trade Spend';D('rExec').textContent=STATE.plan.length?money2(exec):'N.A.';D('rExecSub').textContent=STATE.plan.length?`${pct(exec/(sp||1)*100)} of spend with execution gap`:'Load SpendIQ Approved Plan';
+ D('resultsTable').innerHTML=renderTable(d,[['period','Period'],['channel','Channel'],['commercial_sku','Product'],['approved_discount','Approved Discount',x=>x==null?'—':pct(x)],['actual_discount','Actual Discount',x=>x==null?'—':pct(x)],['approved_spend_usd','Approved Spend USD',money2],['actual_spend_usd','Actual Spend USD',money2],['expected_incremental_eu','Expected Incremental EU',x=>x==null?'—':fmtEU(x,1)],['net_incremental_eu','Actual Incremental EU',x=>fmtEU(x,1)],['expected_iROI','Expected iROI',x=>x==null?'—':fmt(x,2)+'x'],['realized_iROI','Realized iROI',x=>x==null?'—':fmt(x,2)+'x'],['persistent_iROI','Persistent iROI',x=>x==null?'—':fmt(x,2)+'x'],['giveback_pct','Giveback',x=>x==null?'—':pct(x*100)],['execution_variance_class','Variance',v=>pill(v,v==='NONE'?'good':v==='DESIGN'?'bad':'warn')],['confidence','Confidence',v=>pill(v,v==='HIGH'?'good':v==='MEDIUM'?'warn':'bad')],['verdict','Verdict',v=>pill(v,v==='SUSTAINABLE'||v==='VALUE ACCRETIVE'?'good':v==='VALUE DILUTIVE'||v==='WEAK RESPONSE'?'bad':'warn')],['action','Action',v=>pill(v,v==='SCALE'||v==='KEEP'?'good':v==='REDUCE'?'bad':'warn')]],true);
+ const top=d.filter(x=>x.persistent_iROI!=null).sort((a,b)=>b.persistent_iROI-a.persistent_iROI).slice(0,5),review=d.filter(x=>x.realized_iROI!=null).sort((a,b)=>a.realized_iROI-b.realized_iROI).slice(0,5);D('topActions').innerHTML=`<div class="small muted">Best sustainable promotions</div>${top.map((x,i)=>`<div style="padding:9px 0;border-bottom:1px solid #eef1f5"><b>${i+1}. ${esc2(x.commercial_sku)}</b><div class="small muted">${esc2(x.channel)} · ${fmt(x.persistent_iROI,2)}x persistent</div></div>`).join('')||'<div class="small muted">No financially-ready records.</div>'}<div class="small muted" style="margin-top:14px">Lowest realized returns</div>${review.map((x,i)=>`<div style="padding:9px 0;border-bottom:1px solid #eef1f5"><b>${i+1}. ${esc2(x.commercial_sku)}</b><div class="small muted">${esc2(x.channel)} · ${fmt(x.realized_iROI,2)}x realized</div></div>`).join('')||'<div class="small muted">No financial results.</div>'}`;
+ D('navReady').textContent=fmt(d.length);D('scopeText').textContent=`${D('brandF').value||'All brands'} · ${D('periodF').value||'All periods'} · ${D('channelF').value||'All channels'}`;
+}
+function renderTable(rows,cols,withActions){if(!rows.length)return'<div class="small muted" style="padding:18px">No records in the current selection.</div>';let h='<table><thead><tr>'+cols.map(c=>`<th>${esc2(c[1])}</th>`).join('')+(withActions?'<th>Detail</th>':'')+'</tr></thead><tbody>';for(const r of rows){h+='<tr>'+cols.map(c=>`<td class="${typeof c[2]==='function'&&['number','currency'].includes(c[2])?'num':''}">${typeof c[2]==='function'?c[2](r[c[0]],r):esc2(r[c[0]]==null?'—':r[c[0]])}</td>`).join('')+(withActions?`<td><button class="secondary" data-detail="${esc2(r.result_key||r.key||r.customer_id+'¦'+r.hist_sku)}">Open</button></td>`:'')+'</tr>'}return h+'</tbody></table>'}
+function openDetail(key){const d=promoResultsV26().find(x=>x.key===key);if(!d)return;STATE.selectedPromotion=d;setWorkspace('detail');renderDetail()}
+function renderDetail(){const d=STATE.selectedPromotion;if(!d){D('detailPanel').style.display='none';D('detailEmpty').style.display='block';return}D('detailEmpty').style.display='none';D('detailPanel').style.display='block';const rows=WEEKLY.filter(r=>r.activated&&r.channel===d.channel&&r.hist_sku===d.hist_sku&&(r.period===d.period||fiscalPeriodFromDate(r.week_start).split(' ')[1]===d.period));const plan=APPROVED_PLAN.filter(p=>p.period===d.period&&(!p.channel||calBroadChannel(p.channel)===calBroadChannel(d.channel))&&(p.sku===d.hist_sku||plannedProductMatches(rows[0]||{}, {product:p.product_label,size_ml:calSize(p.size)})));D('detailPanel').innerHTML=`<div class="detail-grid"><div class="exhibit"><b>${esc2(d.commercial_sku)}</b><div class="small muted">${esc2(d.channel)} · ${esc2(d.period)}</div></div><div class="exhibit"><b>${d.realized_iROI==null?'N.A.':fmt(d.realized_iROI,2)+'x'}</b><div class="small muted">Realized iROI</div></div><div class="exhibit"><b>${d.persistent_iROI==null?'N.A.':fmt(d.persistent_iROI,2)+'x'}</b><div class="small muted">Persistent iROI</div></div></div><div class="grid2" style="margin-top:12px"><div class="exhibit"><b>Approved vs Actual</b><p class="small">Approved discount: ${d.approved_discount==null?'N.A.':pct(d.approved_discount)} · Actual: ${d.actual_discount==null?'N.A.':pct(d.actual_discount)}<br>Approved spend: ${money2(d.approved_spend_usd)} · Actual spend: ${money2(d.actual_spend_usd)}<br>Expected Incremental EU: ${d.expected_incremental_eu==null?'N.A.':fmtEU(d.expected_incremental_eu,1)} · Actual: ${fmtEU(d.net_incremental_eu,1)}<br>Expected iROI: ${d.expected_iROI==null?'N.A.':fmt(d.expected_iROI,2)+'x'} · Realized: ${d.realized_iROI==null?'N.A.':fmt(d.realized_iROI,2)+'x'}</p></div><div class="exhibit"><b>Decision</b><p class="small">Verdict: ${esc2(d.verdict)}<br>Action: ${esc2(d.action)}<br>Variance: ${esc2(d.execution_variance_class)}<br>Confidence: ${esc2(d.confidence)}</p></div></div><div class="panel" style="margin-top:12px"><h3>Customer diagnostics</h3><p class="sub">Customer × SKU / promotion episode detail</p><div class="tablewrap">${renderTable(scorecardData().filter(x=>rows.some(r=>r.customer_id===x.customer_id&&r.hist_sku===x.hist_sku&&r.channel===x.channel)).sort((a,b)=>(b.spend_usd||0)-(a.spend_usd||0)),[['customer_name','Customer'],['commercial_sku','Product'],['spend_usd','Spend USD',money2],['net_incremental_eu','Net Incremental EU',x=>fmtEU(x,1)],['incremental_contribution_usd_display','Incremental GP',money2],['iROI','Realized iROI',x=>x==null?'—':fmt(x,2)+'x'],['persistent_iROI','Persistent iROI',x=>x==null?'—':fmt(x,2)+'x'],['confidence','Confidence']],false)}</div></div><div class="panel" style="margin-top:12px"><h3>Weekly response</h3><div class="tablewrap">${renderTable(rows.sort((a,b)=>a.week_start-b.week_start),[['week_start','Week',x=>ds(x)],['customer_name','Customer'],['actual','Actual EU',(x,r)=>fmtEU(euFromCases(x,r),1)],['baseline','Expected No-Promo EU',(x,r)=>fmtEU(euFromCases(x,r),1)],['estimated_incremental','Gross Incremental EU',(x,r)=>fmtEU(euFromCases(x,r),1)],['spend','Spend USD',(x,r)=>money2(usdFromDop(x,r.week_start))],['promo_depth','Discount',x=>pct(x)],['execution_variance_class','Variance']],false)}</div></div>`}
+function learningRowsV26(){const base=typeof learningRows==='function'?learningRows():[];return base.map(x=>({...x,recommended_action:mapLearningAction(x)}));}
+function mapLearningAction(x){const v=determineVerdict(x);if(v==='INCONCLUSIVE')return'DATA REVIEW';if(v==='SUSTAINABLE')return'SCALE';if(v==='VALUE ACCRETIVE')return'KEEP';if(v==='EXECUTION GAP')return'OPTIMIZE';if(v==='VALUE DILUTIVE')return'REDUCE';if(v==='WEAK RESPONSE')return'STOP';if(v==='TEMPORARY')return'OPTIMIZE';return'TEST'}
+function renderLearningV26(){const d=learningRowsV26(),sp=d.reduce((s,x)=>s+(x.trade_spend_usd||0),0),n=d.reduce((s,x)=>s+(x.net_incremental_eu||0),0),p=d.reduce((s,x)=>s+(x.persistent_incremental_eu||0),0);D('learningSummary').textContent=`${fmt(d.length)} Channel × SKU × Period records · ${fmt(n,1)} net incremental EU · ${fmt(p,1)} persistent EU · ${money2(sp)} evaluated spend.`;D('decisionList').innerHTML=d.slice(0,8).map(x=>`<div class="decision" style="margin-bottom:8px"><b>${esc2(x.sku)}</b><h4>${esc2(x.channel)} · ${esc2(x.period)}</h4><div class="big">${x.persistent_iROI==null?'N.A.':fmt(x.persistent_iROI,2)+'x'}</div><p>${x.realized_iROI==null?'Economics unavailable':`Realized ${fmt(x.realized_iROI,2)}x · ${x.confidence}`} · Action <b>${esc2(mapLearningAction(x))}</b></p></div>`).join('')||'<div class="small muted">No learning records.</div>';D('learningTable').innerHTML=renderTable(d,[['channel','Channel'],['sku','SKU'],['product','Product'],['period','Period'],['activity_type','Mechanic'],['trade_spend_usd','Spend USD',money2],['net_incremental_eu','Net Incremental EU',x=>fmtEU(x,1)],['persistent_incremental_eu','Persistent Incremental EU',x=>fmtEU(x,1)],['realized_iROI','Realized iROI',x=>x==null?'—':fmt(x,2)+'x'],['persistent_iROI','Persistent iROI',x=>x==null?'—':fmt(x,2)+'x'],['volume_persistence','Volume Persistence',x=>x==null?'—':pct(x*100)],['forward_buying_risk','Forward Buying Risk',x=>x==null?'—':pct(x*100)],['execution_variance_class','Execution Variance'],['confidence','Confidence'],['recommended_action','Action',x=>pill(x,x==='SCALE'||x==='KEEP'?'good':x==='REDUCE'?'bad':'warn')]],false);const forecasts=d.filter(x=>x.expected_iROI!=null||x.expected_incremental_eu!=null);D('forecastPanel').innerHTML=forecasts.length?`<div class="small muted">${fmt(forecasts.length)} records include approved forecast values.</div><div class="quality-block"><div class="quality-card"><b>${pct((forecasts.filter(x=>x.eu_forecast_error!=null).reduce((s,x)=>s+x.eu_forecast_error,0)/(forecasts.filter(x=>x.eu_forecast_error!=null).length||1))*100)}</b><span>Avg EU forecast error</span></div><div class="quality-card"><b>${fmt((forecasts.filter(x=>x.iroi_forecast_error!=null).reduce((s,x)=>s+x.iroi_forecast_error,0)/(forecasts.filter(x=>x.iroi_forecast_error!=null).length||1))*100,1)}%</b><span>Avg iROI forecast error</span></div><div class="quality-card"><b>${fmt(forecasts.length)}</b><span>Forecast-ready promotions</span></div></div>`:'<div class="small muted">N.A. — expected forecast fields are not available in the approved-plan source.</div>';}
+function renderDataSettings(){const mapSpend=PROMO_EVENTS.length?PROMO_EVENTS.filter(x=>SKU_MAP[x.material]).reduce((s,x)=>s+x.spend,0):0,totalSpend=PROMO_EVENTS.reduce((s,x)=>s+x.spend,0);const mapCov=totalSpend?mapSpend/totalSpend:0;const match=QA.promo_keys?QA.matched/QA.promo_keys:0;const econ=(()=>{const d=scorecardData();const fin=d.filter(x=>x.financial_ready);return d.length?fin.reduce((s,x)=>s+x.spend,0)/d.reduce((s,x)=>s+x.spend,0):0})();const resultRows=promoResultsV26();const matchedSpend=resultRows.filter(x=>x.plan_match).reduce((s,x)=>s+(x.actual_spend_usd||0),0);const planMatch=totalSpend?matchedSpend/Math.max(totalSpend,1):0;D('qaPlan').textContent=STATE.plan.length?'Loaded':'N.A.';D('qaMap').textContent=pct(mapCov*100);D('qaVolume').textContent=pct(match*100);D('qaEcon').textContent=pct(econ*100);D('qaPlanMatch').textContent=planMatch?pct(planMatch*100):'N.A.';D('qaBlocking').textContent=fmt(MEASUREMENT_SCOPE.blocking_issues.length);D('qaMode').textContent=VALUE_SOURCE_STATUS==='FINANCIAL'?'FULL':'VOLUME';D('dataQuality').innerHTML=`<div class="small muted">Plan: ${STATE.plan.length?'available':'not loaded'} · Calendar: ${CALENDAR_PLAN.length?'available':'not loaded'} · GSV/NSV: ${VALUE_SOURCE_STATUS==='FINANCIAL'?'financial':'volume-only'} · unit scale ${VALUE_SCALE===1000?'000s':'absolute'} · FX ${FX_SOURCE_STATUS}.</div><div class="small muted" style="margin-top:8px">SKU mapping ${pct(mapCov*100)} · activation/volume match ${pct(match*100)} · economics-ready ${pct(econ*100)} · plan match ${planMatch?pct(planMatch*100):'N.A.'}.</div><div class="small muted" style="margin-top:8px">Blocking issues: ${fmt(MEASUREMENT_SCOPE.blocking_issues.length)}${MEASUREMENT_SCOPE.blocking_issues.length?' · '+esc2(MEASUREMENT_SCOPE.blocking_issues.join(' · ')):''}</div>`;D('methodology').innerHTML=`<div class="small muted">Counterfactual Ensemble v2: seasonal history + recent run-rate + purchase cadence + matched-control proxy. Directional dispersion, not a formal confidence interval.</div><div class="small muted" style="margin-top:8px">Measurement Scope: ${fmt(MEASUREMENT_SCOPE.promoted_skus.size)} promoted SKUs · ${fmt(MEASUREMENT_SCOPE.channels.size)} channels · ${[...MEASUREMENT_SCOPE.periods].sort().join('–')||'N.A.'} · ${MEASUREMENT_SCOPE.post_weeks} post-promo weeks.</div>`;D('navQuality').textContent=econ?pct(econ*100):'N.A.';}
+function wireFiles(){document.querySelectorAll('.source input').forEach(i=>i.addEventListener('change',async()=>{const id=i.id,base=id.replace('File',''),files=[...(i.files||[])];const label=files.length>1?`${files.length} files selected`:files[0]?.name||'No file selected';const nameEl=D(base+'Name');if(nameEl)nameEl.textContent=label;D('src-'+base)?.classList.toggle('ready',!!files.length);if(id==='planFile'&&files[0]){try{progress(2,'Reading SpendIQ Approved Plan…');await parseApprovedPlan(files[0]);buildMeasurementScope();renderScopePanel();progress(0,'Plan loaded — ready to define measurement scope.')}catch(e){console.error(e);D('loadStatus').textContent='Approved Plan validation failed';}}}));}
+async function readManyInput(id,names){const files=[...(D(id)?.files||[])];if(!files.length)return[];const out=[];for(let i=0;i<files.length;i++){const rows=await readOne(files[i],names);if(rows&&rows.length)out.push(...rows)}return out}
+function progress(p,t){D('progress').classList.add('show');D('progressFill').style.width=p+'%';D('progressPct').textContent=p+'%';D('progressText').textContent=t}
+async function readOne(file,names){return parseXlsx(file,names)}
+async function loadV26(){const req=['planFile','promoFile','histFile','mappingFile','priceFile','cogsFile'];if(req.some(id=>!D(id).files?.length)){alert('Load the six required sources: SpendIQ Approved Plan, Trade Spend, Weekly Depletion, SKU Mapping, Price List and COGS.');return}D('loadBtn').disabled=true;progress(5,'Validating SpendIQ Approved Plan…');try{
+ const planRows=await readOne(D('planFile').files[0],['Approved Plan','SpendIQ Approved Plan','Simulation Results','Plan']);APPROVED_PLAN=parseApprovedPlanRows(planRows);STATE.plan=APPROVED_PLAN;buildMeasurementScope();renderScopePanel();
+ if(!APPROVED_PLAN.length){throw new Error('No APPROVED promotions found in the SpendIQ Approved Plan.');}if(MEASUREMENT_SCOPE.blocking_issues.length){throw new Error(MEASUREMENT_SCOPE.blocking_issues.join(' | '));}
+ progress(15,'Reading actual sources…');
+ const [promoRows,histRows,priceRows,cogsRows,mapRows]=await Promise.all([readManyInput('promoFile',['RELACION','H2 F26','Trade Spend']),readManyInput('histFile',['BW','OP12','Weekly Depletion','Depletion']),readManyInput('priceFile',['Price List Julio','Price List Enero','Price List']),readManyInput('cogsFile',['Sheet1','COGS']),readManyInput('mappingFile',['Material to SKU','SKU MAP','Internal SKU Master'])]);
+ progress(30,'Normalizing and mapping sources…');parsePromo(promoRows);parseHist(histRows);parsePriceList(priceRows);initMonthlyFx();parseCOGS(cogsRows);let vf=D('valueFile').files?.length?await readManyInput('valueFile',['BW','OP12','GSV NSV','GSV/NSV','Financial History']):[];if(vf.length){parseValueHistory(vf);}else{VALUE_ROWS=[];VALUE_SOURCE_STATUS='NOT_LOADED';}
+ parseSKUMap(mapRows);buildMapping();applyMeasurementScope();
+ let cal=D('calendarFile').files?.[0];if(cal)await parseCalendarWorkbook(cal);else CALENDAR_PLAN=[];let learn=D('learningFile').files?.[0];if(learn)await parseLearningInput(learn);
+ progress(48,'Building scoped weekly panel…');buildWeekly();attachApprovedPlanToWeekly();buildCalendarMatches();buildPlanExecutionVariance();
+ progress(72,'Counterfactual, episodes and economics…');computeBaselines();attachApprovedPlanToWeekly();buildCalendarMatches();buildPlanExecutionVariance();FILTERED=[...WEEKLY];STATE.tradeSpend=PROMO_EVENTS;STATE.history=HIST;STATE.skuMaster=MASTER_SKUS;STATE.economics={valueStatus:VALUE_SOURCE_STATUS,mode:VALUE_SOURCE_STATUS==='FINANCIAL'?'FULL ECONOMICS':'VOLUME MODE'};STATE.calendar=CALENDAR_PLAN;STATE.weekly=WEEKLY;STATE.episodes=EPISODES;populateFilters();renderAll();progress(100,'Processing complete.');D('loadStatus').textContent=`${fmt(PROMO_EVENTS.length)} spend rows · ${fmt(HIST.length)} history rows · ${fmt(STATE.plan.length)} approved plan rows · ${VALUE_SOURCE_STATUS==='FINANCIAL'?'FULL ECONOMICS':'VOLUME MODE'}`;D('scopeModePill').textContent=VALUE_SOURCE_STATUS==='FINANCIAL'?'FULL ECONOMICS':'VOLUME MODE';
+ }catch(e){console.error(e);alert(e.message||String(e));D('loadStatus').textContent='Load failed';}finally{D('loadBtn').disabled=false}}
+function renderAll(){renderWorkspace();renderDataSettings()}
+function exportPromoMemory(){const d=learningRowsV26();if(!d.length){alert('No learning records in current scope.');return}const cols=[{header:'Market',key:'market'},{header:'FY',key:'fy'},{header:'Period',key:'period'},{header:'Channel',key:'channel'},{header:'SKU',key:'sku'},{header:'Product',key:'product'},{header:'Activity Type',key:'activity_type'},{header:'Trade Spend USD',key:'trade_spend_usd',type:'currency'},{header:'Net Incremental EU',key:'net_incremental_eu',type:'number'},{header:'Persistent Incremental EU',key:'persistent_incremental_eu',type:'number'},{header:'Incremental NSV USD',key:'incremental_nsv_usd',type:'currency'},{header:'Incremental Contribution USD',key:'incremental_contribution_usd',type:'currency'},{header:'Persistent Contribution USD',key:'persistent_contribution_usd',type:'currency'},{header:'Realized iROI',key:'realized_iROI',type:'multiple'},{header:'Persistent iROI',key:'persistent_iROI',type:'multiple'},{header:'Volume Persistence',key:'volume_persistence',type:'percent'},{header:'Forward Buying Risk',key:'forward_buying_risk',type:'percent'},{header:'Confidence',key:'confidence'},{header:'Value Verdict',key:'value_verdict'},{header:'Recommended Action',key:'recommended_action'},{header:'Approved Discount',key:'approved_discount',type:'percent'},{header:'Actual Discount',key:'actual_discount',type:'percent'},{header:'Approved Spend USD',key:'approved_spend_usd',type:'currency'},{header:'Actual Spend USD',key:'actual_spend_usd',type:'currency'},{header:'Execution Variance',key:'execution_variance_class'},{header:'Verdict',key:'verdict'}];const blob=PromoIQXlsx.buildWorkbookBlob([{name:'Promo Memory',title:'PromoIQ Promo Memory',subtitle:'Channel × SKU × Period',note:'Learning output for the next SpendIQ cycle.',columns:cols,rows:d}],{title:'PromoIQ Promo Memory',creator:'PromoIQ · Diageo RGM'});PromoIQXlsx.downloadBlob(blob,'PromoIQ_Promo_Memory_FY27.xlsx');D('learningExportStatus').textContent=`Exported ${d.length} learning records.`}
+// workspace navigation
+for(const b of document.querySelectorAll('.nav-btn'))b.addEventListener('click',()=>setWorkspace(b.dataset.ws));
+D('loadBtn').addEventListener('click',loadV26);D('exportLearning').addEventListener('click',exportPromoMemory);D('toggleFilters').addEventListener('click',()=>{D('filters').classList.toggle('hidden');D('toggleFilters').textContent=D('filters').classList.contains('hidden')?'Show Filters':'Hide Filters'});
+for(const id of ['periodF','brandF','skuF','channelF','decisionF','confidenceF','customerF','minSpendF'])D(id).addEventListener(id==='customerF'||id==='minSpendF'?'input':'change',renderAll);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-detail]');if(b)openDetail(b.dataset.detail)});
+wireFiles();renderAll();
+</script>
+</body></html>
