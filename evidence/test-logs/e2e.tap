@@ -2,85 +2,85 @@ TAP version 13
 # Subtest: E2E-01 load error handling: missing required sources reported inline, no crash
 ok 1 - E2E-01 load error handling: missing required sources reported inline, no crash
   ---
-  duration_ms: 841.890385
+  duration_ms: 722.501864
   type: 'test'
   ...
 # Subtest: E2E-02 Load & Match with the synthetic pack; 30 rows; no console errors
 ok 2 - E2E-02 Load & Match with the synthetic pack; 30 rows; no console errors
   ---
-  duration_ms: 1318.253346
+  duration_ms: 1439.820004
   type: 'test'
   ...
 # Subtest: E2E-03 displayed values reconcile with the independent oracle
 ok 3 - E2E-03 displayed values reconcile with the independent oracle
   ---
-  duration_ms: 76.38515
+  duration_ms: 364.802954
   type: 'test'
   ...
 # Subtest: E2E-04 single-row approval approves exactly one row
 ok 4 - E2E-04 single-row approval approves exactly one row
   ---
-  duration_ms: 84.585677
+  duration_ms: 131.314236
   type: 'test'
   ...
 # Subtest: E2E-05 open in Plan, slider edit → STALE, re-approve upserts same ID (no duplicate)
 ok 5 - E2E-05 open in Plan, slider edit → STALE, re-approve upserts same ID (no duplicate)
   ---
-  duration_ms: 300.829843
+  duration_ms: 1223.212462
   type: 'test'
   ...
 # Subtest: E2E-06 scenario persists across navigation
 ok 6 - E2E-06 scenario persists across navigation
   ---
-  duration_ms: 110.965737
+  duration_ms: 284.821482
   type: 'test'
   ...
 # Subtest: E2E-07 context change (SKU) detaches and resets baseline from clean history; Clear has no arbitrary baseline
 ok 7 - E2E-07 context change (SKU) detaches and resets baseline from clean history; Clear has no arbitrary baseline
   ---
-  duration_ms: 65.558669
+  duration_ms: 514.333049
   type: 'test'
   ...
 # Subtest: E2E-08 new lab scenario: TEST decision → authorize test (never counted as approved)
 ok 8 - E2E-08 new lab scenario: TEST decision → authorize test (never counted as approved)
   ---
-  duration_ms: 114.966957
+  duration_ms: 1788.344105
   type: 'test'
   ...
 # Subtest: E2E-09 approve remaining evidenced rows individually; Decision Home KPIs use one universe
 ok 9 - E2E-09 approve remaining evidenced rows individually; Decision Home KPIs use one universe
   ---
-  duration_ms: 282.99409
+  duration_ms: 806.452728
   type: 'test'
   ...
 # Subtest: E2E-10 export Approved Plan XLSX (download)
 ok 10 - E2E-10 export Approved Plan XLSX (download)
   ---
-  duration_ms: 36.949659
+  duration_ms: 267.826474
   type: 'test'
   ...
 # Subtest: E2E-11 chart export SVG and PNG 2x/4x
 ok 11 - E2E-11 chart export SVG and PNG 2x/4x
   ---
-  duration_ms: 1090.475806
+  duration_ms: 903.106741
   type: 'test'
   ...
 # Subtest: E2E-12 assumption change marks decided rows STALE; export disabled until re-approval
 ok 12 - E2E-12 assumption change marks decided rows STALE; export disabled until re-approval
   ---
-  duration_ms: 593.421681
+  duration_ms: 1109.690629
   type: 'test'
   ...
 # Subtest: E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export
 ok 13 - E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export
   ---
-  duration_ms: 770.359038
+  duration_ms: 770.11066
   type: 'test'
   ...
 # Subtest: E2E-14 no console errors across the session
 ok 14 - E2E-14 no console errors across the session
   ---
-  duration_ms: 0.159796
+  duration_ms: 0.221968
   type: 'test'
   ...
 1..14
@@ -91,4 +91,4 @@ ok 14 - E2E-14 no console errors across the session
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 5939.79334
+# duration_ms 10583.910173

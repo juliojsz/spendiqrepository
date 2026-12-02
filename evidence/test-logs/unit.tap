@@ -2,391 +2,391 @@ TAP version 13
 # Subtest: oracle TEST-001
 ok 1 - oracle TEST-001
   ---
-  duration_ms: 1.607382
+  duration_ms: 1.526818
   type: 'test'
   ...
 # Subtest: oracle TEST-002
 ok 2 - oracle TEST-002
   ---
-  duration_ms: 0.128613
+  duration_ms: 0.128978
   type: 'test'
   ...
 # Subtest: oracle TEST-003
 ok 3 - oracle TEST-003
   ---
-  duration_ms: 0.079518
+  duration_ms: 0.078049
   type: 'test'
   ...
 # Subtest: oracle TEST-004
 ok 4 - oracle TEST-004
   ---
-  duration_ms: 0.118082
+  duration_ms: 0.112881
   type: 'test'
   ...
 # Subtest: oracle TEST-005
 ok 5 - oracle TEST-005
   ---
-  duration_ms: 0.129522
+  duration_ms: 0.076382
   type: 'test'
   ...
 # Subtest: oracle TEST-006
 ok 6 - oracle TEST-006
   ---
-  duration_ms: 0.065667
+  duration_ms: 0.063255
   type: 'test'
   ...
 # Subtest: oracle TEST-007
 ok 7 - oracle TEST-007
   ---
-  duration_ms: 0.102222
+  duration_ms: 0.101155
   type: 'test'
   ...
 # Subtest: oracle TEST-008
 ok 8 - oracle TEST-008
   ---
-  duration_ms: 0.063336
+  duration_ms: 0.056888
   type: 'test'
   ...
 # Subtest: oracle TEST-009
 ok 9 - oracle TEST-009
   ---
-  duration_ms: 0.221784
+  duration_ms: 0.274462
   type: 'test'
   ...
 # Subtest: oracle TEST-010
 ok 10 - oracle TEST-010
   ---
-  duration_ms: 0.234952
+  duration_ms: 0.230495
   type: 'test'
   ...
 # Subtest: oracle TEST-011
 ok 11 - oracle TEST-011
   ---
-  duration_ms: 0.132865
+  duration_ms: 0.081118
   type: 'test'
   ...
 # Subtest: oracle TEST-012
 ok 12 - oracle TEST-012
   ---
-  duration_ms: 0.039493
+  duration_ms: 0.036426
   type: 'test'
   ...
 # Subtest: oracle TEST-013
 ok 13 - oracle TEST-013
   ---
-  duration_ms: 0.032902
+  duration_ms: 0.0303
   type: 'test'
   ...
 # Subtest: oracle TEST-014
 ok 14 - oracle TEST-014
   ---
-  duration_ms: 0.026794
+  duration_ms: 0.025419
   type: 'test'
   ...
 # Subtest: oracle TEST-015
 ok 15 - oracle TEST-015
   ---
-  duration_ms: 0.024089
+  duration_ms: 0.024431
   type: 'test'
   ...
 # Subtest: oracle TEST-016
 ok 16 - oracle TEST-016
   ---
-  duration_ms: 0.024212
+  duration_ms: 0.024208
   type: 'test'
   ...
 # Subtest: oracle TEST-017
 ok 17 - oracle TEST-017
   ---
-  duration_ms: 0.024648
+  duration_ms: 0.024972
   type: 'test'
   ...
 # Subtest: oracle TEST-018
 ok 18 - oracle TEST-018
   ---
-  duration_ms: 0.027516
+  duration_ms: 0.02807
   type: 'test'
   ...
 # Subtest: oracle TEST-019
 ok 19 - oracle TEST-019
   ---
-  duration_ms: 0.045799
+  duration_ms: 0.029329
   type: 'test'
   ...
 # Subtest: oracle TEST-020
 ok 20 - oracle TEST-020
   ---
-  duration_ms: 0.036071
+  duration_ms: 0.022912
   type: 'test'
   ...
 # Subtest: oracle TEST-021
 ok 21 - oracle TEST-021
   ---
-  duration_ms: 0.033114
+  duration_ms: 0.061641
   type: 'test'
   ...
 # Subtest: oracle TEST-022
 ok 22 - oracle TEST-022
   ---
-  duration_ms: 0.025847
+  duration_ms: 0.03403
   type: 'test'
   ...
 # Subtest: oracle TEST-023
 ok 23 - oracle TEST-023
   ---
-  duration_ms: 0.022796
+  duration_ms: 0.026453
   type: 'test'
   ...
 # Subtest: oracle TEST-024
 ok 24 - oracle TEST-024
   ---
-  duration_ms: 0.023337
+  duration_ms: 0.025467
   type: 'test'
   ...
 # Subtest: oracle TEST-025
 ok 25 - oracle TEST-025
   ---
-  duration_ms: 0.023941
+  duration_ms: 0.024065
   type: 'test'
   ...
 # Subtest: oracle TEST-026
 ok 26 - oracle TEST-026
   ---
-  duration_ms: 0.024342
+  duration_ms: 0.024398
   type: 'test'
   ...
 # Subtest: oracle TEST-027
 ok 27 - oracle TEST-027
   ---
-  duration_ms: 0.022621
+  duration_ms: 0.086079
   type: 'test'
   ...
 # Subtest: oracle TEST-028
 ok 28 - oracle TEST-028
   ---
-  duration_ms: 0.104179
+  duration_ms: 0.032425
   type: 'test'
   ...
 # Subtest: oracle TEST-029
 ok 29 - oracle TEST-029
   ---
-  duration_ms: 0.054305
+  duration_ms: 0.045975
   type: 'test'
   ...
 # Subtest: oracle TEST-030
 ok 30 - oracle TEST-030
   ---
-  duration_ms: 0.02751
+  duration_ms: 0.029728
   type: 'test'
   ...
 # Subtest: zero spend → iROI N.A. (edge)
 ok 31 - zero spend → iROI N.A. (edge)
   ---
-  duration_ms: 0.072237
+  duration_ms: 0.09611
   type: 'test'
   ...
 # Subtest: missing COGS → GP N.A., not zero; spend still modeled
 ok 32 - missing COGS → GP N.A., not zero; spend still modeled
   ---
-  duration_ms: 0.048833
+  duration_ms: 0.054491
   type: 'test'
   ...
 # Subtest: cannibalization without valid target keeps pre-cannib GP, net N.A.
 ok 33 - cannibalization without valid target keeps pre-cannib GP, net N.A.
   ---
-  duration_ms: 0.044511
+  duration_ms: 0.045607
   type: 'test'
   ...
 # Subtest: break-even uplift makes net GP zero
 ok 34 - break-even uplift makes net GP zero
   ---
-  duration_ms: 0.074143
+  duration_ms: 0.072044
   type: 'test'
   ...
 # Subtest: counterfactual discount (mode B): compares against habitual depth, not zero
 ok 35 - counterfactual discount (mode B): compares against habitual depth, not zero
   ---
-  duration_ms: 0.102492
+  duration_ms: 0.09506
   type: 'test'
   ...
 # Subtest: duration is inclusive days/7
 ok 36 - duration is inclusive days/7
   ---
-  duration_ms: 1.122568
+  duration_ms: 0.949486
   type: 'test'
   ...
 # Subtest: num keeps missing as null, never 0
 ok 37 - num keeps missing as null, never 0
   ---
-  duration_ms: 1.136548
+  duration_ms: 0.888241
   type: 'test'
   ...
 # Subtest: fraction preserves sign and disambiguates percent points (V25 rate() defect)
 ok 38 - fraction preserves sign and disambiguates percent points (V25 rate() defect)
   ---
-  duration_ms: 1.530527
+  duration_ms: 1.338141
   type: 'test'
   ...
 # Subtest: dates: ISO, dd/mm/yyyy (RD), Excel serial, epoch ms
 ok 39 - dates: ISO, dd/mm/yyyy (RD), Excel serial, epoch ms
   ---
-  duration_ms: 1.530364
+  duration_ms: 0.480754
   type: 'test'
   ...
 # Subtest: weekKey anchors to Monday regardless of input format
 ok 40 - weekKey anchors to Monday regardless of input format
   ---
-  duration_ms: 0.212993
+  duration_ms: 0.16647
   type: 'test'
   ...
 # Subtest: inclusive duration days/7
 ok 41 - inclusive duration days/7
   ---
-  duration_ms: 1.073563
+  duration_ms: 4.816715
   type: 'test'
   ...
 # Subtest: RD channel rules preserved; unmapped → null (Total Market only)
 ok 42 - RD channel rules preserved; unmapped → null (Total Market only)
   ---
-  duration_ms: 0.328071
+  duration_ms: 0.169815
   type: 'test'
   ...
 # Subtest: EU per case = bottles × ml / 9000
 ok 43 - EU per case = bottles × ml / 9000
   ---
-  duration_ms: 0.216551
+  duration_ms: 0.130019
   type: 'test'
   ...
 # Subtest: fiscal year July start
 ok 44 - fiscal year July start
   ---
-  duration_ms: 0.178217
+  duration_ms: 0.101602
   type: 'test'
   ...
 # Subtest: stableHash deterministic and key-order independent
 ok 45 - stableHash deterministic and key-order independent
   ---
-  duration_ms: 0.54079
+  duration_ms: 0.295676
   type: 'test'
   ...
 # Subtest: one approval approves exactly one row
 ok 46 - one approval approves exactly one row
   ---
-  duration_ms: 0.956895
+  duration_ms: 0.943613
   type: 'test'
   ...
 # Subtest: approval guarded by engine decision; TEST cannot be approved
 ok 47 - approval guarded by engine decision; TEST cannot be approved
   ---
-  duration_ms: 0.36681
+  duration_ms: 0.509112
   type: 'test'
   ...
 # Subtest: re-approval / edit upserts same id without duplicating
 ok 48 - re-approval / edit upserts same id without duplicating
   ---
-  duration_ms: 0.120624
+  duration_ms: 0.132255
   type: 'test'
   ...
 # Subtest: lab IDs are generated once and are immutable on re-save
 ok 49 - lab IDs are generated once and are immutable on re-save
   ---
-  duration_ms: 1.365464
+  duration_ms: 1.219476
   type: 'test'
   ...
 # Subtest: data/assumption change invalidates decided rows (STALE); drafts untouched
 ok 50 - data/assumption change invalidates decided rows (STALE); drafts untouched
   ---
-  duration_ms: 0.256252
+  duration_ms: 0.296775
   type: 'test'
   ...
 # Subtest: portfolio uses one valid universe for GP and spend; planned spend separate
 ok 51 - portfolio uses one valid universe for GP and spend; planned spend separate
   ---
-  duration_ms: 0.1695
+  duration_ms: 0.212884
   type: 'test'
   ...
 # Subtest: guideline: within / exceeds / no rule / ambiguous / no guideline
 ok 52 - guideline: within / exceeds / no rule / ambiguous / no guideline
   ---
-  duration_ms: 0.978483
+  duration_ms: 1.464943
   type: 'test'
   ...
 # Subtest: decision order: data review → guideline → redesign → optimize → test → approve
 ok 53 - decision order: data review → guideline → redesign → optimize → test → approve
   ---
-  duration_ms: 0.267671
+  duration_ms: 0.293368
   type: 'test'
   ...
 # Subtest: assumption support: no extrapolation, LOW confidence rejected, above-range rejected
 ok 54 - assumption support: no extrapolation, LOW confidence rejected, above-range rejected
   ---
-  duration_ms: 0.210966
+  duration_ms: 0.329014
   type: 'test'
   ...
 # Subtest: optimizer returns N.A. without evidence or guideline
 ok 55 - optimizer returns N.A. without evidence or guideline
   ---
-  duration_ms: 0.125493
+  duration_ms: 0.239038
   type: 'test'
   ...
 # Subtest: empty <si/> keeps shared-string indices; phonetic text excluded
 ok 56 - empty <si/> keeps shared-string indices; phonetic text excluded
   ---
-  duration_ms: 2.564214
+  duration_ms: 1.633891
   type: 'test'
   ...
 # Subtest: BW-style export parses: header row 8, "WC dd/mm/yyyy" week, carried labels, total row skipped
 ok 57 - BW-style export parses: header row 8, "WC dd/mm/yyyy" week, carried labels, total row skipped
   ---
-  duration_ms: 3.155399
+  duration_ms: 2.500492
   type: 'test'
   ...
 # Subtest: week label variants
 ok 58 - week label variants
   ---
-  duration_ms: 0.195165
+  duration_ms: 0.110358
   type: 'test'
   ...
 # Subtest: reversal only: positive + signed reversal = 800 (original sign preserved)
 ok 59 - reversal only: positive + signed reversal = 800 (original sign preserved)
   ---
-  duration_ms: 0.709054
+  duration_ms: 0.834218
   type: 'test'
   ...
 # Subtest: Cases_Unique counted once per invoice = 10; repeated cases flagged none
 ok 60 - Cases_Unique counted once per invoice = 10; repeated cases flagged none
   ---
-  duration_ms: 0.412787
+  duration_ms: 0.618141
   type: 'test'
   ...
 # Subtest: duplicate Record_ID removed; legitimate second condition kept
 ok 61 - duplicate Record_ID removed; legitimate second condition kept
   ---
-  duration_ms: 0.125284
+  duration_ms: 0.175548
   type: 'test'
   ...
 # Subtest: unmapped customer and channel conflicts separated
 ok 62 - unmapped customer and channel conflicts separated
   ---
-  duration_ms: 0.094238
+  duration_ms: 0.108717
   type: 'test'
   ...
 # Subtest: effective discount is spend/(cases×list price), distinct from max condition rate
 ok 63 - effective discount is spend/(cases×list price), distinct from max condition rate
   ---
-  duration_ms: 0.169267
+  duration_ms: 0.138814
   type: 'test'
   ...
 # Subtest: writer → reader round trip keeps types, blanks and special characters
 ok 64 - writer → reader round trip keeps types, blanks and special characters
   ---
-  duration_ms: 3.378397
+  duration_ms: 4.223328
   type: 'test'
   ...
 # Subtest: reader rejects non-xlsx input with a clear error
 ok 65 - reader rejects non-xlsx input with a clear error
   ---
-  duration_ms: 0.40593
+  duration_ms: 0.61388
   type: 'test'
   ...
 1..65
@@ -397,4 +397,4 @@ ok 65 - reader rejects non-xlsx input with a clear error
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 278.540549
+# duration_ms 296.150139

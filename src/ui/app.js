@@ -25,8 +25,8 @@ function show(page) {
 
 // ------------------------------------------------------------------ data & settings
 function renderSources() {
-  $('#sources').innerHTML = SOURCES.map((s, i) => `<div class="src" id="src-${s.id}"><span class="tag">${s.required ? 'Required' : 'Optional'} · ${String(i + 1).padStart(2, '0')}</span><b>${esc(s.name)}</b><div class="role">${esc(s.role)}</div><input type="file" accept=".xlsx" data-src="${s.id}"><div class="files" id="file-${s.id}">No file selected</div></div>`).join('');
-  $('#historySources').innerHTML = HISTORY.map((h) => `<div class="src" id="hsrc-${h.id}"><span class="tag">Multi-file</span><b>${esc(h.name)}</b><div class="role">${h.id === 'trade' ? 'Signed spend lines (DOP); reversals and duplicates reconciled' : h.id === 'value' ? 'GSV / NSV by customer × SKU × week' : 'Customer × SKU × week depletion'}</div><input type="file" accept=".xlsx" multiple data-hist="${h.id}"><div class="files" id="hfiles-${h.id}">No files</div></div>`).join('');
+  $('#sources').innerHTML = SOURCES.map((s, i) => `<div class="src" id="src-${s.id}"><div class="n">${String(i + 1).padStart(2, '0')}</div><div><span class="tag">${s.required ? 'Required' : 'Optional'}</span><b>${esc(s.name)}</b><div class="role">${esc(s.role)}</div><div class="files" id="file-${s.id}">No file selected</div></div><label class="pick">Choose<input type="file" accept=".xlsx" data-src="${s.id}"></label></div>`).join('');
+  $('#historySources').innerHTML = HISTORY.map((h, i) => `<div class="src" id="hsrc-${h.id}"><div class="n">H${i + 1}</div><div><span class="tag">Multi-file</span><b>${esc(h.name)}</b><div class="role">${h.id === 'trade' ? 'Signed spend lines (DOP); reversals and duplicates reconciled' : h.id === 'value' ? 'GSV / NSV by customer × SKU × week' : 'Customer × SKU × week depletion'}</div><div class="files" id="hfiles-${h.id}">No files</div></div><label class="pick">+ Add<input type="file" accept=".xlsx" multiple data-hist="${h.id}"></label></div>`).join('');
   $$('input[data-src]').forEach((inp) => inp.addEventListener('change', () => {
     const f = inp.files[0];
     S.files[inp.dataset.src] = f || undefined;
@@ -94,6 +94,7 @@ function applySettings() {
 }
 function renderHealth() {
   const m = S.model, src = S.src, t = m.trade, st = m.settings;
+  $('#scope').classList.add('on');
   $('#scope').textContent = `${src.planning.rows.length} planned promotions · FX ${st.fx} · funding ${(st.funding * 100).toFixed(0)}% · scale ×${st.scale} · hurdle ${st.hurdle.toFixed(2)}x`;
   $('#dataHealth').innerHTML = `<b>Session loaded.</b> ${src.planning.rows.length} promotions · ${src.sku.rows.length} SKUs · ${src.customers.rows.length} mapped customers · ${int(src.history.volume.length)} depletion · ${int(src.history.value.length)} GSV/NSV · ${int(src.history.trade.length)} trade lines · ${m.ev.profiles.size} economics profiles · data ${m.dataVersion}`;
   $('#dataHealth').innerHTML += `<div class="${m.scaleCheck.status === 'SUSPECT' ? 'neg' : 'muted'} small" id="scaleCheck"><b>Scale check ${m.scaleCheck.status}:</b> ${esc(m.scaleCheck.msg)}</div>`;

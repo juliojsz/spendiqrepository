@@ -36,16 +36,16 @@
 ## Results
 
 <!-- AUTO:BEGIN (scripts/test-report.mjs — do not edit by hand) -->
-Generated 2026-12-02T17:19:56.046Z · Node v22.23.5 · build: dist/SpendIQ.html 143.4 KB sha256 7481f500c0d3ec5b…
+Generated 2026-12-02T17:22:54.477Z · Node v22.23.5 · build: dist/SpendIQ.html 150.5 KB sha256 f5901e362af71f2f…
 
 | Suite | Scope | Pass | Fail | Exit | Duration |
 |---|---|---:|---:|---:|---:|
 | UNIT | Unit (engine, parsers, governance, policy, xlsx) | 65 | 0 | 0 | 0.3 s |
-| INT | Integration (real synthetic workbooks, export, V25 regression) | 79 | 0 | 0 | 1.8 s |
-| E2E | Browser E2E (Chromium/Playwright, dist/SpendIQ.html, PromoIQ V26.2) | 14 | 0 | 0 | 6.0 s |
-| ORACLE | Independent Python/openpyxl verification of exported XLSX vs Expected_Results | 140 | 0 | 0 | 0.3 s |
+| INT | Integration (real synthetic workbooks, export, V25 regression) | 79 | 0 | 0 | 1.9 s |
+| E2E | Browser E2E (Chromium/Playwright, dist/SpendIQ.html, PromoIQ V26.2) | 14 | 0 | 0 | 10.6 s |
+| ORACLE | Independent Python/openpyxl verification of exported XLSX vs Expected_Results | 140 | 0 | 0 | 0.2 s |
 
-Browser metrics (E2E-02): Load & Match 1107 ms for the full synthetic pack (4.4 MB, 109k history rows); JS heap 133 MB; SpendIQ console errors: 0. PromoIQ pre-existing page errors on open (not caused by SpendIQ): 1.
+Browser metrics (E2E-02): Load & Match 1217 ms for the full synthetic pack (4.4 MB, 109k history rows); JS heap 125 MB; SpendIQ console errors: 0. PromoIQ pre-existing page errors on open (not caused by SpendIQ): 1.
 
 ### Test case results
 

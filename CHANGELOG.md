@@ -59,3 +59,4 @@ The original `SpendIQ_V25 (1).html` (single 205 KB file, layered v4–v25 code) 
 - Removed the duplicated file/label prefix from load errors.
 - **DEF-13** XLSX reader: empty shared strings (`<si/>`, common in pivot/OLAP exports) shifted every later text label, so headers were not found in the real BW depletion export. Fixed; phonetic runs (`<rPh>`) are excluded from text.
 - Week labels such as `WC 03/07/2023` are read as dates. Pivot subtotal/total rows are ignored, and blank repeated period/week/customer labels are carried down.
+- UI: restored the V25 "glass" design language (floating translucent sidebar and top bar with blur, rounded cards, pill buttons and statuses, session indicator, numbered source cards with Choose/Add buttons). Functionality and element IDs unchanged; all E2E tests pass.
