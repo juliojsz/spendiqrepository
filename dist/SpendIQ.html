@@ -339,10 +339,28 @@ table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
       }
       const ok = required.every((k) => idx[k] >= 0);
       if (ok) return { headerRow: r, idx };
-      if (!best || hits > best.hits) best = { hits, idx };
+      if (!best || hits > best.hits) best = { hits, idx, r, row };
     }
     const missing = required.filter((k) => !best || best.idx[k] < 0);
-    throw new Error(`${context}: required column(s) not found: ${missing.map((k) => spec[k][0]).join(", ")}`);
+    const seen = best?.row ? best.row.filter((v) => v != null && String(v).trim() !== "").slice(0, 25).map((v) => String(v).trim()) : [];
+    const err = new Error(`${context}: required column(s) not found: ${missing.map((k) => `${spec[k][0]} (accepted: ${spec[k].join(" / ")})`).join("; ")}.` + (seen.length ? ` Closest header row ${best.r + 1} contains: ${seen.join(" | ")}` : ""));
+    err.headerMissing = true;
+    throw err;
+  }
+  async function locateInWorkbook(wb, preferred, pattern, spec, required, opts = {}) {
+    const first = [...preferred.map((p) => wb.sheetNames.find((n) => n.toUpperCase().trim() === p.toUpperCase())), ...wb.sheetNames.filter((n) => pattern && pattern.test(n.toUpperCase()))].filter(Boolean);
+    const order = [.../* @__PURE__ */ new Set([...first, ...wb.sheetNames])];
+    let firstErr = null;
+    for (const sheet of order) {
+      const rows = await wb.readSheet(sheet);
+      try {
+        return { sheet, rows, ...locateHeader(rows, spec, required, { scan: 60, ...opts, context: `sheet "${sheet}"` }) };
+      } catch (e) {
+        if (!e.headerMissing) throw e;
+        if (!firstErr) firstErr = e;
+      }
+    }
+    throw new Error(firstErr.message + (order.length > 1 ? ` (searched ${order.length} sheets: ${order.join(", ")})` : ""));
   }
   function pickSheet(names, preferred, { pattern } = {}) {
     const up = names.map((n) => n.toUpperCase().trim());
@@ -744,15 +762,13 @@ table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
   var VOL_SPEC = {
     period: ["Fiscal Period Name", "Fiscal Period", "Period"],
     week: ["Calendar Week", "Week"],
-    customer: ["Point Of Purchase Code", "Customer_ID", "Customer ID", "Customer Code"],
+    customer: ["Point Of Purchase Code", "Customer_ID", "Customer ID", "Customer Code", "Customer"],
     segment: ["Segment"],
     sku: ["SKU", "Internal_SKU", "Internal SKU", "Material"],
     qty: ["Depletion Volume", "Qty", "Actual Volume", "Cases"]
   };
   async function parseVolume(wb, fileName = "") {
-    const sheet = pickSheet(wb.sheetNames, ["Weekly Depletion", "BW", "OP12", "Depletion"], { pattern: /DEPLETION/ }) || wb.sheetNames[0];
-    const rows = await wb.readSheet(sheet);
-    const { headerRow, idx } = locateHeader(rows, VOL_SPEC, ["week", "customer", "sku", "qty"], { context: `Weekly Depletion (${fileName})` });
+    const { sheet, rows, headerRow, idx } = await locateInWorkbook(wb, ["Weekly Depletion", "BW", "OP12", "Depletion"], /DEPLETION|BW|OP12|HIST/, VOL_SPEC, ["week", "customer", "sku", "qty"]);
     return parseVolumeRows(rows, headerRow, idx, `${fileName}!${sheet}`);
   }
   function parseVolumeRows(rows, headerRow, idx, source) {
@@ -782,15 +798,13 @@ table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
   var VAL_SPEC = {
     period: ["Fiscal Period Name", "Fiscal Period", "Period"],
     week: ["Calendar Week", "Week"],
-    customer: ["Point Of Purchase Code", "Customer_ID", "Customer ID", "Customer Code"],
+    customer: ["Point Of Purchase Code", "Customer_ID", "Customer ID", "Customer Code", "Customer"],
     sku: ["SKU", "Internal_SKU", "Material"],
     gsv: ["Depletion GSV", "GSV", "GSV USD"],
     nsv: ["Depletion NSV", "NSV", "NSV USD"]
   };
   async function parseValue(wb, fileName = "") {
-    const sheet = pickSheet(wb.sheetNames, ["Financial History", "GSV NSV", "GSV_NSV"], { pattern: /FINANC|GSV/ }) || wb.sheetNames[0];
-    const rows = await wb.readSheet(sheet);
-    const { headerRow, idx } = locateHeader(rows, VAL_SPEC, ["week", "customer", "sku", "gsv", "nsv"], { context: `GSV/NSV (${fileName})` });
+    const { sheet, rows, headerRow, idx } = await locateInWorkbook(wb, ["Financial History", "GSV NSV", "GSV_NSV"], /FINANC|GSV|NSV|HIST/, VAL_SPEC, ["week", "customer", "sku", "gsv", "nsv"]);
     const out = [], issues = [];
     let blanks = 0;
     for (let r = headerRow + 1; r < rows.length; r++) {
@@ -826,9 +840,7 @@ table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
     sourceRow: ["Source_Row"]
   };
   async function parseTrade(wb, fileName = "") {
-    const sheet = pickSheet(wb.sheetNames, ["TRADE_SPEND"], { pattern: /TRADE/ }) || wb.sheetNames[0];
-    const rows = await wb.readSheet(sheet);
-    const { headerRow, idx } = locateHeader(rows, TRADE_SPEC, ["spend", "invoice"], { context: `Trade Spend (${fileName})` });
+    const { sheet, rows, headerRow, idx } = await locateInWorkbook(wb, ["TRADE_SPEND"], /TRADE|SPEND/, TRADE_SPEC, ["spend", "invoice"]);
     return parseTradeRows(rows, headerRow, idx, `${fileName}!${sheet}`);
   }
   function parseTradeRows(rows, headerRow, idx, source) {
@@ -881,9 +893,7 @@ table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
     } } = opts;
     const missing = SOURCES.filter((s) => s.required && !files[s.id]).map((s) => s.name);
     if (missing.length) throw new Error("Missing required source(s): " + missing.join(", "));
-    const open = (f) => openWorkbook(f.buffer, inflateRaw ? { inflateRaw } : void 0).catch((e) => {
-      throw new Error(`${f.name}: ${e.message}`);
-    });
+    const open = (f) => openWorkbook(f.buffer, inflateRaw ? { inflateRaw } : void 0);
     const wrap = async (label, f, fn) => {
       try {
         return await fn(await open(f));

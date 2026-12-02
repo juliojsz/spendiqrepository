@@ -51,3 +51,9 @@ The original `SpendIQ_V25 (1).html` (single 205 KB file, layered v4–v25 code) 
 
 ### Tests and tooling
 - Node 22 + esbuild build; node:test unit + integration suites; Playwright Chromium E2E; Python/openpyxl independent oracle; V25 legacy characterization; `npm run report` generates TEST_REPORT.md from TAP logs.
+
+## 1.0.0-rc.2 — 2026-12-02
+- History loaders (Weekly Depletion, GSV/NSV, Trade Spend) search every sheet, preferred ones first, up to 60 rows for the header.
+- The customer alias `Customer` is accepted (as in V25).
+- Header errors list the accepted aliases and the closest header row actually found, so real-file column names can be mapped.
+- Removed the duplicated file/label prefix from load errors.

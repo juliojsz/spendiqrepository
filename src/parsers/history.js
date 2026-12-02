@@ -1,5 +1,5 @@
 // Historical evidence parsers: Weekly Depletion, GSV/NSV, Trade Spend.
-import { locateHeader, pickSheet, cell } from './headers.js';
+import { locateHeader, locateInWorkbook, cell } from './headers.js';
 import { num, fraction } from '../util/num.js';
 import { cleanId, weekKey, parseDate } from '../domain/keys.js';
 
@@ -8,13 +8,11 @@ const text = (v) => (v == null ? '' : String(v).trim());
 
 // NOTE: "Volume" is deliberately NOT a quantity alias: in the RD depletion export it is the bottle size ("750ml").
 const VOL_SPEC = {
-  period: ['Fiscal Period Name', 'Fiscal Period', 'Period'], week: ['Calendar Week', 'Week'], customer: ['Point Of Purchase Code', 'Customer_ID', 'Customer ID', 'Customer Code'],
+  period: ['Fiscal Period Name', 'Fiscal Period', 'Period'], week: ['Calendar Week', 'Week'], customer: ['Point Of Purchase Code', 'Customer_ID', 'Customer ID', 'Customer Code', 'Customer'],
   segment: ['Segment'], sku: ['SKU', 'Internal_SKU', 'Internal SKU', 'Material'], qty: ['Depletion Volume', 'Qty', 'Actual Volume', 'Cases'],
 };
 export async function parseVolume(wb, fileName = '') {
-  const sheet = pickSheet(wb.sheetNames, ['Weekly Depletion', 'BW', 'OP12', 'Depletion'], { pattern: /DEPLETION/ }) || wb.sheetNames[0];
-  const rows = await wb.readSheet(sheet);
-  const { headerRow, idx } = locateHeader(rows, VOL_SPEC, ['week', 'customer', 'sku', 'qty'], { context: `Weekly Depletion (${fileName})` });
+  const { sheet, rows, headerRow, idx } = await locateInWorkbook(wb, ['Weekly Depletion', 'BW', 'OP12', 'Depletion'], /DEPLETION|BW|OP12|HIST/, VOL_SPEC, ['week', 'customer', 'sku', 'qty']);
   return parseVolumeRows(rows, headerRow, idx, `${fileName}!${sheet}`);
 }
 export function parseVolumeRows(rows, headerRow, idx, source) {
@@ -37,13 +35,11 @@ export function parseVolumeRows(rows, headerRow, idx, source) {
 }
 
 const VAL_SPEC = {
-  period: ['Fiscal Period Name', 'Fiscal Period', 'Period'], week: ['Calendar Week', 'Week'], customer: ['Point Of Purchase Code', 'Customer_ID', 'Customer ID', 'Customer Code'],
+  period: ['Fiscal Period Name', 'Fiscal Period', 'Period'], week: ['Calendar Week', 'Week'], customer: ['Point Of Purchase Code', 'Customer_ID', 'Customer ID', 'Customer Code', 'Customer'],
   sku: ['SKU', 'Internal_SKU', 'Material'], gsv: ['Depletion GSV', 'GSV', 'GSV USD'], nsv: ['Depletion NSV', 'NSV', 'NSV USD'],
 };
 export async function parseValue(wb, fileName = '') {
-  const sheet = pickSheet(wb.sheetNames, ['Financial History', 'GSV NSV', 'GSV_NSV'], { pattern: /FINANC|GSV/ }) || wb.sheetNames[0];
-  const rows = await wb.readSheet(sheet);
-  const { headerRow, idx } = locateHeader(rows, VAL_SPEC, ['week', 'customer', 'sku', 'gsv', 'nsv'], { context: `GSV/NSV (${fileName})` });
+  const { sheet, rows, headerRow, idx } = await locateInWorkbook(wb, ['Financial History', 'GSV NSV', 'GSV_NSV'], /FINANC|GSV|NSV|HIST/, VAL_SPEC, ['week', 'customer', 'sku', 'gsv', 'nsv']);
   const out = [], issues = [];
   let blanks = 0;
   for (let r = headerRow + 1; r < rows.length; r++) {
@@ -66,9 +62,7 @@ export const TRADE_SPEC = {
   position: ['Invoice_Position', 'Invoice Position'], condition: ['Condition_Code', 'Condition Code'], recordId: ['Record_ID', 'Record ID'], sourceRow: ['Source_Row'],
 };
 export async function parseTrade(wb, fileName = '') {
-  const sheet = pickSheet(wb.sheetNames, ['TRADE_SPEND'], { pattern: /TRADE/ }) || wb.sheetNames[0];
-  const rows = await wb.readSheet(sheet);
-  const { headerRow, idx } = locateHeader(rows, TRADE_SPEC, ['spend', 'invoice'], { context: `Trade Spend (${fileName})` });
+  const { sheet, rows, headerRow, idx } = await locateInWorkbook(wb, ['TRADE_SPEND'], /TRADE|SPEND/, TRADE_SPEC, ['spend', 'invoice']);
   return parseTradeRows(rows, headerRow, idx, `${fileName}!${sheet}`);
 }
 /** Pure: rows → trade records with original sign preserved. */

@@ -26,7 +26,7 @@ export async function loadSources(files, opts = {}) {
   const { inflateRaw, onProgress = () => {} } = opts;
   const missing = SOURCES.filter((s) => s.required && !files[s.id]).map((s) => s.name);
   if (missing.length) throw new Error('Missing required source(s): ' + missing.join(', '));
-  const open = (f) => openWorkbook(f.buffer, inflateRaw ? { inflateRaw } : undefined).catch((e) => { throw new Error(`${f.name}: ${e.message}`); });
+  const open = (f) => openWorkbook(f.buffer, inflateRaw ? { inflateRaw } : undefined);
   const wrap = async (label, f, fn) => { try { return await fn(await open(f)); } catch (e) { throw new Error(`${label} (${f.name}): ${e.message}`); } };
   const issues = [];
   onProgress(5, 'Customer master…');

@@ -21,10 +21,27 @@ export function locateHeader(rows, spec, required, { scan = 30, context = 'sheet
     }
     const ok = required.every((k) => idx[k] >= 0);
     if (ok) return { headerRow: r, idx };
-    if (!best || hits > best.hits) best = { hits, idx };
+    if (!best || hits > best.hits) best = { hits, idx, r, row };
   }
   const missing = required.filter((k) => !best || best.idx[k] < 0);
-  throw new Error(`${context}: required column(s) not found: ${missing.map((k) => spec[k][0]).join(', ')}`);
+  const seen = best?.row ? best.row.filter((v) => v != null && String(v).trim() !== '').slice(0, 25).map((v) => String(v).trim()) : [];
+  const err = new Error(`${context}: required column(s) not found: ${missing.map((k) => `${spec[k][0]} (accepted: ${spec[k].join(' / ')})`).join('; ')}.` +
+    (seen.length ? ` Closest header row ${best.r + 1} contains: ${seen.join(' | ')}` : ''));
+  err.headerMissing = true;
+  throw err;
+}
+
+/** Try preferred sheets first, then every other sheet, until a header row with all required columns is found. */
+export async function locateInWorkbook(wb, preferred, pattern, spec, required, opts = {}) {
+  const first = [...preferred.map((p) => wb.sheetNames.find((n) => n.toUpperCase().trim() === p.toUpperCase())), ...wb.sheetNames.filter((n) => pattern && pattern.test(n.toUpperCase()))].filter(Boolean);
+  const order = [...new Set([...first, ...wb.sheetNames])];
+  let firstErr = null;
+  for (const sheet of order) {
+    const rows = await wb.readSheet(sheet);
+    try { return { sheet, rows, ...locateHeader(rows, spec, required, { scan: 60, ...opts, context: `sheet "${sheet}"` }) }; }
+    catch (e) { if (!e.headerMissing) throw e; if (!firstErr) firstErr = e; }
+  }
+  throw new Error(firstErr.message + (order.length > 1 ? ` (searched ${order.length} sheets: ${order.join(', ')})` : ''));
 }
 
 export function pickSheet(names, preferred, { pattern } = {}) {
