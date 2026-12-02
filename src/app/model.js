@@ -26,7 +26,17 @@ export function createModel(src, settingsIn = {}) {
   const priceBySku = new Map();
   for (const p of src.price.rows) {
     if (!priceBySku.has(p.id)) priceBySku.set(p.id, []);
-    priceBySku.get(p.id).push(p);
+    priceBySku.get(p.id).push({ ...p });
+  }
+  const packIssues = [];
+  for (const [id, list] of priceBySku) {
+    const k = skuMap.get(id);
+    for (const p of list) {
+      if (k?.euFactor > 0) {
+        if (p.euFactor > 0 && Math.abs(p.euFactor - k.euFactor) > 1e-9) packIssues.push({ level: 'warn', code: 'PACK_MISMATCH', msg: `SKU ${id}: SKU mapping pack (${k.packRaw || k.bpc} × ${k.size} ml) differs from PRICE_MASTER (${p.bpc} × ${p.size} ml); SKU mapping used.` });
+        p.euFactor = k.euFactor; p.packSource = `SKU mapping ${k.packRaw || k.bpc + ' bottles'} × ${k.size} ml`;
+      } else if (p.euFactor > 0) p.packSource = `PRICE_MASTER ${p.bpc} × ${p.size} ml`;
+    }
   }
   for (const list of priceBySku.values()) list.sort((a, b) => (a.from ?? -Infinity) - (b.from ?? -Infinity));
   const priceAt = (sku, ms) => {
@@ -35,7 +45,10 @@ export function createModel(src, settingsIn = {}) {
     return hits.length ? hits[hits.length - 1] : null;
   };
   const regimeOf = (sku, wk) => { const p = priceAt(sku, wk * 86400000); return p ? p.sourceRow : null; };
+  // EU per physical case: SKU mapping pack (Package Configuration × size) first, PRICE_MASTER pack as fallback
   const euFactor = (sku) => {
+    const k = skuMap.get(sku)?.euFactor;
+    if (k > 0) return k;
     const p = (priceBySku.get(sku) || []).find((x) => x.euFactor > 0);
     return p ? p.euFactor : null;
   };
@@ -72,7 +85,7 @@ export function createModel(src, settingsIn = {}) {
     if (!(p.distributor > 0) || !(p.euFactor > 0)) return { value: null, source: 'Distributor list price or pack (bottles × size) missing', price: p };
     const usdCase = p.currency === 'USD' ? p.distributor : settings.fx > 0 ? p.distributor / settings.fx : null;
     const perEU = p.unit === 'EU' ? usdCase : usdCase / p.euFactor;
-    return { value: perEU * settings.funding, source: `Distributor list price ${p.distributor} ${p.currency}/${p.unit} ÷ ${p.euFactor.toFixed(3)} EU/case × funding ${(settings.funding * 100).toFixed(0)}% (PRICE_MASTER row ${p.sourceRow})`, price: p };
+    return { value: perEU * settings.funding, source: `Distributor list price ${p.distributor} ${p.currency}/${p.unit} ÷ ${p.euFactor.toFixed(3)} EU/case [${p.packSource}] × funding ${(settings.funding * 100).toFixed(0)}% (PRICE_MASTER row ${p.sourceRow})`, price: p };
   }
 
   function econBundle(sku, channel, ms) {
@@ -181,5 +194,5 @@ export function createModel(src, settingsIn = {}) {
     return { status: ok ? 'OK' : 'SUSPECT', median: med, msg: ok ? `History GSV/EU ≈ ${med.toFixed(2)}× GSV list price/EU — scale ×${settings.scale} consistent.` : `History GSV/EU is ${med.toFixed(1)}× the GSV list price/EU — check the GSV/NSV scale (×${settings.scale}) and FX.` };
   })();
 
-  return { settings, src, skuMap, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+  return { settings, src, skuMap, packIssues, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
 }

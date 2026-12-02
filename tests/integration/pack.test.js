@@ -133,3 +133,15 @@ test('plan Baseline_Units in physical cases are converted to EU with the SKU pac
   const n = noPack.evaluate(noPack.scenarioFromPlan(row));
   assert.equal(n.result.base, null); assert.match(n.input.baselineSource, /no pack/);
 });
+
+test('SKU mapping Package Configuration drives EU/case (priority over PRICE_MASTER) for plan cases and funding base', async () => {
+  const src = await loadPack();
+  const row = src.planning.rows[2];
+  const sku = { ...src.sku, rows: src.sku.rows.map((s) => (s.id === row.material ? { ...s, bpc: 6, size: 750, packRaw: '06X01 STANDARD', euFactor: 0.5 } : s)) };
+  const mm = createModel({ ...src, sku }, { ...m.settings, planUnit: 'PHYSICAL' });
+  const e = mm.evaluate(mm.scenarioFromPlan(row));
+  assert.equal(e.result.base, 500); // 1000 cases × 6 × 0.75 L / 9
+  assert.equal(e.econ.fundingBase, 200); // 100 USD/case ÷ 0.5 EU/case
+  assert.match(e.econ.sources.fundingBase, /SKU mapping 06X01 STANDARD/);
+  assert.ok(mm.packIssues.some((i) => i.code === 'PACK_MISMATCH'));
+});

@@ -1,5 +1,5 @@
 // Master-data parsers. Each takes an opened workbook and returns { rows, issues, sheet }.
-import { locateHeader, pickSheet, cell } from './headers.js';
+import { locateHeader, locateInWorkbook, pickSheet, cell } from './headers.js';
 import { num, fraction } from '../util/num.js';
 import { canonicalChannel, cleanId, parseDate, isoDate, duration, euPerCase, normText } from '../domain/keys.js';
 
@@ -53,37 +53,60 @@ export async function parsePlanning(wb) {
 }
 
 // ---------------------------------------------------------------- SKU
+/** Bottle size in ml from "750ml", "0.75L", "1.0 L", "700 ML", 750 or 0.75 (litres when ≤ 5). */
+export function parseSizeMl(v) {
+  if (v == null || v === '') return null;
+  if (typeof v === 'number') return v > 0 ? (v <= 5 ? Math.round(v * 1000) : v) : null;
+  const s = String(v).trim().toUpperCase().replace(',', '.');
+  const m = s.match(/(\d+(?:\.\d+)?)\s*(ML|CL|L)?\b/);
+  if (!m) return null;
+  const x = Number(m[1]), u = m[2] || (x <= 5 ? 'L' : 'ML');
+  const ml = u === 'L' ? x * 1000 : u === 'CL' ? x * 10 : x;
+  return ml > 0 ? Math.round(ml * 100) / 100 : null;
+}
+/** Bottles per physical case from "06X01 STANDARD" (6×1), "04X06" (24), "12" or 12. */
+export function parseUnitsPerCase(v) {
+  if (v == null || v === '') return null;
+  if (typeof v === 'number') return v > 0 ? v : null;
+  const s = String(v).trim().toUpperCase();
+  const m = s.match(/(\d+)\s*X\s*(\d+)/);
+  if (m) return Number(m[1]) * Number(m[2]) || null;
+  const n = s.match(/^(\d+)/);
+  return n && Number(n[1]) > 0 ? Number(n[1]) : null;
+}
+
 export async function parseSku(wb) {
   const issues = [];
-  let sheet = pickSheet(wb.sheetNames, ['SKU_MASTER']);
-  let rows, spec, idx, headerRow, mode;
-  if (sheet) {
-    rows = await wb.readSheet(sheet);
-    spec = { id: ['Internal_SKU', 'SKU'], variant: ['Variant', 'Individual Variant'], size: ['Bottle_Size_ML', 'Bottle Size ML', 'Volume'] };
-    ({ idx, headerRow } = locateHeader(rows, spec, ['id', 'variant'], { context: 'SKU_MASTER' }));
-    mode = 'SKU_MASTER';
-  } else {
-    sheet = pickSheet(wb.sheetNames, ['SKU MAP']);
-    if (!sheet) throw new Error('SKU Mapping: neither SKU_MASTER nor SKU MAP sheet found.');
-    rows = await wb.readSheet(sheet);
-    spec = { id: ['SKU'], variant: ['Individual Variant', 'Variant'], size: ['Volume', 'Size'] };
-    ({ idx, headerRow } = locateHeader(rows, spec, ['id', 'variant'], { context: 'SKU MAP' }));
-    mode = 'SKU_MAP';
-  }
+  const spec = {
+    id: ['Internal_SKU', 'SKU', 'Material'], variant: ['Variant', 'Individual Variant'],
+    size: ['Bottle_Size_ML', 'Bottle Size ML', 'Volume', 'Size', 'Pack_ml'],
+    pack: ['Package Configuration', 'Package_Configuration', 'Bottles_Per_Case', 'Bottles Per Case', 'Units_per_Case', 'Units Per Case'],
+  };
+  const { sheet, rows, headerRow, idx } = await locateInWorkbook(wb, ['SKU_MASTER', 'SKU MAP'], /SKU/, spec, ['id', 'variant']);
+  const mode = sheet.toUpperCase() === 'SKU MAP' ? 'SKU_MAP' : sheet.toUpperCase() === 'SKU_MASTER' ? 'SKU_MASTER' : 'SKU_EXPORT';
   const map = new Map();
+  let totals = 0, noPack = 0;
   for (let r = headerRow + 1; r < rows.length; r++) {
     const row = rows[r];
-    const id = cleanId(cell(row, idx.id));
+    const rawId = cell(row, idx.id);
+    if (/\b(grand\s+)?total\b/i.test(String(rawId ?? ''))) { totals++; continue; }
+    const id = cleanId(rawId);
     if (!id) continue;
     const variant = text(cell(row, idx.variant));
-    const size = num(String(cell(row, idx.size) ?? '').replace(/ml$/i, ''));
+    const size = parseSizeMl(cell(row, idx.size));
+    const bpc = parseUnitsPerCase(cell(row, idx.pack));
+    const packRaw = text(cell(row, idx.pack));
     const prev = map.get(id);
-    if (prev && (prev.variant !== variant || prev.size !== size)) {
-      issues.push(issue('error', 'SKU_CONFLICT', `SKU ${id} has conflicting attributes; first occurrence kept.`, `row ${r + 1}`));
+    if (prev) {
+      if (prev.variant !== variant || prev.size !== size || (prev.bpc != null && bpc != null && prev.bpc !== bpc))
+        issues.push(issue('error', 'SKU_CONFLICT', `SKU ${id} has conflicting attributes (variant/size/package); first occurrence kept.`, `row ${r + 1}`));
       continue;
     }
-    map.set(id, { id, variant, size, label: `${variant}${size ? ' ' + size + 'ml' : ''}` });
+    if (idx.pack >= 0 && bpc == null) noPack++;
+    map.set(id, { id, variant, size, bpc, packRaw, euFactor: euPerCase(bpc, size), label: `${variant}${size ? ' ' + size + 'ml' : ''}` });
   }
+  if (totals) issues.push(issue('info', 'SKU_TOTAL_ROWS', `${totals} pivot total rows ignored in SKU mapping.`));
+  if (noPack) issues.push(issue('warn', 'SKU_PACK_MISSING', `${noPack} SKU(s) without a readable Package Configuration; EU conversion falls back to PRICE_MASTER pack.`));
   return { rows: [...map.values()], issues, sheet, mode };
 }
 

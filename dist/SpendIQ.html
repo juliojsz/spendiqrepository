@@ -655,37 +655,61 @@ label.block{margin-top:12px}
     }
     return { rows: out, issues, sheet };
   }
+  function parseSizeMl(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "number") return v > 0 ? v <= 5 ? Math.round(v * 1e3) : v : null;
+    const s = String(v).trim().toUpperCase().replace(",", ".");
+    const m = s.match(/(\d+(?:\.\d+)?)\s*(ML|CL|L)?\b/);
+    if (!m) return null;
+    const x2 = Number(m[1]), u = m[2] || (x2 <= 5 ? "L" : "ML");
+    const ml = u === "L" ? x2 * 1e3 : u === "CL" ? x2 * 10 : x2;
+    return ml > 0 ? Math.round(ml * 100) / 100 : null;
+  }
+  function parseUnitsPerCase(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "number") return v > 0 ? v : null;
+    const s = String(v).trim().toUpperCase();
+    const m = s.match(/(\d+)\s*X\s*(\d+)/);
+    if (m) return Number(m[1]) * Number(m[2]) || null;
+    const n = s.match(/^(\d+)/);
+    return n && Number(n[1]) > 0 ? Number(n[1]) : null;
+  }
   async function parseSku(wb) {
     const issues = [];
-    let sheet = pickSheet(wb.sheetNames, ["SKU_MASTER"]);
-    let rows, spec, idx, headerRow, mode;
-    if (sheet) {
-      rows = await wb.readSheet(sheet);
-      spec = { id: ["Internal_SKU", "SKU"], variant: ["Variant", "Individual Variant"], size: ["Bottle_Size_ML", "Bottle Size ML", "Volume"] };
-      ({ idx, headerRow } = locateHeader(rows, spec, ["id", "variant"], { context: "SKU_MASTER" }));
-      mode = "SKU_MASTER";
-    } else {
-      sheet = pickSheet(wb.sheetNames, ["SKU MAP"]);
-      if (!sheet) throw new Error("SKU Mapping: neither SKU_MASTER nor SKU MAP sheet found.");
-      rows = await wb.readSheet(sheet);
-      spec = { id: ["SKU"], variant: ["Individual Variant", "Variant"], size: ["Volume", "Size"] };
-      ({ idx, headerRow } = locateHeader(rows, spec, ["id", "variant"], { context: "SKU MAP" }));
-      mode = "SKU_MAP";
-    }
+    const spec = {
+      id: ["Internal_SKU", "SKU", "Material"],
+      variant: ["Variant", "Individual Variant"],
+      size: ["Bottle_Size_ML", "Bottle Size ML", "Volume", "Size", "Pack_ml"],
+      pack: ["Package Configuration", "Package_Configuration", "Bottles_Per_Case", "Bottles Per Case", "Units_per_Case", "Units Per Case"]
+    };
+    const { sheet, rows, headerRow, idx } = await locateInWorkbook(wb, ["SKU_MASTER", "SKU MAP"], /SKU/, spec, ["id", "variant"]);
+    const mode = sheet.toUpperCase() === "SKU MAP" ? "SKU_MAP" : sheet.toUpperCase() === "SKU_MASTER" ? "SKU_MASTER" : "SKU_EXPORT";
     const map = /* @__PURE__ */ new Map();
+    let totals = 0, noPack = 0;
     for (let r = headerRow + 1; r < rows.length; r++) {
       const row = rows[r];
-      const id = cleanId(cell(row, idx.id));
-      if (!id) continue;
-      const variant = text(cell(row, idx.variant));
-      const size = num(String(cell(row, idx.size) ?? "").replace(/ml$/i, ""));
-      const prev = map.get(id);
-      if (prev && (prev.variant !== variant || prev.size !== size)) {
-        issues.push(issue("error", "SKU_CONFLICT", `SKU ${id} has conflicting attributes; first occurrence kept.`, `row ${r + 1}`));
+      const rawId = cell(row, idx.id);
+      if (/\b(grand\s+)?total\b/i.test(String(rawId ?? ""))) {
+        totals++;
         continue;
       }
-      map.set(id, { id, variant, size, label: `${variant}${size ? " " + size + "ml" : ""}` });
+      const id = cleanId(rawId);
+      if (!id) continue;
+      const variant = text(cell(row, idx.variant));
+      const size = parseSizeMl(cell(row, idx.size));
+      const bpc = parseUnitsPerCase(cell(row, idx.pack));
+      const packRaw = text(cell(row, idx.pack));
+      const prev = map.get(id);
+      if (prev) {
+        if (prev.variant !== variant || prev.size !== size || prev.bpc != null && bpc != null && prev.bpc !== bpc)
+          issues.push(issue("error", "SKU_CONFLICT", `SKU ${id} has conflicting attributes (variant/size/package); first occurrence kept.`, `row ${r + 1}`));
+        continue;
+      }
+      if (idx.pack >= 0 && bpc == null) noPack++;
+      map.set(id, { id, variant, size, bpc, packRaw, euFactor: euPerCase(bpc, size), label: `${variant}${size ? " " + size + "ml" : ""}` });
     }
+    if (totals) issues.push(issue("info", "SKU_TOTAL_ROWS", `${totals} pivot total rows ignored in SKU mapping.`));
+    if (noPack) issues.push(issue("warn", "SKU_PACK_MISSING", `${noPack} SKU(s) without a readable Package Configuration; EU conversion falls back to PRICE_MASTER pack.`));
     return { rows: [...map.values()], issues, sheet, mode };
   }
   async function parseCustomers(wb) {
@@ -1462,7 +1486,18 @@ label.block{margin-top:12px}
     const priceBySku = /* @__PURE__ */ new Map();
     for (const p of src.price.rows) {
       if (!priceBySku.has(p.id)) priceBySku.set(p.id, []);
-      priceBySku.get(p.id).push(p);
+      priceBySku.get(p.id).push({ ...p });
+    }
+    const packIssues = [];
+    for (const [id, list] of priceBySku) {
+      const k = skuMap.get(id);
+      for (const p of list) {
+        if (k?.euFactor > 0) {
+          if (p.euFactor > 0 && Math.abs(p.euFactor - k.euFactor) > 1e-9) packIssues.push({ level: "warn", code: "PACK_MISMATCH", msg: `SKU ${id}: SKU mapping pack (${k.packRaw || k.bpc} × ${k.size} ml) differs from PRICE_MASTER (${p.bpc} × ${p.size} ml); SKU mapping used.` });
+          p.euFactor = k.euFactor;
+          p.packSource = `SKU mapping ${k.packRaw || k.bpc + " bottles"} × ${k.size} ml`;
+        } else if (p.euFactor > 0) p.packSource = `PRICE_MASTER ${p.bpc} × ${p.size} ml`;
+      }
     }
     for (const list of priceBySku.values()) list.sort((a, b) => (a.from ?? -Infinity) - (b.from ?? -Infinity));
     const priceAt = (sku, ms) => {
@@ -1475,6 +1510,8 @@ label.block{margin-top:12px}
       return p ? p.sourceRow : null;
     };
     const euFactor = (sku) => {
+      const k = skuMap.get(sku)?.euFactor;
+      if (k > 0) return k;
       const p = (priceBySku.get(sku) || []).find((x2) => x2.euFactor > 0);
       return p ? p.euFactor : null;
     };
@@ -1510,7 +1547,7 @@ label.block{margin-top:12px}
       if (!(p.distributor > 0) || !(p.euFactor > 0)) return { value: null, source: "Distributor list price or pack (bottles × size) missing", price: p };
       const usdCase = p.currency === "USD" ? p.distributor : settings.fx > 0 ? p.distributor / settings.fx : null;
       const perEU = p.unit === "EU" ? usdCase : usdCase / p.euFactor;
-      return { value: perEU * settings.funding, source: `Distributor list price ${p.distributor} ${p.currency}/${p.unit} ÷ ${p.euFactor.toFixed(3)} EU/case × funding ${(settings.funding * 100).toFixed(0)}% (PRICE_MASTER row ${p.sourceRow})`, price: p };
+      return { value: perEU * settings.funding, source: `Distributor list price ${p.distributor} ${p.currency}/${p.unit} ÷ ${p.euFactor.toFixed(3)} EU/case [${p.packSource}] × funding ${(settings.funding * 100).toFixed(0)}% (PRICE_MASTER row ${p.sourceRow})`, price: p };
     }
     function econBundle(sku, channel, ms) {
       const s = skuMap.get(sku);
@@ -1659,7 +1696,7 @@ label.block{margin-top:12px}
       const ok = med > 0.2 && med < 5;
       return { status: ok ? "OK" : "SUSPECT", median: med, msg: ok ? `History GSV/EU ≈ ${med.toFixed(2)}× GSV list price/EU — scale ×${settings.scale} consistent.` : `History GSV/EU is ${med.toFixed(1)}× the GSV list price/EU — check the GSV/NSV scale (×${settings.scale}) and FX.` };
     })();
-    return { settings, src, skuMap, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+    return { settings, src, skuMap, packIssues, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
   }
 
   // src/app/governance.js
@@ -2236,7 +2273,7 @@ label.block{margin-top:12px}
     <tr><td>Net spend</td><td class="r">${dec(t.netDop)} DOP = ${money(t.netUsd)} at FX ${st.fx}</td></tr><tr><td>Mapped / unmapped net</td><td class="r">${dec(t.mappedNetDop)} / ${dec(t.unmappedNetDop)} DOP</td></tr>
     <tr><td>Duplicate lines removed</td><td class="r">${t.duplicates.length}</td></tr><tr><td>Channel conflicts (excluded from channel)</td><td class="r">${t.channelConflicts}</td></tr>
     <tr><td>Cases_Unique total</td><td class="r">${dec(t.uniqueCases)}</td></tr><tr><td>Max condition rate vs effective discount</td><td class="r">${pct(t.maxDiscountRate)} vs ${pct(t.effectiveDiscount)}</td></tr></tbody></table>`;
-    const issues = src.issues;
+    const issues = [...src.issues, ...m.packIssues || []];
     $("#issuesCard").hidden = !issues.length;
     $("#issues").innerHTML = issues.slice(0, 200).map((i) => `<div class="issue ${i.level}">[${esc(i.code)}] ${esc(i.msg)}</div>`).join("") + (issues.length > 200 ? `<div class="muted small">…${issues.length - 200} more</div>` : "");
   }
