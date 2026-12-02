@@ -36,16 +36,16 @@
 ## Results
 
 <!-- AUTO:BEGIN (scripts/test-report.mjs — do not edit by hand) -->
-Generated 2026-12-02T17:04:07.569Z · Node v22.23.5 · build: dist/SpendIQ.html 142.7 KB sha256 05debbbccff2fbfa…
+Generated 2026-12-02T17:19:56.046Z · Node v22.23.5 · build: dist/SpendIQ.html 143.4 KB sha256 7481f500c0d3ec5b…
 
 | Suite | Scope | Pass | Fail | Exit | Duration |
 |---|---|---:|---:|---:|---:|
-| UNIT | Unit (engine, parsers, governance, policy, xlsx) | 62 | 0 | 0 | 0.4 s |
-| INT | Integration (real synthetic workbooks, export, V25 regression) | 79 | 0 | 0 | 1.9 s |
-| E2E | Browser E2E (Chromium/Playwright, dist/SpendIQ.html, PromoIQ V26.2) | 14 | 0 | 0 | 6.2 s |
-| ORACLE | Independent Python/openpyxl verification of exported XLSX vs Expected_Results | 140 | 0 | 0 | 0.5 s |
+| UNIT | Unit (engine, parsers, governance, policy, xlsx) | 65 | 0 | 0 | 0.3 s |
+| INT | Integration (real synthetic workbooks, export, V25 regression) | 79 | 0 | 0 | 1.8 s |
+| E2E | Browser E2E (Chromium/Playwright, dist/SpendIQ.html, PromoIQ V26.2) | 14 | 0 | 0 | 6.0 s |
+| ORACLE | Independent Python/openpyxl verification of exported XLSX vs Expected_Results | 140 | 0 | 0 | 0.3 s |
 
-Browser metrics (E2E-02): Load & Match 1108 ms for the full synthetic pack (4.4 MB, 109k history rows); JS heap 133 MB; SpendIQ console errors: 0. PromoIQ pre-existing page errors on open (not caused by SpendIQ): 1.
+Browser metrics (E2E-02): Load & Match 1107 ms for the full synthetic pack (4.4 MB, 109k history rows); JS heap 133 MB; SpendIQ console errors: 0. PromoIQ pre-existing page errors on open (not caused by SpendIQ): 1.
 
 ### Test case results
 
@@ -106,13 +106,16 @@ Browser metrics (E2E-02): Load & Match 1108 ms for the full synthetic pack (4.4 
 | UNIT-053 | decision order: data review → guideline → redesign → optimize → test → approve | PASS | evidence/test-logs/unit.tap |
 | UNIT-054 | assumption support: no extrapolation, LOW confidence rejected, above-range rejected | PASS | evidence/test-logs/unit.tap |
 | UNIT-055 | optimizer returns N.A. without evidence or guideline | PASS | evidence/test-logs/unit.tap |
-| UNIT-056 | reversal only: positive + signed reversal = 800 (original sign preserved) | PASS | evidence/test-logs/unit.tap |
-| UNIT-057 | Cases_Unique counted once per invoice = 10; repeated cases flagged none | PASS | evidence/test-logs/unit.tap |
-| UNIT-058 | duplicate Record_ID removed; legitimate second condition kept | PASS | evidence/test-logs/unit.tap |
-| UNIT-059 | unmapped customer and channel conflicts separated | PASS | evidence/test-logs/unit.tap |
-| UNIT-060 | effective discount is spend/(cases×list price), distinct from max condition rate | PASS | evidence/test-logs/unit.tap |
-| UNIT-061 | writer → reader round trip keeps types, blanks and special characters | PASS | evidence/test-logs/unit.tap |
-| UNIT-062 | reader rejects non-xlsx input with a clear error | PASS | evidence/test-logs/unit.tap |
+| UNIT-056 | empty <si/> keeps shared-string indices; phonetic text excluded | PASS | evidence/test-logs/unit.tap |
+| UNIT-057 | BW-style export parses: header row 8, "WC dd/mm/yyyy" week, carried labels, total row skipped | PASS | evidence/test-logs/unit.tap |
+| UNIT-058 | week label variants | PASS | evidence/test-logs/unit.tap |
+| UNIT-059 | reversal only: positive + signed reversal = 800 (original sign preserved) | PASS | evidence/test-logs/unit.tap |
+| UNIT-060 | Cases_Unique counted once per invoice = 10; repeated cases flagged none | PASS | evidence/test-logs/unit.tap |
+| UNIT-061 | duplicate Record_ID removed; legitimate second condition kept | PASS | evidence/test-logs/unit.tap |
+| UNIT-062 | unmapped customer and channel conflicts separated | PASS | evidence/test-logs/unit.tap |
+| UNIT-063 | effective discount is spend/(cases×list price), distinct from max condition rate | PASS | evidence/test-logs/unit.tap |
+| UNIT-064 | writer → reader round trip keeps types, blanks and special characters | PASS | evidence/test-logs/unit.tap |
+| UNIT-065 | reader rejects non-xlsx input with a clear error | PASS | evidence/test-logs/unit.tap |
 | INT-001 | export contains only APPROVED rows on "Approved Plan"; test rows on separate sheet | PASS | evidence/test-logs/int.tap |
 | INT-002 | typed numeric cells: percentages are fractions, money numeric, blanks for N.A. | PASS | evidence/test-logs/int.tap |
 | INT-003 | SKU MAP alternative path parses (no SKU_MASTER sheet) | PASS | evidence/test-logs/int.tap |

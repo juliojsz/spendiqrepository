@@ -54,7 +54,8 @@ const decodeXml = (s) =>
     g[1] === 'x' ? String.fromCodePoint(parseInt(g.slice(2), 16)) : String.fromCodePoint(parseInt(g.slice(1), 10)));
 
 function textOf(xml) {
-  // concatenates all <t> runs inside a <si> or <is>
+  // concatenates all <t> runs inside a <si> or <is>; phonetic runs (<rPh>) are not part of the value
+  xml = xml.replace(/<rPh\b[\s\S]*?<\/rPh>/g, '');
   let out = '';
   const re = /<t(?:\s[^>]*)?>([\s\S]*?)<\/t>|<t\s*\/>/g;
   let m;
@@ -98,7 +99,8 @@ export async function openWorkbook(buffer, { inflateRaw = browserInflateRaw } = 
     if (shared) return shared;
     const x = (await text('xl/sharedStrings.xml')) || '';
     shared = [];
-    for (const m of x.matchAll(/<si>([\s\S]*?)<\/si>/g)) shared.push(textOf(m[1]));
+    // <si/> (empty) and <si attr> entries must keep their index, otherwise every later string shifts
+    for (const m of x.matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)) shared.push(m[1] ? textOf(m[1]) : '');
     return shared;
   };
   const cache = new Map();

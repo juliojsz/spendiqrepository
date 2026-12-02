@@ -15,20 +15,25 @@ export async function parseVolume(wb, fileName = '') {
   const { sheet, rows, headerRow, idx } = await locateInWorkbook(wb, ['Weekly Depletion', 'BW', 'OP12', 'Depletion'], /DEPLETION|BW|OP12|HIST/, VOL_SPEC, ['week', 'customer', 'sku', 'qty']);
   return parseVolumeRows(rows, headerRow, idx, `${fileName}!${sheet}`);
 }
+const isTotal = (v) => /\b(grand\s+)?total\b/i.test(String(v ?? ''));
 export function parseVolumeRows(rows, headerRow, idx, source) {
   const out = [], issues = [];
-  let badWeek = 0, blankQty = 0;
+  let badWeek = 0, blankQty = 0, totals = 0;
+  const carry = { period: null, week: null, customer: null }; // pivot exports may leave repeated labels blank
   for (let r = headerRow + 1; r < rows.length; r++) {
     const row = rows[r];
     if (!row || !row.length) continue;
-    const sku = cleanId(cell(row, idx.sku)), cust = cleanId(cell(row, idx.customer));
-    if (!sku && !cust) continue;
-    const wk = weekKey(cell(row, idx.week));
+    if ([idx.period, idx.week, idx.customer, idx.sku].some((i) => isTotal(cell(row, i)))) { totals++; continue; }
+    for (const k of ['period', 'week', 'customer']) { const v = cell(row, idx[k]); if (v != null && String(v).trim() !== '') carry[k] = v; }
+    const sku = cleanId(cell(row, idx.sku)), cust = cleanId(cell(row, idx.customer) ?? carry.customer);
+    if (!sku) continue;
+    const wk = weekKey(cell(row, idx.week) ?? carry.week);
     const qty = num(cell(row, idx.qty));
     if (wk == null) { badWeek++; continue; }
     if (qty == null) { blankQty++; continue; }
-    out.push({ cust, sku, wk, qty, period: text(cell(row, idx.period)), segment: text(cell(row, idx.segment)) });
+    out.push({ cust, sku, wk, qty, period: text(cell(row, idx.period) ?? carry.period), segment: text(cell(row, idx.segment)) });
   }
+  if (totals) issues.push(issue('info', 'VOLUME_TOTAL_ROWS', `${totals} pivot subtotal/total rows ignored.`, source));
   if (badWeek) issues.push(issue('warn', 'VOLUME_WEEK_INVALID', `${badWeek} depletion rows with unreadable week skipped.`, source));
   if (blankQty) issues.push(issue('warn', 'VOLUME_QTY_BLANK', `${blankQty} depletion rows with blank quantity skipped (not treated as zero).`, source));
   return { rows: out, issues, source };

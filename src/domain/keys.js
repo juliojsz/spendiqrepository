@@ -39,7 +39,7 @@ export function parseDate(v) {
   const s = String(v).trim();
   let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
   if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
-  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  m = s.match(/(?:^|[^\d])(\d{1,2})\/(\d{1,2})\/(\d{4})(?!\d)/); // dd/mm/yyyy, also inside labels such as "WC 03/07/2023"
   if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1]);
   if (/^\d{5}(\.\d+)?$/.test(s)) return parseDate(Number(s));
   return null;

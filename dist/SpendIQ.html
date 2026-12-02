@@ -221,6 +221,7 @@ table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
   }
   var decodeXml = (s) => s.indexOf("&") < 0 ? s : s.replace(/&(lt|gt|amp|quot|apos|#x[0-9a-fA-F]+|#\d+);/g, (m, g) => g === "lt" ? "<" : g === "gt" ? ">" : g === "amp" ? "&" : g === "quot" ? '"' : g === "apos" ? "'" : g[1] === "x" ? String.fromCodePoint(parseInt(g.slice(2), 16)) : String.fromCodePoint(parseInt(g.slice(1), 10)));
   function textOf(xml) {
+    xml = xml.replace(/<rPh\b[\s\S]*?<\/rPh>/g, "");
     let out = "";
     const re = /<t(?:\s[^>]*)?>([\s\S]*?)<\/t>|<t\s*\/>/g;
     let m;
@@ -261,7 +262,7 @@ table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
       if (shared) return shared;
       const x2 = await text3("xl/sharedStrings.xml") || "";
       shared = [];
-      for (const m of x2.matchAll(/<si>([\s\S]*?)<\/si>/g)) shared.push(textOf(m[1]));
+      for (const m of x2.matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)) shared.push(m[1] ? textOf(m[1]) : "");
       return shared;
     };
     const cache = /* @__PURE__ */ new Map();
@@ -471,7 +472,7 @@ table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
     const s = String(v).trim();
     let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
     if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
-    m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    m = s.match(/(?:^|[^\d])(\d{1,2})\/(\d{1,2})\/(\d{4})(?!\d)/);
     if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1]);
     if (/^\d{5}(\.\d+)?$/.test(s)) return parseDate(Number(s));
     return null;
@@ -771,15 +772,25 @@ table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
     const { sheet, rows, headerRow, idx } = await locateInWorkbook(wb, ["Weekly Depletion", "BW", "OP12", "Depletion"], /DEPLETION|BW|OP12|HIST/, VOL_SPEC, ["week", "customer", "sku", "qty"]);
     return parseVolumeRows(rows, headerRow, idx, `${fileName}!${sheet}`);
   }
+  var isTotal = (v) => /\b(grand\s+)?total\b/i.test(String(v ?? ""));
   function parseVolumeRows(rows, headerRow, idx, source) {
     const out = [], issues = [];
-    let badWeek = 0, blankQty = 0;
+    let badWeek = 0, blankQty = 0, totals = 0;
+    const carry = { period: null, week: null, customer: null };
     for (let r = headerRow + 1; r < rows.length; r++) {
       const row = rows[r];
       if (!row || !row.length) continue;
-      const sku = cleanId(cell(row, idx.sku)), cust = cleanId(cell(row, idx.customer));
-      if (!sku && !cust) continue;
-      const wk = weekKey(cell(row, idx.week));
+      if ([idx.period, idx.week, idx.customer, idx.sku].some((i) => isTotal(cell(row, i)))) {
+        totals++;
+        continue;
+      }
+      for (const k of ["period", "week", "customer"]) {
+        const v = cell(row, idx[k]);
+        if (v != null && String(v).trim() !== "") carry[k] = v;
+      }
+      const sku = cleanId(cell(row, idx.sku)), cust = cleanId(cell(row, idx.customer) ?? carry.customer);
+      if (!sku) continue;
+      const wk = weekKey(cell(row, idx.week) ?? carry.week);
       const qty = num(cell(row, idx.qty));
       if (wk == null) {
         badWeek++;
@@ -789,8 +800,9 @@ table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
         blankQty++;
         continue;
       }
-      out.push({ cust, sku, wk, qty, period: text2(cell(row, idx.period)), segment: text2(cell(row, idx.segment)) });
+      out.push({ cust, sku, wk, qty, period: text2(cell(row, idx.period) ?? carry.period), segment: text2(cell(row, idx.segment)) });
     }
+    if (totals) issues.push(issue2("info", "VOLUME_TOTAL_ROWS", `${totals} pivot subtotal/total rows ignored.`, source));
     if (badWeek) issues.push(issue2("warn", "VOLUME_WEEK_INVALID", `${badWeek} depletion rows with unreadable week skipped.`, source));
     if (blankQty) issues.push(issue2("warn", "VOLUME_QTY_BLANK", `${blankQty} depletion rows with blank quantity skipped (not treated as zero).`, source));
     return { rows: out, issues, source };
