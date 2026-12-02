@@ -96,6 +96,7 @@ function renderHealth() {
   const m = S.model, src = S.src, t = m.trade, st = m.settings;
   $('#scope').textContent = `${src.planning.rows.length} planned promotions · FX ${st.fx} · funding ${(st.funding * 100).toFixed(0)}% · scale ×${st.scale} · hurdle ${st.hurdle.toFixed(2)}x`;
   $('#dataHealth').innerHTML = `<b>Session loaded.</b> ${src.planning.rows.length} promotions · ${src.sku.rows.length} SKUs · ${src.customers.rows.length} mapped customers · ${int(src.history.volume.length)} depletion · ${int(src.history.value.length)} GSV/NSV · ${int(src.history.trade.length)} trade lines · ${m.ev.profiles.size} economics profiles · data ${m.dataVersion}`;
+  $('#dataHealth').innerHTML += `<div class="${m.scaleCheck.status === 'SUSPECT' ? 'neg' : 'muted'} small" id="scaleCheck"><b>Scale check ${m.scaleCheck.status}:</b> ${esc(m.scaleCheck.msg)}</div>`;
   $('#reconCard').hidden = false;
   $('#tradeRecon').innerHTML = `<table class="grid"><tbody>
     <tr><td>Gross positive spend</td><td class="r">${dec(t.grossPositiveDop)} DOP</td></tr><tr><td>Reversals (original sign)</td><td class="r">${dec(t.reversalsDop)} DOP</td></tr>

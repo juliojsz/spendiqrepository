@@ -1,0 +1,53 @@
+# Changelog
+
+## 1.0.0-rc.1 — 2026-12-02
+
+The original `SpendIQ_V25 (1).html` (single 205 KB file, layered v4–v25 code) is rebuilt as modular ES modules under `src/`, with a reproducible build to `dist/SpendIQ.html` (self-contained, offline). The original is kept unchanged at the repo root and as `legacy/SpendIQ_V25.html` (tag `v25-baseline`).
+
+### Architecture
+- Modules:
+  - `xlsx/`: reader + typed writer
+  - `parsers/`: masters and history
+  - `domain/keys`
+  - `engine/`: calc, trade, evidence, policy
+  - `app/`: loader, model, governance, export
+  - `ui/`
+- One producer of results, `model.evaluate()`, feeds every view and the export. The V25 duplicate stacks are removed: two ZIP readers, v4/v19/v23 parsers, chart overrides and the dead code listed in the audit.
+- The four workspaces are kept: Simulation Results, Plan a Promotion, Decision Home, Data & Settings. Processing stays in the browser.
+
+### Fixed V25 defects (proven by `tests/integration/regression.test.js`)
+- **DEF-01** Spend and pre-cannibalization GP were hidden (N.A.) when a cannibal target, COGS or financial history was missing. Spend is now always modeled, pre-cannib GP is kept, and only net is N.A. (TEST-005, TEST-029, TEST-030).
+- **DEF-02** Economics needed ≥ 3 *promoted* financial weeks, so rarely promoted SKUs and cannibal targets became DATA REVIEW. Profiles now use all financial weeks (TEST-009/010/020/025).
+- **DEF-03** The cannibal target margin used post-spend NSV (40/EU instead of 50/EU). It now uses the counterfactual target margin GSV − other − COGS (TEST-013/017).
+- **DEF-04** The depletion header alias `Volume` (bottle size) could be read as quantity. It is removed from the quantity aliases.
+- **DEF-05** `rate()` flipped signs (−15 → +0.15) and misread 1.5. Replaced by a sign-preserving `fraction()`.
+- **DEF-06** A blank `Baseline_Units` became 0. It now stays N.A.
+- **DEF-07** Unmapped channels matched unmapped guideline rows (`'UNMAPPED'` was truthy). Unmapped channels are now null and Total Market only.
+- **DEF-08** Funding share was applied to historical trade spend, which shifted "other deductions" whenever funding changed. Fixed.
+- **DEF-09** Export percentages were text ("10.0%"), uplift was ×100, and document properties said "PromoIQ". Values are now typed numeric fractions, the PromoIQ header aliases are verified, and the creator is SpendIQ.
+- **DEF-10** Unreachable decision branches; guideline check duplicated.
+- **DEF-11** Load badge said "5 required · 4 optional" against 6 + 1 actual; version strings were inconsistent.
+- **DEF-12** Scenario inputs rendered 2–3 times per change. Now one render per event.
+
+### New
+- Trade reconciliation: gross positive, signed reversals, net, duplicate `Record_ID` removal, legitimate multi-condition lines, Cases_Unique, mapped/unmapped, channel conflicts, effective vs maximum discount.
+- Economics tiers T1–T4 with source text for every KPI ("source · formula").
+- Leakage-free clean baseline; habitual promotion flag; observed response with n, customers, IQR, outliers, confidence and price regime.
+- Modes A (absolute, evidence), B (marginal vs habitual), C (commercial assumption), D (break-even only).
+- Optimizer over evidenced depths only (guideline, hurdle, budget); otherwise the recommended depth is N.A.
+- Guideline statuses NO_RULE / AMBIGUOUS / WITHIN / EXCEEDS; no auto-approval without a valid rule.
+- Governance:
+  - statuses Draft / Test Authorized / Approved / Rejected / Stale
+  - immutable lab IDs (`SIQ-P01-SMI-990003-001`)
+  - per-row approval and upsert re-approval
+  - Stale on edits, data or assumption changes
+- Decision Home: Σ net GP / Σ modeled spend over one valid universe; planned spend shown separately.
+- Charts:
+  - response (evidence points with IQR, break-even line, guideline, recommendation)
+  - reconciled net GP bridge
+  - SVG / PNG 2x / 4x export
+- Promo Memory (optional evidence, context only).
+- Approved Plan export compatible with PromoIQ V26.2 (verified with its real parser), plus a "Test Authorized (NOT APPROVED)" sheet and a Read Me sheet.
+
+### Tests and tooling
+- Node 22 + esbuild build; node:test unit + integration suites; Playwright Chromium E2E; Python/openpyxl independent oracle; V25 legacy characterization; `npm run report` generates TEST_REPORT.md from TAP logs.

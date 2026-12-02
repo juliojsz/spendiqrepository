@@ -1,0 +1,24 @@
+# Development Status — SpendIQ
+
+**Current version:** 1.0.0-rc.1. **Branch:** `claude/pensive-bardeen-ax46x3`. **Baseline tag:** `v25-baseline`.
+
+## Phases
+| Phase | Content | State |
+|---|---|---|
+| 0 | Audit V25, Git baseline, legacy copy, run V25 on the synthetic pack (9/30 rows differ from the oracle) | done |
+| 1 | Modular engine: xlsx, parsers, trade, evidence, calc, policy, governance, export; PromoIQ V26.2 added as reference | done |
+| 2 | UI for the 4 workspaces, esbuild build to `dist/SpendIQ.html`; unit + integration tests; 30/30 oracle | done |
+| 3 | Playwright E2E, PromoIQ closed loop (real parser), Python oracle, V25 regression | done |
+| 4 | Docs, scale check, generated TEST_REPORT, release checklist | done |
+
+## Next steps (in priority order)
+1. Add `MASTER_BUILD_V25.txt`, `SpendIQ_V24.html` and `BW_OldParr_Test.xlsx`, then run the blocked gates (KNOWN_LIMITATIONS).
+2. Corporate validation on real RD exports: confirm the K-USD scale, the 60.50 FX, the channel map (PSMT / CEB vs PromoIQ WHS) and the thresholds.
+3. Guideline: parse the `Calendario Activaciones` period calendar and seasonal validity.
+4. Decide whether approvals must persist across sessions (they currently live in memory until export).
+5. Report the PromoIQ V26.2 initial-load `renderResults` error to its owners. It needs authorization to fix.
+
+## Resume checklist
+1. `npm install`
+2. `npm run report`: all suites should pass.
+3. Read `CLAUDE.md` (module map, conventions) and `KNOWN_LIMITATIONS.md`.

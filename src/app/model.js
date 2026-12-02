@@ -129,5 +129,21 @@ export function createModel(src, settingsIn = {}) {
     };
   }
 
-  return { settings, src, skuMap, trade, ev, evaluate, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
+  // Scale / FX sanity: historical GSV/EU vs PRICE_MASTER GSV list price / EU (explicit, non-blocking warning)
+  const scaleCheck = (() => {
+    const ratios = [];
+    for (const [key, p] of ev.profiles) {
+      if (!key.endsWith('|*')) continue;
+      const sku = key.slice(0, -2), pr = priceAt(sku, (ev.latestFinWeek ?? 0) * 86400000);
+      if (!(pr?.gsvList > 0) || !(pr.euFactor > 0)) continue;
+      const listPerEU = (pr.currency === 'USD' ? pr.gsvList : pr.gsvList / settings.fx) / pr.euFactor;
+      ratios.push(p.gsv / listPerEU);
+    }
+    if (!ratios.length) return { status: 'UNCHECKED', median: null, msg: 'No GSV list price to validate the GSV/NSV scale.' };
+    const med = ratios.sort((a, b) => a - b)[ratios.length >> 1];
+    const ok = med > 0.2 && med < 5;
+    return { status: ok ? 'OK' : 'SUSPECT', median: med, msg: ok ? `History GSV/EU ≈ ${med.toFixed(2)}× GSV list price/EU — scale ×${settings.scale} consistent.` : `History GSV/EU is ${med.toFixed(1)}× the GSV list price/EU — check the GSV/NSV scale (×${settings.scale}) and FX.` };
+  })();
+
+  return { settings, src, skuMap, trade, ev, evaluate, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
 }

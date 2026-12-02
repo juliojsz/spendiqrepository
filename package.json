@@ -3,7 +3,7 @@
   "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
-  "description": "SpendIQ RGM promotion scenario engine — offline single-file build",
+  "description": "SpendIQ RGM promotion scenario engine \u2014 offline single-file build",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test \"tests/unit/*.test.js\" \"tests/integration/*.test.js\"",
@@ -11,10 +11,14 @@
     "test:integration": "node --test \"tests/integration/*.test.js\"",
     "e2e": "npm run build && node --test --test-concurrency=1 \"tests/e2e/*.test.js\"",
     "oracle": "python3 -I tests/oracle/verify_export.py",
-    "all": "npm run build && npm test && node --test --test-concurrency=1 \"tests/e2e/*.test.js\" && npm run oracle"
+    "all": "npm run build && npm test && node --test --test-concurrency=1 \"tests/e2e/*.test.js\" && npm run oracle",
+    "report": "node scripts/test-report.mjs",
+    "legacy": "node tests/legacy/run_legacy.mjs"
   },
   "devDependencies": {
     "esbuild": "0.25.10"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

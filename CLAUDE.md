@@ -1,0 +1,77 @@
+# CLAUDE.md — SpendIQ working notes (read first when resuming)
+
+## Mandate
+`CLAUDE_CODE_MASTER_PROMPT.md` (Spanish) is the primary development mandate.
+
+- Use **only** the synthetic data in `SpendIQ_Synthetic_Testing_Pack_V1/`.
+- Never fabricate test results.
+- Never declare production readiness from synthetic tests.
+- Do not modify `reference/PromoIQ_V26_2.html` without authorization.
+- Keep the root `SpendIQ_V25 (1).html` and `legacy/` unchanged.
+
+## Commands
+```bash
+npm install
+```
+```bash
+npm run build
+```
+```bash
+npm test
+```
+```bash
+npm run e2e
+```
+```bash
+npm run oracle
+```
+```bash
+npm run report
+```
+
+| Command | Purpose |
+|---|---|
+| `npm run build` | Writes `dist/SpendIQ.html` |
+| `npm test` | Unit + integration tests |
+| `npm run e2e` | Builds, then runs Chromium E2E |
+| `npm run oracle` | Python independent check |
+| `npm run report` | Runs everything and regenerates `TEST_REPORT.md` |
+
+Playwright is preinstalled globally. `tests/helpers/browser.js` resolves it through `npm root -g`, so do not run `playwright install`.
+
+## Module map (`src/`)
+| Module | Responsibility |
+|---|---|
+| `util/num.js` | Null-preserving numbers, `fraction()` (sign-preserving %), median/quantile, `stableHash` |
+| `util/format.js` | Display formatting (N.A. for missing) |
+| `xlsx/reader.js` | ZIP + sheet XML reader. Browser uses DecompressionStream; Node injects `zlib.inflateRawSync` |
+| `xlsx/writer.js` | Typed XLSX writer (pct / money / int / multiple styles) |
+| `domain/keys.js` | Canonical channels (V25 RD rules), dates (ISO, dd/mm/yyyy, Excel serial, epoch ms), Monday week keys, inclusive duration, EU per case |
+| `parsers/masters.js` | Plan, SKU (SKU_MASTER / SKU MAP), customers, price, COGS, guideline, promo memory |
+| `parsers/history.js` | Weekly depletion, GSV/NSV, trade spend (signed) |
+| `engine/trade.js` | Trade reconciliation (reversals, duplicates, cases, mapping, effective discount) |
+| `engine/evidence.js` | Series, economics profiles and tiers, clean baseline (no leakage), observed response, assumption support |
+| `engine/calc.js` | **The** financial calculation (modes A–D) plus `reconcile()` |
+| `engine/policy.js` | Guideline lookup, optimizer, decision rules |
+| `app/loader.js` | Parses all sources |
+| `app/model.js` | Builds indices; `evaluate(scenario)` is the single result producer |
+| `app/governance.js` | Registry, statuses, upsert, stale, portfolio KPIs |
+| `app/export.js` | Approved Plan contract for PromoIQ V26.2 |
+| `ui/app.js`, `ui/charts.js`, `ui/index.html`, `ui/styles.css` | The four workspaces |
+
+`window.SpendIQ.state` is exposed for E2E inspection only.
+
+## Conventions
+- Missing values are `null` → shown as "N.A." and left blank in XLSX. Never use 0 for missing.
+- Percentages are fractions internally and in the export.
+- Money is USD; volume is EU 9L.
+- Any change to calc/evidence must keep both of these passing:
+  - `tests/unit/calc.oracle.test.js` (pure oracle)
+  - `tests/integration/pack.test.js` (real files → oracle)
+- An intended change in V25-comparable numbers must be added to `FIXED` in `tests/integration/regression.test.js` with a DEF id in CHANGELOG.
+- Update `DEVELOPMENT_STATUS.md`, `CHANGELOG.md` and `KNOWN_LIMITATIONS.md` after each phase, then run `npm run report`.
+
+## Gotchas found
+- `weekKey`/`parseDate` must accept epoch ms. A bug here once silently zeroed all trade matching.
+- PromoIQ matches headers by exact canonical alias. Renaming export columns breaks the closed loop, which E2E-13 catches.
+- PromoIQ V26.2 throws one page error on open (its own defect). The E2E test separates it from errors caused by SpendIQ.

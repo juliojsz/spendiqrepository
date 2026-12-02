@@ -77,6 +77,8 @@ test('wrong GSV/NSV scale is detectable (K USD on absolute data inflates GSV/EU 
   const k = createModel(await loadPack(), { ...m.settings, scale: 1000 });
   const e = k.evaluate(k.scenarioFromPlan(m.src.planning.rows[2]));
   assert.ok(e.econ.gsv > 100000);
+  assert.equal(k.scaleCheck.status, 'SUSPECT');
+  assert.equal(m.scaleCheck.status, 'OK');
 });
 test('FX and funding move spend/economics consistently', async () => {
   const f = createModel(await loadPack(), { ...m.settings, funding: 0.5 });

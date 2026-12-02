@@ -1,0 +1,153 @@
+# SpendIQ 1.0 RC — Financial Methodology
+
+All money is in **USD** and all volume in **EU (9-litre equivalent)**. Missing inputs stay **N.A.**; they are never converted to zero. The same function, `src/engine/calc.js → calc()`, produces every number shown in the four workspaces and in the export. `src/app/model.js → evaluate()` is its only caller.
+
+## 1. Inputs and units
+
+| Input | Source | Rule |
+|---|---|---|
+| Baseline EU | `Baseline_Units` (1_PROMO_PLAN) | Total EU of the **whole episode** (not weekly). If blank it stays N.A. In the lab, the clean historical baseline × duration is proposed instead. |
+| Duration | `Start_Date`, `End_Date` | Counted inclusively: days = end − start + 1, and weeks = days / 7. 2026-07-01 → 2026-07-28 = 28 days = 4 weeks. |
+| Depth, uplift, giveback, cannibalization | plan / levers | Numeric fractions with the sign kept (`fraction()`): `-15` → −0.15, `"12%"` → 0.12, and `1.2` → +120 %. This fixes V25 `rate()`, which flipped signs. |
+| GSV / EU, NSV / EU | GSV/NSV history × **scale** | Scale defaults to **K USD (×1000)** for the known RD inputs. Set it to ×1 for absolute USD, as in the synthetic pack. Scale is explicit and validated: a wrong scale inflates GSV/EU by 1000× and other deductions turn incoherent, which the tests check. |
+| Trade spend (history) | `Total_Trade_Spend_DOP` ÷ **FX** | FX defaults to 60.50 DOP/USD as an adjustable assumption. Historical trade spend is recorded company spend and is **not** scaled by the funding share. |
+| Volume (history) | `Depletion Volume` | Physical cases are converted to EU as cases × bottles × ml / 9000, using the pack from PRICE_MASTER. Choose *Already EU* if the input is already in 9L. The column `Volume` is the bottle size, never a quantity (fixes V25 DEF-04). |
+| Funding base / EU | PRICE_MASTER `Distributor_List_Price` per case ÷ EU per case × funding share | Used **only** as the base for funding the discount. It is never used as GSV or NSV. |
+| COGS / EU | COGS_MASTER `COGS_USD_Per_EU`, or per case ÷ `EU_Per_Case` | Only the promoted SKU's own COGS is used, never another SKU's. If missing → DATA REVIEW. |
+
+## 2. Economics tiers
+
+| Tier | Definition |
+|---|---|
+| T1 SKU × Channel | Trailing 52 financial weeks in the current price regime, over customer × SKU × week cells that have both GSV/NSV and depletion volume. Only customers mapped through CUSTOMER_MASTER (`OBSERVED_UNIQUE`) count. |
+| T2 SKU × Market | The same, over all customers, EU-weighted. Unmapped customers contribute only here (Total Market). |
+| T3 Validated proxy | Used only when *Allow tier-3 proxy* is ticked **and** other deductions / EU are entered: GSV list price / EU. Off by default. |
+| T4 DATA REVIEW | No financial history, missing COGS, or missing funding base. Spend is still modeled, but GP is N.A. |
+
+Ready criteria: GSV/EU > 0, other deductions ≥ 0, at least 4 financial weeks. Weeks without GSV/NSV values (for example F24) never enter the denominators.
+
+`other deductions / EU = (GSV − NSV − matched trade spend USD) / EU`, all from the same cells. This share is held constant per EU within a scenario.
+
+## 3. Scenario P&L (per episode)
+
+```
+m(d)      = GSV − other − fundingBase × d − COGS           GP per EU at depth d
+vol       = baseline × (1 + uplift)
+inc       = vol − baseline
+giveback  = max(0, inc) × forward
+persistent= inc − giveback
+cannibEU  = max(0, persistent) × cannib            (needs an identified target SKU)
+spend     = vol × fundingBase × d                  modeled spend (USD)
+promoGP   = vol × m(d)
+cfGP      = baseline × m(cf)                       counterfactual GP (cf = counterfactual discount, default 0)
+givebackGP= giveback × m(cf)
+cannibGP  = cannibEU × m_target(0)                 target's counterfactual (undiscounted) GP/EU
+preGP     = promoGP − cfGP − givebackGP
+netGP     = preGP − cannibGP
+netIROI   = netGP / spend      (N.A. if spend = 0 or netGP N.A.)
+```
+
+**Reconciliation (checked on every evaluation):**
+- GSV − other deductions − spend = NSV
+- NSV − COGS = promo GP
+
+The Net GP bridge chart reconciles to net GP:
+
+```
+−baseline × (m(cf) − m(d)) + inc × m(d) − givebackGP − cannibGP = netGP
+```
+
+The discount is applied exactly once, through `fundingBase × d`. GSV and other deductions are taken from undiscounted history, so there is no double discount.
+
+**Cannibalization with no valid target.** Pre-cannibalization GP and iROI are kept. Net GP, net iROI and net EU are N.A. and approval is blocked (DATA REVIEW). Cannibalized EU is computed whenever the target SKU is identified, even if the target's economics are missing.
+
+**Break-even and hurdle.** Break-even is net iROI = 0.00x. The approval hurdle is a separate setting, default 0.00x. The break-even uplift solves netGP = 0, including giveback and cannibalization:
+
+```
+u* = (m(cf) − m(d)) / (m(d) − f × m(cf) − (1 − f) × c × m_t)
+```
+
+## 4. Modes
+
+| Mode | Counterfactual | Uplift |
+|---|---|---|
+| A · Absolute | cf = setting (default 0) | The observed historical median at that depth. If none exists (MEDIUM/HIGH confidence), net GP is N.A. |
+| B · Marginal vs habitual | cf = habitual depth from history, or user input | User input, relative to the habitual baseline. Also reports spend saving, marginal GP, tolerable volume loss = 1 − m(h)/m(d), and break-even. |
+| C · Commercial assumption | cf = setting (default 0) | Plan or lever value, labelled *Commercial assumption*. This is the default for planned rows. |
+| D · Break-even only | — | Not used. Only the break-even uplift and volume are shown; the row cannot be approved. |
+
+## 5. Baseline and response evidence (`src/engine/evidence.js`)
+
+**Clean baseline.** The median EU of clean weeks in the 26 weeks **strictly before** the reference week, so there is no leakage. A clean week has volume, no promo spend, and is not the week after a promo (post-promo dip). At least 4 clean weeks are required, otherwise N.A. A promo share above 50 % is flagged as a **habitual promotion**; its habitual depth and habitual volume are reported separately.
+
+**Observed response.** Each promoted week is compared with its own prior clean baseline. Results are bucketed by depth in 2.5 pp steps and only the current price regime is used. Each bucket reports n weeks, number of customers, median, IQR, outliers (1.5 × IQR, excluded from the median) and confidence:
+- HIGH: n ≥ 8 and IQR ≤ 25 pp
+- MEDIUM: n ≥ 4
+- LOW: otherwise
+
+These are associations, not causal effects. Nothing is extrapolated beyond the observed depths.
+
+**Assumption support.** A commercial uplift counts as evidenced only if a MEDIUM or HIGH bucket exists at that depth and the uplift is ≤ max(Q3, median + 5 pp).
+
+**Optimizer.** Maximizes net GP over **evidenced** depths within the guideline ceiling, the hurdle and the budget. If no depth qualifies, the recommended depth is N.A.
+
+## 6. Guideline
+
+`Descuento <event>` and `Escalonados <event>` sheets are read as `DESC MAX` grids: product labels in the row above, channels below, and the source cell kept for traceability.
+
+| Status | Meaning |
+|---|---|
+| NO_GUIDELINE | No guideline loaded |
+| NO_RULE | No rule matches the channel × SKU |
+| AMBIGUOUS | Conflicting depths → DATA REVIEW |
+| WITHIN | Depth is at or below the ceiling |
+| EXCEEDS | Depth is above the ceiling → OPTIMIZE |
+| CHANNEL_UNMAPPED | The channel cannot be mapped |
+
+Without a valid rule a row is never approved automatically.
+
+## 7. Decision order (`src/engine/policy.js → decide`)
+
+1. DATA REVIEW: economics, baseline, cannibal target, or an ambiguous/unmapped guideline.
+2. OPTIMIZE: depth above the guideline.
+3. TEST: mode D.
+4. REDESIGN: zero spend, net iROI < 0, or below the hurdle.
+5. OPTIMIZE: depth above the evidenced optimum.
+6. TEST: no valid guideline rule, or uplift not evidenced.
+7. APPROVE.
+
+## 8. PromoIQ V26.2 contract and methodological differences
+
+The export contract is `SPENDIQ-PROMOIQ-APPROVED-PLAN v2` (`src/app/export.js`). It was verified against the **real** PromoIQ parser (`reference/PromoIQ_V26_2.html → parseApprovedPlanRows`) in E2E-13.
+
+**Layout.**
+- Sheet `Approved Plan`, header in row 1, rows with `Approval Status = APPROVED` only.
+- Test-authorized rows go on a separate `Test Authorized (NOT APPROVED)` sheet, which PromoIQ does not read.
+
+**Headers match PromoIQ's aliases exactly.**
+
+| SpendIQ export column | Meaning | PromoIQ field |
+|---|---|---|
+| Approved Spend | Modeled spend (USD) | `approved_spend` |
+| Expected GP | Net incremental GP | `expected_gp` |
+| Expected iROI | Net iROI | `expected_iroi` |
+| Approved Discount % | Depth | `approved_discount` |
+| Guideline Max % | Guideline ceiling | `guideline_max` |
+| Expected EU | Expected volume | `expected_eu` |
+| Expected Incremental EU | Incremental volume | `expected_incremental_eu` |
+| Approval Date | ISO date | `approval_date` |
+
+**Percentages.** These are numeric fractions (0.10). PromoIQ's `calendarDiscountPct` converts them to percent points (10). This was verified.
+
+**`Expected Uplift %`.** Exported as a fraction. PromoIQ stores it raw and does not use it in its current calculations.
+
+**Channel taxonomy.** PromoIQ's `calBroadChannel` groups `CEB (LS & WHS C/TIENDA)` as `WHS` and keeps `PSMT` separate. SpendIQ maps PSMT → MODERNO (RD rule kept from V25). Matching across the loop is at Channel × SKU × Period, so differences in the CEB/WHS/PSMT grouping need business confirmation.
+
+**GP and iROI definitions.**
+- SpendIQ "Expected GP" is *net incremental GP* after giveback and cannibalization, and its iROI uses modeled spend.
+- PromoIQ's realized iROI is persistent GP / actual trade spend.
+- These definitions are comparable only when the giveback and cannibalization assumptions are realized as modeled.
+
+**Fiscal period.** SpendIQ exports the plan's `P01`-style period and FY (July fiscal start). PromoIQ accepts `P\d+` or derives the period from dates.
+
+**Promo Memory.** Shown as context only. It is never used to infer uplift.
