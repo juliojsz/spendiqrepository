@@ -1,0 +1,707 @@
+{
+ "checks": 140,
+ "failed": 0,
+ "failures": [],
+ "results": [
+  {
+   "check": "integration: first sheet is Approved Plan",
+   "pass": true,
+   "detail": "['Approved Plan', 'Test Authorized (NOT APPROVED)', 'Read Me']"
+  },
+  {
+   "check": "integration: header Promotion ID",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: header Period",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: header Channel",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: header SKU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: header Approved Discount %",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: header Approved Spend",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: header Expected EU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: header Expected Incremental EU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: header Expected GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: header Expected iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: header Approval Status",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: header Guideline Max %",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration: unique IDs",
+   "pass": true,
+   "detail": "['TEST-003', 'TEST-008', 'TEST-018', 'TEST-023']"
+  },
+  {
+   "check": "integration: only APPROVED",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-003: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.1"
+  },
+  {
+   "check": "integration/TEST-003: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.3"
+  },
+  {
+   "check": "integration/TEST-003: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "integration/TEST-003: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "integration/TEST-003: Guideline Max % numeric fraction",
+   "pass": true,
+   "detail": "0.2"
+  },
+  {
+   "check": "integration/TEST-003: Expected EU",
+   "pass": true,
+   "detail": "1300.0 vs 1300"
+  },
+  {
+   "check": "integration/TEST-003: spend",
+   "pass": true,
+   "detail": "13000.0 vs 13000"
+  },
+  {
+   "check": "integration/TEST-003: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-003: pre-cannib GP",
+   "pass": true,
+   "detail": "2000.0 vs 2000"
+  },
+  {
+   "check": "integration/TEST-003: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-003: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-003: Approved Spend = oracle",
+   "pass": true,
+   "detail": "13000 vs 13000"
+  },
+  {
+   "check": "integration/TEST-003: Expected EU = oracle",
+   "pass": true,
+   "detail": "1300 vs 1300"
+  },
+  {
+   "check": "integration/TEST-003: Pre-Cannibalization GP (USD) = oracle",
+   "pass": true,
+   "detail": "2000 vs 2000"
+  },
+  {
+   "check": "integration/TEST-003: Expected GP = oracle",
+   "pass": true,
+   "detail": "2000 vs 2000"
+  },
+  {
+   "check": "integration/TEST-003: Expected iROI = oracle",
+   "pass": true,
+   "detail": "0.15384615384615385 vs 0.1538461538461539"
+  },
+  {
+   "check": "integration/TEST-008: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.1"
+  },
+  {
+   "check": "integration/TEST-008: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.3"
+  },
+  {
+   "check": "integration/TEST-008: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "integration/TEST-008: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "integration/TEST-008: Guideline Max % numeric fraction",
+   "pass": true,
+   "detail": "0.2"
+  },
+  {
+   "check": "integration/TEST-008: Expected EU",
+   "pass": true,
+   "detail": "1300.0 vs 1300"
+  },
+  {
+   "check": "integration/TEST-008: spend",
+   "pass": true,
+   "detail": "13000.0 vs 13000"
+  },
+  {
+   "check": "integration/TEST-008: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-008: pre-cannib GP",
+   "pass": true,
+   "detail": "2000.0 vs 2000"
+  },
+  {
+   "check": "integration/TEST-008: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-008: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-008: Approved Spend = oracle",
+   "pass": true,
+   "detail": "13000 vs 13000"
+  },
+  {
+   "check": "integration/TEST-008: Expected EU = oracle",
+   "pass": true,
+   "detail": "1300 vs 1300"
+  },
+  {
+   "check": "integration/TEST-008: Pre-Cannibalization GP (USD) = oracle",
+   "pass": true,
+   "detail": "2000 vs 2000"
+  },
+  {
+   "check": "integration/TEST-008: Expected GP = oracle",
+   "pass": true,
+   "detail": "2000 vs 2000"
+  },
+  {
+   "check": "integration/TEST-008: Expected iROI = oracle",
+   "pass": true,
+   "detail": "0.15384615384615385 vs 0.1538461538461539"
+  },
+  {
+   "check": "integration/TEST-018: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.1"
+  },
+  {
+   "check": "integration/TEST-018: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.3"
+  },
+  {
+   "check": "integration/TEST-018: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "integration/TEST-018: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "integration/TEST-018: Guideline Max % numeric fraction",
+   "pass": true,
+   "detail": "0.2"
+  },
+  {
+   "check": "integration/TEST-018: Expected EU",
+   "pass": true,
+   "detail": "1300.0 vs 1300"
+  },
+  {
+   "check": "integration/TEST-018: spend",
+   "pass": true,
+   "detail": "13000.0 vs 13000"
+  },
+  {
+   "check": "integration/TEST-018: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-018: pre-cannib GP",
+   "pass": true,
+   "detail": "2000.0 vs 2000"
+  },
+  {
+   "check": "integration/TEST-018: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-018: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-018: Approved Spend = oracle",
+   "pass": true,
+   "detail": "13000 vs 13000"
+  },
+  {
+   "check": "integration/TEST-018: Expected EU = oracle",
+   "pass": true,
+   "detail": "1300 vs 1300"
+  },
+  {
+   "check": "integration/TEST-018: Pre-Cannibalization GP (USD) = oracle",
+   "pass": true,
+   "detail": "2000 vs 2000"
+  },
+  {
+   "check": "integration/TEST-018: Expected GP = oracle",
+   "pass": true,
+   "detail": "2000 vs 2000"
+  },
+  {
+   "check": "integration/TEST-018: Expected iROI = oracle",
+   "pass": true,
+   "detail": "0.15384615384615385 vs 0.1538461538461539"
+  },
+  {
+   "check": "integration/TEST-023: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.1"
+  },
+  {
+   "check": "integration/TEST-023: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.3"
+  },
+  {
+   "check": "integration/TEST-023: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "integration/TEST-023: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "integration/TEST-023: Guideline Max % numeric fraction",
+   "pass": true,
+   "detail": "0.2"
+  },
+  {
+   "check": "integration/TEST-023: Expected EU",
+   "pass": true,
+   "detail": "1300.0 vs 1300"
+  },
+  {
+   "check": "integration/TEST-023: spend",
+   "pass": true,
+   "detail": "13000.0 vs 13000"
+  },
+  {
+   "check": "integration/TEST-023: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-023: pre-cannib GP",
+   "pass": true,
+   "detail": "2000.0 vs 2000"
+  },
+  {
+   "check": "integration/TEST-023: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-023: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "integration/TEST-023: Approved Spend = oracle",
+   "pass": true,
+   "detail": "13000 vs 13000"
+  },
+  {
+   "check": "integration/TEST-023: Expected EU = oracle",
+   "pass": true,
+   "detail": "1300 vs 1300"
+  },
+  {
+   "check": "integration/TEST-023: Pre-Cannibalization GP (USD) = oracle",
+   "pass": true,
+   "detail": "2000 vs 2000"
+  },
+  {
+   "check": "integration/TEST-023: Expected GP = oracle",
+   "pass": true,
+   "detail": "2000 vs 2000"
+  },
+  {
+   "check": "integration/TEST-023: Expected iROI = oracle",
+   "pass": true,
+   "detail": "0.15384615384615385 vs 0.1538461538461539"
+  },
+  {
+   "check": "integration: test sheet rows are TEST AUTHORIZED",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: first sheet is Approved Plan",
+   "pass": true,
+   "detail": "['Approved Plan', 'Test Authorized (NOT APPROVED)', 'Read Me']"
+  },
+  {
+   "check": "e2e: header Promotion ID",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: header Period",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: header Channel",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: header SKU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: header Approved Discount %",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: header Approved Spend",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: header Expected EU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: header Expected Incremental EU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: header Expected GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: header Expected iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: header Approval Status",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: header Guideline Max %",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: unique IDs",
+   "pass": true,
+   "detail": "['TEST-003', 'TEST-008', 'TEST-018', 'TEST-023']"
+  },
+  {
+   "check": "e2e: only APPROVED",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e/TEST-003: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.1"
+  },
+  {
+   "check": "e2e/TEST-003: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.28"
+  },
+  {
+   "check": "e2e/TEST-003: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "e2e/TEST-003: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "e2e/TEST-003: Guideline Max % numeric fraction",
+   "pass": true,
+   "detail": "0.2"
+  },
+  {
+   "check": "e2e/TEST-003: Expected EU",
+   "pass": true,
+   "detail": "1280.0 vs 1280"
+  },
+  {
+   "check": "e2e/TEST-003: spend",
+   "pass": true,
+   "detail": "12800.0 vs 12800"
+  },
+  {
+   "check": "e2e/TEST-003: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e/TEST-003: pre-cannib GP",
+   "pass": true,
+   "detail": "1200.0 vs 1200"
+  },
+  {
+   "check": "e2e/TEST-003: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e/TEST-003: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e/TEST-008: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.1"
+  },
+  {
+   "check": "e2e/TEST-008: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.3"
+  },
+  {
+   "check": "e2e/TEST-008: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "e2e/TEST-008: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "e2e/TEST-008: Guideline Max % numeric fraction",
+   "pass": true,
+   "detail": "0.2"
+  },
+  {
+   "check": "e2e/TEST-008: Expected EU",
+   "pass": true,
+   "detail": "1300.0 vs 1300"
+  },
+  {
+   "check": "e2e/TEST-008: spend",
+   "pass": true,
+   "detail": "13000.0 vs 13000"
+  },
+  {
+   "check": "e2e/TEST-008: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e/TEST-008: pre-cannib GP",
+   "pass": true,
+   "detail": "2000.0 vs 2000"
+  },
+  {
+   "check": "e2e/TEST-008: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e/TEST-008: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e/TEST-018: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.1"
+  },
+  {
+   "check": "e2e/TEST-018: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.3"
+  },
+  {
+   "check": "e2e/TEST-018: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "e2e/TEST-018: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "e2e/TEST-018: Guideline Max % numeric fraction",
+   "pass": true,
+   "detail": "0.2"
+  },
+  {
+   "check": "e2e/TEST-018: Expected EU",
+   "pass": true,
+   "detail": "1300.0 vs 1300"
+  },
+  {
+   "check": "e2e/TEST-018: spend",
+   "pass": true,
+   "detail": "13000.0 vs 13000"
+  },
+  {
+   "check": "e2e/TEST-018: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e/TEST-018: pre-cannib GP",
+   "pass": true,
+   "detail": "2000.0 vs 2000"
+  },
+  {
+   "check": "e2e/TEST-018: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e/TEST-018: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e/TEST-023: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.1"
+  },
+  {
+   "check": "e2e/TEST-023: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.3"
+  },
+  {
+   "check": "e2e/TEST-023: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "e2e/TEST-023: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "e2e/TEST-023: Guideline Max % numeric fraction",
+   "pass": true,
+   "detail": "0.2"
+  },
+  {
+   "check": "e2e/TEST-023: Expected EU",
+   "pass": true,
+   "detail": "1300.0 vs 1300"
+  },
+  {
+   "check": "e2e/TEST-023: spend",
+   "pass": true,
+   "detail": "13000.0 vs 13000"
+  },
+  {
+   "check": "e2e/TEST-023: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e/TEST-023: pre-cannib GP",
+   "pass": true,
+   "detail": "2000.0 vs 2000"
+  },
+  {
+   "check": "e2e/TEST-023: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e/TEST-023: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e2e: test sheet rows are TEST AUTHORIZED",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

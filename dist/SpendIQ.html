@@ -949,14 +949,15 @@ table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
     const m = (depth) => econReady ? e.gsv - e.other - e.fundingBase * depth - e.cogs : null;
     const mD = d == null ? null : m(d), mCF = m(cf);
     const targetNeeded = c > 0;
+    const targetIdentified = !targetNeeded || !!(i.target?.exists ?? i.target?.valid);
     const targetOk = !targetNeeded || i.target?.valid && isNum(i.target?.margin);
     const mT = targetNeeded ? targetOk ? i.target.margin : null : 0;
     const vol = base != null && u != null ? base * (1 + u) : null;
     const inc = vol != null ? vol - base : null;
     const giveback = inc != null ? Math.max(0, inc) * f : null;
     const persistent = inc != null ? inc - giveback : null;
-    const cannibEU = persistent == null ? null : targetNeeded ? targetOk ? Math.max(0, persistent) * c : null : 0;
-    const netEU = persistent != null && cannibEU != null ? persistent - cannibEU : null;
+    const cannibEU = persistent == null ? null : targetNeeded ? targetIdentified ? Math.max(0, persistent) * c : null : 0;
+    const netEU = persistent != null && cannibEU != null && targetOk ? persistent - cannibEU : null;
     const spend = vol != null && d != null && fbOk ? vol * e.fundingBase * d : null;
     const cfSpend = base != null && fbOk ? base * e.fundingBase * cf : null;
     const promoGP = vol != null && mD != null ? vol * mD : null;
@@ -1431,8 +1432,8 @@ table.grid{border-collapse:collapse;width:100%;font-size:12.5px}
         if (tSku) {
           const te2 = econBundle(tSku.id, s.channel, ms);
           const margin = [te2.gsv, te2.other, te2.cogs].every(isNum) ? te2.gsv - te2.other - te2.cogs : null;
-          target = { valid: margin != null, margin, sku: tSku, tierLabel: te2.tierLabel };
-        } else target = { valid: false, margin: null, reason: s.cannibSku ? "Target equals promoted SKU or unknown" : "No target SKU" };
+          target = { exists: true, valid: margin != null, margin, sku: tSku, tierLabel: te2.tierLabel };
+        } else target = { exists: false, valid: false, margin: null, reason: s.cannibSku ? "Target equals promoted SKU or unknown" : "No target SKU" };
       }
       const hb = sku && s.channel ? cleanBaseline(ev, s.skuId, s.channel, beforeWk) : { weeklyEU: null, reason: "SKU or channel unmapped" };
       const historyBaselineEU = hb.weeklyEU != null && isNum(weeks) ? hb.weeklyEU * weeks : null;

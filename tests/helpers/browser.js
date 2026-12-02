@@ -37,6 +37,7 @@ export async function loadPackInUi(page, { withMemory = true } = {}) {
   await page.fill('#setFunding', '100');
   await page.selectOption('#setScale', '1');
   await page.selectOption('#setCaseUnit', 'PHYSICAL');
+  await page.$eval('#loadStatus', (e) => { e.textContent = 'starting'; });
   const t0 = Date.now();
   await page.click('#loadBtn');
   await page.waitForFunction(() => /complete|failed/i.test(document.querySelector('#loadStatus').textContent), null, { timeout: 180000 });

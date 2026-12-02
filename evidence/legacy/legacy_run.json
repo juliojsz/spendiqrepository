@@ -1,8 +1,5 @@
 {
- "loadMs": 4660,
- "st": "Load & Match complete",
- "health": "Session loaded. 30 planned promotions · 30 SKUs · 16,920 Trade Spend rows loaded.",
- "kpi": "PLANNED SPEND\n$402,000\nCommercial plan\nMODELED SPEND\n$213,500\nPartial scope · 24/30\nINCREMENTAL EU\n3,315\nVolume result\nINCREMENTAL GP\n$-91,400\nPartial scope · 23/30\nAPPROVED\n0 / 30\nFinal-plan scope",
+ "loadMs": 5560,
  "rows": [
   [
    "P01",
