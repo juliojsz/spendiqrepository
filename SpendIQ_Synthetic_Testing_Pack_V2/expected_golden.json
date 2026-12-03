@@ -1,0 +1,1553 @@
+{
+ "settings": {
+  "fx": 58.0,
+  "funding": 1,
+  "scale": 1000,
+  "caseUnit": "PHYSICAL",
+  "planUnit": "",
+  "forwardMode": "QUALITATIVE"
+ },
+ "tolerance": 1e-06,
+ "planned": {
+  "V2-P01": 3032.64,
+  "V2-P02": 3382.56,
+  "V2-P03": 4354.56,
+  "V2-P04": 3032.64,
+  "V2-P05": 3032.64,
+  "V2-P06": 2099.52,
+  "V2-P07": 810.0,
+  "V2-P08": 129.6,
+  "V2-P09": 1366.2,
+  "V2-P10": 1500.0,
+  "V2-P11": 1500.0,
+  "V2-P12": 1296.0,
+  "V2-P13": 1500.0,
+  "V2-P14": 2494.8,
+  "V2-P15": 1500.0,
+  "V2-P16": 1500.0
+ },
+ "plan": {
+  "V2-P01": {
+   "baselineEU": 120.0,
+   "uplift": 0.3,
+   "discount": 0.15,
+   "cfDiscount": 0.0,
+   "fundingBase": 120.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": 156.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 36.0,
+   "spend": 2808.0,
+   "cfSpend": 0.0,
+   "netGP": 1332.0,
+   "netIroi": 0.47435897435897434,
+   "beUplift": 0.18556701030927836,
+   "beUpliftBasic": 0.18556701030927836,
+   "decision": "APPROVE"
+  },
+  "V2-P02": {
+   "baselineEU": 120.0,
+   "uplift": 0.45,
+   "discount": 0.15,
+   "cfDiscount": 0.0,
+   "fundingBase": 120.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": 174.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 54.0,
+   "spend": 3132.0,
+   "cfSpend": 0.0,
+   "netGP": 3078.0,
+   "netIroi": 0.9827586206896551,
+   "beUplift": 0.18556701030927836,
+   "beUpliftBasic": 0.18556701030927836,
+   "decision": "TEST"
+  },
+  "V2-P03": {
+   "baselineEU": 120.0,
+   "uplift": 0.4,
+   "discount": 0.2,
+   "cfDiscount": 0.0,
+   "fundingBase": 120.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": 168.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 48.0,
+   "spend": 4032.0,
+   "cfSpend": 0.0,
+   "netGP": 1488.0,
+   "netIroi": 0.36904761904761907,
+   "beUplift": 0.26373626373626374,
+   "beUpliftBasic": 0.26373626373626374,
+   "decision": "OPTIMIZE"
+  },
+  "V2-P04": {
+   "baselineEU": 120.0,
+   "uplift": 0.3,
+   "discount": 0.15,
+   "cfDiscount": 0.0,
+   "fundingBase": 120.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": 156.0,
+   "giveback": 7.2,
+   "cannibEU": 7.2,
+   "netEU": 21.6,
+   "spend": 2808.0,
+   "cfSpend": 0.0,
+   "netGP": -324.0,
+   "netIroi": -0.11538461538461539,
+   "beUplift": 0.35294117647058826,
+   "beUpliftBasic": 0.18556701030927836,
+   "decision": "REDESIGN"
+  },
+  "V2-P05": {
+   "baselineEU": 120.0,
+   "uplift": 0.3,
+   "discount": 0.15,
+   "cfDiscount": 0.0,
+   "fundingBase": 120.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": 156.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 36.0,
+   "spend": 2808.0,
+   "cfSpend": 0.0,
+   "netGP": 1332.0,
+   "netIroi": 0.47435897435897434,
+   "beUplift": 0.18556701030927836,
+   "beUpliftBasic": 0.18556701030927836,
+   "decision": "APPROVE"
+  },
+  "V2-P06": {
+   "baselineEU": 56.0,
+   "uplift": 0.35,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": 257.1428571428571,
+   "gsv": 200.0,
+   "other": 30.0,
+   "cogs": 45.0,
+   "vol": 75.60000000000001,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 19.60000000000001,
+   "spend": 1944.0,
+   "cfSpend": 0.0,
+   "netGP": 506.0,
+   "netIroi": 0.2602880658436214,
+   "beUplift": 0.2589928057553958,
+   "beUpliftBasic": 0.2589928057553958,
+   "decision": "TEST"
+  },
+  "V2-P07": {
+   "baselineEU": 40.0,
+   "uplift": 0.25,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": 150.0,
+   "gsv": 210.0,
+   "other": 20.0,
+   "cogs": 50.0,
+   "vol": 50.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 10.0,
+   "spend": 750.0,
+   "cfSpend": 0.0,
+   "netGP": 650.0,
+   "netIroi": 0.8666666666666667,
+   "beUplift": 0.12,
+   "beUpliftBasic": 0.12,
+   "decision": "TEST"
+  },
+  "V2-P08": {
+   "baselineEU": 10.0,
+   "uplift": 0.2,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": 100.0,
+   "gsv": 150.0,
+   "other": 15.0,
+   "cogs": 30.0,
+   "vol": 12.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 2.0,
+   "spend": 120.0,
+   "cfSpend": 0.0,
+   "netGP": 90.0,
+   "netIroi": 0.75,
+   "beUplift": 0.10526315789473684,
+   "beUpliftBasic": 0.10526315789473684,
+   "decision": "TEST"
+  },
+  "V2-P09": {
+   "baselineEU": 100.0,
+   "uplift": 0.15,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": 110.0,
+   "gsv": 175.0,
+   "other": 22.0,
+   "cogs": 38.0,
+   "vol": 114.99999999999999,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 14.999999999999986,
+   "spend": 1265.0,
+   "cfSpend": 0.0,
+   "netGP": 459.9999999999982,
+   "netIroi": 0.3636363636363622,
+   "beUplift": 0.10576923076923077,
+   "beUpliftBasic": 0.10576923076923077,
+   "decision": "TEST"
+  },
+  "V2-P10": {
+   "baselineEU": null,
+   "uplift": 0.15,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": 110.0,
+   "gsv": 175.0,
+   "other": 22.0,
+   "cogs": 38.0,
+   "vol": null,
+   "giveback": null,
+   "cannibEU": null,
+   "netEU": null,
+   "spend": null,
+   "cfSpend": null,
+   "netGP": null,
+   "netIroi": null,
+   "beUplift": 0.10576923076923077,
+   "beUpliftBasic": 0.10576923076923077,
+   "decision": "DATA REVIEW"
+  },
+  "V2-P11": {
+   "baselineEU": 100.0,
+   "uplift": 0.2,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": null,
+   "gsv": 160.0,
+   "other": 20.0,
+   "cogs": 40.0,
+   "vol": 120.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 20.0,
+   "spend": null,
+   "cfSpend": null,
+   "netGP": null,
+   "netIroi": null,
+   "beUplift": null,
+   "beUpliftBasic": null,
+   "decision": "DATA REVIEW"
+  },
+  "V2-P12": {
+   "baselineEU": 100.0,
+   "uplift": 0.2,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": 100.0,
+   "gsv": 160.0,
+   "other": 20.0,
+   "cogs": null,
+   "vol": 120.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 20.0,
+   "spend": 1200.0,
+   "cfSpend": 0.0,
+   "netGP": null,
+   "netIroi": null,
+   "beUplift": null,
+   "beUpliftBasic": null,
+   "decision": "DATA REVIEW"
+  },
+  "V2-P13": {
+   "baselineEU": 60.0,
+   "uplift": 0.05,
+   "discount": 0.0,
+   "cfDiscount": 0.0,
+   "fundingBase": 140.0,
+   "gsv": 170.0,
+   "other": 20.0,
+   "cogs": 35.0,
+   "vol": 63.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 3.0,
+   "spend": 0.0,
+   "cfSpend": 0.0,
+   "netGP": 345.0,
+   "netIroi": null,
+   "beUplift": 0.0,
+   "beUpliftBasic": 0.0,
+   "decision": "REDESIGN"
+  },
+  "V2-P14": {
+   "baselineEU": 60.0,
+   "uplift": 0.1,
+   "discount": 0.25,
+   "cfDiscount": 0.0,
+   "fundingBase": 140.0,
+   "gsv": 170.0,
+   "other": 20.0,
+   "cogs": 35.0,
+   "vol": 66.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 6.0,
+   "spend": 2310.0,
+   "cfSpend": 0.0,
+   "netGP": -1620.0,
+   "netIroi": -0.7012987012987013,
+   "beUplift": 0.4375,
+   "beUpliftBasic": 0.4375,
+   "decision": "REDESIGN"
+  },
+  "V2-P15": {
+   "baselineEU": 120.0,
+   "uplift": null,
+   "discount": 0.15,
+   "cfDiscount": 0.0,
+   "fundingBase": 120.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": null,
+   "giveback": null,
+   "cannibEU": null,
+   "netEU": null,
+   "spend": null,
+   "cfSpend": 0.0,
+   "netGP": null,
+   "netIroi": null,
+   "beUplift": 0.18556701030927836,
+   "beUpliftBasic": 0.18556701030927836,
+   "decision": "DATA REVIEW"
+  },
+  "V2-P16": {
+   "baselineEU": null,
+   "uplift": 0.3,
+   "discount": 0.15,
+   "cfDiscount": 0.0,
+   "fundingBase": 120.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": null,
+   "giveback": null,
+   "cannibEU": null,
+   "netEU": null,
+   "spend": null,
+   "cfSpend": null,
+   "netGP": null,
+   "netIroi": null,
+   "beUplift": 0.18556701030927836,
+   "beUpliftBasic": 0.18556701030927836,
+   "decision": "DATA REVIEW"
+  }
+ },
+ "plan_funding60": {
+  "V2-P01": {
+   "baselineEU": 120.0,
+   "uplift": 0.3,
+   "discount": 0.15,
+   "cfDiscount": 0.0,
+   "fundingBase": 72.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": 156.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 36.0,
+   "spend": 1684.8,
+   "cfSpend": 0.0,
+   "netGP": 2455.199999999999,
+   "netIroi": 1.4572649572649568,
+   "beUplift": 0.10364683301343582,
+   "beUpliftBasic": 0.10364683301343582,
+   "decision": "APPROVE"
+  },
+  "V2-P02": {
+   "baselineEU": 120.0,
+   "uplift": 0.45,
+   "discount": 0.15,
+   "cfDiscount": 0.0,
+   "fundingBase": 72.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": 174.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 54.0,
+   "spend": 1879.1999999999998,
+   "cfSpend": 0.0,
+   "netGP": 4330.799999999999,
+   "netIroi": 2.304597701149425,
+   "beUplift": 0.10364683301343582,
+   "beUpliftBasic": 0.10364683301343582,
+   "decision": "TEST"
+  },
+  "V2-P03": {
+   "baselineEU": 120.0,
+   "uplift": 0.4,
+   "discount": 0.2,
+   "cfDiscount": 0.0,
+   "fundingBase": 72.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": 168.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 48.0,
+   "spend": 2419.2000000000003,
+   "cfSpend": 0.0,
+   "netGP": 3100.7999999999993,
+   "netIroi": 1.2817460317460314,
+   "beUplift": 0.14314115308151099,
+   "beUpliftBasic": 0.14314115308151099,
+   "decision": "OPTIMIZE"
+  },
+  "V2-P04": {
+   "baselineEU": 120.0,
+   "uplift": 0.3,
+   "discount": 0.15,
+   "cfDiscount": 0.0,
+   "fundingBase": 72.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": 156.0,
+   "giveback": 7.2,
+   "cannibEU": 7.2,
+   "netEU": 21.6,
+   "spend": 1684.8,
+   "cfSpend": 0.0,
+   "netGP": 799.1999999999989,
+   "netIroi": 0.47435897435897373,
+   "beUplift": 0.18556701030927858,
+   "beUpliftBasic": 0.10364683301343582,
+   "decision": "APPROVE"
+  },
+  "V2-P05": {
+   "baselineEU": 120.0,
+   "uplift": 0.3,
+   "discount": 0.15,
+   "cfDiscount": 0.0,
+   "fundingBase": 72.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": 156.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 36.0,
+   "spend": 1684.8,
+   "cfSpend": 0.0,
+   "netGP": 2455.199999999999,
+   "netIroi": 1.4572649572649568,
+   "beUplift": 0.10364683301343582,
+   "beUpliftBasic": 0.10364683301343582,
+   "decision": "APPROVE"
+  },
+  "V2-P06": {
+   "baselineEU": 56.0,
+   "uplift": 0.35,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": 154.28571428571425,
+   "gsv": 200.0,
+   "other": 30.0,
+   "cogs": 45.0,
+   "vol": 75.60000000000001,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 19.60000000000001,
+   "spend": 1166.3999999999999,
+   "cfSpend": 0.0,
+   "netGP": 1283.6000000000022,
+   "netIroi": 1.100480109739371,
+   "beUplift": 0.1408083441981746,
+   "beUpliftBasic": 0.1408083441981746,
+   "decision": "TEST"
+  },
+  "V2-P07": {
+   "baselineEU": 40.0,
+   "uplift": 0.25,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": 90.0,
+   "gsv": 210.0,
+   "other": 20.0,
+   "cogs": 50.0,
+   "vol": 50.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 10.0,
+   "spend": 450.0,
+   "cfSpend": 0.0,
+   "netGP": 950.0,
+   "netIroi": 2.111111111111111,
+   "beUplift": 0.06870229007633588,
+   "beUpliftBasic": 0.06870229007633588,
+   "decision": "TEST"
+  },
+  "V2-P08": {
+   "baselineEU": 10.0,
+   "uplift": 0.2,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": 60.0,
+   "gsv": 150.0,
+   "other": 15.0,
+   "cogs": 30.0,
+   "vol": 12.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 2.0,
+   "spend": 72.0,
+   "cfSpend": 0.0,
+   "netGP": 138.0,
+   "netIroi": 1.9166666666666667,
+   "beUplift": 0.06060606060606061,
+   "beUpliftBasic": 0.06060606060606061,
+   "decision": "TEST"
+  },
+  "V2-P09": {
+   "baselineEU": 100.0,
+   "uplift": 0.15,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": 66.0,
+   "gsv": 175.0,
+   "other": 22.0,
+   "cogs": 38.0,
+   "vol": 114.99999999999999,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 14.999999999999986,
+   "spend": 759.0,
+   "cfSpend": 0.0,
+   "netGP": 966.0,
+   "netIroi": 1.2727272727272727,
+   "beUplift": 0.060885608856088506,
+   "beUpliftBasic": 0.060885608856088506,
+   "decision": "TEST"
+  },
+  "V2-P10": {
+   "baselineEU": null,
+   "uplift": 0.15,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": 66.0,
+   "gsv": 175.0,
+   "other": 22.0,
+   "cogs": 38.0,
+   "vol": null,
+   "giveback": null,
+   "cannibEU": null,
+   "netEU": null,
+   "spend": null,
+   "cfSpend": null,
+   "netGP": null,
+   "netIroi": null,
+   "beUplift": 0.060885608856088506,
+   "beUpliftBasic": 0.060885608856088506,
+   "decision": "DATA REVIEW"
+  },
+  "V2-P11": {
+   "baselineEU": 100.0,
+   "uplift": 0.2,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": null,
+   "gsv": 160.0,
+   "other": 20.0,
+   "cogs": 40.0,
+   "vol": 120.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 20.0,
+   "spend": null,
+   "cfSpend": null,
+   "netGP": null,
+   "netIroi": null,
+   "beUplift": null,
+   "beUpliftBasic": null,
+   "decision": "DATA REVIEW"
+  },
+  "V2-P12": {
+   "baselineEU": 100.0,
+   "uplift": 0.2,
+   "discount": 0.1,
+   "cfDiscount": 0.0,
+   "fundingBase": 60.0,
+   "gsv": 160.0,
+   "other": 20.0,
+   "cogs": null,
+   "vol": 120.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 20.0,
+   "spend": 720.0,
+   "cfSpend": 0.0,
+   "netGP": null,
+   "netIroi": null,
+   "beUplift": null,
+   "beUpliftBasic": null,
+   "decision": "DATA REVIEW"
+  },
+  "V2-P13": {
+   "baselineEU": 60.0,
+   "uplift": 0.05,
+   "discount": 0.0,
+   "cfDiscount": 0.0,
+   "fundingBase": 84.0,
+   "gsv": 170.0,
+   "other": 20.0,
+   "cogs": 35.0,
+   "vol": 63.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 3.0,
+   "spend": 0.0,
+   "cfSpend": 0.0,
+   "netGP": 345.0,
+   "netIroi": null,
+   "beUplift": 0.0,
+   "beUpliftBasic": 0.0,
+   "decision": "REDESIGN"
+  },
+  "V2-P14": {
+   "baselineEU": 60.0,
+   "uplift": 0.1,
+   "discount": 0.25,
+   "cfDiscount": 0.0,
+   "fundingBase": 84.0,
+   "gsv": 170.0,
+   "other": 20.0,
+   "cogs": 35.0,
+   "vol": 66.0,
+   "giveback": 0.0,
+   "cannibEU": 0.0,
+   "netEU": 6.0,
+   "spend": 1386.0,
+   "cfSpend": 0.0,
+   "netGP": -696.0,
+   "netIroi": -0.5021645021645021,
+   "beUplift": 0.22340425531914893,
+   "beUpliftBasic": 0.22340425531914893,
+   "decision": "REDESIGN"
+  },
+  "V2-P15": {
+   "baselineEU": 120.0,
+   "uplift": null,
+   "discount": 0.15,
+   "cfDiscount": 0.0,
+   "fundingBase": 72.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": null,
+   "giveback": null,
+   "cannibEU": null,
+   "netEU": null,
+   "spend": null,
+   "cfSpend": 0.0,
+   "netGP": null,
+   "netIroi": null,
+   "beUplift": 0.10364683301343582,
+   "beUpliftBasic": 0.10364683301343582,
+   "decision": "DATA REVIEW"
+  },
+  "V2-P16": {
+   "baselineEU": null,
+   "uplift": 0.3,
+   "discount": 0.15,
+   "cfDiscount": 0.0,
+   "fundingBase": 72.0,
+   "gsv": 180.0,
+   "other": 25.0,
+   "cogs": 40.0,
+   "vol": null,
+   "giveback": null,
+   "cannibEU": null,
+   "netEU": null,
+   "spend": null,
+   "cfSpend": null,
+   "netGP": null,
+   "netIroi": null,
+   "beUplift": 0.10364683301343582,
+   "beUpliftBasic": 0.10364683301343582,
+   "decision": "DATA REVIEW"
+  }
+ },
+ "modes": [
+  {
+   "promoId": "V2-P01",
+   "mode": "A",
+   "discount": 0.15,
+   "note": "A at evidenced 15% \u2192 observed median uplift",
+   "expect": {
+    "baselineEU": 120.0,
+    "uplift": 0.3,
+    "discount": 0.15,
+    "cfDiscount": 0.0,
+    "fundingBase": 120.0,
+    "gsv": 180.0,
+    "other": 25.0,
+    "cogs": 40.0,
+    "vol": 156.0,
+    "giveback": 0.0,
+    "cannibEU": 0.0,
+    "netEU": 36.0,
+    "spend": 2808.0,
+    "cfSpend": 0.0,
+    "netGP": 1332.0,
+    "netIroi": 0.47435897435897434,
+    "beUplift": 0.18556701030927836,
+    "beUpliftBasic": 0.18556701030927836,
+    "decision": "APPROVE"
+   }
+  },
+  {
+   "promoId": "V2-P01",
+   "mode": "A",
+   "discount": 0.1,
+   "note": "A at evidenced 10% (MEDIUM point)",
+   "expect": {
+    "baselineEU": 120.0,
+    "uplift": 0.18,
+    "discount": 0.1,
+    "cfDiscount": 0.0,
+    "fundingBase": 120.0,
+    "gsv": 180.0,
+    "other": 25.0,
+    "cogs": 40.0,
+    "vol": 141.6,
+    "giveback": 0.0,
+    "cannibEU": 0.0,
+    "netEU": 21.599999999999994,
+    "spend": 1699.2,
+    "cfSpend": 0.0,
+    "netGP": 784.7999999999993,
+    "netIroi": 0.46186440677966056,
+    "beUplift": 0.11650485436893204,
+    "beUpliftBasic": 0.11650485436893204,
+    "decision": "APPROVE"
+   }
+  },
+  {
+   "promoId": "V2-P01",
+   "mode": "A",
+   "discount": 0.2,
+   "note": "A at unevidenced 20% \u2192 N.A., not fabricated",
+   "expect": {
+    "baselineEU": 120.0,
+    "uplift": null,
+    "discount": 0.2,
+    "cfDiscount": 0.0,
+    "fundingBase": 120.0,
+    "gsv": 180.0,
+    "other": 25.0,
+    "cogs": 40.0,
+    "vol": null,
+    "giveback": null,
+    "cannibEU": null,
+    "netEU": null,
+    "spend": null,
+    "cfSpend": 0.0,
+    "netGP": null,
+    "netIroi": null,
+    "beUplift": 0.26373626373626374,
+    "beUpliftBasic": 0.26373626373626374,
+    "decision": "DATA REVIEW"
+   }
+  },
+  {
+   "promoId": "V2-P09",
+   "mode": "A",
+   "discount": 0.1,
+   "note": "A on habitual SKU: no clean prior baseline \u2192 N.A.",
+   "expect": {
+    "baselineEU": 100.0,
+    "uplift": null,
+    "discount": 0.1,
+    "cfDiscount": 0.0,
+    "fundingBase": 110.0,
+    "gsv": 175.0,
+    "other": 22.0,
+    "cogs": 38.0,
+    "vol": null,
+    "giveback": null,
+    "cannibEU": null,
+    "netEU": null,
+    "spend": null,
+    "cfSpend": 0.0,
+    "netGP": null,
+    "netIroi": null,
+    "beUplift": 0.10576923076923077,
+    "beUpliftBasic": 0.10576923076923077,
+    "decision": "DATA REVIEW"
+   }
+  },
+  {
+   "promoId": "V2-P01",
+   "mode": "B",
+   "discount": 0.15,
+   "note": "B: counterfactual = median promoted depth (26 wks)",
+   "expect": {
+    "baselineEU": 120.0,
+    "uplift": 0.3,
+    "discount": 0.15,
+    "cfDiscount": 0.15,
+    "fundingBase": 120.0,
+    "gsv": 180.0,
+    "other": 25.0,
+    "cogs": 40.0,
+    "vol": 156.0,
+    "giveback": 0.0,
+    "cannibEU": 0.0,
+    "netEU": 36.0,
+    "spend": 2808.0,
+    "cfSpend": 2160.0,
+    "netGP": 3492.0,
+    "netIroi": 1.2435897435897436,
+    "beUplift": 0.0,
+    "beUpliftBasic": 0.0,
+    "decision": "APPROVE"
+   }
+  },
+  {
+   "promoId": "V2-P09",
+   "mode": "B",
+   "discount": 0.1,
+   "note": "B on habitual SKU: counterfactual = habitual 10%",
+   "expect": {
+    "baselineEU": 100.0,
+    "uplift": 0.15,
+    "discount": 0.1,
+    "cfDiscount": 0.1,
+    "fundingBase": 110.0,
+    "gsv": 175.0,
+    "other": 22.0,
+    "cogs": 38.0,
+    "vol": 114.99999999999999,
+    "giveback": 0.0,
+    "cannibEU": 0.0,
+    "netEU": 14.999999999999986,
+    "spend": 1265.0,
+    "cfSpend": 1100.0,
+    "netGP": 1559.9999999999982,
+    "netIroi": 1.2332015810276666,
+    "beUplift": 0.0,
+    "beUpliftBasic": 0.0,
+    "decision": "TEST"
+   }
+  },
+  {
+   "promoId": "V2-P09",
+   "mode": "B",
+   "discount": 0.05,
+   "note": "B shallower than habitual: spend saving",
+   "expect": {
+    "baselineEU": 100.0,
+    "uplift": 0.15,
+    "discount": 0.05,
+    "cfDiscount": 0.1,
+    "fundingBase": 110.0,
+    "gsv": 175.0,
+    "other": 22.0,
+    "cogs": 38.0,
+    "vol": 114.99999999999999,
+    "giveback": 0.0,
+    "cannibEU": 0.0,
+    "netEU": 14.999999999999986,
+    "spend": 632.5,
+    "cfSpend": 1100.0,
+    "netGP": 2192.499999999998,
+    "netIroi": 3.4664031620553333,
+    "beUplift": -0.0502283105022831,
+    "beUpliftBasic": -0.0502283105022831,
+    "decision": "TEST"
+   }
+  },
+  {
+   "promoId": "V2-P01",
+   "mode": "C",
+   "discount": 0.15,
+   "note": "C: commercial assumption",
+   "expect": {
+    "baselineEU": 120.0,
+    "uplift": 0.3,
+    "discount": 0.15,
+    "cfDiscount": 0.0,
+    "fundingBase": 120.0,
+    "gsv": 180.0,
+    "other": 25.0,
+    "cogs": 40.0,
+    "vol": 156.0,
+    "giveback": 0.0,
+    "cannibEU": 0.0,
+    "netEU": 36.0,
+    "spend": 2808.0,
+    "cfSpend": 0.0,
+    "netGP": 1332.0,
+    "netIroi": 0.47435897435897434,
+    "beUplift": 0.18556701030927836,
+    "beUpliftBasic": 0.18556701030927836,
+    "decision": "APPROVE"
+   }
+  },
+  {
+   "promoId": "V2-P01",
+   "mode": "D",
+   "discount": 0.15,
+   "note": "D: break-even only",
+   "expect": {
+    "baselineEU": 120.0,
+    "uplift": null,
+    "discount": 0.15,
+    "cfDiscount": 0.0,
+    "fundingBase": 120.0,
+    "gsv": 180.0,
+    "other": 25.0,
+    "cogs": 40.0,
+    "vol": null,
+    "giveback": null,
+    "cannibEU": null,
+    "netEU": null,
+    "spend": null,
+    "cfSpend": 0.0,
+    "netGP": null,
+    "netIroi": null,
+    "beUplift": 0.18556701030927836,
+    "beUpliftBasic": 0.18556701030927836,
+    "decision": "TEST"
+   }
+  },
+  {
+   "promoId": "V2-P04",
+   "mode": "D",
+   "discount": 0.15,
+   "note": "D with forward buying + cannibalization",
+   "expect": {
+    "baselineEU": 120.0,
+    "uplift": null,
+    "discount": 0.15,
+    "cfDiscount": 0.0,
+    "fundingBase": 120.0,
+    "gsv": 180.0,
+    "other": 25.0,
+    "cogs": 40.0,
+    "vol": null,
+    "giveback": null,
+    "cannibEU": null,
+    "netEU": null,
+    "spend": null,
+    "cfSpend": 0.0,
+    "netGP": null,
+    "netIroi": null,
+    "beUplift": 0.35294117647058826,
+    "beUpliftBasic": 0.18556701030927836,
+    "decision": "TEST"
+   }
+  }
+ ],
+ "policy": [
+  {
+   "promoId": "V2-P01",
+   "policy": {
+    "maxDiscount": 0.12
+   },
+   "note": "policy cap below depth \u2192 OPTIMIZE",
+   "decision": "OPTIMIZE"
+  },
+  {
+   "promoId": "V2-P01",
+   "policy": {
+    "hurdle": 0.6
+   },
+   "note": "hurdle above net iROI \u2192 REDESIGN",
+   "decision": "REDESIGN"
+  },
+  {
+   "promoId": "V2-P07",
+   "policy": {
+    "requireEvidence": false
+   },
+   "note": "LOW confidence caps at TEST",
+   "decision": "TEST"
+  },
+  {
+   "promoId": "V2-P06",
+   "policy": {
+    "requireEvidence": false
+   },
+   "note": "MEDIUM confidence may APPROVE",
+   "decision": "APPROVE"
+  }
+ ],
+ "sensitivity": {
+  "V2-P01": {
+   "habitualDepth": 0.15,
+   "rows": [
+    {
+     "d": 0.0,
+     "beAbsolute": 0.0,
+     "beHabitual": -0.1565217391304348
+    },
+    {
+     "d": 0.025,
+     "beAbsolute": 0.026785714285714284,
+     "beHabitual": -0.13392857142857142
+    },
+    {
+     "d": 0.05,
+     "beAbsolute": 0.05504587155963303,
+     "beHabitual": -0.11009174311926606
+    },
+    {
+     "d": 0.07500000000000001,
+     "beAbsolute": 0.08490566037735849,
+     "beHabitual": -0.08490566037735849
+    },
+    {
+     "d": 0.1,
+     "beAbsolute": 0.11650485436893204,
+     "beHabitual": -0.05825242718446602
+    },
+    {
+     "d": 0.125,
+     "beAbsolute": 0.15,
+     "beHabitual": -0.03
+    },
+    {
+     "d": 0.15000000000000002,
+     "beAbsolute": 0.18556701030927836,
+     "beHabitual": 0.0
+    },
+    {
+     "d": 0.17500000000000002,
+     "beAbsolute": 0.22340425531914893,
+     "beHabitual": 0.031914893617021274
+    },
+    {
+     "d": 0.2,
+     "beAbsolute": 0.26373626373626374,
+     "beHabitual": 0.06593406593406594
+    },
+    {
+     "d": 0.225,
+     "beAbsolute": 0.3068181818181818,
+     "beHabitual": 0.10227272727272728
+    },
+    {
+     "d": 0.25,
+     "beAbsolute": 0.35294117647058826,
+     "beHabitual": 0.1411764705882353
+    },
+    {
+     "d": 0.275,
+     "beAbsolute": 0.4024390243902439,
+     "beHabitual": 0.18292682926829268
+    },
+    {
+     "d": 0.30000000000000004,
+     "beAbsolute": 0.45569620253164556,
+     "beHabitual": 0.22784810126582278
+    },
+    {
+     "d": 0.325,
+     "beAbsolute": 0.5131578947368421,
+     "beHabitual": 0.27631578947368424
+    },
+    {
+     "d": 0.35000000000000003,
+     "beAbsolute": 0.5753424657534246,
+     "beHabitual": 0.3287671232876712
+    },
+    {
+     "d": 0.375,
+     "beAbsolute": 0.6428571428571429,
+     "beHabitual": 0.38571428571428573
+    },
+    {
+     "d": 0.4,
+     "beAbsolute": 0.7164179104477612,
+     "beHabitual": 0.44776119402985076
+    }
+   ]
+  },
+  "V2-P04": {
+   "habitualDepth": 0.15,
+   "rows": [
+    {
+     "d": 0.0,
+     "beAbsolute": 0.0,
+     "beHabitual": -0.24793388429752067
+    },
+    {
+     "d": 0.025,
+     "beAbsolute": 0.045454545454545456,
+     "beHabitual": -0.21551724137931036
+    },
+    {
+     "d": 0.05,
+     "beAbsolute": 0.09523809523809523,
+     "beHabitual": -0.1801801801801802
+    },
+    {
+     "d": 0.07500000000000001,
+     "beAbsolute": 0.15,
+     "beHabitual": -0.14150943396226418
+    },
+    {
+     "d": 0.1,
+     "beAbsolute": 0.21052631578947367,
+     "beHabitual": -0.09900990099009901
+    },
+    {
+     "d": 0.125,
+     "beAbsolute": 0.2777777777777778,
+     "beHabitual": -0.052083333333333336
+    },
+    {
+     "d": 0.15000000000000002,
+     "beAbsolute": 0.35294117647058826,
+     "beHabitual": 0.0
+    },
+    {
+     "d": 0.17500000000000002,
+     "beAbsolute": 0.4375,
+     "beHabitual": 0.058139534883720936
+    },
+    {
+     "d": 0.2,
+     "beAbsolute": 0.5333333333333333,
+     "beHabitual": 0.12345679012345681
+    },
+    {
+     "d": 0.225,
+     "beAbsolute": 0.6428571428571429,
+     "beHabitual": 0.1973684210526316
+    },
+    {
+     "d": 0.25,
+     "beAbsolute": 0.7692307692307693,
+     "beHabitual": 0.28169014084507044
+    },
+    {
+     "d": 0.275,
+     "beAbsolute": 0.9166666666666666,
+     "beHabitual": 0.37878787878787884
+    },
+    {
+     "d": 0.30000000000000004,
+     "beAbsolute": 1.0909090909090908,
+     "beHabitual": 0.4918032786885247
+    },
+    {
+     "d": 0.325,
+     "beAbsolute": 1.3,
+     "beHabitual": 0.6250000000000001
+    },
+    {
+     "d": 0.35000000000000003,
+     "beAbsolute": 1.5555555555555556,
+     "beHabitual": 0.7843137254901962
+    },
+    {
+     "d": 0.375,
+     "beAbsolute": 1.875,
+     "beHabitual": 0.9782608695652176
+    },
+    {
+     "d": 0.4,
+     "beAbsolute": 2.2857142857142856,
+     "beHabitual": 1.2195121951219514
+    }
+   ]
+  },
+  "V2-P09": {
+   "habitualDepth": 0.1,
+   "rows": [
+    {
+     "d": 0.0,
+     "beAbsolute": 0.0,
+     "beHabitual": -0.09565217391304348
+    },
+    {
+     "d": 0.025,
+     "beAbsolute": 0.024498886414253896,
+     "beHabitual": -0.07349665924276169
+    },
+    {
+     "d": 0.05,
+     "beAbsolute": 0.0502283105022831,
+     "beHabitual": -0.0502283105022831
+    },
+    {
+     "d": 0.07500000000000001,
+     "beAbsolute": 0.07728337236533958,
+     "beHabitual": -0.02576112412177986
+    },
+    {
+     "d": 0.1,
+     "beAbsolute": 0.10576923076923077,
+     "beHabitual": 0.0
+    },
+    {
+     "d": 0.125,
+     "beAbsolute": 0.13580246913580246,
+     "beHabitual": 0.027160493827160494
+    },
+    {
+     "d": 0.15000000000000002,
+     "beAbsolute": 0.16751269035532995,
+     "beHabitual": 0.05583756345177665
+    },
+    {
+     "d": 0.17500000000000002,
+     "beAbsolute": 0.2010443864229765,
+     "beHabitual": 0.08616187989556136
+    },
+    {
+     "d": 0.2,
+     "beAbsolute": 0.23655913978494625,
+     "beHabitual": 0.11827956989247312
+    },
+    {
+     "d": 0.225,
+     "beAbsolute": 0.2742382271468144,
+     "beHabitual": 0.1523545706371191
+    },
+    {
+     "d": 0.25,
+     "beAbsolute": 0.3142857142857143,
+     "beHabitual": 0.18857142857142858
+    },
+    {
+     "d": 0.275,
+     "beAbsolute": 0.35693215339233036,
+     "beHabitual": 0.22713864306784662
+    },
+    {
+     "d": 0.30000000000000004,
+     "beAbsolute": 0.4024390243902439,
+     "beHabitual": 0.2682926829268293
+    },
+    {
+     "d": 0.325,
+     "beAbsolute": 0.45110410094637227,
+     "beHabitual": 0.31230283911671924
+    },
+    {
+     "d": 0.35000000000000003,
+     "beAbsolute": 0.5032679738562091,
+     "beHabitual": 0.35947712418300654
+    },
+    {
+     "d": 0.375,
+     "beAbsolute": 0.559322033898305,
+     "beHabitual": 0.4101694915254237
+    },
+    {
+     "d": 0.4,
+     "beAbsolute": 0.6197183098591549,
+     "beHabitual": 0.4647887323943662
+    }
+   ]
+  }
+ },
+ "portfolio": {
+  "allPlan": {
+   "validN": 10,
+   "absolute": {
+    "n": 10,
+    "netGP": 6991.999999999998,
+    "spend": 21977.0,
+    "netIroi": 0.3181507940119215,
+    "netEU": 248.2
+   },
+   "marginal": {
+    "n": 0,
+    "netGP": null,
+    "spend": null,
+    "netIroi": null,
+    "netEU": null
+   },
+   "comparable": true,
+   "netGP": 6991.999999999998,
+   "modeledSpend": 21977.0,
+   "netIroi": 0.3181507940119215,
+   "incEU": 248.2
+  },
+  "mixed": {
+   "validN": 11,
+   "absolute": {
+    "n": 10,
+    "netGP": 6991.999999999998,
+    "spend": 21977.0,
+    "netIroi": 0.3181507940119215,
+    "netEU": 248.2
+   },
+   "marginal": {
+    "n": 1,
+    "netGP": 1559.9999999999982,
+    "spend": 1265.0,
+    "netIroi": 1.2332015810276666,
+    "netEU": 14.999999999999986
+   },
+   "comparable": false,
+   "netGP": 8551.999999999996,
+   "modeledSpend": 23242.0,
+   "netIroi": null,
+   "incEU": 263.2
+  }
+ },
+ "confidence": {
+  "770001|MODERNO": {
+   "level": "HIGH",
+   "failed": []
+  },
+  "770002|SMI": {
+   "level": "MEDIUM",
+   "failed": [
+    "Top customer share of EU"
+   ]
+  },
+  "770003|ON TRADE": {
+   "level": "LOW",
+   "failed": [
+    "Distinct weeks"
+   ]
+  },
+  "770004|DDR": {
+   "level": "INSUFFICIENT",
+   "failed": [
+    "Historical EU",
+    "Distinct weeks",
+    "Top customer share of EU"
+   ]
+  },
+  "770005|MODERNO": {
+   "level": "HIGH",
+   "failed": []
+  }
+ },
+ "evidence": {
+  "770001|MODERNO": [
+   {
+    "d": 0.1,
+    "n": 4,
+    "median": 0.18,
+    "q1": 0.18,
+    "q3": 0.18,
+    "confidence": "MEDIUM"
+   },
+   {
+    "d": 0.15,
+    "n": 8,
+    "median": 0.3,
+    "q1": 0.3,
+    "q3": 0.3,
+    "confidence": "HIGH"
+   }
+  ],
+  "770006|DDR": []
+ },
+ "habitual": {
+  "770006|DDR": {
+   "habitual": true,
+   "habitualDepth": 0.1,
+   "weeklyEU": null,
+   "habitualWeeklyEU": 34.5
+  },
+  "770001|MODERNO": {
+   "habitual": false,
+   "habitualDepth": 0.15,
+   "weeklyEU": 30.0
+  }
+ },
+ "units": [
+  {
+   "qty": 1440,
+   "unit": "BOTTLES",
+   "sku": "770001",
+   "eu": 120.0
+  },
+  {
+   "qty": 120,
+   "unit": "CASES",
+   "sku": "770001",
+   "eu": 120.0
+  },
+  {
+   "qty": 120,
+   "unit": "EU",
+   "sku": "770001",
+   "eu": 120.0
+  },
+  {
+   "qty": 120,
+   "unit": "CASES",
+   "sku": "770002",
+   "eu": 56.0
+  },
+  {
+   "qty": 336,
+   "unit": "BOTTLES",
+   "sku": "770002",
+   "eu": 26.133333333333333
+  },
+  {
+   "qty": 40,
+   "unit": "CASES",
+   "sku": "770003",
+   "eu": 53.333333333333336
+  },
+  {
+   "qty": 240,
+   "unit": "BOTTLES",
+   "sku": "770004",
+   "eu": 10.0
+  },
+  {
+   "qty": 10,
+   "unit": "PALLETS",
+   "sku": "770001",
+   "eu": null
+  }
+ ],
+ "trade": {
+  "linesRead": 209,
+  "duplicates": 1,
+  "grossPositiveDop": 1290610.5999999999,
+  "reversalsDop": -5000.0,
+  "netDop": 1285610.5999999999,
+  "netUsd": 22165.699999999997
+ },
+ "overlapCells": 22,
+ "skus": {
+  "770001": {
+   "key": "A",
+   "eupc": 1.0,
+   "listPerEU": 120.0,
+   "cogsEU": 40.0,
+   "G": 180.0,
+   "O": 25.0,
+   "margin": 115.0
+  },
+  "770002": {
+   "key": "B",
+   "eupc": 0.4666666666666667,
+   "listPerEU": 257.1428571428571,
+   "cogsEU": 45.0,
+   "G": 200.0,
+   "O": 30.0,
+   "margin": 125.0
+  },
+  "770003": {
+   "key": "C",
+   "eupc": 1.3333333333333333,
+   "listPerEU": 150.0,
+   "cogsEU": 50.0,
+   "G": 210.0,
+   "O": 20.0,
+   "margin": 140.0
+  },
+  "770004": {
+   "key": "D",
+   "eupc": 1.0,
+   "listPerEU": 100.0,
+   "cogsEU": 30.0,
+   "G": 150.0,
+   "O": 15.0,
+   "margin": 105.0
+  },
+  "770005": {
+   "key": "E",
+   "eupc": 0.5,
+   "listPerEU": 140.0,
+   "cogsEU": 35.0,
+   "G": 170.0,
+   "O": 20.0,
+   "margin": 115.0
+  },
+  "770006": {
+   "key": "F",
+   "eupc": 1.0,
+   "listPerEU": 110.0,
+   "cogsEU": 38.0,
+   "G": 175.0,
+   "O": 22.0,
+   "margin": 115.0
+  },
+  "770007": {
+   "key": "G",
+   "eupc": 1.0,
+   "listPerEU": 100.0,
+   "cogsEU": 40.0,
+   "G": 160.0,
+   "O": 20.0,
+   "margin": 100.0
+  },
+  "770008": {
+   "key": "H",
+   "eupc": 1.0,
+   "listPerEU": 100.0,
+   "cogsEU": null,
+   "G": 160.0,
+   "O": 20.0,
+   "margin": null
+  },
+  "770099": {
+   "key": "Z",
+   "eupc": 1.0,
+   "listPerEU": 100.0,
+   "cogsEU": 40.0,
+   "G": 150.0,
+   "O": 20.0,
+   "margin": 90.0
+  }
+ },
+ "planDecisionsRequireEvidenceOff": {
+  "V2-P01": "APPROVE",
+  "V2-P02": "APPROVE",
+  "V2-P03": "OPTIMIZE",
+  "V2-P04": "REDESIGN",
+  "V2-P05": "APPROVE",
+  "V2-P06": "APPROVE",
+  "V2-P07": "TEST",
+  "V2-P08": "TEST",
+  "V2-P09": "APPROVE",
+  "V2-P10": "DATA REVIEW",
+  "V2-P11": "DATA REVIEW",
+  "V2-P12": "DATA REVIEW",
+  "V2-P13": "REDESIGN",
+  "V2-P14": "REDESIGN",
+  "V2-P15": "DATA REVIEW",
+  "V2-P16": "DATA REVIEW"
+ }
+}

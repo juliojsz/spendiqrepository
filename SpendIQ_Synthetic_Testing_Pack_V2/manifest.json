@@ -1,0 +1,16 @@
+{
+  "SKU_Master_V2/SKU MAP": 9,
+  "Customer_Channel_Master_V2/CUSTOMER_MASTER": 13,
+  "Price_Master_V2/PRICE_MASTER": 9,
+  "COGS_Master_V2/COGS_MASTER": 8,
+  "Weekly_Sales_History_V2_H1/Weekly Sales History": 616,
+  "Weekly_Sales_History_V2_H2/Weekly Sales History": 579,
+  "Trade_Spend_V2/TRADE_SPEND": 209,
+  "Promo_Memory_V2/Promo Memory": 2,
+  "Promo_Planning_V2/1_PROMO_PLAN": 16,
+  "Expected_Results_V2/Golden Plan (funding 100%)": 16,
+  "Expected_Results_V2/Golden Plan (funding 60%)": 16,
+  "Expected_Results_V2/Modes A-D": 10,
+  "Expected_Results_V2/Confidence": 5,
+  "Expected_Results_V2/Design": 9
+}

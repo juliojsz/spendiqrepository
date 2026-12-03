@@ -40,13 +40,16 @@ export function optimize({ resp, policy = DEFAULT_POLICY, baseInput }) {
 
 /**
  * Economic recommendation: DATA REVIEW | OPTIMIZE | REDESIGN | TEST | APPROVE — with the rule that fired.
- * DATA REVIEW only for missing economics / baseline / cannibal target — never for a missing guideline.
+ * DATA REVIEW only for missing economics / baseline / cannibal target / depth / volume assumption — never for a missing guideline.
  */
 export function decide({ r, support, opt, discount, policy = DEFAULT_POLICY, mode, econConfidence = null }) {
   const hurdle = policy.hurdle ?? 0;
   if (!r.econReady || !r.baseReady) return { action: 'DATA REVIEW', reason: r.econReady ? 'Baseline missing.' : 'Economics incomplete (GSV, other deductions, COGS or funding base missing).' };
   if (!r.targetOk) return { action: 'DATA REVIEW', reason: 'Cannibalization > 0 without a valid target SKU with economics; net GP N.A.' };
   if (mode === 'D') return { action: 'TEST', reason: 'Break-even only — no volume assumption.' };
+  // a scenario without depth or volume assumption has NO result (N.A.) — it is not a zero-spend promotion and must not be approvable
+  if (r.blockers?.includes('DEPTH_MISSING')) return { action: 'DATA REVIEW', reason: 'Discount depth missing; modeled spend and net GP N.A.' };
+  if (r.blockers?.includes('UPLIFT_MISSING')) return { action: 'DATA REVIEW', reason: mode === 'A' ? 'Mode A: no observed historical response at this depth (not fabricated) — net GP N.A.; use mode C (commercial assumption) or D (break-even).' : 'Uplift missing (Expected_Uplift_% / Expected_Promo_Units blank); net GP N.A.' };
   if (!(r.spend > 0)) return { action: 'REDESIGN', reason: 'Zero modeled spend — not a priced promotion; iROI N.A.' };
   if (r.netGP == null) return { action: 'DATA REVIEW', reason: 'Net GP not computable.' };
   if (r.netIroi < 0) return { action: 'REDESIGN', reason: `Net iROI ${r.netIroi.toFixed(2)}x below break-even 0.00x.` };

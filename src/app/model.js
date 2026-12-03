@@ -57,6 +57,13 @@ export function createModel(src, settingsIn = {}) {
     const p = (priceBySku.get(sku) || []).find((x) => x.euFactor > 0);
     return p ? p.euFactor : null;
   };
+  // a PRICE_MASTER amount (distributor or GSV list) → USD per EU, honouring currency and Price_Unit (CASE | EU)
+  const usdPerEU = (p, amount) => {
+    if (!(amount > 0)) return null;
+    const usd = p.currency === 'USD' ? amount : settings.fx > 0 ? amount / settings.fx : null;
+    if (usd == null) return null;
+    return p.unit === 'EU' ? usd : p.euFactor > 0 ? usd / p.euFactor : null;
+  };
   const listPriceUsdPerCase = (sku, wk) => {
     const p = priceAt(sku, wk * 86400000);
     if (!p || !(p.distributor > 0)) return null;
@@ -110,8 +117,8 @@ export function createModel(src, settingsIn = {}) {
   function econBundle(sku, channel, ms) {
     const s = skuMap.get(sku);
     const p = priceAt(sku, ms);
-    const proxy = settings.allowProxy && p?.gsvList > 0 && p.euFactor > 0 && isNum(settings.proxyOtherPerEU)
-      ? { proxy: true, proxyGsv: (p.currency === 'USD' ? p.gsvList : p.gsvList / settings.fx) / p.euFactor, proxyOther: settings.proxyOtherPerEU, proxySource: 'Validated proxy: Diageo GSV list price / EU + user-validated other deductions' } : {};
+    const proxy = settings.allowProxy && p && usdPerEU(p, p.gsvList) != null && isNum(settings.proxyOtherPerEU)
+      ? { proxy: true, proxyGsv: usdPerEU(p, p.gsvList), proxyOther: settings.proxyOtherPerEU, proxySource: 'Validated proxy: Diageo GSV list price / EU + user-validated other deductions' } : {};
     const e = economicsFor(ev, sku, channel, proxy);
     const cogsRec = src.cogs.map.get(sku); // never another SKU's COGS
     const fb = fundingBaseFor(sku, ms);
@@ -271,8 +278,8 @@ export function createModel(src, settingsIn = {}) {
     for (const [key, p] of ev.profiles) {
       if (!key.endsWith('|*')) continue;
       const sku = key.slice(0, -2), pr = priceAt(sku, (ev.latestFinWeek ?? 0) * 86400000);
-      if (!(pr?.gsvList > 0) || !(pr.euFactor > 0)) continue;
-      const listPerEU = (pr.currency === 'USD' ? pr.gsvList : pr.gsvList / settings.fx) / pr.euFactor;
+      const listPerEU = pr ? usdPerEU(pr, pr.gsvList) : null;
+      if (!(listPerEU > 0)) continue;
       ratios.push(p.gsv / listPerEU);
     }
     if (!ratios.length) return { status: 'UNCHECKED', median: null, msg: 'No GSV list price to validate the GSV/NSV scale.' };
