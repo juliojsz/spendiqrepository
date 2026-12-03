@@ -214,14 +214,23 @@ export async function parsePromoMemory(wb) {
   const sheet = pickSheet(wb.sheetNames, ['Promo Memory'], { pattern: /MEMORY/ });
   if (!sheet) throw new Error('Promo Memory: sheet "Promo Memory" not found.');
   const rows = await wb.readSheet(sheet);
-  const spec = { market: ['Market'], fy: ['FY', 'Fiscal_Year'], period: ['Period'], channel: ['Channel'], sku: ['SKU', 'Internal_SKU'], realized: ['Realized iROI'], persistent: ['Persistent iROI'], action: ['Recommended Action'] };
+  const spec = { market: ['Market'], fy: ['FY', 'Fiscal_Year'], period: ['Period'], channel: ['Channel'], sku: ['SKU', 'Internal_SKU'], realized: ['Realized iROI'], persistent: ['Persistent iROI'], action: ['Recommended Action'],
+    confidence: ['Confidence'], spend: ['Trade Spend USD'], netIncEU: ['Net Incremental EU'] };
   const { headerRow, idx } = locateHeader(rows, spec, ['channel', 'sku'], { context: 'Promo Memory' });
-  const out = [];
+  const out = [], issues = [];
+  let notMeasured = 0;
   for (let r = headerRow + 1; r < rows.length; r++) {
     const row = rows[r];
     const sku = cleanId(cell(row, idx.sku));
     if (!sku) continue;
-    out.push({ market: text(cell(row, idx.market)), fy: text(cell(row, idx.fy)), period: text(cell(row, idx.period)), channel: canonicalChannel(cell(row, idx.channel)), sku, realized: num(cell(row, idx.realized)), persistent: num(cell(row, idx.persistent)), action: text(cell(row, idx.action)) });
+    // PromoIQ marks unmeasured economics with Confidence "N.A." but writes 0 in the iROI columns: read those as N.A., never as 0
+    const confidence = text(cell(row, idx.confidence)).toUpperCase();
+    const measured = !/^N\.?\s*A\.?$/.test(confidence);
+    if (!measured) notMeasured++;
+    out.push({ market: text(cell(row, idx.market)), fy: text(cell(row, idx.fy)), period: text(cell(row, idx.period)), channel: canonicalChannel(cell(row, idx.channel)), sku,
+      realized: measured ? num(cell(row, idx.realized)) : null, persistent: measured ? num(cell(row, idx.persistent)) : null, action: text(cell(row, idx.action)),
+      measured, confidence: confidence || null, spend: num(cell(row, idx.spend)), netIncEU: num(cell(row, idx.netIncEU)) });
   }
-  return { rows: out, issues: [], sheet };
+  if (notMeasured) issues.push(issue('warn', 'MEMORY_NOT_MEASURED', `${notMeasured} Promo Memory row(s) have Confidence "N.A." (economics not measured by PromoIQ); their iROI is read as N.A., not 0.`));
+  return { rows: out, issues, sheet };
 }

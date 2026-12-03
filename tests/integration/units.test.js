@@ -19,7 +19,7 @@ export const legacySrc = await loadSources({ ...masters(), history: { volume: [f
 const SETTINGS = { fx: exp.fx, scale: exp.scale, funding: 1, caseUnit: 'PHYSICAL', planUnit: '', forwardMode: 'QUALITATIVE' };
 const after = createModel(src, SETTINGS);
 // "before" = the defect: plan bottles interpreted as physical cases (no Volume_Unit, import unit = cases)
-const before = createModel({ ...src, planning: { ...src.planning, rows: src.planning.rows.map((r) => ({ ...r, volumeUnit: null })) } }, { ...SETTINGS, planUnit: 'PHYSICAL' });
+const before = createModel({ ...src, planning: { ...src.planning, rows: src.planning.rows.map((r) => ({ ...r, volumeUnit: null, volumeUnitRaw: '' })) } }, { ...SETTINGS, planUnit: 'PHYSICAL' });
 const near = (a, b, tol = 1e-6) => a != null && b != null && Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
 
 test('UNITS-FIX-01 plan V8 declares Volume_Unit = Bottles on every row; no import-unit setting needed', () => {
@@ -40,13 +40,13 @@ for (const e of exp.rows) {
     assert.ok(near(r.spend, ev.input.plannedSpend), 'modeled spend reconciles with commercial planned spend once units are right');
     assert.equal(r.giveback, 0, 'qualitative Forward_Buying_Risk is not a giveback rate');
     assert.match(ev.input.baselineSource, /bottles × [\d,]+ ml ÷ 9000/);
-    const b = before.evaluate(before.scenarioFromPlan({ ...p, volumeUnit: null }));
+    const b = before.evaluate(before.scenarioFromPlan({ ...p, volumeUnit: null, volumeUnitRaw: '' }));
     assert.ok(near(b.result.base, e.baseline_eu_if_read_as_cases), 'defect reproduced only when bottles are declared as cases');
   });
 }
 test('UNITS-FIX-REC before/after reconciliation over the same eligible universe', () => {
   const reg = (m, mut) => { const g = createRegistry(); for (const p of src.planning.rows) { const s = m.scenarioFromPlan(mut(p)); g.upsert(s, m.evaluate(s)); } return g.list(); };
-  const A = reg(after, (p) => p), B = reg(before, (p) => ({ ...p, volumeUnit: null }));
+  const A = reg(after, (p) => p), B = reg(before, (p) => ({ ...p, volumeUnit: null, volumeUnitRaw: '' }));
   const pa = portfolio(A), pb = portfolio(B);
   assert.equal(pa.validN, 5); assert.equal(pb.validN, 5);
   assert.ok(near(pa.modeledSpend, pa.plannedSpendValid), 'after: Σ modeled spend = Σ planned spend (same universe)');

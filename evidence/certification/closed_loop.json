@@ -1,0 +1,293 @@
+{
+ "truth": {
+  "sku": "770001",
+  "channel": "MODERNO",
+  "period": "FY27 P01",
+  "fx": 58,
+  "trade_spend_usd": 2808.0000000000005,
+  "incremental_cases": 36.00000000000003,
+  "net_incremental_eu": 36.00000000000003,
+  "note": "Designed truth: constant baseline, +30 % in 4 promo weeks, no post-promo dip. PromoIQ uses its own counterfactual ensemble; spend must match exactly, incremental volume within the stated tolerance."
+ },
+ "promoiqPreexistingErrors": [
+  "Cannot read properties of undefined (reading 'length')"
+ ],
+ "ingestion": {
+  "plan": [
+   {
+    "promotion_id": "V2-P01",
+    "market": "SYNTHETIC",
+    "fy": "FY27",
+    "period": "P01",
+    "channel": "MODERNO",
+    "sku": "770001",
+    "brand": "Golden Reserve 750",
+    "variant": "Golden Reserve 750 750ml",
+    "size": "750",
+    "mechanic": "Discount",
+    "approved_discount": 15,
+    "expected_uplift": 0.3,
+    "approved_spend": 2808,
+    "expected_eu": 156,
+    "expected_incremental_eu": 36,
+    "expected_gp": 1332.0000000000036,
+    "expected_iroi": 0.47435897435897567,
+    "guideline_max": null,
+    "guideline_status": "",
+    "approval_status": "APPROVED",
+    "source": "SpendIQ Approved Plan",
+    "product_label": "Golden Reserve 750 · Golden Reserve 750 750ml · 750",
+    "cannibalized_sku": "",
+    "cannibalization_pct": 0,
+    "approval_date": "2026-12-03T00:00:00.000Z"
+   },
+   {
+    "promotion_id": "V2-P03",
+    "market": "SYNTHETIC",
+    "fy": "FY27",
+    "period": "P01",
+    "channel": "MODERNO",
+    "sku": "770001",
+    "brand": "Golden Reserve 750",
+    "variant": "Golden Reserve 750 750ml",
+    "size": "750",
+    "mechanic": "Discount",
+    "approved_discount": 20,
+    "expected_uplift": 0.4,
+    "approved_spend": 4032,
+    "expected_eu": 168,
+    "expected_incremental_eu": 48,
+    "expected_gp": 1488.0000000000036,
+    "expected_iroi": 0.36904761904761996,
+    "guideline_max": null,
+    "guideline_status": "",
+    "approval_status": "APPROVED",
+    "source": "SpendIQ Approved Plan",
+    "product_label": "Golden Reserve 750 · Golden Reserve 750 750ml · 750",
+    "cannibalized_sku": "",
+    "cannibalization_pct": 0,
+    "approval_date": "2026-12-03T00:00:00.000Z"
+   }
+  ],
+  "validation": {
+   "required_fields": [],
+   "missing_fields": [],
+   "duplicate_ids": 0,
+   "approved_rows": 2,
+   "total_rows": 2,
+   "duplicate_id_values": [],
+   "missing_forecast_fields": []
+  },
+  "status": "READY"
+ },
+ "measurement": {
+  "progress": "Processing complete.",
+  "valueStatus": "FINANCIAL",
+  "learning": [
+   {
+    "channel": "MODERNO",
+    "sku": "770001",
+    "period": "FY27 P01",
+    "spend": 2808,
+    "netEU": 34.93990384615386,
+    "realized": 0,
+    "confidence": "N.A.",
+    "verdict": "REVIEW / REDUCE"
+   }
+  ],
+  "promoWeeks": [
+   {
+    "cust": "660001",
+    "baseline": 10,
+    "actual": 13,
+    "nsvCaseUsd": 137,
+    "gsvCaseUsd": 180,
+    "econ": true
+   },
+   {
+    "cust": "660001",
+    "baseline": 10.018028846153847,
+    "actual": 13,
+    "nsvCaseUsd": 137,
+    "gsvCaseUsd": 180,
+    "econ": true
+   },
+   {
+    "cust": "660001",
+    "baseline": 10.036057692307692,
+    "actual": 13,
+    "nsvCaseUsd": 137,
+    "gsvCaseUsd": 180,
+    "econ": true
+   },
+   {
+    "cust": "660001",
+    "baseline": 10.054086538461538,
+    "actual": 13,
+    "nsvCaseUsd": 137,
+    "gsvCaseUsd": 180,
+    "econ": true
+   },
+   {
+    "cust": "660002",
+    "baseline": 8,
+    "actual": 10.4,
+    "nsvCaseUsd": 137,
+    "gsvCaseUsd": 180,
+    "econ": true
+   },
+   {
+    "cust": "660002",
+    "baseline": 8.014423076923077,
+    "actual": 10.4,
+    "nsvCaseUsd": 137,
+    "gsvCaseUsd": 180,
+    "econ": true
+   },
+   {
+    "cust": "660002",
+    "baseline": 8.028846153846153,
+    "actual": 10.4,
+    "nsvCaseUsd": 137,
+    "gsvCaseUsd": 180,
+    "econ": true
+   },
+   {
+    "cust": "660002",
+    "baseline": 8.04326923076923,
+    "actual": 10.4,
+    "nsvCaseUsd": 137,
+    "gsvCaseUsd": 180,
+    "econ": true
+   },
+   {
+    "cust": "660003",
+    "baseline": 6,
+    "actual": 7.800000000000001,
+    "nsvCaseUsd": 136.99999999999997,
+    "gsvCaseUsd": 179.99999999999997,
+    "econ": true
+   },
+   {
+    "cust": "660003",
+    "baseline": 6.010817307692308,
+    "actual": 7.800000000000001,
+    "nsvCaseUsd": 136.99999999999997,
+    "gsvCaseUsd": 179.99999999999997,
+    "econ": true
+   },
+   {
+    "cust": "660003",
+    "baseline": 6.021634615384616,
+    "actual": 7.800000000000001,
+    "nsvCaseUsd": 136.99999999999997,
+    "gsvCaseUsd": 179.99999999999997,
+    "econ": true
+   },
+   {
+    "cust": "660003",
+    "baseline": 6.0324519230769225,
+    "actual": 7.800000000000001,
+    "nsvCaseUsd": 136.99999999999997,
+    "gsvCaseUsd": 179.99999999999997,
+    "econ": true
+   },
+   {
+    "cust": "660004",
+    "baseline": 6,
+    "actual": 7.800000000000001,
+    "nsvCaseUsd": 136.99999999999997,
+    "gsvCaseUsd": 179.99999999999997,
+    "econ": true
+   },
+   {
+    "cust": "660004",
+    "baseline": 6.010817307692308,
+    "actual": 7.800000000000001,
+    "nsvCaseUsd": 136.99999999999997,
+    "gsvCaseUsd": 179.99999999999997,
+    "econ": true
+   },
+   {
+    "cust": "660004",
+    "baseline": 6.021634615384616,
+    "actual": 7.800000000000001,
+    "nsvCaseUsd": 136.99999999999997,
+    "gsvCaseUsd": 179.99999999999997,
+    "econ": true
+   },
+   {
+    "cust": "660004",
+    "baseline": 6.0324519230769225,
+    "actual": 7.800000000000001,
+    "nsvCaseUsd": 136.99999999999997,
+    "gsvCaseUsd": 179.99999999999997,
+    "econ": true
+   }
+  ],
+  "episodes": [
+   {
+    "economics_ready": false,
+    "economics_coverage": 1,
+    "persistent_economics_ready": false
+   },
+   {
+    "economics_ready": false,
+    "economics_coverage": 1,
+    "persistent_economics_ready": false
+   },
+   {
+    "economics_ready": false,
+    "economics_coverage": 1,
+    "persistent_economics_ready": false
+   },
+   {
+    "economics_ready": false,
+    "economics_coverage": 1,
+    "persistent_economics_ready": false
+   }
+  ],
+  "postWeeksWithEconomics": 0,
+  "postWeeks": 16
+ },
+ "netEUDeviation": -0.029447115384615752,
+ "maxBaselineDeviation": 0.005408653846153744,
+ "PIQ_EXT_01": {
+  "episodeEconomicsReady": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "postWeeksWithEconomics": 0,
+  "postWeeks": 16,
+  "exportedRealized": 0,
+  "exportedConfidence": "N.A."
+ },
+ "spendiqIngestion": {
+  "rows": [
+   {
+    "market": "DR",
+    "fy": "FY27",
+    "period": "FY27 P01",
+    "channel": "MODERNO",
+    "sku": "770001",
+    "realized": null,
+    "persistent": null,
+    "action": "OPTIMIZE",
+    "measured": false,
+    "confidence": "N.A.",
+    "spend": 2808,
+    "netIncEU": 34.93990384615386
+   }
+  ],
+  "issues": [
+   {
+    "level": "warn",
+    "code": "MEMORY_NOT_MEASURED",
+    "msg": "1 Promo Memory row(s) have Confidence \"N.A.\" (economics not measured by PromoIQ); their iROI is read as N.A., not 0."
+   }
+  ],
+  "sheet": "Promo Memory"
+ }
+}

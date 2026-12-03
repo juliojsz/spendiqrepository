@@ -45,7 +45,7 @@ export function responseChart(el, { points, beLine, beLineHabitual = [], current
     if (cur.length > 1) segs.push(cur);
     let out = segs.map((sg) => `<polyline points="${sg.join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="${dash}"/>`).join('');
     if (offFrom) { out += `<path d="M${x(offFrom.d)} ${T + 14} l-5 8 h10 z" fill="${color}"/>`; notes.push(`${color === '#b3261e' ? 'Break-even' : 'Habitual break-even'} above the chart from ${pct(offFrom.d)} depth (${pct(offFrom.be, 0)} required there)`); }
-    if (belowTo) notes.push(`${color === '#b3261e' ? 'Break-even' : 'Habitual break-even'} below the chart up to ${pct(belowTo.d)} depth (negative: volume may fall ${pct(-belowTo.be, 0)} and still break even)`);
+    if (belowTo) notes.push(`${color === '#b3261e' ? 'Break-even' : 'Habitual break-even'} below the chart up to ${pct(belowTo.d)} depth (negative: volume may fall ${pct(-belowTo.be, 1)} and still break even)`);
     if (noneFrom != null && color === '#b3261e') { out = `<rect x="${x(noneFrom)}" y="${T}" width="${Math.max(2, x(Math.min(noneTo + 0.0125, xsMax)) - x(noneFrom))}" height="${H - T - B}" fill="#b3261e" opacity="0.06"/>` + out; notes.push(`No break-even possible from ${pct(noneFrom)} depth (promo GP per EU ≤ 0)`); }
     return out;
   };

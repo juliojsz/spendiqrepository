@@ -1,0 +1,6504 @@
+{
+ "comparisons": 1083,
+ "failed": 0,
+ "log": [
+  {
+   "label": "V2-P01 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · uplift",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · vol",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · netEU",
+   "expected": 36,
+   "actual": 36,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · spend",
+   "expected": 2808,
+   "actual": 2808,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · netGP",
+   "expected": 1332,
+   "actual": 1332.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · netIroi",
+   "expected": 0.47435897435897434,
+   "actual": 0.47435897435897567,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · beUplift",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · beUpliftBasic",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 · decision",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · uplift",
+   "expected": 0.45,
+   "actual": 0.45,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · vol",
+   "expected": 174,
+   "actual": 174,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · netEU",
+   "expected": 54,
+   "actual": 54,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · spend",
+   "expected": 3132,
+   "actual": 3132,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · netGP",
+   "expected": 3078,
+   "actual": 3078.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · netIroi",
+   "expected": 0.9827586206896551,
+   "actual": 0.9827586206896564,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · beUplift",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · beUpliftBasic",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · uplift",
+   "expected": 0.4,
+   "actual": 0.4,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · discount",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · vol",
+   "expected": 168,
+   "actual": 168,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · netEU",
+   "expected": 48,
+   "actual": 48,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · spend",
+   "expected": 4032,
+   "actual": 4032,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · netGP",
+   "expected": 1488,
+   "actual": 1488.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · netIroi",
+   "expected": 0.36904761904761907,
+   "actual": 0.36904761904761996,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · beUplift",
+   "expected": 0.26373626373626374,
+   "actual": 0.2637362637362634,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · beUpliftBasic",
+   "expected": 0.26373626373626374,
+   "actual": 0.2637362637362634,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 · decision",
+   "expected": "OPTIMIZE",
+   "actual": "OPTIMIZE",
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · uplift",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · vol",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · giveback",
+   "expected": 7.2,
+   "actual": 7.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · cannibEU",
+   "expected": 7.2,
+   "actual": 7.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · netEU",
+   "expected": 21.6,
+   "actual": 21.6,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · spend",
+   "expected": 2808,
+   "actual": 2808,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · netGP",
+   "expected": -324,
+   "actual": -323.99999999999716,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · netIroi",
+   "expected": -0.11538461538461539,
+   "actual": -0.11538461538461438,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · beUplift",
+   "expected": 0.35294117647058826,
+   "actual": 0.35294117647058765,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · beUpliftBasic",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 · decision",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · uplift",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · vol",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · netEU",
+   "expected": 36,
+   "actual": 36,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · spend",
+   "expected": 2808,
+   "actual": 2808,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · netGP",
+   "expected": 1332,
+   "actual": 1332.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · netIroi",
+   "expected": 0.47435897435897434,
+   "actual": 0.47435897435897567,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · beUplift",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · beUpliftBasic",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 · decision",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · baselineEU",
+   "expected": 56,
+   "actual": 56,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · uplift",
+   "expected": 0.35,
+   "actual": 0.35,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · fundingBase",
+   "expected": 257.1428571428571,
+   "actual": 257.1428571428571,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · gsv",
+   "expected": 200,
+   "actual": 200.00000000000026,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · other",
+   "expected": 30,
+   "actual": 30.00000000000008,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · cogs",
+   "expected": 45,
+   "actual": 45,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · vol",
+   "expected": 75.60000000000001,
+   "actual": 75.60000000000001,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · netEU",
+   "expected": 19.60000000000001,
+   "actual": 19.60000000000001,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · spend",
+   "expected": 1944,
+   "actual": 1944,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · netGP",
+   "expected": 506,
+   "actual": 506.00000000000364,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · netIroi",
+   "expected": 0.2602880658436214,
+   "actual": 0.2602880658436233,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · beUplift",
+   "expected": 0.2589928057553958,
+   "actual": 0.25899280575539535,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · beUpliftBasic",
+   "expected": 0.2589928057553958,
+   "actual": 0.25899280575539535,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · baselineEU",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · uplift",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · fundingBase",
+   "expected": 150,
+   "actual": 150,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · gsv",
+   "expected": 210,
+   "actual": 210,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · other",
+   "expected": 20,
+   "actual": 20.00000000000006,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · cogs",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · vol",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · netEU",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · spend",
+   "expected": 750,
+   "actual": 750,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · netGP",
+   "expected": 650,
+   "actual": 649.9999999999991,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · netIroi",
+   "expected": 0.8666666666666667,
+   "actual": 0.8666666666666655,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · beUplift",
+   "expected": 0.12,
+   "actual": 0.12000000000000005,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · beUpliftBasic",
+   "expected": 0.12,
+   "actual": 0.12000000000000005,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · baselineEU",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · uplift",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · fundingBase",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · gsv",
+   "expected": 150,
+   "actual": 150,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · other",
+   "expected": 15,
+   "actual": 15,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · cogs",
+   "expected": 30,
+   "actual": 30,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · vol",
+   "expected": 12,
+   "actual": 12,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · netEU",
+   "expected": 2,
+   "actual": 2,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · spend",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · netGP",
+   "expected": 90,
+   "actual": 90,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · netIroi",
+   "expected": 0.75,
+   "actual": 0.75,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · beUplift",
+   "expected": 0.10526315789473684,
+   "actual": 0.10526315789473684,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · beUpliftBasic",
+   "expected": 0.10526315789473684,
+   "actual": 0.10526315789473684,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · baselineEU",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · uplift",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · fundingBase",
+   "expected": 110,
+   "actual": 110,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · gsv",
+   "expected": 175,
+   "actual": 174.9999999999997,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · other",
+   "expected": 22,
+   "actual": 22.000000000000238,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · cogs",
+   "expected": 38,
+   "actual": 38,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · vol",
+   "expected": 114.99999999999999,
+   "actual": 114.99999999999999,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · netEU",
+   "expected": 14.999999999999986,
+   "actual": 14.999999999999986,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · spend",
+   "expected": 1265,
+   "actual": 1265,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · netGP",
+   "expected": 459.9999999999982,
+   "actual": 459.9999999999909,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · netIroi",
+   "expected": 0.3636363636363622,
+   "actual": 0.36363636363635643,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · beUplift",
+   "expected": 0.10576923076923077,
+   "actual": 0.10576923076923132,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · beUpliftBasic",
+   "expected": 0.10576923076923077,
+   "actual": 0.10576923076923132,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · baselineEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · uplift",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · fundingBase",
+   "expected": 110,
+   "actual": 110,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · gsv",
+   "expected": 175,
+   "actual": 174.9999999999997,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · other",
+   "expected": 22,
+   "actual": 22.000000000000238,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · cogs",
+   "expected": 38,
+   "actual": 38,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · vol",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · giveback",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · cannibEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · netEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · spend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · cfSpend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · beUplift",
+   "expected": 0.10576923076923077,
+   "actual": 0.10576923076923132,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · beUpliftBasic",
+   "expected": 0.10576923076923077,
+   "actual": 0.10576923076923132,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 · decision",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · baselineEU",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · uplift",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · fundingBase",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · gsv",
+   "expected": 160,
+   "actual": 160,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · other",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · vol",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · netEU",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · spend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · cfSpend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · beUplift",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · beUpliftBasic",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 · decision",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · baselineEU",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · uplift",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · fundingBase",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · gsv",
+   "expected": 160,
+   "actual": 160,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · other",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · cogs",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · vol",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · netEU",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · spend",
+   "expected": 1200,
+   "actual": 1200,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · beUplift",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · beUpliftBasic",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 · decision",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · baselineEU",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · uplift",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · discount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · fundingBase",
+   "expected": 140,
+   "actual": 140,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · gsv",
+   "expected": 170,
+   "actual": 170,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · other",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · cogs",
+   "expected": 35,
+   "actual": 35,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · vol",
+   "expected": 63,
+   "actual": 63,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · netEU",
+   "expected": 3,
+   "actual": 3,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · spend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · netGP",
+   "expected": 345,
+   "actual": 345,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · beUplift",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · beUpliftBasic",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 · decision",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · baselineEU",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · uplift",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · discount",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · fundingBase",
+   "expected": 140,
+   "actual": 140,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · gsv",
+   "expected": 170,
+   "actual": 170,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · other",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · cogs",
+   "expected": 35,
+   "actual": 35,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · vol",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · netEU",
+   "expected": 6,
+   "actual": 6,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · spend",
+   "expected": 2310,
+   "actual": 2310,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · netGP",
+   "expected": -1620,
+   "actual": -1620,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · netIroi",
+   "expected": -0.7012987012987013,
+   "actual": -0.7012987012987013,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · beUplift",
+   "expected": 0.4375,
+   "actual": 0.4375,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · beUpliftBasic",
+   "expected": 0.4375,
+   "actual": 0.4375,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 · decision",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · uplift",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · vol",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · giveback",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · cannibEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · netEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · spend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · beUplift",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · beUpliftBasic",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 · decision",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · baselineEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · uplift",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · vol",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · giveback",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · cannibEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · netEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · spend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · cfSpend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · beUplift",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · beUpliftBasic",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 · decision",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · uplift",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · fundingBase",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · vol",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · netEU",
+   "expected": 36,
+   "actual": 36,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · spend",
+   "expected": 1684.8,
+   "actual": 1684.8,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · netGP",
+   "expected": 2455.199999999999,
+   "actual": 2455.2000000000007,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · netIroi",
+   "expected": 1.4572649572649568,
+   "actual": 1.4572649572649576,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · beUplift",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · beUpliftBasic",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 F60 · decision",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · uplift",
+   "expected": 0.45,
+   "actual": 0.45,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · fundingBase",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · vol",
+   "expected": 174,
+   "actual": 174,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · netEU",
+   "expected": 54,
+   "actual": 54,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · spend",
+   "expected": 1879.1999999999998,
+   "actual": 1879.1999999999998,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · netGP",
+   "expected": 4330.799999999999,
+   "actual": 4330.800000000003,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · netIroi",
+   "expected": 2.304597701149425,
+   "actual": 2.304597701149427,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · beUplift",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · beUpliftBasic",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 F60 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · uplift",
+   "expected": 0.4,
+   "actual": 0.4,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · discount",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · fundingBase",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · vol",
+   "expected": 168,
+   "actual": 168,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · netEU",
+   "expected": 48,
+   "actual": 48,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · spend",
+   "expected": 2419.2000000000003,
+   "actual": 2419.2000000000003,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · netGP",
+   "expected": 3100.7999999999993,
+   "actual": 3100.800000000003,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · netIroi",
+   "expected": 1.2817460317460314,
+   "actual": 1.2817460317460327,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · beUplift",
+   "expected": 0.14314115308151099,
+   "actual": 0.14314115308151085,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · beUpliftBasic",
+   "expected": 0.14314115308151099,
+   "actual": 0.14314115308151085,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 F60 · decision",
+   "expected": "OPTIMIZE",
+   "actual": "OPTIMIZE",
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · uplift",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · fundingBase",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · vol",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · giveback",
+   "expected": 7.2,
+   "actual": 7.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · cannibEU",
+   "expected": 7.2,
+   "actual": 7.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · netEU",
+   "expected": 21.6,
+   "actual": 21.6,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · spend",
+   "expected": 1684.8,
+   "actual": 1684.8,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · netGP",
+   "expected": 799.1999999999989,
+   "actual": 799.1999999999998,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · netIroi",
+   "expected": 0.47435897435897373,
+   "actual": 0.4743589743589743,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · beUplift",
+   "expected": 0.18556701030927858,
+   "actual": 0.1855670103092783,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · beUpliftBasic",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 F60 · decision",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · uplift",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · fundingBase",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · vol",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · netEU",
+   "expected": 36,
+   "actual": 36,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · spend",
+   "expected": 1684.8,
+   "actual": 1684.8,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · netGP",
+   "expected": 2455.199999999999,
+   "actual": 2455.2000000000007,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · netIroi",
+   "expected": 1.4572649572649568,
+   "actual": 1.4572649572649576,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · beUplift",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · beUpliftBasic",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 F60 · decision",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · baselineEU",
+   "expected": 56,
+   "actual": 56,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · uplift",
+   "expected": 0.35,
+   "actual": 0.35,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · fundingBase",
+   "expected": 154.28571428571425,
+   "actual": 154.28571428571425,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · gsv",
+   "expected": 200,
+   "actual": 200.00000000000026,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · other",
+   "expected": 30,
+   "actual": 30.00000000000008,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · cogs",
+   "expected": 45,
+   "actual": 45,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · vol",
+   "expected": 75.60000000000001,
+   "actual": 75.60000000000001,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · netEU",
+   "expected": 19.60000000000001,
+   "actual": 19.60000000000001,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · spend",
+   "expected": 1166.3999999999999,
+   "actual": 1166.3999999999999,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · netGP",
+   "expected": 1283.6000000000022,
+   "actual": 1283.6000000000058,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · netIroi",
+   "expected": 1.100480109739371,
+   "actual": 1.1004801097393742,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · beUplift",
+   "expected": 0.1408083441981746,
+   "actual": 0.14080834419817437,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · beUpliftBasic",
+   "expected": 0.1408083441981746,
+   "actual": 0.14080834419817437,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 F60 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · baselineEU",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · uplift",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · fundingBase",
+   "expected": 90,
+   "actual": 90,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · gsv",
+   "expected": 210,
+   "actual": 210,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · other",
+   "expected": 20,
+   "actual": 20.00000000000006,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · cogs",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · vol",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · netEU",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · spend",
+   "expected": 450,
+   "actual": 450,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · netGP",
+   "expected": 950,
+   "actual": 949.9999999999991,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · netIroi",
+   "expected": 2.111111111111111,
+   "actual": 2.111111111111109,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · beUplift",
+   "expected": 0.06870229007633588,
+   "actual": 0.06870229007633591,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · beUpliftBasic",
+   "expected": 0.06870229007633588,
+   "actual": 0.06870229007633591,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 F60 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · baselineEU",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · uplift",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · fundingBase",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · gsv",
+   "expected": 150,
+   "actual": 150,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · other",
+   "expected": 15,
+   "actual": 15,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · cogs",
+   "expected": 30,
+   "actual": 30,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · vol",
+   "expected": 12,
+   "actual": 12,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · netEU",
+   "expected": 2,
+   "actual": 2,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · spend",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · netGP",
+   "expected": 138,
+   "actual": 138,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · netIroi",
+   "expected": 1.9166666666666667,
+   "actual": 1.9166666666666667,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · beUplift",
+   "expected": 0.06060606060606061,
+   "actual": 0.06060606060606061,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · beUpliftBasic",
+   "expected": 0.06060606060606061,
+   "actual": 0.06060606060606061,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 F60 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · baselineEU",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · uplift",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · fundingBase",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · gsv",
+   "expected": 175,
+   "actual": 174.9999999999997,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · other",
+   "expected": 22,
+   "actual": 22.000000000000238,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · cogs",
+   "expected": 38,
+   "actual": 38,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · vol",
+   "expected": 114.99999999999999,
+   "actual": 114.99999999999999,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · netEU",
+   "expected": 14.999999999999986,
+   "actual": 14.999999999999986,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · spend",
+   "expected": 759,
+   "actual": 759,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · netGP",
+   "expected": 966,
+   "actual": 965.9999999999909,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · netIroi",
+   "expected": 1.2727272727272727,
+   "actual": 1.2727272727272607,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · beUplift",
+   "expected": 0.060885608856088506,
+   "actual": 0.06088560885608881,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · beUpliftBasic",
+   "expected": 0.060885608856088506,
+   "actual": 0.06088560885608881,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 F60 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · baselineEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · uplift",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · fundingBase",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · gsv",
+   "expected": 175,
+   "actual": 174.9999999999997,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · other",
+   "expected": 22,
+   "actual": 22.000000000000238,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · cogs",
+   "expected": 38,
+   "actual": 38,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · vol",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · giveback",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · cannibEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · netEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · spend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · cfSpend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · beUplift",
+   "expected": 0.060885608856088506,
+   "actual": 0.06088560885608881,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · beUpliftBasic",
+   "expected": 0.060885608856088506,
+   "actual": 0.06088560885608881,
+   "pass": true
+  },
+  {
+   "label": "V2-P10 F60 · decision",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · baselineEU",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · uplift",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · fundingBase",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · gsv",
+   "expected": 160,
+   "actual": 160,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · other",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · vol",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · netEU",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · spend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · cfSpend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · beUplift",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · beUpliftBasic",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P11 F60 · decision",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · baselineEU",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · uplift",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · fundingBase",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · gsv",
+   "expected": 160,
+   "actual": 160,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · other",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · cogs",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · vol",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · netEU",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · spend",
+   "expected": 720,
+   "actual": 720,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · beUplift",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · beUpliftBasic",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P12 F60 · decision",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · baselineEU",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · uplift",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · discount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · fundingBase",
+   "expected": 84,
+   "actual": 84,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · gsv",
+   "expected": 170,
+   "actual": 170,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · other",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · cogs",
+   "expected": 35,
+   "actual": 35,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · vol",
+   "expected": 63,
+   "actual": 63,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · netEU",
+   "expected": 3,
+   "actual": 3,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · spend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · netGP",
+   "expected": 345,
+   "actual": 345,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · beUplift",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · beUpliftBasic",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 F60 · decision",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · baselineEU",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · uplift",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · discount",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · fundingBase",
+   "expected": 84,
+   "actual": 84,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · gsv",
+   "expected": 170,
+   "actual": 170,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · other",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · cogs",
+   "expected": 35,
+   "actual": 35,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · vol",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · netEU",
+   "expected": 6,
+   "actual": 6,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · spend",
+   "expected": 1386,
+   "actual": 1386,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · netGP",
+   "expected": -696,
+   "actual": -696,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · netIroi",
+   "expected": -0.5021645021645021,
+   "actual": -0.5021645021645021,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · beUplift",
+   "expected": 0.22340425531914893,
+   "actual": 0.22340425531914893,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · beUpliftBasic",
+   "expected": 0.22340425531914893,
+   "actual": 0.22340425531914893,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 F60 · decision",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · uplift",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · fundingBase",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · vol",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · giveback",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · cannibEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · netEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · spend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · beUplift",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · beUpliftBasic",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "V2-P15 F60 · decision",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · baselineEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · uplift",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · fundingBase",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · vol",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · giveback",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · cannibEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · netEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · spend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · cfSpend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · beUplift",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · beUpliftBasic",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "V2-P16 F60 · decision",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P01 reconcile",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 net GP bridge",
+   "expected": 1332.0000000000036,
+   "actual": 1332.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 reconcile",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P02 net GP bridge",
+   "expected": 3078.0000000000036,
+   "actual": 3078.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 reconcile",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P03 net GP bridge",
+   "expected": 1488.0000000000036,
+   "actual": 1488.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 reconcile",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 net GP bridge",
+   "expected": -323.99999999999716,
+   "actual": -323.99999999999716,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 reconcile",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P05 net GP bridge",
+   "expected": 1332.0000000000036,
+   "actual": 1332.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 reconcile",
+   "expected": 0,
+   "actual": 1.8189894035458565e-12,
+   "pass": true
+  },
+  {
+   "label": "V2-P06 net GP bridge",
+   "expected": 506.00000000000364,
+   "actual": 506.00000000000364,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 reconcile",
+   "expected": 0,
+   "actual": 9.094947017729282e-13,
+   "pass": true
+  },
+  {
+   "label": "V2-P07 net GP bridge",
+   "expected": 649.9999999999991,
+   "actual": 649.9999999999991,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 reconcile",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P08 net GP bridge",
+   "expected": 90,
+   "actual": 90,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 reconcile",
+   "expected": 0,
+   "actual": 1.8189894035458565e-12,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 net GP bridge",
+   "expected": 459.9999999999909,
+   "actual": 459.9999999999909,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 reconcile",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P13 net GP bridge",
+   "expected": 345,
+   "actual": 345,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 reconcile",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P14 net GP bridge",
+   "expected": -1620,
+   "actual": -1620,
+   "pass": true
+  },
+  {
+   "label": "A GSV/EU",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "A other deductions/EU",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "A EU/case",
+   "expected": 1,
+   "actual": 1,
+   "pass": true
+  },
+  {
+   "label": "A funding base/EU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "B GSV/EU",
+   "expected": 200,
+   "actual": 200.00000000000026,
+   "pass": true
+  },
+  {
+   "label": "B other deductions/EU",
+   "expected": 30,
+   "actual": 30.00000000000008,
+   "pass": true
+  },
+  {
+   "label": "B EU/case",
+   "expected": 0.4666666666666667,
+   "actual": 0.4666666666666667,
+   "pass": true
+  },
+  {
+   "label": "B funding base/EU",
+   "expected": 257.1428571428571,
+   "actual": 257.1428571428571,
+   "pass": true
+  },
+  {
+   "label": "C GSV/EU",
+   "expected": 210,
+   "actual": 210,
+   "pass": true
+  },
+  {
+   "label": "C other deductions/EU",
+   "expected": 20,
+   "actual": 20.00000000000006,
+   "pass": true
+  },
+  {
+   "label": "C EU/case",
+   "expected": 1.3333333333333333,
+   "actual": 1.3333333333333333,
+   "pass": true
+  },
+  {
+   "label": "C funding base/EU",
+   "expected": 150,
+   "actual": 150,
+   "pass": true
+  },
+  {
+   "label": "D GSV/EU",
+   "expected": 150,
+   "actual": 150,
+   "pass": true
+  },
+  {
+   "label": "D other deductions/EU",
+   "expected": 15,
+   "actual": 15,
+   "pass": true
+  },
+  {
+   "label": "D EU/case",
+   "expected": 1,
+   "actual": 1,
+   "pass": true
+  },
+  {
+   "label": "D funding base/EU",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "E GSV/EU",
+   "expected": 170,
+   "actual": 170,
+   "pass": true
+  },
+  {
+   "label": "E other deductions/EU",
+   "expected": 20,
+   "actual": 20,
+   "pass": true
+  },
+  {
+   "label": "E EU/case",
+   "expected": 0.5,
+   "actual": 0.5,
+   "pass": true
+  },
+  {
+   "label": "E funding base/EU",
+   "expected": 140,
+   "actual": 140,
+   "pass": true
+  },
+  {
+   "label": "F GSV/EU",
+   "expected": 175,
+   "actual": 174.9999999999997,
+   "pass": true
+  },
+  {
+   "label": "F other deductions/EU",
+   "expected": 22,
+   "actual": 22.000000000000238,
+   "pass": true
+  },
+  {
+   "label": "F EU/case",
+   "expected": 1,
+   "actual": 1,
+   "pass": true
+  },
+  {
+   "label": "F funding base/EU",
+   "expected": 110,
+   "actual": 110,
+   "pass": true
+  },
+  {
+   "label": "median ratio",
+   "expected": 1,
+   "actual": 1,
+   "pass": true
+  },
+  {
+   "label": "EU-priced SKU ratio",
+   "expected": 1,
+   "actual": 1,
+   "pass": true
+  },
+  {
+   "label": "declared unit unaffected by the setting",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "1440 BOTTLES of 770001",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "120 CASES of 770001",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "120 EU of 770001",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "120 CASES of 770002",
+   "expected": 56,
+   "actual": 56,
+   "pass": true
+  },
+  {
+   "label": "336 BOTTLES of 770002",
+   "expected": 26.133333333333333,
+   "actual": 26.133333333333333,
+   "pass": true
+  },
+  {
+   "label": "40 CASES of 770003",
+   "expected": 53.333333333333336,
+   "actual": 53.333333333333336,
+   "pass": true
+  },
+  {
+   "label": "240 BOTTLES of 770004",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "10 PALLETS of 770001",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "duplicates",
+   "expected": 1,
+   "actual": 1,
+   "pass": true
+  },
+  {
+   "label": "gross DOP",
+   "expected": 1290610.5999999999,
+   "actual": 1290610.5999999957,
+   "pass": true
+  },
+  {
+   "label": "reversals DOP",
+   "expected": -5000,
+   "actual": -5000,
+   "pass": true
+  },
+  {
+   "label": "net DOP",
+   "expected": 1285610.5999999999,
+   "actual": 1285610.5999999957,
+   "pass": true
+  },
+  {
+   "label": "net USD",
+   "expected": 22165.699999999997,
+   "actual": 22165.699999999924,
+   "pass": true
+  },
+  {
+   "label": "all plan validN",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "all plan net GP",
+   "expected": 6991.999999999998,
+   "actual": 6992.000000000011,
+   "pass": true
+  },
+  {
+   "label": "all plan spend",
+   "expected": 21977,
+   "actual": 21977,
+   "pass": true
+  },
+  {
+   "label": "all plan pooled iROI",
+   "expected": 0.3181507940119215,
+   "actual": 0.31815079401192203,
+   "pass": true
+  },
+  {
+   "label": "all plan net EU",
+   "expected": 248.2,
+   "actual": 248.2,
+   "pass": true
+  },
+  {
+   "label": "all plan absolute n",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "all plan absolute GP",
+   "expected": 6991.999999999998,
+   "actual": 6992.000000000011,
+   "pass": true
+  },
+  {
+   "label": "all plan absolute iROI",
+   "expected": 0.3181507940119215,
+   "actual": 0.31815079401192203,
+   "pass": true
+  },
+  {
+   "label": "all plan marginal n",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "all plan marginal GP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "all plan marginal iROI",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "mixed validN",
+   "expected": 11,
+   "actual": 11,
+   "pass": true
+  },
+  {
+   "label": "mixed net GP",
+   "expected": 8551.999999999996,
+   "actual": 8552.000000000002,
+   "pass": true
+  },
+  {
+   "label": "mixed spend",
+   "expected": 23242,
+   "actual": 23242,
+   "pass": true
+  },
+  {
+   "label": "mixed pooled iROI",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "mixed net EU",
+   "expected": 263.2,
+   "actual": 263.2,
+   "pass": true
+  },
+  {
+   "label": "mixed absolute n",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "mixed absolute GP",
+   "expected": 6991.999999999998,
+   "actual": 6992.000000000011,
+   "pass": true
+  },
+  {
+   "label": "mixed absolute iROI",
+   "expected": 0.3181507940119215,
+   "actual": 0.31815079401192203,
+   "pass": true
+  },
+  {
+   "label": "mixed marginal n",
+   "expected": 1,
+   "actual": 1,
+   "pass": true
+  },
+  {
+   "label": "mixed marginal GP",
+   "expected": 1559.9999999999982,
+   "actual": 1559.999999999991,
+   "pass": true
+  },
+  {
+   "label": "mixed marginal iROI",
+   "expected": 1.2332015810276666,
+   "actual": 1.2332015810276609,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · uplift",
+   "expected": 0.3,
+   "actual": 0.30000000000000004,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · vol",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · netEU",
+   "expected": 36,
+   "actual": 36,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · spend",
+   "expected": 2808,
+   "actual": 2808,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · netGP",
+   "expected": 1332,
+   "actual": 1332.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · netIroi",
+   "expected": 0.47435897435897434,
+   "actual": 0.47435897435897567,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · beUplift",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · beUpliftBasic",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.15 · decision",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · uplift",
+   "expected": 0.18,
+   "actual": 0.17999999999999994,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · vol",
+   "expected": 141.6,
+   "actual": 141.6,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · netEU",
+   "expected": 21.599999999999994,
+   "actual": 21.599999999999994,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · spend",
+   "expected": 1699.2,
+   "actual": 1699.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · netGP",
+   "expected": 784.7999999999993,
+   "actual": 784.8000000000011,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · netIroi",
+   "expected": 0.46186440677966056,
+   "actual": 0.4618644067796617,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · beUplift",
+   "expected": 0.11650485436893204,
+   "actual": 0.1165048543689319,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · beUpliftBasic",
+   "expected": 0.11650485436893204,
+   "actual": 0.1165048543689319,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.1 · decision",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · uplift",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · discount",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · vol",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · giveback",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · cannibEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · netEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · spend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · beUplift",
+   "expected": 0.26373626373626374,
+   "actual": 0.2637362637362634,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · beUpliftBasic",
+   "expected": 0.26373626373626374,
+   "actual": 0.2637362637362634,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode A @0.2 · decision",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · baselineEU",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · uplift",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · fundingBase",
+   "expected": 110,
+   "actual": 110,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · gsv",
+   "expected": 175,
+   "actual": 174.9999999999997,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · other",
+   "expected": 22,
+   "actual": 22.000000000000238,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · cogs",
+   "expected": 38,
+   "actual": 38,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · vol",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · giveback",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · cannibEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · netEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · spend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · beUplift",
+   "expected": 0.10576923076923077,
+   "actual": 0.10576923076923132,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · beUpliftBasic",
+   "expected": 0.10576923076923077,
+   "actual": 0.10576923076923132,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode A @0.1 · decision",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · uplift",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · cfDiscount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · vol",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · netEU",
+   "expected": 36,
+   "actual": 36,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · spend",
+   "expected": 2808,
+   "actual": 2808,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · cfSpend",
+   "expected": 2160,
+   "actual": 2160,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · netGP",
+   "expected": 3492,
+   "actual": 3492.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · netIroi",
+   "expected": 1.2435897435897436,
+   "actual": 1.243589743589745,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · beUplift",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · beUpliftBasic",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode B @0.15 · decision",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · baselineEU",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · uplift",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · discount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · cfDiscount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · fundingBase",
+   "expected": 110,
+   "actual": 110,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · gsv",
+   "expected": 175,
+   "actual": 174.9999999999997,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · other",
+   "expected": 22,
+   "actual": 22.000000000000238,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · cogs",
+   "expected": 38,
+   "actual": 38,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · vol",
+   "expected": 114.99999999999999,
+   "actual": 114.99999999999999,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · netEU",
+   "expected": 14.999999999999986,
+   "actual": 14.999999999999986,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · spend",
+   "expected": 1265,
+   "actual": 1265,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · cfSpend",
+   "expected": 1100,
+   "actual": 1100,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · netGP",
+   "expected": 1559.9999999999982,
+   "actual": 1559.999999999991,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · netIroi",
+   "expected": 1.2332015810276666,
+   "actual": 1.2332015810276609,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · beUplift",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · beUpliftBasic",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.1 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · baselineEU",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · uplift",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · discount",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · cfDiscount",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · fundingBase",
+   "expected": 110,
+   "actual": 110,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · gsv",
+   "expected": 175,
+   "actual": 174.9999999999997,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · other",
+   "expected": 22,
+   "actual": 22.000000000000238,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · cogs",
+   "expected": 38,
+   "actual": 38,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · vol",
+   "expected": 114.99999999999999,
+   "actual": 114.99999999999999,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · netEU",
+   "expected": 14.999999999999986,
+   "actual": 14.999999999999986,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · spend",
+   "expected": 632.5,
+   "actual": 632.5,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · cfSpend",
+   "expected": 1100,
+   "actual": 1100,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · netGP",
+   "expected": 2192.499999999998,
+   "actual": 2192.499999999991,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · netIroi",
+   "expected": 3.4664031620553333,
+   "actual": 3.4664031620553217,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · beUplift",
+   "expected": -0.0502283105022831,
+   "actual": -0.05022831050228335,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · beUpliftBasic",
+   "expected": -0.0502283105022831,
+   "actual": -0.05022831050228335,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 mode B @0.05 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · uplift",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · vol",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · giveback",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · cannibEU",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · netEU",
+   "expected": 36,
+   "actual": 36,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · spend",
+   "expected": 2808,
+   "actual": 2808,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · netGP",
+   "expected": 1332,
+   "actual": 1332.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · netIroi",
+   "expected": 0.47435897435897434,
+   "actual": 0.47435897435897567,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · beUplift",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · beUpliftBasic",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode C @0.15 · decision",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · vol",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · giveback",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · cannibEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · netEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · spend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · beUplift",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · beUpliftBasic",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 mode D @0.15 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · baselineEU",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · discount",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · cfDiscount",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · fundingBase",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · gsv",
+   "expected": 180,
+   "actual": 180.00000000000009,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · other",
+   "expected": 25,
+   "actual": 24.999999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · cogs",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · vol",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · giveback",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · cannibEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · netEU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · spend",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · cfSpend",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · netGP",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · netIroi",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · beUplift",
+   "expected": 0.35294117647058826,
+   "actual": 0.35294117647058765,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · beUpliftBasic",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 mode D @0.15 · decision",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO points",
+   "expected": 2,
+   "actual": 2,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO d",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO n",
+   "expected": 4,
+   "actual": 4,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO median",
+   "expected": 0.18,
+   "actual": 0.17999999999999994,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO q1",
+   "expected": 0.18,
+   "actual": 0.17999999999999994,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO q3",
+   "expected": 0.18,
+   "actual": 0.17999999999999994,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO confidence",
+   "expected": "MEDIUM",
+   "actual": "MEDIUM",
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO d",
+   "expected": 0.15,
+   "actual": 0.15000000000000002,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO n",
+   "expected": 8,
+   "actual": 8,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO median",
+   "expected": 0.3,
+   "actual": 0.30000000000000004,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO q1",
+   "expected": 0.3,
+   "actual": 0.30000000000000004,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO q3",
+   "expected": 0.3,
+   "actual": 0.30000000000000004,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO confidence",
+   "expected": "HIGH",
+   "actual": "HIGH",
+   "pass": true
+  },
+  {
+   "label": "770006|DDR points",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "770006|DDR habitual depth",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "770006|DDR clean weekly EU",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "770006|DDR habitual weekly EU",
+   "expected": 34.5,
+   "actual": 34.5,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO habitual depth",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO clean weekly EU",
+   "expected": 30,
+   "actual": 30,
+   "pass": true
+  },
+  {
+   "label": "770001|MODERNO level",
+   "expected": "HIGH",
+   "actual": "HIGH",
+   "pass": true
+  },
+  {
+   "label": "770002|SMI level",
+   "expected": "MEDIUM",
+   "actual": "MEDIUM",
+   "pass": true
+  },
+  {
+   "label": "770003|ON TRADE level",
+   "expected": "LOW",
+   "actual": "LOW",
+   "pass": true
+  },
+  {
+   "label": "770004|DDR level",
+   "expected": "INSUFFICIENT",
+   "actual": "INSUFFICIENT",
+   "pass": true
+  },
+  {
+   "label": "770005|MODERNO level",
+   "expected": "HIGH",
+   "actual": "HIGH",
+   "pass": true
+  },
+  {
+   "label": "V2-P01 {\"maxDiscount\":0.12}",
+   "expected": "OPTIMIZE",
+   "actual": "OPTIMIZE",
+   "pass": true
+  },
+  {
+   "label": "V2-P01 {\"hurdle\":0.6}",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "V2-P07 {\"requireEvidence\":false}",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P06 {\"requireEvidence\":false}",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P01 requireEvidence=false",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P02 requireEvidence=false",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P03 requireEvidence=false",
+   "expected": "OPTIMIZE",
+   "actual": "OPTIMIZE",
+   "pass": true
+  },
+  {
+   "label": "V2-P04 requireEvidence=false",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "V2-P05 requireEvidence=false",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P06 requireEvidence=false",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P07 requireEvidence=false",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P08 requireEvidence=false",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "V2-P09 requireEvidence=false",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "V2-P10 requireEvidence=false",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P11 requireEvidence=false",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P12 requireEvidence=false",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P13 requireEvidence=false",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "V2-P14 requireEvidence=false",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "V2-P15 requireEvidence=false",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P16 requireEvidence=false",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "V2-P01 habitual depth",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 rows",
+   "expected": 17,
+   "actual": 17,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0",
+   "expected": -0.1565217391304348,
+   "actual": -0.15652173913043463,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.025,
+   "actual": 0.025,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.025",
+   "expected": 0.026785714285714284,
+   "actual": 0.02678571428571426,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.025",
+   "expected": -0.13392857142857142,
+   "actual": -0.13392857142857129,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.05",
+   "expected": 0.05504587155963303,
+   "actual": 0.05504587155963297,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.05",
+   "expected": -0.11009174311926606,
+   "actual": -0.11009174311926594,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.07500000000000001,
+   "actual": 0.07500000000000001,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.07500000000000001",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.07500000000000001",
+   "expected": -0.08490566037735849,
+   "actual": -0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.1",
+   "expected": 0.11650485436893204,
+   "actual": 0.1165048543689319,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.1",
+   "expected": -0.05825242718446602,
+   "actual": -0.05825242718446595,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.125,
+   "actual": 0.125,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.125",
+   "expected": 0.15,
+   "actual": 0.14999999999999983,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.125",
+   "expected": -0.03,
+   "actual": -0.029999999999999964,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.15000000000000002,
+   "actual": 0.15000000000000002,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.15000000000000002",
+   "expected": 0.18556701030927836,
+   "actual": 0.18556701030927814,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.15000000000000002",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.17500000000000002,
+   "actual": 0.17500000000000002,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.17500000000000002",
+   "expected": 0.22340425531914893,
+   "actual": 0.22340425531914868,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.17500000000000002",
+   "expected": 0.031914893617021274,
+   "actual": 0.03191489361702124,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.2",
+   "expected": 0.26373626373626374,
+   "actual": 0.2637362637362634,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.2",
+   "expected": 0.06593406593406594,
+   "actual": 0.06593406593406585,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.225,
+   "actual": 0.225,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.225",
+   "expected": 0.3068181818181818,
+   "actual": 0.30681818181818143,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.225",
+   "expected": 0.10227272727272728,
+   "actual": 0.10227272727272714,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.25",
+   "expected": 0.35294117647058826,
+   "actual": 0.35294117647058776,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.25",
+   "expected": 0.1411764705882353,
+   "actual": 0.1411764705882351,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.275,
+   "actual": 0.275,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.275",
+   "expected": 0.4024390243902439,
+   "actual": 0.40243902439024337,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.275",
+   "expected": 0.18292682926829268,
+   "actual": 0.18292682926829243,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.30000000000000004,
+   "actual": 0.30000000000000004,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.30000000000000004",
+   "expected": 0.45569620253164556,
+   "actual": 0.4556962025316449,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.30000000000000004",
+   "expected": 0.22784810126582278,
+   "actual": 0.22784810126582244,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.325,
+   "actual": 0.325,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.325",
+   "expected": 0.5131578947368421,
+   "actual": 0.5131578947368414,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.325",
+   "expected": 0.27631578947368424,
+   "actual": 0.2763157894736838,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.35000000000000003,
+   "actual": 0.35000000000000003,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.35000000000000003",
+   "expected": 0.5753424657534246,
+   "actual": 0.5753424657534237,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.35000000000000003",
+   "expected": 0.3287671232876712,
+   "actual": 0.3287671232876707,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.375,
+   "actual": 0.375,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.375",
+   "expected": 0.6428571428571429,
+   "actual": 0.6428571428571418,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.375",
+   "expected": 0.38571428571428573,
+   "actual": 0.38571428571428507,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 d",
+   "expected": 0.4,
+   "actual": 0.4,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE abs @0.4",
+   "expected": 0.7164179104477612,
+   "actual": 0.7164179104477599,
+   "pass": true
+  },
+  {
+   "label": "V2-P01 BE hab @0.4",
+   "expected": 0.44776119402985076,
+   "actual": 0.44776119402985,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 habitual depth",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 rows",
+   "expected": 17,
+   "actual": 17,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0",
+   "expected": -0.24793388429752067,
+   "actual": -0.24793388429752033,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.025,
+   "actual": 0.025,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.025",
+   "expected": 0.045454545454545456,
+   "actual": 0.04545454545454539,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.025",
+   "expected": -0.21551724137931036,
+   "actual": -0.21551724137931005,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.05",
+   "expected": 0.09523809523809523,
+   "actual": 0.09523809523809511,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.05",
+   "expected": -0.1801801801801802,
+   "actual": -0.18018018018017992,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.07500000000000001,
+   "actual": 0.07500000000000001,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.07500000000000001",
+   "expected": 0.15,
+   "actual": 0.1499999999999998,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.07500000000000001",
+   "expected": -0.14150943396226418,
+   "actual": -0.14150943396226395,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.1",
+   "expected": 0.21052631578947367,
+   "actual": 0.21052631578947337,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.1",
+   "expected": -0.09900990099009901,
+   "actual": -0.09900990099009886,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.125,
+   "actual": 0.125,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.125",
+   "expected": 0.2777777777777778,
+   "actual": 0.27777777777777735,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.125",
+   "expected": -0.052083333333333336,
+   "actual": -0.052083333333333245,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.15000000000000002,
+   "actual": 0.15000000000000002,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.15000000000000002",
+   "expected": 0.35294117647058826,
+   "actual": 0.35294117647058765,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.15000000000000002",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.17500000000000002,
+   "actual": 0.17500000000000002,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.17500000000000002",
+   "expected": 0.4375,
+   "actual": 0.4374999999999992,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.17500000000000002",
+   "expected": 0.058139534883720936,
+   "actual": 0.058139534883720825,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.2",
+   "expected": 0.5333333333333333,
+   "actual": 0.5333333333333323,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.2",
+   "expected": 0.12345679012345681,
+   "actual": 0.12345679012345655,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.225,
+   "actual": 0.225,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.225",
+   "expected": 0.6428571428571429,
+   "actual": 0.6428571428571416,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.225",
+   "expected": 0.1973684210526316,
+   "actual": 0.19736842105263117,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.25",
+   "expected": 0.7692307692307693,
+   "actual": 0.7692307692307675,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.25",
+   "expected": 0.28169014084507044,
+   "actual": 0.2816901408450698,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.275,
+   "actual": 0.275,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.275",
+   "expected": 0.9166666666666666,
+   "actual": 0.9166666666666645,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.275",
+   "expected": 0.37878787878787884,
+   "actual": 0.3787878787878779,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.30000000000000004,
+   "actual": 0.30000000000000004,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.30000000000000004",
+   "expected": 1.0909090909090908,
+   "actual": 1.0909090909090882,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.30000000000000004",
+   "expected": 0.4918032786885247,
+   "actual": 0.4918032786885233,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.325,
+   "actual": 0.325,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.325",
+   "expected": 1.3,
+   "actual": 1.2999999999999963,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.325",
+   "expected": 0.6250000000000001,
+   "actual": 0.6249999999999982,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.35000000000000003,
+   "actual": 0.35000000000000003,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.35000000000000003",
+   "expected": 1.5555555555555556,
+   "actual": 1.5555555555555507,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.35000000000000003",
+   "expected": 0.7843137254901962,
+   "actual": 0.7843137254901936,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.375,
+   "actual": 0.375,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.375",
+   "expected": 1.875,
+   "actual": 1.8749999999999933,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.375",
+   "expected": 0.9782608695652176,
+   "actual": 0.9782608695652141,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 d",
+   "expected": 0.4,
+   "actual": 0.4,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE abs @0.4",
+   "expected": 2.2857142857142856,
+   "actual": 2.2857142857142763,
+   "pass": true
+  },
+  {
+   "label": "V2-P04 BE hab @0.4",
+   "expected": 1.2195121951219514,
+   "actual": 1.2195121951219465,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 habitual depth",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 rows",
+   "expected": 17,
+   "actual": 17,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0",
+   "expected": -0.09565217391304348,
+   "actual": -0.09565217391304393,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.025,
+   "actual": 0.025,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.025",
+   "expected": 0.024498886414253896,
+   "actual": 0.024498886414254014,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.025",
+   "expected": -0.07349665924276169,
+   "actual": -0.07349665924276205,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.05",
+   "expected": 0.0502283105022831,
+   "actual": 0.05022831050228335,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.05",
+   "expected": -0.0502283105022831,
+   "actual": -0.05022831050228335,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.07500000000000001,
+   "actual": 0.07500000000000001,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.07500000000000001",
+   "expected": 0.07728337236533958,
+   "actual": 0.07728337236533997,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.07500000000000001",
+   "expected": -0.02576112412177986,
+   "actual": -0.02576112412177999,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.1",
+   "expected": 0.10576923076923077,
+   "actual": 0.10576923076923132,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.1",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.125,
+   "actual": 0.125,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.125",
+   "expected": 0.13580246913580246,
+   "actual": 0.13580246913580318,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.125",
+   "expected": 0.027160493827160494,
+   "actual": 0.02716049382716064,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.15000000000000002,
+   "actual": 0.15000000000000002,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.15000000000000002",
+   "expected": 0.16751269035532995,
+   "actual": 0.16751269035533087,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.15000000000000002",
+   "expected": 0.05583756345177665,
+   "actual": 0.055837563451776956,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.17500000000000002,
+   "actual": 0.17500000000000002,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.17500000000000002",
+   "expected": 0.2010443864229765,
+   "actual": 0.20104438642297764,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.17500000000000002",
+   "expected": 0.08616187989556136,
+   "actual": 0.08616187989556184,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.2",
+   "expected": 0.23655913978494625,
+   "actual": 0.2365591397849476,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.2",
+   "expected": 0.11827956989247312,
+   "actual": 0.1182795698924738,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.225,
+   "actual": 0.225,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.225",
+   "expected": 0.2742382271468144,
+   "actual": 0.27423822714681606,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.225",
+   "expected": 0.1523545706371191,
+   "actual": 0.15235457063712002,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.25",
+   "expected": 0.3142857142857143,
+   "actual": 0.3142857142857162,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.25",
+   "expected": 0.18857142857142858,
+   "actual": 0.18857142857142972,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.275,
+   "actual": 0.275,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.275",
+   "expected": 0.35693215339233036,
+   "actual": 0.35693215339233264,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.275",
+   "expected": 0.22713864306784662,
+   "actual": 0.22713864306784806,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.30000000000000004,
+   "actual": 0.30000000000000004,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.30000000000000004",
+   "expected": 0.4024390243902439,
+   "actual": 0.40243902439024654,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.30000000000000004",
+   "expected": 0.2682926829268293,
+   "actual": 0.26829268292683106,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.325,
+   "actual": 0.325,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.325",
+   "expected": 0.45110410094637227,
+   "actual": 0.4511041009463753,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.325",
+   "expected": 0.31230283911671924,
+   "actual": 0.31230283911672135,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.35000000000000003,
+   "actual": 0.35000000000000003,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.35000000000000003",
+   "expected": 0.5032679738562091,
+   "actual": 0.5032679738562127,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.35000000000000003",
+   "expected": 0.35947712418300654,
+   "actual": 0.3594771241830091,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.375,
+   "actual": 0.375,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.375",
+   "expected": 0.559322033898305,
+   "actual": 0.5593220338983091,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.375",
+   "expected": 0.4101694915254237,
+   "actual": 0.41016949152542675,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 d",
+   "expected": 0.4,
+   "actual": 0.4,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE abs @0.4",
+   "expected": 0.6197183098591549,
+   "actual": 0.6197183098591597,
+   "pass": true
+  },
+  {
+   "label": "V2-P09 BE hab @0.4",
+   "expected": 0.4647887323943662,
+   "actual": 0.46478873239436974,
+   "pass": true
+  }
+ ]
+}

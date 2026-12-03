@@ -1,0 +1,10 @@
+{
+ "sku": "770001",
+ "channel": "MODERNO",
+ "period": "FY27 P01",
+ "fx": 58.0,
+ "trade_spend_usd": 2808.0000000000005,
+ "incremental_cases": 36.00000000000003,
+ "net_incremental_eu": 36.00000000000003,
+ "note": "Designed truth: constant baseline, +30 % in 4 promo weeks, no post-promo dip. PromoIQ uses its own counterfactual ensemble; spend must match exactly, incremental volume within the stated tolerance."
+}

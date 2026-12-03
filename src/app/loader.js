@@ -85,7 +85,7 @@ export async function loadSources(files, opts = {}) {
   if (!(hFiles.sales?.length) && (hFiles.volume?.length || hFiles.value?.length)) issues.push({ level: 'info', code: 'LEGACY_HISTORY', msg: 'Legacy Weekly Depletion / GSV-NSV loaders used (transition mode). Prefer the consolidated Weekly Sales History.' });
   if (!history.volume.length) issues.push({ level: 'warn', code: 'SALES_MISSING', msg: 'No Weekly Sales History loaded: no economics profiles, baselines or response evidence.' });
   if (opts.extraTradeRows) history.trade.push(...opts.extraTradeRows);
-  for (const p of [planning, sku, price, cogs, customers]) issues.push(...(p.issues || []));
+  for (const p of [planning, sku, price, cogs, customers, memory].filter(Boolean)) issues.push(...(p.issues || []));
   const skuIds = new Set(sku.rows.map((s) => s.id));
   for (const p of planning.rows) if (p.material && !skuIds.has(p.material)) issues.push({ level: 'error', code: 'PLAN_SKU_UNKNOWN', msg: `${p.promoId}: SKU ${p.material} not in SKU master` });
   for (const s of skuIds) if (!cogs.map.get(s)?.perEU && cogs.map.get(s)?.perEU !== 0 && !cogs.map.get(s)?.needsPack) issues.push({ level: 'warn', code: 'COGS_MISSING', msg: `SKU ${s}: no COGS — DATA REVIEW (no other SKU's COGS is used).` });

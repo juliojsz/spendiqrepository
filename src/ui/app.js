@@ -76,7 +76,7 @@ async function loadAll() {
     files.history = {};
     for (const h of HISTORY) files.history[h.id] = await Promise.all(S.history[h.id].map(buf));
     const src = await loadSources(files, { onProgress: setProgress });
-    const undeclared = src.planning.rows.filter((r) => !r.volumeUnit).length;
+    const undeclared = src.planning.rows.filter((r) => !String(r.volumeUnitRaw ?? '').trim()).length; // blank unit only; an unrecognised unit is a row error (DATA REVIEW), never defaulted
     if (undeclared && !readSettings().planUnit) throw new Error(`Promo plan: ${undeclared} row(s) have no Volume_Unit column/value. Select "Plan volume unit" (Bottles, Physical cases or EU) in Assumptions before Load & Match — SpendIQ never assumes the unit.`);
     await new Promise((r) => setTimeout(r, 0));
     const model = createModel(src, readSettings());
@@ -402,7 +402,7 @@ function renderLab() {
     sc.forwardRisk ? m('Forward buying risk', esc(sc.forwardRisk), sc.forwardSource || '') : '',
     m('Habitual promotion', e.history.baseline.habitual ? 'YES' : 'No', e.history.baseline.habitualDepth != null ? `habitual depth ${pct(e.history.baseline.habitualDepth)}` : ''),
     m('Cannibal target margin', sc.cannib > 0 ? money(e.target?.margin, 2) : '—', sc.cannib > 0 ? (e.target?.valid ? `${e.target.sku.id} counterfactual GP/EU (${e.target.tierLabel})` : `INVALID — ${e.target?.reason || ''} — net N.A.`) : 'no cannibalization'),
-    e.memory.length ? m('Promo Memory (context only)', mult(e.memory[0].realized), `realized iROI ${e.memory[0].fy} ${e.memory[0].period}; never used to infer uplift`) : '',
+    e.memory.length ? m('Promo Memory (context only)', mult(e.memory[0].realized), e.memory[0].measured === false ? `${e.memory[0].fy} ${e.memory[0].period}: economics not measured by PromoIQ (confidence N.A.)${isNum(e.memory[0].netIncEU) ? ` · measured net incremental ${eu(e.memory[0].netIncEU)} EU` : ''}; never used to infer uplift` : `realized iROI ${e.memory[0].fy} ${e.memory[0].period}; never used to infer uplift`) : '',
   ].join('');
   const resp = e.history.response;
   const beLine = [];
@@ -451,7 +451,7 @@ function renderFeasibility(e, sc) {
   const rows = sv.rows.filter((x) => x.d > 0 && x.d <= Math.max(0.4, (sc.discount || 0) + 0.05) + 1e-9);
   const gap = sv.current.gapPP;
   $('#labFeasibility').innerHTML = `<div>Current assumption <b>${pct(sv.currentUplift)}</b> at <b>${pct(sc.discount)}</b> · break-even <b>${pct(sv.current.beEngine)}</b> · gap <b class="${gap == null ? '' : gap < 0 ? 'neg' : 'pos'}">${gap == null ? 'N.A.' : (gap >= 0 ? '+' : '') + gap.toFixed(1) + ' pp'}</b></div>
-    <table class="mini" style="margin-top:6px"><thead><tr><th>Depth</th><th>Required uplift (vs no promo)</th>${hasHab ? `<th>Required uplift (vs habitual ${pct(sv.habitualDepth)})</th>` : ''}<th>Gap vs assumption</th></tr></thead><tbody>${rows.map((x) => `<tr class="${near(x.d) ? 'cur' : ''}"><td>${pct(x.d)}</td><td>${pct(x.beAbsolute)}</td>${hasHab ? `<td>${pct(x.beHabitual)}</td>` : ''}<td>${isNum(sv.currentUplift) && isNum(x.beAbsolute) ? ((sv.currentUplift - x.beAbsolute) * 100 >= 0 ? '+' : '') + ((sv.currentUplift - x.beAbsolute) * 100).toFixed(1) + ' pp' : 'N.A.'}</td></tr>`).join('')}</tbody></table>
+    <table class="mini" style="margin-top:6px"><thead><tr><th>Depth</th><th>Required uplift (vs no promo)</th>${hasHab ? `<th>Required uplift (vs habitual ${pct(sv.habitualDepth)})</th>` : ''}<th>Gap vs assumption (vs no promo)</th></tr></thead><tbody>${rows.map((x) => `<tr class="${near(x.d) ? 'cur' : ''}"><td>${pct(x.d)}</td><td>${pct(x.beAbsolute)}</td>${hasHab ? `<td>${pct(x.beHabitual)}</td>` : ''}<td>${isNum(sv.currentUplift) && isNum(x.beAbsolute) ? ((sv.currentUplift - x.beAbsolute) * 100 >= 0 ? '+' : '') + ((sv.currentUplift - x.beAbsolute) * 100).toFixed(1) + ' pp' : 'N.A.'}</td></tr>`).join('')}</tbody></table>
     <div class="note-box"><b>Financial feasibility, not predicted demand.</b> Each row is the uplift the promotion would need to break even at that depth (giveback and cannibalization included). ${e.history.response.points.length ? 'Observed response evidence is shown in the chart below.' : 'No observed promotional response is available for this SKU × channel, so no response curve is drawn or assumed.'}${hasHab ? ' The habitual column compares against the usual discount instead of no promotion.' : ''}</div>`;
 }
 function renderSpendRec(e) {

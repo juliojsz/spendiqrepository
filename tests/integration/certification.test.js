@@ -70,6 +70,13 @@ test('CERT-FIN-09 scale check honours Price_Unit EU (DEF-25): every SKU GSV/EU e
   const pr = m.priceAt(id, m.ev.latestFinWeek * 86400000); assert.equal(pr.unit, 'EU');
   near(m.ev.profiles.get(id + '|*').gsv / pr.gsvList, 1, 'EU-priced SKU ratio');
 });
+test('CERT-FIN-10 an explicit but unrecognised Volume_Unit is N.A. even when an import unit is set (DEF-26)', async () => {
+  const m = await modelV2({ planUnit: 'BOTTLES' });
+  const s = scen(m, 'V2-P16');
+  assert.equal(s.baselineEU, null); assert.match(s.baselineConversionError, /PALLETS.*not recognised/);
+  assert.equal(m.evaluate(s).decision.action, 'DATA REVIEW');
+  near(scen(m, 'V2-P01').baselineEU, GOLDEN.plan['V2-P01'].baselineEU, 'declared unit unaffected by the setting');
+});
 test('CERT-FIN-05 volume conversion golden cases (bottles, cases, EU, unknown unit → N.A.)', async () => {
   const m = await modelV2();
   for (const u of GOLDEN.units) {

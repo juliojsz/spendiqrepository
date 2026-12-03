@@ -249,13 +249,15 @@ export function createModel(src, settingsIn = {}) {
    * import-unit setting; there is no silent default). Normalized to EU exactly once here; raw values are preserved.
    */
   function scenarioFromPlan(p) {
-    const unit = p.volumeUnit || settings.planUnit || null;
-    const unitSource = p.volumeUnit ? `Volume_Unit "${p.volumeUnitRaw}"` : settings.planUnit ? 'import-unit setting' : 'no unit declared';
+    // an explicit but unrecognised Volume_Unit is an error for that row — never replaced by the import-unit setting
+    const unknownUnit = !p.volumeUnit && String(p.volumeUnitRaw ?? '').trim() !== '';
+    const unit = unknownUnit ? null : p.volumeUnit || settings.planUnit || null;
+    const unitSource = p.volumeUnit ? `Volume_Unit "${p.volumeUnitRaw}"` : unknownUnit ? `unrecognised Volume_Unit "${p.volumeUnitRaw}"` : settings.planUnit ? 'import-unit setting' : 'no unit declared';
     const pack = packOf(p.material);
     if (pack.sizeMl == null && p.packMl > 0) pack.sizeMl = p.packMl;
     const conv = volumeToEU(p.baselineQty, unit, { sizeMl: pack.sizeMl, bottlesPerCase: pack.bpc });
     const promoConv = volumeToEU(p.promoQty, unit, { sizeMl: pack.sizeMl, bottlesPerCase: pack.bpc });
-    const baselineConversionError = p.baselineQty != null && conv.eu == null ? `Baseline_Units ${p.baselineQty}: ${conv.error || 'cannot convert'}` : null;
+    const baselineConversionError = p.baselineQty != null && conv.eu == null ? `Baseline_Units ${p.baselineQty}: ${unknownUnit ? `Volume_Unit "${p.volumeUnitRaw}" not recognised (use BOTTLES, CASES or EU)` : conv.error || 'cannot convert'}` : null;
     // giveback rate: explicit Giveback_% column; Forward_Buying_Risk is qualitative unless the legacy "numeric risk = rate" setting is on
     const legacyRate = settings.forwardMode === 'RATE' ? fraction(p.forwardRaw) : null;
     const forward = p.givebackRate ?? legacyRate ?? 0;

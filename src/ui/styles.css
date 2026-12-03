@@ -161,3 +161,4 @@ label.block{margin-top:12px}
 .lvl.HIGH{background:#eaf7ef;color:#16653f}.lvl.MEDIUM{background:#edf4fc;color:#365a83}.lvl.LOW{background:#fff5df;color:#8a5d15}.lvl.INSUFFICIENT{background:#fff0f0;color:#973a3a}
 .note-box{margin-top:8px;padding:8px 10px;border-radius:12px;background:#f5f8fc;border:1px solid #e5ebf2;color:#475467}
 .mini{table-layout:fixed}.mini td{overflow-wrap:anywhere}#labBreakEven .mini td:nth-child(1){width:40%;white-space:normal}#labBreakEven .mini td:nth-child(2){width:16%}#labBreakEven .mini td:nth-child(3){white-space:normal}
+#labFeasibility .mini th,#labBreakEven .mini th{white-space:normal;vertical-align:bottom;line-height:1.25}
