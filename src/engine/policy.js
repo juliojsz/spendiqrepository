@@ -42,7 +42,7 @@ export function optimize({ resp, policy = DEFAULT_POLICY, baseInput }) {
  * Economic recommendation: DATA REVIEW | OPTIMIZE | REDESIGN | TEST | APPROVE — with the rule that fired.
  * DATA REVIEW only for missing economics / baseline / cannibal target — never for a missing guideline.
  */
-export function decide({ r, support, opt, discount, policy = DEFAULT_POLICY, mode }) {
+export function decide({ r, support, opt, discount, policy = DEFAULT_POLICY, mode, econConfidence = null }) {
   const hurdle = policy.hurdle ?? 0;
   if (!r.econReady || !r.baseReady) return { action: 'DATA REVIEW', reason: r.econReady ? 'Baseline missing.' : 'Economics incomplete (GSV, other deductions, COGS or funding base missing).' };
   if (!r.targetOk) return { action: 'DATA REVIEW', reason: 'Cannibalization > 0 without a valid target SKU with economics; net GP N.A.' };
@@ -55,5 +55,7 @@ export function decide({ r, support, opt, discount, policy = DEFAULT_POLICY, mod
   if (pol.status === 'EXCEEDS') return { action: 'OPTIMIZE', reason: pol.reason + '.' };
   if (opt?.best && discount > opt.best.d + 0.005) return { action: 'OPTIMIZE', reason: `Evidence supports ${(opt.best.d * 100).toFixed(1)}% as the better economic depth.` };
   if (policy.requireEvidence !== false && !support?.supported) return { action: 'TEST', reason: `Uplift not supported by evidence: ${support?.reason || 'n/a'}.` };
+  // low-reliability economics can never drive an unconditional automated APPROVE
+  if (econConfidence && ['LOW', 'INSUFFICIENT'].includes(econConfidence.level)) return { action: 'TEST', reason: `Economics confidence ${econConfidence.level} (${econConfidence.failed.join('; ')}) — not an automated approval.` };
   return { action: 'APPROVE', reason: `Clears hurdle ${hurdle.toFixed(2)}x${policy.requireEvidence !== false ? `, uplift evidenced (${support?.reason})` : ''}.` };
 }

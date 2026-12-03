@@ -52,3 +52,8 @@ Synthetic testing establishes **technical readiness only**. Corporate data valid
 - The **Promo Guideline was removed**. Any channel × SKU ceiling must now be configured as the global *Decision Policy → Maximum discount*. Per-channel or per-SKU policy caps are not supported yet.
 - The **Weekly Sales History** must carry Depletion Volume, GSV and NSV at Customer × SKU × Week. Overlapping files keep the first file loaded. Legacy separate files are still accepted during the transition.
 - The two attached real exports (`Historico_Data_OP12.xlsx`, `Historico_Data_BW.xlsx`) were **not opened**, per the instruction to use synthetic data only. Compatibility relies on the documented OLAP headers.
+
+## Economics confidence & decision experience (2026-12-03)
+- Confidence thresholds are documented defaults (FINANCIAL_METHODOLOGY §7c). They are not calibrated on real RD data (hypothesis H-1).
+- The spend bridge needs `Regular_Price_Unit` (USD per bottle) to separate the price effect. Without it, price is combined with the currency / spend-basis residual.
+- Feasibility shows required uplift only. It does not estimate the probability of achieving it.

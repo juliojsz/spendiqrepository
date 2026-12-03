@@ -70,3 +70,17 @@ test('UNITS-FIX-REC before/after reconciliation over the same eligible universe'
     `Net iROI before ${tot.before.netIroi?.toFixed(3)}x → after ${tot.after.netIroi?.toFixed(3)}x. Financial formulas unchanged; only the input unit normalization changed. After the fix, Σ modeled spend equals Σ commercial planned spend on the same universe.`].join('\n');
   writeFileSync(path.join(ROOT, 'evidence/units/before_after.md'), md + '\n');
 });
+
+test('SPEND-REC-01 planned vs modeled spend bridge: sequential effects sum exactly; funding and discount explained; nothing forced', () => {
+  const p = src.planning.rows[0];
+  const half = createModel(src, { ...SETTINGS, funding: 0.5 });
+  const s = { ...half.scenarioFromPlan(p), discount: 0.12 };
+  const ev = half.evaluate(s), b = ev.spendBridge;
+  assert.ok(Math.abs(b.residualCheck) < 1e-9, 'planned + Σ effects = modeled');
+  assert.ok(Math.abs(b.planned - p.plannedSpend) < 1e-9 && Math.abs(b.modeled - ev.result.spend) < 1e-9);
+  const fund = b.steps.find((x) => /Funding/.test(x.k)), disc = b.steps.find((x) => /Discount/.test(x.k)), price = b.steps.find((x) => /^Price/.test(x.k));
+  assert.ok(Math.abs(fund.v + b.planned * 0.5) < 1e-6, 'funding 50 % halves the commercial estimate');
+  assert.ok(disc.v > 0, 'deeper scenario discount increases spend');
+  assert.ok(Math.abs(price.v) < 1e-6, 'template price per bottle = distributor price → no price effect');
+  assert.notEqual(Math.round(b.modeled), Math.round(b.planned));
+});

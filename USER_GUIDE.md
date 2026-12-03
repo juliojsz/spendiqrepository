@@ -96,6 +96,13 @@ The row is approved and marked **override**. Decision Home counts and lists the 
    - edits to an existing row update the same ID, with no duplicates;
    - export any chart as **SVG** or **PNG 2x/4x**.
 
+### Explainability panels (Plan a Promotion)
+- **Break-even explained**: every component from baseline GP/EU to the risk-adjusted break-even, plus a check that the engine's net GP at that uplift is $0.
+- **Economics confidence**: source tier and reliability (HIGH / MEDIUM / LOW / INSUFFICIENT), with each check, its value and its threshold. LOW or INSUFFICIENT economics are never recommended for automatic approval.
+- **Financial feasibility**: the uplift needed at each depth (vs no promotion and vs the habitual discount), your assumption, and the gap in pp. It is not a demand forecast. With no observed history, no response curve is drawn.
+- **Spend reconciliation**: why commercial planned spend differs from modeled spend (funding share, volume, price, discount, currency or basis).
+- **Chart**: axes always include your scenario and its break-even. Anything outside the chart is listed under it (▲), never silently cut.
+
 ## 5. Decision Home
 - **KPIs**: approved spend and GP over the same valid universe. Planned spend is shown separately.
 - **Lists by status**: Approved, Test Authorized, Stale, Rejected.

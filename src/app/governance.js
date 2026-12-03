@@ -99,15 +99,31 @@ export function createRegistry() {
   };
 }
 
-/** Portfolio KPIs: one consistent valid universe for Σ net GP / Σ modeled spend; planned spend separate. */
+/**
+ * Portfolio KPIs over ONE eligible universe (rows with net GP and modeled spend > 0) for GP, spend, iROI and net EU.
+ * Absolute (counterfactual discount 0) and marginal (counterfactual = habitual discount > 0) scenarios have different
+ * iROI denominators (total vs. incremental framing): they are reported separately and NOT pooled into one iROI.
+ */
 export function portfolio(records) {
   const valid = records.filter((r) => r.evaluation.result.netGP != null && r.evaluation.result.spend != null && r.evaluation.result.spend > 0);
-  const gp = valid.reduce((s, r) => s + r.evaluation.result.netGP, 0);
-  const spend = valid.reduce((s, r) => s + r.evaluation.result.spend, 0);
+  const isMarginal = (r) => (r.evaluation.input?.cfDiscount || 0) > 0;
+  const agg = (rows) => {
+    const gp = rows.reduce((s, r) => s + r.evaluation.result.netGP, 0), spend = rows.reduce((s, r) => s + r.evaluation.result.spend, 0);
+    const eu = rows.filter((r) => r.evaluation.result.netEU != null);
+    const planned = rows.filter((r) => r.scenario.plannedSpend != null);
+    return { n: rows.length, netGP: rows.length ? gp : null, modeledSpend: rows.length ? spend : null, netIroi: spend > 0 ? gp / spend : null,
+      netEU: eu.length ? eu.reduce((s, r) => s + r.evaluation.result.netEU, 0) : null, plannedSpend: planned.length ? planned.reduce((s, r) => s + r.scenario.plannedSpend, 0) : null };
+  };
+  const absolute = agg(valid.filter((r) => !isMarginal(r))), marginal = agg(valid.filter(isMarginal)), all = agg(valid);
+  const comparable = marginal.n === 0 || absolute.n === 0;
   const planned = records.reduce((s, r) => s + (r.scenario.plannedSpend ?? 0), 0);
   const plannedKnown = records.filter((r) => r.scenario.plannedSpend != null).length;
-  const plannedValidKnown = valid.filter((r) => r.scenario.plannedSpend != null);
-  const plannedSpendValid = plannedValidKnown.length ? plannedValidKnown.reduce((s, r) => s + r.scenario.plannedSpend, 0) : null;
-  return { plannedSpendValid, plannedValidKnown: plannedValidKnown.length, n: records.length, validN: valid.length, netGP: valid.length ? gp : null, modeledSpend: valid.length ? spend : null, netIroi: spend > 0 ? gp / spend : null, plannedSpend: plannedKnown ? planned : null, plannedKnown,
-    incEU: records.reduce((s, r) => s + (r.evaluation.result.netEU ?? 0), 0), incEUKnown: records.filter((r) => r.evaluation.result.netEU != null).length };
+  return {
+    n: records.length, validN: valid.length, absolute, marginal, comparable,
+    netGP: all.netGP, modeledSpend: all.modeledSpend,
+    netIroi: comparable ? all.netIroi : null, // pooled iROI only when all rows share the same framing
+    plannedSpendValid: all.plannedSpend, plannedValidKnown: valid.filter((r) => r.scenario.plannedSpend != null).length,
+    plannedSpend: plannedKnown ? planned : null, plannedKnown,
+    incEU: all.netEU, incEUKnown: valid.filter((r) => r.evaluation.result.netEU != null).length, // same eligible universe as GP
+  };
 }

@@ -65,11 +65,19 @@ export function calc(i) {
   const cfNsv = base != null && econReady ? base * (e.gsv - e.other - e.fundingBase * cf) : null;
 
   // break-even uplift: solve netGP = 0 for u > 0
-  let beUplift = null;
+  //   basic:          (m(cf) − m(d)) / m(d)                                   — no giveback, no cannibalization
+  //   risk-adjusted:  (m(cf) − m(d)) / (m(d) − f·m(cf) − (1−f)·c·m_t)        — the engine's break-even
+  let beUplift = null, beUpliftBasic = null, beDenominator = null;
+  if (mD != null && mCF != null && d != null) beUpliftBasic = mD > 0 ? (mCF - mD) / mD : null;
   if (mD != null && mCF != null && d != null && (mT != null)) {
-    const den = mD - f * mCF - (1 - f) * c * mT;
-    if (den > 0) beUplift = (mCF - mD) / den;
+    beDenominator = mD - f * mCF - (1 - f) * c * mT;
+    if (beDenominator > 0) beUplift = (mCF - mD) / beDenominator;
   }
+  const breakEven = mD != null && mCF != null ? {
+    baselineGpPerEU: mCF, promoGpPerEU: mD, discountCostPerBaselineEU: mCF - mD,
+    forwardAdjPerIncEU: f * mCF, cannibAdjPerIncEU: mT != null ? (1 - f) * c * mT : null,
+    netGpPerIncEU: beDenominator, basic: beUpliftBasic, riskAdjusted: beUplift,
+  } : null;
   // mode B diagnostics
   const tolerableVolumeLoss = mD != null && mCF != null && mD > 0 && d != null && d < cf ? 1 - mCF / mD : null;
   const spendSaving = spend != null && cfSpend != null ? cfSpend - spend : null;
@@ -82,7 +90,7 @@ export function calc(i) {
     preIroi: iroi(preGP), netIroi: iroi(netGP),
     gsvTotal, otherTotal, nsvTotal, cogsTotal, cfNsv,
     incrementalNSV: nsvTotal != null && cfNsv != null ? nsvTotal - cfNsv : null,
-    beUplift, beVolume: beUplift != null && base != null ? base * (1 + beUplift) : null,
+    beUplift, beUpliftBasic, breakEven, beVolume: beUplift != null && base != null ? base * (1 + beUplift) : null,
     tolerableVolumeLoss, spendSaving,
     econReady, baseReady: base != null, upliftReady: u != null, targetOk,
     blockers: [

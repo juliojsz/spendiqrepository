@@ -74,3 +74,14 @@
 | Navigation, sliders, single approval, re-approval without duplicate, clear, SKU / channel change, stale, export, load errors | DONE (E-01…E-12) |
 | Performance, memory, console errors | DONE on synthetic pack (metrics.json); real-size data not tested |
 | Real financial reconciliation | NOT EXECUTED: needs corporate data, outside scope |
+
+## Economics confidence & decision experience (2026-12-03)
+| Req | Implementation | Test | Status |
+|---|---|---|---|
+| Confidence separate from tier; EU, weeks, concentration, NSV/GSV dispersion, recency, matched coverage, price regime; configurable; no invented values; no automated approval on low confidence | `evidence.economicsConfidence`, `policy.decide` | CONF-01…04, CONF-INT-01, EXP-04 | DONE |
+| Feasibility without evidence: no fabricated curve; required uplift by depth; assumption; break-even; gap pp; absolute and habitual counterfactuals | `model.evaluate().sensitivity`, `charts.responseChart`, Lab panel | SENS-INT-01, BE-02, EXP-03 | DONE |
+| Break-even explainability (all components, basic vs risk-adjusted), reconciled with the engine | `calc().breakEven`, Lab panel | BE-01, EXP-02 | DONE |
+| Planned spend preserved in Lab; planned vs modeled explained (funding, volume, price, discount, currency); not forced | `model.spendReconciliation`, Lab panel | SPEND-REC-01, EXP-01 | DONE |
+| Readiness by promotions, planned spend, SKU, channel, reason; missing record vs failed mapping vs missing effective date | `econBundle.reasons`, `renderDiagnostics` | READY-INT-01, EXP-05 | DONE |
+| Dynamic axes incl. scenario and break-even; no silent clipping; fractional EU; cents; no negative zero | `charts.js`, `format.js` | FMT-01, EXP-03, EXP-06 | DONE |
+| Absolute vs marginal outcomes separated; consistent eligible universes | `governance.portfolio` | PORT-01, EXP-07 | DONE |

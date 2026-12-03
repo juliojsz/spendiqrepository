@@ -6,7 +6,7 @@ import { approvedPlanWorkbook, ENGINE_VERSION } from '../app/export.js';
 import { calc } from '../engine/calc.js';
 import { CANONICAL_CHANNELS } from '../domain/keys.js';
 import { UNIT_LABEL } from '../domain/units.js';
-import { money, pct, mult, int, dec, esc, NA } from '../util/format.js';
+import { money, pct, mult, int, eu, dec, esc, NA } from '../util/format.js';
 import { isNum } from '../util/num.js';
 import { responseChart, waterfallChart, exportSvg, exportPng, download } from './charts.js';
 
@@ -153,7 +153,9 @@ function renderResults() {
     kpi('Commercial planned spend', money(pf.plannedSpendValid), `same universe ${pf.validN}/${pf.n} · all rows ${money(pf.plannedSpend)}`, { Source: 'Planned_Trade_Spend (1_PROMO_PLAN), absolute USD', Universe: 'Same eligible rows as modeled spend and net GP', Gap: pf.plannedSpendValid != null && pf.modeledSpend != null ? `Modeled − planned = ${money(pf.modeledSpend - pf.plannedSpendValid)}` : null }),
     kpi('Modeled spend', money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Formula: 'Σ Expected EU × funding base/EU × depth', Universe: 'rows with net GP and spend > 0', Unit: 'USD' }),
     kpi('Net incremental GP', money(pf.netGP), `valid universe ${pf.validN}/${pf.n}`, { Formula: 'Σ (promo GP − counterfactual GP − giveback GP − cannibalization GP)', Unit: 'USD' }, sign(pf.netGP)),
-    kpi('Portfolio net iROI', mult(pf.netIroi), 'Σ net GP / Σ modeled spend (same universe)', { 'Break-even': '0.00x', Hurdle: `${S.model.settings.hurdle.toFixed(2)}x` }, sign(pf.netIroi)),
+    pf.comparable
+      ? kpi('Portfolio net iROI', mult(pf.netIroi), 'Σ net GP / Σ modeled spend (same universe)', { 'Break-even': '0.00x', Hurdle: `${S.model.settings.hurdle.toFixed(2)}x` }, sign(pf.netIroi))
+      : kpi('Net iROI · absolute | marginal', `${mult(pf.absolute.netIroi)} | ${mult(pf.marginal.netIroi)}`, `${pf.absolute.n} absolute · ${pf.marginal.n} vs habitual discount — not pooled`, { Why: 'Absolute and habitual-discount (marginal) scenarios use different counterfactuals; a pooled iROI would mix non-comparable denominators.' }),
     kpi('Approved', `${approved} / ${list.length}`, `${list.filter((r) => r.status === STATUS.TEST).length} test-authorized · ${list.filter((r) => r.status === STATUS.STALE).length} stale`),
   ].join('') : '';
   renderDiagnostics(list);
@@ -162,7 +164,7 @@ function renderResults() {
     const e = rec.evaluation, r = e.result, a = e.decision.action;
     return `<tr data-uid="${esc(rec.uid)}"><td><b>${esc(rec.promoId)}</b>${rec.origin === 'LAB' ? ' <span class="muted small">lab</span>' : ''}</td><td>${esc(rec.scenario.period)}</td><td>${esc(rec.scenario.channel || rec.scenario.channelRaw || NA)}</td><td class="sku" title="SKU ${esc(rec.scenario.skuId)}">${esc(e.sku?.label || rec.scenario.skuId)}${e.sku ? ` <span class="muted small">${esc(rec.scenario.skuId)}</span>` : ''}</td>
       <td class="r">${pct(rec.scenario.discount)}</td><td class="r" title="${esc(e.opt.reason)}">${pct(e.opt.best?.d)}</td>
-      <td class="r">${int(r.base)}</td><td class="r">${int(r.vol)}</td><td class="r ${sign(r.netEU)}">${int(r.netEU)}</td><td class="r">${money(rec.scenario.plannedSpend)}</td><td class="r">${money(r.spend)}</td>${spendGapCell(rec.scenario.plannedSpend, r.spend)}<td class="r">${pct(e.input.uplift)}</td><td class="r">${pct(r.beUplift)}</td>${upliftGapCell(e.input.uplift, r.beUplift)}<td class="r ${sign(r.netGP)}">${money(r.netGP)}</td><td class="r ${sign(r.netIroi)}">${mult(r.netIroi)}</td>
+      <td class="r">${eu(r.base)}</td><td class="r">${eu(r.vol)}</td><td class="r ${sign(r.netEU)}">${eu(r.netEU)}</td><td class="r">${money(rec.scenario.plannedSpend)}</td><td class="r">${money(r.spend)}</td>${spendGapCell(rec.scenario.plannedSpend, r.spend)}<td class="r">${pct(e.input.uplift)}</td><td class="r">${pct(r.beUplift)}</td>${upliftGapCell(e.input.uplift, r.beUplift)}<td class="r ${sign(r.netGP)}">${money(r.netGP)}</td><td class="r ${sign(r.netIroi)}">${mult(r.netIroi)}</td>
       <td title="${esc(e.econ.sources?.gsv || '')}">${esc(e.econ.tierLabel)}</td><td title="${esc(e.decision.reason)}">${pill(a)}</td><td><span class="st ${rec.status}">${STATUS_LABEL[rec.status]}</span>${rec.approvalType === 'COMMERCIAL_OVERRIDE' && rec.status === STATUS.APPROVED ? '<span class="tag-override" title="' + esc((rec.breaches || []).join(' · ')) + '">override</span>' : ''}</td>
       <td><button class="btn xs" data-act="plan">Plan</button> <button class="btn xs ${a === 'APPROVE' ? 'dark' : 'override'}" data-act="approve" ${a === 'DATA REVIEW' || rec.status === STATUS.APPROVED ? 'disabled' : ''} title="${a === 'APPROVE' ? 'Meets policy' : a === 'DATA REVIEW' ? 'Economics incomplete — cannot be approved' : 'Approve as commercial override (policy breaches recorded)'}">${a === 'APPROVE' || a === 'DATA REVIEW' ? 'Approve' : 'Override'}</button> <button class="btn xs" data-act="test" ${!['TEST', 'APPROVE'].includes(a) || rec.status === STATUS.TEST ? 'disabled' : ''}>Test</button> <button class="btn xs" data-act="reject" ${rec.status === STATUS.REJECTED ? 'disabled' : ''}>Reject</button> <button class="btn xs alt" data-act="reset" ${rec.status === STATUS.DRAFT ? 'disabled' : ''}>Reset</button></td></tr>`;
   }).join('');
@@ -171,26 +173,41 @@ function renderResults() {
 function renderDiagnostics(list) {
   const el = $('#resultsDiag');
   if (!S.model) { el.hidden = true; return; }
+  // causes per promotion, classified: Missing record · Failed mapping · Missing effective date · Insufficient history · Plan input · Low confidence
   const causes = new Map();
-  const add = (k, rec) => { if (!causes.has(k)) causes.set(k, new Set()); causes.get(k).add(rec.scenario.skuId || rec.promoId); };
+  const add = (category, cause, rec) => {
+    const k = category + '|' + cause;
+    if (!causes.has(k)) causes.set(k, { category, cause, recs: new Set() });
+    causes.get(k).recs.add(rec);
+  };
   for (const rec of list) {
     const e = rec.evaluation, r = e.result, x = e.econ;
-    if (!e.sku) add('SKU not found in SKU master', rec);
-    if (!rec.scenario.channel) add('Channel not mapped to a canonical channel', rec);
-    if (!isNum(r.base)) add(`Baseline missing (plan Baseline_Units blank and no clean history: ${e.history.baseline.reason || 'n/a'})`, rec);
-    if (!isNum(e.input.uplift) && e.input.mode !== 'D') add('Uplift missing (Expected_Uplift_% / Expected_Promo_Units blank)', rec);
-    if (!isNum(rec.scenario.discount)) add('Discount missing', rec);
-    if (x.cogs == null && e.sku) add('COGS missing in COGS_MASTER', rec);
-    if (x.fundingBase == null && e.sku) add(`Funding base missing (${x.sources?.fundingBase || 'price'})`, rec);
-    if (x.gsv == null && e.sku) add('No GSV/NSV financial history for SKU (tier 4)', rec);
-    if (!r.targetOk) add(`Cannibalization > 0: ${e.target?.reason || 'target invalid'} (pre-cannibalization GP kept; net N.A.)`, rec);
+    if (!e.sku) add('Failed mapping', `SKU ${rec.scenario.skuId} not in SKU master`, rec);
+    if (!rec.scenario.channel) add('Failed mapping', `Channel "${rec.scenario.channelRaw || ''}" not mapped to a canonical channel`, rec);
+    for (const reason of x.reasons || []) add(reason.category, reason.detail.replace(/SKU \d+/g, 'SKU').replace(/on \d{4}-\d{2}-\d{2}/, 'on the promotion date'), rec);
+    if (!isNum(r.base)) add('Plan input', `Baseline missing (${e.input.baselineSource})`, rec);
+    if (!isNum(e.input.uplift) && e.input.mode !== 'D') add('Plan input', 'Uplift missing (Expected_Uplift_% / Expected_Promo_Units blank)', rec);
+    if (!r.targetOk) add('Plan input', `Cannibalization > 0: ${e.target?.reason || 'target invalid'}`, rec);
+    if (r.spend === 0) add('Not a priced promotion', 'Zero discount: no modeled spend, so outside the iROI universe (economics available)', rec);
+    if (['LOW', 'INSUFFICIENT'].includes(e.econConfidence?.level) && x.tier !== 4) add('Low confidence', `Economics reliability ${e.econConfidence.level}: ${e.econConfidence.failed.join('; ')}`, rec);
   }
-  const n = list.length, valid = list.filter((r) => r.evaluation.result.netGP != null && r.evaluation.result.spend > 0).length;
-  el.hidden = !causes.size;
-  el.innerHTML = `<div class="section-title">Data readiness · ${valid}/${n} rows with full economics</div>` + [...causes].sort((a, b) => b[1].size - a[1].size).map(([k, skus]) => {
-    const rows = list.filter((rec) => skus.has(rec.scenario.skuId || rec.promoId)).length;
-    return `<div class="issue warn"><b>${rows} row(s)</b> · ${esc(k)} <span class="muted">— SKU: ${esc([...skus].slice(0, 12).join(', '))}${skus.size > 12 ? '…' : ''}</span></div>`;
-  }).join('');
+  const full = list.filter((r) => r.evaluation.result.netGP != null && r.evaluation.result.spend > 0);
+  const sumPlanned = (rs) => rs.reduce((a, r) => a + (r.scenario.plannedSpend ?? 0), 0);
+  const skusAll = new Set(list.map((r) => r.scenario.skuId)), skusFull = new Set(full.map((r) => r.scenario.skuId));
+  const chAll = new Set(list.map((r) => r.scenario.channel || r.scenario.channelRaw)), chFull = new Set(full.map((r) => r.scenario.channel));
+  el.hidden = false;
+  const order = ['Missing record', 'Failed mapping', 'Missing effective date', 'Insufficient history', 'Plan input', 'Low confidence', 'Not a priced promotion'];
+  const rows = [...causes.values()].sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category) || b.recs.size - a.recs.size);
+  el.innerHTML = `<div class="section-title">Data readiness</div>
+    <div class="kpis" style="margin-bottom:8px">
+      <div class="kpi"><small>Promotions with full economics</small><strong>${full.length} / ${list.length}</strong></div>
+      <div class="kpi"><small>Planned spend covered</small><strong>${money(sumPlanned(full))}</strong><em>of ${money(sumPlanned(list))}</em></div>
+      <div class="kpi"><small>SKUs covered</small><strong>${skusFull.size} / ${skusAll.size}</strong></div>
+      <div class="kpi"><small>Channels covered</small><strong>${chFull.size} / ${chAll.size}</strong></div>
+    </div>` + (rows.length ? `<table class="grid"><thead><tr><th>Category</th><th>Cause</th><th class="r">Promotions</th><th class="r">Planned spend</th><th>SKUs</th><th>Channels</th></tr></thead><tbody>${rows.map((c) => {
+      const rs = [...c.recs];
+      return `<tr><td><b>${esc(c.category)}</b></td><td style="white-space:normal;max-width:520px">${esc(c.cause)}</td><td class="r">${rs.length}</td><td class="r">${money(sumPlanned(rs))}</td><td class="small">${esc([...new Set(rs.map((r) => r.scenario.skuId))].slice(0, 8).join(', '))}</td><td class="small">${esc([...new Set(rs.map((r) => r.scenario.channel || r.scenario.channelRaw))].join(', '))}</td></tr>`;
+    }).join('')}</tbody></table>` : '<div class="muted small">No data gaps for the promotions in view.</div>');
 }
 /** Modeled vs commercial planned spend: absolute gap and % of planned (amber when |gap| > 20 %). */
 function spendGapCell(planned, modeled) {
@@ -244,9 +261,10 @@ function renderDecision() {
     kpi('Approved promotions', String(approved.length), `of ${all.length} evaluated · ${approved.filter((r) => r.approvalType === 'COMMERCIAL_OVERRIDE').length} commercial override(s)`, { Override: 'Approved by Commercial outside SpendIQ policy (negative result, above policy maximum or not evidenced); breaches exported with the plan' }),
     kpi('Approved modeled spend', money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Universe: 'APPROVED rows with net GP and spend > 0 (same as GP)', Unit: 'USD' }),
     kpi('Approved net GP', money(pf.netGP), 'same universe as spend', { Formula: 'Σ net incremental GP' }, sign(pf.netGP)),
-    kpi('Approved net iROI', mult(pf.netIroi), 'Σ net GP / Σ modeled spend', null, sign(pf.netIroi)),
+    pf.comparable ? kpi('Approved net iROI', mult(pf.netIroi), 'Σ net GP / Σ modeled spend', null, sign(pf.netIroi))
+      : kpi('Approved net iROI · absolute | marginal', `${mult(pf.absolute.netIroi)} | ${mult(pf.marginal.netIroi)}`, `${pf.absolute.n} absolute · ${pf.marginal.n} vs habitual — not pooled`),
     kpi('Commercial planned spend', money(pf.plannedSpendValid), `same universe as modeled spend · all approved ${money(pf.plannedSpend)}`),
-    kpi('Net incremental EU', int(pf.incEUKnown ? pf.incEU : null), `${pf.incEUKnown}/${pf.n} rows with net EU`),
+    kpi('Net incremental EU', eu(pf.incEU), `same universe as GP · ${pf.incEUKnown}/${pf.validN} rows`),
   ].join('');
   const groups = [STATUS.APPROVED, STATUS.TEST, STATUS.STALE, STATUS.REJECTED].map((st) => {
     const rows = all.filter((r) => r.status === st);
@@ -287,7 +305,7 @@ function openScenario(sc, uid) {
   $('#labMode').value = sc.mode || 'C'; $('#labCf').value = isNum(sc.cfDiscount) ? +(sc.cfDiscount * 100).toFixed(4) : '';
   $('#labDiscount').value = (sc.discount ?? 0) * 100; $('#labUplift').value = (sc.uplift ?? 0) * 100;
   $('#labForward').value = (sc.forward ?? 0) * 100; $('#labCannib').value = (sc.cannib ?? 0) * 100; $('#labCannibSku').value = (sc.cannibSku && S.model?.resolveSku(sc.cannibSku)?.id) || sc.cannibSku || '';
-  S.lab.meta = { promoId: sc.promoId, origin: sc.origin, market: sc.market, fy: sc.fy, plannedSpend: sc.plannedSpend, mechanic: sc.mechanic, channelRaw: sc.channelRaw,
+  S.lab.meta = { promoId: sc.promoId, origin: sc.origin, market: sc.market, fy: sc.fy, plannedSpend: sc.plannedSpend, mechanic: sc.mechanic, channelRaw: sc.channelRaw, planDiscount: sc.planDiscount, planUplift: sc.planUplift, promoEU: sc.promoEU,
     planBaselineEU: sc.planBaselineEU, baselineLineage: sc.baselineLineage, baselineRaw: sc.baselineRaw, baselineUnit: sc.baselineUnit, forwardRisk: sc.forwardRisk, forwardSource: sc.forwardSource, planPricesPerEU: sc.planPricesPerEU, promoLineage: sc.promoLineage };
   S.lab.context = ctxKey();
 }
@@ -310,6 +328,7 @@ function labScenario() {
     ...(S.lab.uid && meta.baselineLineage && Math.abs((n('#labBase') ?? NaN) - meta.planBaselineEU) < 1e-6
       ? { baselineLineage: meta.baselineLineage, baselineRaw: meta.baselineRaw, baselineUnit: meta.baselineUnit, planBaselineEU: meta.planBaselineEU, promoLineage: meta.promoLineage } : {}),
     forwardRisk: meta.forwardRisk, forwardSource: meta.forwardSource, planPricesPerEU: meta.planPricesPerEU,
+    ...(S.lab.uid ? { planDiscount: meta.planDiscount, planUplift: meta.planUplift, promoEU: meta.promoEU } : {}),
   };
 }
 /** Context change (SKU / channel / period) detaches from the origin row and resets baseline from history (or blank). */
@@ -363,13 +382,13 @@ function renderLab() {
   $('#labBanner').innerHTML = rec && rec.status !== STATUS.DRAFT && rec.decidedFingerprint !== e.fingerprint ? `<div class="banner">Editing ${esc(rec.promoId)} — saving or deciding replaces the existing row (no duplicate). Current edits differ from the ${STATUS_LABEL[rec.status]} version.</div>` : '';
   const prov = (formula, extra = {}) => ({ Formula: formula, Tier: econ.tierLabel, Period: `${sc.start || NA} → ${sc.end || NA} (${dec(e.input.weeks)} wks)`, Mode: sc.mode, ...extra });
   $('#labKpis').innerHTML = [
-    kpi('Expected EU', int(r.vol), `baseline ${int(r.base)} · uplift ${pct(e.input.uplift)}`, prov('Baseline EU × (1 + uplift)', { Unit: 'EU 9L', 'Baseline source': e.input.baselineSource, 'Plan expected units': sc.promoLineage || null, 'Uplift source': e.upliftSource, 'Time basis': 'Episode total (no duration multiplication on plan quantities)' })),
+    kpi('Expected EU', eu(r.vol), `baseline ${eu(r.base)} · uplift ${pct(e.input.uplift)}`, prov('Baseline EU × (1 + uplift)', { Unit: 'EU 9L', 'Baseline source': e.input.baselineSource, 'Plan expected units': sc.promoLineage || null, 'Uplift source': e.upliftSource, 'Time basis': 'Episode total (no duration multiplication on plan quantities)' })),
     kpi('Modeled spend', money(r.spend), `planned ${money(sc.plannedSpend)}`, prov('Expected EU × funding base/EU × depth', { Source: econ.sources?.fundingBase, Unit: 'USD' })),
     kpi('Net incremental GP', money(r.netGP), `pre-cannibalization ${money(r.preGP)}`, prov('Promo GP − counterfactual GP − giveback GP − cannibalization GP', { Unit: 'USD', Limitation: r.targetOk ? null : 'Cannibal target invalid: net N.A.' }), sign(r.netGP)),
     kpi('Net iROI', mult(r.netIroi), `pre-cannib ${mult(r.preIroi)} · break-even 0.00x · hurdle ${S.model.settings.hurdle.toFixed(2)}x`, prov('Net GP / modeled spend (N.A. if spend = 0)'), sign(r.netIroi)),
-    kpi('Break-even uplift', pct(r.beUplift), `volume ${int(r.beVolume)} EU`, prov('Uplift at which net GP = 0, incl. giveback and cannibalization')),
+    kpi('Break-even uplift', pct(r.beUplift), `volume ${eu(r.beVolume)} EU`, prov('Uplift at which net GP = 0, incl. giveback and cannibalization')),
     sc.mode === 'B' ? kpi('Spend saving vs habitual', money(r.spendSaving), `tolerable volume loss ${pct(r.tolerableVolumeLoss)}`, prov('Habitual spend − scenario spend; tolerable loss = 1 − GP/EU(habitual) / GP/EU(new)')) :
-      kpi('Net incremental EU', int(r.netEU), `giveback ${int(r.giveback)} · cannibalized ${int(r.cannibEU)}`, prov('Incremental − giveback − cannibalized', { Unit: 'EU 9L' })),
+      kpi('Net incremental EU', eu(r.netEU), `giveback ${eu(r.giveback)} · cannibalized ${eu(r.cannibEU)}`, prov('Incremental − giveback − cannibalized', { Unit: 'EU 9L' })),
   ].join('');
   $('#labDecision').innerHTML = `${pill(e.decision.action)} ${esc(e.decision.reason)}<div class="small muted">Recommended depth: ${e.opt.best ? pct(e.opt.best.d) + ' — ' : ''}${esc(e.opt.reason)}</div>`;
   const m = (label, v, sub) => `<div class="master"><span>${label}</span><b>${v}</b><small>${esc(sub || '')}</small></div>`;
@@ -377,7 +396,7 @@ function renderLab() {
     m('GSV / EU', money(econ.gsv, 2), econ.sources?.gsv), m('Other deductions / EU', money(econ.other, 2), 'GSV − NSV − trade spend, per EU, same history'),
     m('COGS / EU', money(econ.cogs, 2), econ.sources?.cogs), m('Funding base / EU', money(econ.fundingBase, 2), econ.sources?.fundingBase),
     m('Decision Policy', e.policy.maxDiscount != null ? `max ${pct(e.policy.maxDiscount)}` : 'No cap', `${e.policy.reason} · hurdle ${S.model.settings.hurdle.toFixed(2)}x · evidence ${S.model.settings.requireEvidence ? 'required' : 'optional'}`),
-    m('Clean history baseline', e.history.baseline.weeklyEU != null ? int(e.history.baseline.weeklyEU) + ' EU/wk' : NA, e.history.baseline.weeklyEU != null ? `${e.history.baseline.cleanWeeks} clean of ${e.history.baseline.observedWeeks} wks · promo share ${pct(e.history.baseline.promoShare)}` : e.history.baseline.reason),
+    m('Clean history baseline', e.history.baseline.weeklyEU != null ? eu(e.history.baseline.weeklyEU) + ' EU/wk' : NA, e.history.baseline.weeklyEU != null ? `${e.history.baseline.cleanWeeks} clean of ${e.history.baseline.observedWeeks} wks · promo share ${pct(e.history.baseline.promoShare)}` : e.history.baseline.reason),
     sc.baselineRaw != null ? m('Plan volume (raw → EU)', `${int(sc.baselineRaw)} ${esc(UNIT_LABEL[sc.baselineUnit] || '?')}`, sc.baselineLineage || sc.baselineConversionError || '') : '',
     sc.planPricesPerEU?.nsv != null ? m('Template NSV / EU (info)', money(sc.planPricesPerEU.nsv, 2), `NSV_per_Unit per bottle × 9000 / ml; engine uses history NSV ${money(econ.gsv != null ? econ.gsv - econ.other : null, 2)}`) : '',
     sc.forwardRisk ? m('Forward buying risk', esc(sc.forwardRisk), sc.forwardSource || '') : '',
@@ -387,8 +406,10 @@ function renderLab() {
   ].join('');
   const resp = e.history.response;
   const beLine = [];
-  for (let d = 0; d <= 0.4001; d += 0.01) beLine.push({ d, be: calc({ ...baseOf(e, sc), mode: 'D', discount: d }).beUplift });
-  responseChart($('#labResponse'), { points: resp.points, beLine, current: { d: sc.discount, uplift: e.input.uplift }, policyMax: e.policy.maxDiscount, recommended: e.opt.best?.d });
+  for (let d = 0; d <= Math.max(0.4, (sc.discount || 0) * 1.3) + 1e-9; d += 0.0025) beLine.push({ d, be: calc({ ...baseOf(e, sc), mode: 'D', discount: d }).beUplift });
+  const habLine = e.sensitivity.habitualDepth != null ? e.sensitivity.rows.map((x) => ({ d: x.d, be: x.beHabitual })) : [];
+  responseChart($('#labResponse'), { points: resp.points, beLine, beLineHabitual: habLine, habitualDepth: e.sensitivity.habitualDepth, current: { d: sc.discount, uplift: e.input.uplift, be: r.beUplift }, policyMax: e.policy.maxDiscount, recommended: e.opt.best?.d });
+  renderBreakEven(e, sc); renderConfidence(e); renderFeasibility(e, sc); renderSpendRec(e);
   $('#labEvidence').innerHTML = resp.points.length ? `<table class="grid"><thead><tr><th class="r">Depth</th><th class="r">n weeks</th><th class="r">Customers</th><th class="r">Median uplift</th><th class="r">IQR</th><th class="r">Outliers</th><th>Confidence</th><th>Window</th></tr></thead><tbody>${resp.points.map((p) => `<tr><td class="r">${pct(p.d)}</td><td class="r">${p.n}</td><td class="r">${p.customers}</td><td class="r">${pct(p.median)}</td><td class="r">${pct(p.q1)} – ${pct(p.q3)}</td><td class="r">${p.outliers}</td><td>${p.confidence}</td><td class="small">${new Date(p.first * 864e5).toISOString().slice(0, 10)} → ${new Date(p.last * 864e5).toISOString().slice(0, 10)}</td></tr>`).join('')}</tbody></table><div class="muted small">Evidence support: ${esc(e.support?.reason || '')}. Associations, not causal estimates; no extrapolation beyond observed depths. ${resp.excludedRegime ? resp.excludedRegime + ' weeks excluded (other price regime). ' : ''}${resp.noBaseline ? resp.noBaseline + ' promo weeks without clean prior baseline.' : ''}</div>` : `<div class="muted small">${esc(resp.note || 'No evidence')}</div>`;
   const resid = waterfallChart($('#labWaterfall'), r);
   $('#labRecon').innerHTML = r.gsvTotal != null && r.nsvTotal != null ? `GSV ${money(r.gsvTotal)} − other deductions ${money(r.otherTotal)} − spend ${money(r.spend)} = NSV ${money(r.nsvTotal)}; NSV − COGS ${money(r.cogsTotal)} = promo GP ${money(r.promoGP)}. Reconciliation error ${dec(e.reconError, 6)}${resid != null ? ` · bridge residual ${dec(resid, 6)}` : ''}.` : 'Reconciliation N.A. — economics incomplete.';
@@ -396,6 +417,48 @@ function renderLab() {
   $('#labApprove').textContent = e.decision.action === 'APPROVE' || e.decision.action === 'DATA REVIEW' ? 'Approve' : 'Approve (commercial override)';
   $('#labApprove').className = 'btn ' + (e.decision.action === 'APPROVE' ? 'dark' : 'override');
   $('#labTest').disabled = !['TEST', 'APPROVE'].includes(e.decision.action);
+}
+
+// ------------------------------------------------------------------ lab explainability panels
+function renderBreakEven(e, sc) {
+  const b = e.result.breakEven, r = e.result;
+  if (!b) { $('#labBreakEven').innerHTML = '<div class="muted">N.A. — economics incomplete (break-even needs GSV, other deductions, COGS and funding base).</div>'; return; }
+  const cf = e.input.cfDiscount || 0, f = sc.forward || 0, c = sc.cannib || 0;
+  const row = (k, v, formula) => `<tr><td>${esc(k)}</td><td>${v}</td><td class="muted" style="text-align:left;white-space:normal">${esc(formula)}</td></tr>`;
+  // proof: the engine's net GP at the displayed break-even is zero
+  const check = isNum(r.beUplift) ? calc({ ...baseOf(e, sc), mode: 'C', discount: sc.discount, uplift: r.beUplift }).netGP : null;
+  $('#labBreakEven').innerHTML = `<table class="mini"><tbody>
+    ${row('Baseline GP / EU (counterfactual)', money(b.baselineGpPerEU, 2), `GSV − other − funding base × ${pct(cf)} − COGS`)}
+    ${row('Promotional GP / EU', money(b.promoGpPerEU, 2), `GSV − other − funding base × ${pct(sc.discount)} − COGS`)}
+    ${row('Discount cost per baseline EU', money(b.discountCostPerBaselineEU, 2), 'baseline GP/EU − promo GP/EU (paid on volume sold anyway)')}
+    ${row('Forward-buying adjustment / incremental EU', money(b.forwardAdjPerIncEU, 2), `giveback ${pct(f)} × baseline GP/EU`)}
+    ${row('Cannibalization adjustment / incremental EU', b.cannibAdjPerIncEU == null ? 'N.A.' : money(b.cannibAdjPerIncEU, 2), `(1 − ${pct(f)}) × ${pct(c)} × target GP/EU`)}
+    ${row('Net GP per incremental EU', b.netGpPerIncEU == null ? 'N.A.' : money(b.netGpPerIncEU, 2), 'promo GP/EU − forward adj − cannibalization adj')}
+    <tr class="cur">${'<td>Basic break-even uplift</td><td>' + pct(b.basic) + '</td><td class="muted" style="text-align:left">discount cost ÷ promo GP/EU</td>'}</tr>
+    <tr class="cur">${'<td>Risk-adjusted break-even uplift</td><td>' + pct(b.riskAdjusted) + '</td><td class="muted" style="text-align:left">discount cost ÷ net GP per incremental EU (engine value)</td>'}</tr>
+  </tbody></table><div class="note-box">Reconciliation: engine break-even ${pct(r.beUplift)} · net GP recomputed by the engine at that uplift = ${check == null ? 'N.A.' : money(Math.abs(check) < 0.005 ? 0 : check, 2)}${b.netGpPerIncEU != null && b.netGpPerIncEU <= 0 ? ' · no break-even exists: each incremental EU loses money after adjustments' : ''}</div>`;
+}
+function renderConfidence(e) {
+  const c = e.econConfidence;
+  const v = (x) => (x.value == null ? 'N.A.' : x.pct ? pct(x.value) : x.id === 'eu' ? eu(x.value) : dec(x.value, x.id === 'recency' ? 1 : 0));
+  $('#labConfidence').innerHTML = `<div>Source tier <b>${esc(e.econ.tierLabel)}</b> · reliability <span class="lvl ${c.level}">${c.level}</span></div>` +
+    (c.checks.length ? `<table class="mini" style="margin-top:6px"><thead><tr><th>Check</th><th>Value</th><th>Threshold</th><th></th></tr></thead><tbody>${c.checks.map((x) => `<tr><td>${esc(x.label)}</td><td>${v(x)}</td><td>${esc(x.threshold)}</td><td>${x.pass ? '✓' : '<b class="neg">✗</b>'}</td></tr>`).join('')}</tbody></table>` : '') +
+    `<div class="note-box">${c.level === 'LOW' || c.level === 'INSUFFICIENT' ? 'Low-reliability economics never produce an automated APPROVE (recommendation capped at TEST). Values are shown as measured; nothing is imputed.' : 'Exact-match economics are still checked for volume, weeks, concentration, dispersion, recency, coverage and price regime.'}</div>`;
+}
+function renderFeasibility(e, sc) {
+  const sv = e.sensitivity, hasHab = sv.habitualDepth != null;
+  const near = (d) => Math.abs(d - (sc.discount ?? -1)) < 0.0126;
+  const rows = sv.rows.filter((x) => x.d > 0 && x.d <= Math.max(0.4, (sc.discount || 0) + 0.05) + 1e-9);
+  const gap = sv.current.gapPP;
+  $('#labFeasibility').innerHTML = `<div>Current assumption <b>${pct(sv.currentUplift)}</b> at <b>${pct(sc.discount)}</b> · break-even <b>${pct(sv.current.beEngine)}</b> · gap <b class="${gap == null ? '' : gap < 0 ? 'neg' : 'pos'}">${gap == null ? 'N.A.' : (gap >= 0 ? '+' : '') + gap.toFixed(1) + ' pp'}</b></div>
+    <table class="mini" style="margin-top:6px"><thead><tr><th>Depth</th><th>Required uplift (vs no promo)</th>${hasHab ? `<th>Required uplift (vs habitual ${pct(sv.habitualDepth)})</th>` : ''}<th>Gap vs assumption</th></tr></thead><tbody>${rows.map((x) => `<tr class="${near(x.d) ? 'cur' : ''}"><td>${pct(x.d)}</td><td>${pct(x.beAbsolute)}</td>${hasHab ? `<td>${pct(x.beHabitual)}</td>` : ''}<td>${isNum(sv.currentUplift) && isNum(x.beAbsolute) ? ((sv.currentUplift - x.beAbsolute) * 100 >= 0 ? '+' : '') + ((sv.currentUplift - x.beAbsolute) * 100).toFixed(1) + ' pp' : 'N.A.'}</td></tr>`).join('')}</tbody></table>
+    <div class="note-box"><b>Financial feasibility, not predicted demand.</b> Each row is the uplift the promotion would need to break even at that depth (giveback and cannibalization included). ${e.history.response.points.length ? 'Observed response evidence is shown in the chart below.' : 'No observed promotional response is available for this SKU × channel, so no response curve is drawn or assumed.'}${hasHab ? ' The habitual column compares against the usual discount instead of no promotion.' : ''}</div>`;
+}
+function renderSpendRec(e) {
+  const b = e.spendBridge;
+  if (!b) { $('#labSpendRec').innerHTML = `<div class="muted">${e.input.plannedSpend == null ? 'No commercial planned spend on this scenario (new lab scenario or blank Planned_Trade_Spend).' : 'Modeled spend not available (economics incomplete).'}</div>`; return; }
+  $('#labSpendRec').innerHTML = `<table class="mini"><tbody><tr class="cur"><td>Commercial planned spend</td><td>${money(b.planned)}</td></tr>${b.steps.map((x) => `<tr><td style="white-space:normal">${esc(x.k)}</td><td class="${x.v < 0 ? 'neg' : x.v > 0 ? 'pos' : ''}">${x.v >= 0 ? '+' : ''}${money(x.v)}</td></tr>`).join('')}<tr class="cur"><td>Modeled spend (engine)</td><td>${money(b.modeled)}</td></tr></tbody></table>
+    <div class="note-box">Gap ${money(b.gap)} explained step by step (sequential substitution); closing residual ${money(Math.abs(b.residualCheck) < 0.005 ? 0 : b.residualCheck, 2)}. ${b.priceKnown ? 'Plan price = template Regular_Price_Unit per bottle → per EU.' : 'No template price: price and currency effects are combined in the first line.'} Planned and modeled spend are not forced to match.</div>`;
 }
 const baseOf = (e, sc) => ({ baselineEU: sc.baselineEU, cfDiscount: e.input.cfDiscount, forward: sc.forward, cannib: sc.cannib, econ: e.econ, target: e.target });
 

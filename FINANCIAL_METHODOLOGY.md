@@ -161,6 +161,64 @@ A commercial override records three things:
 
 **Test authorization** remains a separate, non-approved status.
 
+## 7c. Economics confidence (reliability ≠ source tier)
+
+The tier says where the economics come from (T1 SKU × Channel … T4). Confidence says whether that history can be relied on. An exact match can still be LOW.
+
+| Check | Default threshold |
+|---|---|
+| Historical EU | ≥ 50 |
+| Distinct weeks | ≥ 8 |
+| Top-customer share of EU | ≤ 60 % |
+| NSV/EU weekly CV | ≤ 25 % |
+| GSV/EU weekly CV | ≤ 15 % |
+| Weeks since the last financial week | ≤ 26 |
+| Volume with matched GSV/NSV | ≥ 80 % |
+| Share of cells in the current price regime | ≥ 90 % |
+
+**Levels:**
+- **INSUFFICIENT:** ≥ 2 of {EU, weeks, coverage} fail, or there is no history.
+- **LOW:** one of those fails, or ≥ 3 checks fail in total.
+- **MEDIUM:** 1–2 other checks fail.
+- **HIGH:** all checks pass.
+
+LOW and INSUFFICIENT cap the economic recommendation at TEST. Values are shown as measured, never imputed.
+
+## 7d. Financial feasibility vs demand response
+When no observed response exists, SpendIQ does not draw or assume a response curve. It shows the **required uplift** (break-even) by depth:
+- against no promotion (absolute);
+- against the habitual discount, when one is detected or entered.
+
+It also shows the current commercial assumption and the gap in percentage points. This is financial feasibility, not a prediction of demand.
+
+## 7e. Break-even decomposition (reconciles with `calc`)
+
+```
+baseline GP/EU         m(cf) = GSV − other − fundingBase × cf − COGS
+promo GP/EU            m(d)  = GSV − other − fundingBase × d  − COGS
+discount cost / baseline EU    = m(cf) − m(d)
+forward adj / incremental EU   = f × m(cf)
+cannib adj / incremental EU    = (1 − f) × c × m_target
+net GP / incremental EU        = m(d) − f × m(cf) − (1 − f) × c × m_target
+basic break-even uplift        = (m(cf) − m(d)) / m(d)
+risk-adjusted break-even       = (m(cf) − m(d)) / net GP per incremental EU   (= engine beUplift)
+```
+
+The Lab recomputes net GP with the engine at the risk-adjusted break-even and shows that it is $0. If net GP per incremental EU ≤ 0, no break-even exists.
+
+## 7f. Spend reconciliation
+Sequential substitution from commercial planned spend to modeled spend:
+1. **Residual** = planned − plan volume × plan price × plan depth. This captures currency and spend-basis differences. Without a template price, price is folded into this residual.
+2. **Funding share.**
+3. **Volume:** modeled EU vs plan EU.
+4. **Price:** distributor list price per EU vs template regular price per bottle → per EU.
+5. **Discount:** scenario depth vs plan depth.
+
+The effects sum exactly to modeled − planned; the closing residual is reported. Planned and modeled spend are not forced to match.
+
+## 7g. Portfolio comparability
+Net GP, modeled spend, planned spend and net EU are aggregated over one eligible universe: rows with net GP and modeled spend > 0. Absolute scenarios (counterfactual discount 0) and marginal scenarios (counterfactual = habitual discount) are reported separately. A pooled iROI is shown only when all rows share the same framing.
+
 ## 8. PromoIQ V26.2 contract and methodological differences
 
 The export contract is `SPENDIQ-PROMOIQ-APPROVED-PLAN v3` (v3: guideline columns removed; `Policy Max Discount %`, `Policy Status`, `Economic Recommendation`, `Approval Type`, `Policy Breaches`, `Override Reason` added) (`src/app/export.js`). It was verified against the **real** PromoIQ parser (`reference/PromoIQ_V26_2.html → parseApprovedPlanRows`) in E2E-13.

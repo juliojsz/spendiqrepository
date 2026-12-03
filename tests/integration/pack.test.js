@@ -199,3 +199,31 @@ test('trade coverage: weeks outside the Trade Spend window are never clean, and 
   assert.ok(e.history.baseline.unknownWeeks > 0);
   assert.ok(Math.abs(e.econ.other - 10) < 1e-9, 'other deductions still exact inside covered weeks');
 });
+
+test('CONF-INT-01 synthetic economics are HIGH confidence; stricter thresholds cap APPROVE at TEST without changing financials', async () => {
+  const p = m.src.planning.rows.find((x) => x.promoId === 'TEST-003');
+  const e = m.evaluate(m.scenarioFromPlan(p));
+  assert.equal(e.econConfidence.level, 'HIGH'); assert.equal(e.decision.action, 'APPROVE');
+  const strict = createModel(await loadPack(), { ...m.settings, econConfidence: { minWeeks: 60 } });
+  const s = strict.evaluate(strict.scenarioFromPlan(p));
+  assert.equal(s.decision.action, 'TEST'); assert.equal(s.result.netGP, e.result.netGP);
+});
+test('SENS-INT-01 feasibility without evidence: no response points invented; gap = assumption − break-even; habitual column', () => {
+  const p = m.src.planning.rows.find((x) => x.promoId === 'TEST-002'); // habitual SKU, no clean baseline
+  const e = m.evaluate(m.scenarioFromPlan(p));
+  assert.equal(e.history.response.points.length, 0);
+  assert.ok(Math.abs(e.sensitivity.current.gapPP - (e.input.uplift - e.result.beUplift) * 100) < 1e-9);
+  assert.ok(e.sensitivity.habitualDepth > 0 && e.sensitivity.rows.some((r) => r.beHabitual != null));
+  const at = e.sensitivity.rows.find((r) => Math.abs(r.d - 0.05) < 1e-9);
+  assert.ok(Math.abs(at.beAbsolute - e.result.beUplift) < 1e-12, 'table value at the current depth = engine break-even');
+});
+test('READY-INT-01 missing record vs missing effective date vs failed mapping are distinguished', async () => {
+  const src = await loadPack();
+  const p = src.planning.rows[2];
+  const future = createModel({ ...src, price: { ...src.price, rows: src.price.rows.map((r) => (r.id === p.material ? { ...r, from: Date.UTC(2030, 0, 1) } : r)) } }, m.settings);
+  assert.ok(future.evaluate(future.scenarioFromPlan(p)).econ.reasons.some((r) => r.code === 'PRICE_NOT_EFFECTIVE' && r.category === 'Missing effective date'));
+  const none = createModel({ ...src, price: { ...src.price, rows: src.price.rows.filter((r) => r.id !== p.material) } }, m.settings);
+  assert.ok(none.evaluate(none.scenarioFromPlan(p)).econ.reasons.some((r) => r.code === 'PRICE_NO_RECORD' && r.category === 'Missing record'));
+  const cogs = m.evaluate(m.scenarioFromPlan(src.planning.rows.find((x) => x.promoId === 'TEST-030')));
+  assert.ok(cogs.econ.reasons.some((r) => r.code === 'COGS_NO_RECORD'));
+});

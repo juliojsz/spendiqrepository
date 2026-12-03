@@ -1,6 +1,6 @@
 // Historical evidence: weekly series, economics profiles (tiers 1/2), clean baseline (no temporal
 // leakage), promo coverage, and observed response by depth with sample/dispersion/confidence.
-import { median, quantile, isNum } from '../util/num.js';
+import { median, quantile, isNum, stdev } from '../util/num.js';
 
 const sk = (sku, ch) => sku + '|' + ch;
 
@@ -71,21 +71,30 @@ export function buildEvidence(h, ctx) {
   let latestFinWeek = -Infinity, valueOutside = 0;
   for (const r of h.value) { if (!covered(r.wk)) { valueOutside++; continue; } if (r.wk > latestFinWeek) latestFinWeek = r.wk; }
   const windowStart = latestFinWeek - 52 * 7; // trailing 52 weeks of financial history
+  const regimeExcl = new Map(); // key → value cells in the window excluded by a different price regime
+  const keysOf = (sku, cust) => { const ch = ctx.customers.get(cust)?.channel; return [ch ? sk(sku, ch) : null, sk(sku, '*')].filter(Boolean); };
   for (const r of h.value) {
     if (r.wk <= windowStart || !covered(r.wk)) continue;
-    if (ctx.regimeOf && ctx.regimeOf(r.sku, r.wk) !== ctx.regimeOf(r.sku, latestFinWeek)) continue; // current price regime only
+    if (ctx.regimeOf && ctx.regimeOf(r.sku, r.wk) !== ctx.regimeOf(r.sku, latestFinWeek)) { for (const key of keysOf(r.sku, r.cust)) regimeExcl.set(key, (regimeExcl.get(key) || 0) + 1); continue; } // current price regime only
     const k = cellKey(r.cust, r.sku, r.wk);
     const eu = volCell.get(k);
     if (!(eu > 0)) continue;
     const ts = tsCell.get(k) || 0;
-    const ch = ctx.customers.get(r.cust)?.channel;
-    for (const key of [ch ? sk(r.sku, ch) : null, sk(r.sku, '*')]) {
-      if (!key) continue;
-      const a = fin.get(key) || { eu: 0, gsv: 0, nsv: 0, ts: 0, cells: 0, weeks: new Set(), first: Infinity, last: -Infinity };
+    for (const key of keysOf(r.sku, r.cust)) {
+      const a = fin.get(key) || { eu: 0, gsv: 0, nsv: 0, ts: 0, cells: 0, weeks: new Set(), first: Infinity, last: -Infinity, byWeek: new Map(), byCust: new Map() };
       a.eu += eu; a.gsv += r.gsv * scale; a.nsv += r.nsv * scale; a.ts += ts; a.cells++; a.weeks.add(r.wk);
       a.first = Math.min(a.first, r.wk); a.last = Math.max(a.last, r.wk);
+      const w = a.byWeek.get(r.wk) || { eu: 0, gsv: 0, nsv: 0 }; w.eu += eu; w.gsv += r.gsv * scale; w.nsv += r.nsv * scale; a.byWeek.set(r.wk, w);
+      a.byCust.set(r.cust, (a.byCust.get(r.cust) || 0) + eu);
       fin.set(key, a);
     }
+  }
+  // volume EU in the same window (to measure how much of the volume has matched financial records)
+  const volWindow = new Map();
+  for (const [k, eu] of volCell) {
+    const [cust, sku, wkS] = k.split('|'); const wk = +wkS;
+    if (wk <= windowStart || wk > latestFinWeek || !covered(wk)) continue;
+    for (const key of keysOf(sku, cust)) volWindow.set(key, (volWindow.get(key) || 0) + eu);
   }
   const profiles = new Map();
   for (const [key, a] of fin) {
@@ -94,9 +103,41 @@ export function buildEvidence(h, ctx) {
     if (!(gsv > 0)) issues.push('GSV/EU not positive');
     if (other < -1e-9) issues.push('Other deductions negative (NSV + trade spend exceeds GSV) — check scale/FX/funding');
     if (a.weeks.size < 4) issues.push('Fewer than 4 financial weeks');
-    profiles.set(key, { key, gsv, nsv, ts, other: Math.max(0, other), otherRaw: other, eu: a.eu, cells: a.cells, weeks: a.weeks.size, first: a.first, last: a.last, ready: issues.length === 0, issues });
+    // reliability diagnostics (separate from the source tier)
+    const wkGsv = [...a.byWeek.values()].filter((w) => w.eu > 0).map((w) => w.gsv / w.eu), wkNsv = [...a.byWeek.values()].filter((w) => w.eu > 0).map((w) => w.nsv / w.eu);
+    const cv = (xs) => { const m = xs.reduce((x, y) => x + y, 0) / (xs.length || 1); return xs.length > 1 && m !== 0 ? stdev(xs) / Math.abs(m) : null; };
+    const topCust = Math.max(...a.byCust.values());
+    const diag = { eu: a.eu, weeks: a.weeks.size, customers: a.byCust.size, topCustomerShare: a.eu > 0 ? topCust / a.eu : null,
+      gsvCV: cv(wkGsv), nsvCV: cv(wkNsv), lastWeek: a.last, matchedCoverage: volWindow.get(key) > 0 ? a.eu / volWindow.get(key) : null,
+      regimeExcludedCells: regimeExcl.get(key) || 0, regimeShare: a.cells / (a.cells + (regimeExcl.get(key) || 0)) };
+    profiles.set(key, { key, gsv, nsv, ts, other: Math.max(0, other), otherRaw: other, eu: a.eu, cells: a.cells, weeks: a.weeks.size, first: a.first, last: a.last, ready: issues.length === 0, issues, diag });
   }
   return { series, market, promo, promoMarket, profiles, latestFinWeek: isFinite(latestFinWeek) ? latestFinWeek : null, volNoFactor, coverage, covered, valueOutside };
+}
+
+export const DEFAULT_ECON_CONFIDENCE = Object.freeze({ minEU: 50, minWeeks: 8, maxTopCustomerShare: 0.6, maxGsvCV: 0.15, maxNsvCV: 0.25, maxRecencyWeeks: 26, minMatchedCoverage: 0.8, minRegimeShare: 0.9 });
+/**
+ * Economics RELIABILITY (separate from the source tier): an exact SKU × Channel match can still be LOW.
+ * Returns { level: HIGH | MEDIUM | LOW | INSUFFICIENT, checks:[{id,label,value,threshold,pass}], failed }.
+ */
+export function economicsConfidence(profile, { beforeWk = null, thresholds = DEFAULT_ECON_CONFIDENCE } = {}) {
+  if (!profile?.diag) return { level: 'INSUFFICIENT', checks: [], failed: ['No financial history for this SKU (economics not available)'] };
+  const d = profile.diag, t = { ...DEFAULT_ECON_CONFIDENCE, ...thresholds };
+  const recency = beforeWk != null && d.lastWeek != null ? (beforeWk - d.lastWeek) / 7 : null;
+  const checks = [
+    { id: 'eu', label: 'Historical EU', value: d.eu, threshold: `≥ ${t.minEU}`, pass: d.eu >= t.minEU },
+    { id: 'weeks', label: 'Distinct weeks', value: d.weeks, threshold: `≥ ${t.minWeeks}`, pass: d.weeks >= t.minWeeks },
+    { id: 'concentration', label: 'Top customer share of EU', value: d.topCustomerShare, threshold: `≤ ${t.maxTopCustomerShare}`, pass: d.topCustomerShare != null && d.topCustomerShare <= t.maxTopCustomerShare, pct: true },
+    { id: 'nsvCV', label: 'NSV/EU dispersion (weekly CV)', value: d.nsvCV, threshold: `≤ ${t.maxNsvCV}`, pass: d.nsvCV != null && d.nsvCV <= t.maxNsvCV, pct: true },
+    { id: 'gsvCV', label: 'GSV/EU dispersion (weekly CV)', value: d.gsvCV, threshold: `≤ ${t.maxGsvCV}`, pass: d.gsvCV != null && d.gsvCV <= t.maxGsvCV, pct: true },
+    { id: 'recency', label: 'Weeks since last financial week', value: recency, threshold: `≤ ${t.maxRecencyWeeks}`, pass: recency == null || recency <= t.maxRecencyWeeks },
+    { id: 'coverage', label: 'Volume with matched GSV/NSV', value: d.matchedCoverage, threshold: `≥ ${t.minMatchedCoverage}`, pass: d.matchedCoverage != null && d.matchedCoverage >= t.minMatchedCoverage, pct: true },
+    { id: 'regime', label: 'Cells in the current price regime', value: d.regimeShare, threshold: `≥ ${t.minRegimeShare}`, pass: d.regimeShare >= t.minRegimeShare, pct: true },
+  ];
+  const failed = checks.filter((c) => !c.pass);
+  const hard = failed.filter((c) => ['eu', 'weeks', 'coverage'].includes(c.id));
+  const level = hard.length >= 2 ? 'INSUFFICIENT' : hard.length || failed.length >= 3 ? 'LOW' : failed.length ? 'MEDIUM' : 'HIGH';
+  return { level, checks, failed: failed.map((c) => c.label) };
 }
 
 /** Economics tiers: 1 SKU×channel, 2 SKU×market (EU-weighted), 3 explicit validated proxy, 4 DATA REVIEW. */

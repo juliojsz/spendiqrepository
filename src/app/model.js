@@ -2,7 +2,7 @@
 // evaluate() is the ONLY producer of financial results; every view and export consumes its output.
 import { calc, reconcile } from '../engine/calc.js';
 import { reconcileTrade } from '../engine/trade.js';
-import { buildEvidence, economicsFor, cleanBaseline, observedResponse, assumptionSupport } from '../engine/evidence.js';
+import { buildEvidence, economicsFor, economicsConfidence, cleanBaseline, observedResponse, assumptionSupport } from '../engine/evidence.js';
 import { optimize, decide, policyFor } from '../engine/policy.js';
 import { weekKey, parseDate, duration } from '../domain/keys.js';
 import { stableHash, isNum, fraction } from '../util/num.js';
@@ -21,6 +21,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   proxyOtherPerEU: null,
   budget: null,         // Decision Policy: optimizer modeled-spend cap (optional)
   maxDiscount: null,    // Decision Policy: maximum discount depth (optional; replaces the Promo Guideline ceiling)
+  econConfidence: null,  // economics reliability thresholds (null = DEFAULT_ECON_CONFIDENCE)
   requireEvidence: true, // Decision Policy: commercial uplift must be evidenced to be recommended (APPROVE) — else TEST
 });
 
@@ -94,7 +95,12 @@ export function createModel(src, settingsIn = {}) {
 
   function fundingBaseFor(sku, ms) {
     const p = priceAt(sku, ms);
-    if (!p) return { value: null, source: 'No effective price row', price: null };
+    if (!p) {
+      const rows = priceBySku.get(sku) || [];
+      return rows.length
+        ? { value: null, reason: 'PRICE_NOT_EFFECTIVE', source: `PRICE_MASTER has ${rows.length} row(s) for SKU ${sku} but none effective on ${new Date(ms).toISOString().slice(0, 10)} (Effective_From / Effective_To)`, price: null }
+        : { value: null, reason: 'PRICE_NO_RECORD', source: `No PRICE_MASTER record for SKU ${sku}`, price: null };
+    }
     if (!(p.distributor > 0) || !(p.euFactor > 0)) return { value: null, source: 'Distributor list price or pack (bottles × size) missing', price: p };
     const usdCase = p.currency === 'USD' ? p.distributor : settings.fx > 0 ? p.distributor / settings.fx : null;
     const perEU = p.unit === 'EU' ? usdCase : usdCase / p.euFactor;
@@ -114,9 +120,40 @@ export function createModel(src, settingsIn = {}) {
     const cogsLineage = cogsRec?.perEU != null ? `COGS_MASTER row ${cogsRec.sourceRow}: ${cogsRec.perEU} USD/EU` : cogsRec?.needsPack ? (cogs != null ? `COGS_MASTER row ${cogsRec.sourceRow}: ${cogsRec.perCase} USD/case ÷ ${packEU.toFixed(4)} EU/case = ${cogs.toFixed(4)} USD/EU` : `COGS ${cogsRec.perCase} USD/case but SKU pack missing`) : 'Missing in COGS_MASTER';
     let tier = e.tier, tierLabel = e.tierLabel;
     if (cogs == null || fb.value == null) { tier = 4; tierLabel = 'T4 DATA REVIEW'; }
-    return { sku: s, gsv: e.gsv, other: e.other, cogs, fundingBase: fb.value, tier, tierLabel, econTier: e.tier,
+    const reasons = [];
+    if (e.tier === 4) reasons.push(e.profile ? { code: 'SALES_PROFILE_NOT_READY', category: 'Insufficient history', detail: (e.issues || []).join('; ') } : { code: 'SALES_NO_RECORD', category: 'Missing record', detail: `No Weekly Sales History GSV/NSV for SKU ${sku}` });
+    if (cogs == null) reasons.push(cogsRec?.needsPack ? { code: 'COGS_PACK_MISSING', category: 'Failed mapping', detail: 'COGS per case but SKU pack missing' } : { code: 'COGS_NO_RECORD', category: 'Missing record', detail: `No COGS_MASTER record for SKU ${sku}` });
+    if (fb.value == null) reasons.push(fb.reason === 'PRICE_NOT_EFFECTIVE' ? { code: 'PRICE_NOT_EFFECTIVE', category: 'Missing effective date', detail: fb.source } : fb.reason === 'PRICE_NO_RECORD' ? { code: 'PRICE_NO_RECORD', category: 'Missing record', detail: fb.source } : { code: 'PRICE_PACK_MISSING', category: 'Failed mapping', detail: fb.source });
+    return { sku: s, gsv: e.gsv, other: e.other, cogs, fundingBase: fb.value, tier, tierLabel, econTier: e.tier, reasons,
       sources: { gsv: e.source, other: e.source, cogs: cogsLineage, fundingBase: fb.source },
       profile: e.profile, issues: [...(e.issues || []), cogs == null ? 'COGS missing' : null, fb.value == null ? fb.source : null].filter(Boolean) };
+  }
+
+  /**
+   * Planned vs modeled spend: sequential substitution from the commercial estimate to the engine's modeled spend.
+   * planned → implied (plan volume × plan price × plan depth) → funding share → volume → price → discount → modeled.
+   * The residual (planned − implied) carries currency / spend-basis differences. Nothing is forced to match.
+   */
+  function spendReconciliation(s, r, econ, skuRec) {
+    const planned = s.plannedSpend, modeled = r.spend;
+    if (!isNum(planned) || !isNum(modeled)) return null;
+    const F = settings.funding, Pm = isNum(econ.fundingBase) && F > 0 ? econ.fundingBase / F : null; // list price per EU before funding share
+    const Vm = r.vol, dm = s.discount;
+    const Vp = isNum(s.promoEU) ? s.promoEU : isNum(s.planBaselineEU) && isNum(s.planUplift) ? s.planBaselineEU * (1 + s.planUplift) : Vm;
+    const dp = isNum(s.planDiscount) ? s.planDiscount : dm;
+    const Pp = isNum(s.planPricesPerEU?.regular) ? s.planPricesPerEU.regular : null;
+    if (![Vm, dm, Pm].every(isNum)) return null;
+    const steps = [];
+    const priceKnown = Pp != null;
+    const implied = (priceKnown ? Pp : Pm) * Vp * dp;
+    steps.push({ k: priceKnown ? 'Currency / spend basis / other (planned − plan volume × plan price × plan depth)' : 'Price, currency and other (no template price: planned − plan volume × master price × plan depth)', v: implied - planned });
+    let cur = implied;
+    const step = (k, next) => { steps.push({ k, v: next - cur }); cur = next; };
+    step(`Funding share ${(F * 100).toFixed(0)}%`, cur * F);
+    step('Volume (modeled EU vs plan EU)', cur * (Vp ? Vm / Vp : 1));
+    if (priceKnown) step('Price (distributor list price per EU vs template regular price per EU)', cur * (Pp ? Pm / Pp : 1));
+    step('Discount depth (scenario vs plan)', cur * (dp ? dm / dp : 1));
+    return { planned, modeled, gap: modeled - planned, steps, residualCheck: planned + steps.reduce((a, b) => a + b.v, 0) - modeled, priceKnown };
   }
 
   /** Full evaluation of one scenario. */
@@ -168,12 +205,26 @@ export function createModel(src, settingsIn = {}) {
     const policyCheck = policyFor(policy, s.discount);
     const opt = optimize({ resp, policy, baseInput });
     const support = mode === 'A' ? { supported: uplift != null, reason: upliftSource } : assumptionSupport(resp, s.discount, uplift);
-    const decision = decide({ r, support, opt, discount: s.discount, policy, mode });
+    const econConfidence = economicsConfidence(econ.profile, { beforeWk, thresholds: settings.econConfidence });
+    const decision = decide({ r, support, opt, discount: s.discount, policy, mode, econConfidence });
+    // financial feasibility (NOT a demand prediction): break-even uplift by depth, absolute and habitual counterfactuals
+    const habitualDepth = mode === 'B' ? cf : hb.habitualDepth ?? (isNum(s.cfDiscount) && s.cfDiscount > 0 ? s.cfDiscount : null);
+    const maxD = Math.max(0.4, (s.discount || 0) + 0.1);
+    const sensitivity = { rows: [], habitualDepth, currentUplift: uplift, currentDepth: s.discount };
+    for (let k = 0; k <= Math.round(maxD / 0.025); k++) {
+      const d = k * 0.025;
+      const abs = calc({ ...baseInput, mode: 'D', discount: d, cfDiscount: 0 });
+      const hab = habitualDepth != null ? calc({ ...baseInput, mode: 'D', discount: d, cfDiscount: habitualDepth }) : null;
+      sensitivity.rows.push({ d, beAbsolute: abs.beUplift, beHabitual: hab ? hab.beUplift : null });
+    }
+    sensitivity.current = { beAbsolute: calc({ ...baseInput, mode: 'D', cfDiscount: 0 }).beUplift, beHabitual: habitualDepth != null ? calc({ ...baseInput, mode: 'D', cfDiscount: habitualDepth }).beUplift : null, beEngine: r.beUplift };
+    sensitivity.current.gapPP = isNum(uplift) && isNum(r.beUplift) ? (uplift - r.beUplift) * 100 : null;
+    const spendBridge = spendReconciliation(s, r, econ, sku);
     const memory = (src.memory?.rows || []).filter((m) => m.sku === s.skuId && m.channel === s.channel);
     return {
       input: { ...s, weeks, days: dur.days, mode, cfDiscount: cf, uplift, baselineEU, baselineSource },
       sku, econ, target, result: r, reconError: reconcile(r), policy: policyCheck, history: { baseline: hb, historyBaselineEU, response: resp },
-      upliftSource, support, opt, decision, memory,
+      upliftSource, support, opt, decision, memory, econConfidence, sensitivity, spendBridge,
       fingerprint: stableHash({ dataVersion, settingsVersion, s: { ...s, uid: undefined, status: undefined } }),
     };
   }
@@ -202,6 +253,7 @@ export function createModel(src, settingsIn = {}) {
     const legacyRate = settings.forwardMode === 'RATE' ? fraction(p.forwardRaw) : null;
     const forward = p.givebackRate ?? legacyRate ?? 0;
     return {
+      planDiscount: p.discount, planUplift: p.uplift,
       uid: p.uid, promoId: p.promoId, origin: 'PLAN', market: p.market, fy: p.fy, period: p.period, channel: p.channel, channelRaw: p.channelRaw,
       skuId: p.material, start: p.start, end: p.end, discount: p.discount, uplift: p.uplift,
       baselineEU: conv.eu, planBaselineEU: conv.eu, baselineRaw: p.baselineQty, baselineUnit: unit, baselineConversionError,

@@ -146,3 +146,53 @@ These fixes were driven by the structure of the real RD files: they were analyse
   - ARCH-EQ-01…05: legacy ≡ consolidated on the pack and the unit fixture, no double counting, mixed loading, operation without a guideline;
   - policy tests rewritten for the Decision Policy.
 - **New document:** DATA_DICTIONARY.md.
+
+### Economics confidence & decision experience (2026-12-03)
+
+#### Confirmed defects (each reproduced by execution before fixing; regression-tested)
+| ID | Defect | Evidence before fix | Fix / test |
+|---|---|---|---|
+| DEF-16 | Negative-zero labels | `money(-0.3)` → "−$0", `pct(-0.00001)` → "-0.0%", `mult(-0.001)` → "-0.00x" | Sign dropped when the rounded value is 0 · FMT-01, EXP-06 |
+| DEF-17 | Cents hidden | `money(0.4)` → "$0" | Cents shown when \|v\| < 100 and whole dollars would change the value · FMT-01 |
+| DEF-18 | Fractional EU hidden | `int(0.4)` → "0" in the EU columns | New `eu()` formatter: 2 decimals below 100 EU when fractional · FMT-01 |
+| DEF-19 | Chart values silently clipped | Response chart capped the y-axis at 300 % / −100 % and at 1.6× the data; off-range break-even segments disappeared without notice | Axes always include the current scenario and its break-even; off-range break-even is annotated (▲ notes); depths with no possible break-even are shaded · EXP-03 |
+| DEF-20 | Net incremental EU KPI on a different universe | `portfolio().incEU` summed every row, while GP/spend used the eligible universe | Net EU uses the same eligible universe · PORT-01 |
+| DEF-21 | iROI pooled across non-comparable counterfactuals | Absolute and habitual-discount scenarios were summed into one Σ GP / Σ spend | Separate absolute and marginal iROI; pooled iROI only when comparable · PORT-01, EXP-07 |
+| DEF-22 | Missing funding base reasons conflated | "No effective price row" for both "no PRICE_MASTER record" and "record not effective on the date" | `PRICE_NO_RECORD` (Missing record) vs `PRICE_NOT_EFFECTIVE` (Missing effective date) · READY-INT-01 |
+| DEF-23 | Data readiness under-reported | 21/30 complete but only 4 causes listed (zero-discount rows unexplained) | "Not a priced promotion" category · EXP-05 |
+
+**Verified as not a defect:** Commercial Planned Spend is preserved when an existing promotion is opened and edited in Scenario Lab (regression test EXP-01).
+
+**Caught during development:** the new break-even panel's engine re-check initially omitted the depth and showed "N.A.". EXP-02 failed on it; fixed before release.
+
+#### Hypotheses (not confirmed; need real data or business input)
+- **H-1.** On real RD history, customer concentration and NSV/EU dispersion may push many SKU × channel profiles to MEDIUM/LOW confidence. The default thresholds are documented starting points, not validated values.
+- **H-2.** The planned vs modeled spend gap on the real BW/Old Parr plan is probably dominated by the funding base (distributor price vs the price used by Commercial) and by currency, if `Planned_Trade_Spend` was entered in DOP. The bridge now quantifies this, but the root cause needs Commercial confirmation.
+- **H-3.** With only 14 weeks of real Trade Spend, the detected habitual depth may be unstable. The habitual-counterfactual sensitivity should be read with that in mind.
+
+#### Added
+- **Economics confidence** (`economicsConfidence`), separate from the source tier.
+  - Checks: historical EU, distinct weeks, top-customer share, NSV/EU and GSV/EU weekly dispersion, recency, volume with matched GSV/NSV, current price regime share.
+  - Thresholds are configurable (`settings.econConfidence`).
+  - Levels HIGH / MEDIUM / LOW / INSUFFICIENT. LOW or INSUFFICIENT caps the economic recommendation at TEST, so they never produce an automated APPROVE.
+  - Values are never imputed.
+- **Financial feasibility** (always shown; labelled "not predicted demand").
+  - Required uplift by depth against no promotion, and against the habitual discount when known.
+  - Current assumption, break-even and the gap in pp.
+  - No response curve is drawn when there is no observed evidence.
+- **Break-even explained.**
+  - Baseline GP/EU, promo GP/EU, discount cost per baseline EU, forward-buying and cannibalization adjustments, net GP per incremental EU.
+  - Basic vs risk-adjusted break-even.
+  - Reconciliation line: the engine's net GP recomputed at the displayed break-even equals $0.
+- **Spend reconciliation.**
+  - Sequential bridge from commercial planned spend to modeled spend: spend-basis/currency residual, funding share, volume, price (template price per bottle vs distributor price per EU) and discount.
+  - The closing residual is shown. Nothing is forced to match.
+- **Data readiness.**
+  - Coverage by promotions, planned spend, SKUs and channels.
+  - Causes classified as Missing record, Failed mapping, Missing effective date, Insufficient history, Plan input, Low confidence or Not a priced promotion.
+- **Portfolio.** Absolute vs marginal (habitual) outcomes are reported separately in Simulation Results and Decision Home.
+- **Tests:**
+  - unit CONF-01…04, BE-01/02, FMT-01, PORT-01;
+  - integration CONF-INT-01, SENS-INT-01, READY-INT-01, SPEND-REC-01;
+  - browser EXP-01…07.
+- **Financial calculations.** Unchanged: oracle 30/30, V25 regression and unit-contract tests all pass.
