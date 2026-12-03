@@ -2,165 +2,309 @@ TAP version 13
 # Subtest: E2E-01 load error handling: missing required sources reported inline, no crash
 ok 1 - E2E-01 load error handling: missing required sources reported inline, no crash
   ---
-  duration_ms: 2014.136599
+  duration_ms: 656.565154
   type: 'test'
   ...
 # Subtest: E2E-02 Load & Match with the synthetic pack; 30 rows; no console errors
 ok 2 - E2E-02 Load & Match with the synthetic pack; 30 rows; no console errors
   ---
-  duration_ms: 1639.62075
+  duration_ms: 1463.015847
   type: 'test'
   ...
 # Subtest: E2E-03 displayed values reconcile with the independent oracle
 ok 3 - E2E-03 displayed values reconcile with the independent oracle
   ---
-  duration_ms: 446.382797
+  duration_ms: 461.701731
   type: 'test'
   ...
 # Subtest: E2E-04 single-row approval approves exactly one row
 ok 4 - E2E-04 single-row approval approves exactly one row
   ---
-  duration_ms: 168.619552
+  duration_ms: 168.641914
   type: 'test'
   ...
 # Subtest: E2E-05 open in Plan, slider edit → STALE, re-approve upserts same ID (no duplicate)
 ok 5 - E2E-05 open in Plan, slider edit → STALE, re-approve upserts same ID (no duplicate)
   ---
-  duration_ms: 1474.285021
+  duration_ms: 1354.030162
   type: 'test'
   ...
 # Subtest: E2E-06 scenario persists across navigation
 ok 6 - E2E-06 scenario persists across navigation
   ---
-  duration_ms: 308.864915
+  duration_ms: 317.985905
   type: 'test'
   ...
 # Subtest: E2E-07 context change (SKU) detaches and resets baseline from clean history; Clear has no arbitrary baseline
 ok 7 - E2E-07 context change (SKU) detaches and resets baseline from clean history; Clear has no arbitrary baseline
   ---
-  duration_ms: 436.248722
+  duration_ms: 397.428325
   type: 'test'
   ...
 # Subtest: E2E-08 new lab scenario: TEST decision → authorize test (never counted as approved)
 ok 8 - E2E-08 new lab scenario: TEST decision → authorize test (never counted as approved)
   ---
-  duration_ms: 494.665807
+  duration_ms: 428.646296
   type: 'test'
   ...
 # Subtest: E2E-09 approve remaining evidenced rows individually; Decision Home KPIs use one universe
 ok 9 - E2E-09 approve remaining evidenced rows individually; Decision Home KPIs use one universe
   ---
-  duration_ms: 1235.613999
+  duration_ms: 1098.687217
   type: 'test'
   ...
 # Subtest: E2E-10 export Approved Plan XLSX (download)
 ok 10 - E2E-10 export Approved Plan XLSX (download)
   ---
-  duration_ms: 100.878731
+  duration_ms: 136.982091
   type: 'test'
   ...
 # Subtest: E2E-11 chart export SVG and PNG 2x/4x
 ok 11 - E2E-11 chart export SVG and PNG 2x/4x
   ---
-  duration_ms: 1190.049754
+  duration_ms: 964.609923
   type: 'test'
   ...
 # Subtest: E2E-12 assumption change marks decided rows STALE; export disabled until re-approval
 ok 12 - E2E-12 assumption change marks decided rows STALE; export disabled until re-approval
   ---
-  duration_ms: 1377.313515
+  duration_ms: 1414.625719
   type: 'test'
   ...
 # Subtest: E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export
 ok 13 - E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export
   ---
-  duration_ms: 806.032657
+  duration_ms: 762.900017
   type: 'test'
   ...
 # Subtest: E2E-15 commercial override: cancel leaves the row untouched; confirm approves with breaches visible and exported
 ok 14 - E2E-15 commercial override: cancel leaves the row untouched; confirm approves with breaches visible and exported
   ---
-  duration_ms: 3173.902826
+  duration_ms: 2936.284934
   type: 'test'
   ...
 # Subtest: E2E-14 no console errors across the session
 ok 15 - E2E-14 no console errors across the session
   ---
-  duration_ms: 0.171585
+  duration_ms: 0.193789
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-01 imports: V2 pack (7 core inputs, 2 Weekly Sales History files, Promo Memory) with production-style settings
+ok 16 - CERT-E2E-01 imports: V2 pack (7 core inputs, 2 Weekly Sales History files, Promo Memory) with production-style settings
+  ---
+  duration_ms: 1646.333029
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-02 every plan row in the app equals the golden oracle (spend, net GP, iROI, break-even, decision)
+ok 17 - CERT-E2E-02 every plan row in the app equals the golden oracle (spend, net GP, iROI, break-even, decision)
+  ---
+  duration_ms: 356.947135
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-03 navigation across the four workspaces renders without errors
+ok 18 - CERT-E2E-03 navigation across the four workspaces renders without errors
+  ---
+  duration_ms: 413.167348
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-04 individual approval (compliant) approves exactly one row; DATA REVIEW rows cannot be approved
+ok 19 - CERT-E2E-04 individual approval (compliant) approves exactly one row; DATA REVIEW rows cannot be approved
+  ---
+  duration_ms: 80.76362
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-05 commercial override (OPTIMIZE row) records breaches and rationale; cancel leaves the row untouched
+ok 20 - CERT-E2E-05 commercial override (OPTIMIZE row) records breaches and rationale; cancel leaves the row untouched
+  ---
+  duration_ms: 979.878784
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-06 controlled test authorization (TEST row) is never counted as approved
+ok 21 - CERT-E2E-06 controlled test authorization (TEST row) is never counted as approved
+  ---
+  duration_ms: 68.281846
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-07 rejection and reset
+ok 22 - CERT-E2E-07 rejection and reset
+  ---
+  duration_ms: 216.830465
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-08 scenario creation in the lab, modes A / B / C / D, against the golden modes
+ok 23 - CERT-E2E-08 scenario creation in the lab, modes A / B / C / D, against the golden modes
+  ---
+  duration_ms: 1351.524802
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-09 editing an approved row → STALE; re-approval upserts the same ID
+ok 24 - CERT-E2E-09 editing an approved row → STALE; re-approval upserts the same ID
+  ---
+  duration_ms: 3673.889197
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-10 stale approval invalidation on assumption change; export blocked until re-decided
+ok 25 - CERT-E2E-10 stale approval invalidation on assumption change; export blocked until re-decided
+  ---
+  duration_ms: 3089.714457
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-11 Decision Home: KPIs over the approved universe, lists by status, override visible
+ok 26 - CERT-E2E-11 Decision Home: KPIs over the approved universe, lists by status, override visible
+  ---
+  duration_ms: 246.067229
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-12 XLSX export: Approved Plan sheet only APPROVED rows, golden values, test sheet separate
+ok 27 - CERT-E2E-12 XLSX export: Approved Plan sheet only APPROVED rows, golden values, test sheet separate
+  ---
+  duration_ms: 229.783505
+  type: 'test'
+  ...
+# Subtest: CERT-E2E-13 no console or page errors across the certification session
+ok 28 - CERT-E2E-13 no console or page errors across the certification session
+  ---
+  duration_ms: 0.238004
+  type: 'test'
+  ...
+# Subtest: CL-01 PromoIQ ingests the actual SpendIQ V2 Approved Plan export (contract v3)
+ok 29 - CL-01 PromoIQ ingests the actual SpendIQ V2 Approved Plan export (contract v3)
+  ---
+  duration_ms: 620.249916
+  type: 'test'
+  ...
+# Subtest: CL-02 PromoIQ measurement on synthetic actuals: spend exact, baseline and incremental volume vs designed truth
+ok 30 - CL-02 PromoIQ measurement on synthetic actuals: spend exact, baseline and incremental volume vs designed truth
+  ---
+  duration_ms: 252.120652
+  type: 'test'
+  ...
+# Subtest: CL-03 PromoIQ Promo Memory export (download) is produced at the Channel × SKU × Period grain
+ok 31 - CL-03 PromoIQ Promo Memory export (download) is produced at the Channel × SKU × Period grain
+  ---
+  duration_ms: 267.812159
+  type: 'test'
+  ...
+# Subtest: CL-04 SpendIQ ingests the PromoIQ Promo Memory: unmeasured economics stay N.A. (never 0), measured volume kept
+ok 32 - CL-04 SpendIQ ingests the PromoIQ Promo Memory: unmeasured economics stay N.A. (never 0), measured volume kept
+  ---
+  duration_ms: 2982.664702
+  type: 'test'
+  ...
+# Subtest: CL-05 measured Promo Memory (SpendIQ format) reaches the evaluation as context only
+ok 33 - CL-05 measured Promo Memory (SpendIQ format) reaches the evaluation as context only
+  ---
+  duration_ms: 53.787088
   type: 'test'
   ...
 # Subtest: EXP-01 opening an existing promotion preserves Commercial Planned Spend and shows the spend reconciliation
-ok 16 - EXP-01 opening an existing promotion preserves Commercial Planned Spend and shows the spend reconciliation
+ok 34 - EXP-01 opening an existing promotion preserves Commercial Planned Spend and shows the spend reconciliation
   ---
-  duration_ms: 4155.854413
+  duration_ms: 3976.744383
   type: 'test'
   ...
 # Subtest: EXP-02 break-even explained reconciles with the engine (net GP at break-even = $0)
-ok 17 - EXP-02 break-even explained reconciles with the engine (net GP at break-even = $0)
+ok 35 - EXP-02 break-even explained reconciles with the engine (net GP at break-even = $0)
   ---
-  duration_ms: 9.941999
+  duration_ms: 2.678672
   type: 'test'
   ...
 # Subtest: EXP-03 no evidence: feasibility table + annotated chart, no fabricated curve
-ok 18 - EXP-03 no evidence: feasibility table + annotated chart, no fabricated curve
+ok 36 - EXP-03 no evidence: feasibility table + annotated chart, no fabricated curve
   ---
-  duration_ms: 1252.536497
+  duration_ms: 2070.021991
   type: 'test'
   ...
 # Subtest: EXP-04 economics confidence panel separates tier from reliability
-ok 19 - EXP-04 economics confidence panel separates tier from reliability
+ok 37 - EXP-04 economics confidence panel separates tier from reliability
   ---
-  duration_ms: 4.152424
+  duration_ms: 3.275961
   type: 'test'
   ...
 # Subtest: EXP-05 data readiness reports promotions, planned spend, SKUs, channels and categorized causes
-ok 20 - EXP-05 data readiness reports promotions, planned spend, SKUs, channels and categorized causes
+ok 38 - EXP-05 data readiness reports promotions, planned spend, SKUs, channels and categorized causes
   ---
-  duration_ms: 115.900387
+  duration_ms: 94.780609
   type: 'test'
   ...
 # Subtest: EXP-06 no negative-zero labels anywhere (results, lab, decision home)
-ok 21 - EXP-06 no negative-zero labels anywhere (results, lab, decision home)
+ok 39 - EXP-06 no negative-zero labels anywhere (results, lab, decision home)
   ---
-  duration_ms: 736.303011
+  duration_ms: 729.710268
   type: 'test'
   ...
 # Subtest: EXP-07 absolute and marginal (habitual) outcomes are not pooled into one iROI
-ok 22 - EXP-07 absolute and marginal (habitual) outcomes are not pooled into one iROI
+ok 40 - EXP-07 absolute and marginal (habitual) outcomes are not pooled into one iROI
   ---
-  duration_ms: 1413.466891
+  duration_ms: 1157.391022
   type: 'test'
   ...
 # Subtest: SEC-01 hostile strings in plan / SKU master / guideline are rendered inert
-ok 23 - SEC-01 hostile strings in plan / SKU master / guideline are rendered inert
+ok 41 - SEC-01 hostile strings in plan / SKU master / guideline are rendered inert
   ---
-  duration_ms: 4600.249194
+  duration_ms: 4243.783768
   type: 'test'
   ...
 # Subtest: SEC-02 no network requests; CSP blocks fetch and external resources
-ok 24 - SEC-02 no network requests; CSP blocks fetch and external resources
+ok 42 - SEC-02 no network requests; CSP blocks fetch and external resources
   ---
-  duration_ms: 10.938356
+  duration_ms: 9.77325
   type: 'test'
   ...
 # Subtest: UNITS-E2E-01 legacy plan without Volume_Unit is rejected until the import unit is selected
-ok 25 - UNITS-E2E-01 legacy plan without Volume_Unit is rejected until the import unit is selected
+ok 43 - UNITS-E2E-01 legacy plan without Volume_Unit is rejected until the import unit is selected
   ---
-  duration_ms: 1751.676392
+  duration_ms: 1563.360701
   type: 'test'
   ...
 # Subtest: UNITS-E2E-02 V8 plan in bottles: 1,397 bottles × 700 ml → 108.66 EU, expected 141.25 EU, lineage shown
-ok 26 - UNITS-E2E-02 V8 plan in bottles: 1,397 bottles × 700 ml → 108.66 EU, expected 141.25 EU, lineage shown
+ok 44 - UNITS-E2E-02 V8 plan in bottles: 1,397 bottles × 700 ml → 108.66 EU, expected 141.25 EU, lineage shown
   ---
-  duration_ms: 2321.640886
+  duration_ms: 2684.651109
   type: 'test'
   ...
-1..26
-# tests 26
+# Subtest: PS-01 large file: 4× synthetic history in one workbook loads within budget
+ok 45 - PS-01 large file: 4× synthetic history in one workbook loads within budget
+  ---
+  duration_ms: 9396.465185
+  type: 'test'
+  ...
+# Subtest: PS-02 multi-file: the same history split in 4 workbooks gives identical results
+ok 46 - PS-02 multi-file: the same history split in 4 workbooks gives identical results
+  ---
+  duration_ms: 3689.014563
+  type: 'test'
+  ...
+# Subtest: PS-03 memory: 5 consecutive Load & Match cycles do not accumulate heap
+ok 47 - PS-03 memory: 5 consecutive Load & Match cycles do not accumulate heap
+  ---
+  duration_ms: 9312.29783
+  type: 'test'
+  ...
+# Subtest: PS-04 offline: network disabled; V2 load, approval and XLSX export work
+ok 48 - PS-04 offline: network disabled; V2 load, approval and XLSX export work
+  ---
+  duration_ms: 3488.327817
+  type: 'test'
+  ...
+# Subtest: PS-05 egress: CDP network log over a full session shows only file:/data:/blob:; static scan clean
+ok 49 - PS-05 egress: CDP network log over a full session shows only file:/data:/blob:; static scan clean
+  ---
+  duration_ms: 4453.859237
+  type: 'test'
+  ...
+# Subtest: PS-06 browser compatibility: engine recorded, required APIs present
+ok 50 - PS-06 browser compatibility: engine recorded, required APIs present
+  ---
+  duration_ms: 89.94988
+  type: 'test'
+  ...
+1..50
+# tests 50
 # suites 0
-# pass 26
+# pass 50
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 32276.219702
+# duration_ms 77697.188967

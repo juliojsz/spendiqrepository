@@ -1,4 +1,4 @@
-# SpendIQ V1.0 RC — Corporate Validation Checklist
+# SpendIQ V1.0 RC — Corporate Validation & UAT Checklist
 
 Technical QA on synthetic data is complete (see TEST_REPORT.md). The items below are **mandatory before any production use**. Corporate owners execute them on real data, inside the corporate environment. Each item needs evidence and a sign-off.
 
@@ -42,15 +42,32 @@ Technical QA on synthetic data is complete (see TEST_REPORT.md). The items below
 |---|---|---|
 | D1 | Real Approved Plan export loaded into PromoIQ V26.2 with real actuals; measurement scope correct | ☐ |
 | D2 | PromoIQ V26.2 initial-load error (`renderResults`, pre-existing) triaged by its owner | ☐ |
-| D3 | Promo Memory round trip (PromoIQ → SpendIQ) validated | ☐ |
+| D3 | Promo Memory round trip (PromoIQ → SpendIQ) validated on real actuals (synthetic round trip passed: CL-01…05) | ☐ |
+| D4 | PIQ-EXT-01 fixed by the PromoIQ owner: post-promo GSV/NSV kept, so realized iROI is measured instead of 0 | ☐ |
 
 ## E. IT / Security
 | # | Check | Status |
 |---|---|---|
 | E1 | SHA-256 of the distributed HTML matches MANIFEST.sha256 | ☐ |
-| E2 | Runs in the corporate Chrome / Edge build (manual smoke test, DEPLOYMENT_AND_ROLLBACK §3) | ☐ |
+| E2 | Runs in the corporate Chrome / Edge build (manual smoke test, DEPLOYMENT_AND_ROLLBACK §3). Gate G14: only Chromium was certified | ☐ |
+| E5 | Confidentiality limitations accepted (SECURITY_AND_CONFIDENTIALITY.md): the export carries COGS/EU and the funding base/EU | ☐ |
 | E3 | CSP / offline behaviour accepted by Information Security (no outbound connections) | ☐ |
 | E4 | Distribution location and access control defined; rollback owner named | ☐ |
+
+## G. User acceptance test (UAT) scripts — run with real data by Commercial / RGM users
+| # | Scenario | Expected | Status |
+|---|---|---|---|
+| U1 | Load the 7 core inputs plus multi-file Weekly Sales History | Load & Match completes; data issues reviewed; scale check OK | ☐ |
+| U2 | Review Data readiness | Each gap has a cause and an owner; no unexplained DATA REVIEW | ☐ |
+| U3 | Approve one compliant promotion | Exactly one row approved | ☐ |
+| U4 | Approve a non-compliant promotion as a commercial override, with a rationale | Breaches and rationale visible in Decision Home and in the export | ☐ |
+| U5 | Authorize a test; reject a promotion; reset | Statuses distinct; test never counted as approved | ☐ |
+| U6 | Edit an approved promotion in Plan a Promotion | Row becomes STALE; re-approval keeps the same ID | ☐ |
+| U7 | Change FX or funding share | Decided rows become STALE; export blocked until re-decided | ☐ |
+| U8 | Modes A / B / C / D on a known SKU × channel | Mode A only where history exists; B uses the habitual depth; D shows break-even only | ☐ |
+| U9 | Export the Approved Plan and load it in PromoIQ | Scope READY; values equal SpendIQ | ☐ |
+| U10 | Load the PromoIQ Promo Memory back into SpendIQ | Context shown; unmeasured rows N.A. | ☐ |
+| U11 | Finance re-computes 3 promotions by hand from the masters | Matches spend, net GP, iROI and break-even | ☐ |
 
 ## F. Blocked inputs from the original mandate
 | # | Item | Status |

@@ -1,5 +1,5 @@
 {
- "checks": 142,
+ "checks": 203,
  "failed": 0,
  "failures": [],
  "results": [
@@ -710,6 +710,311 @@
   },
   {
    "check": "e2e: test sheet rows are TEST AUTHORIZED",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: first sheet is Approved Plan",
+   "pass": true,
+   "detail": "['Approved Plan', 'Test Authorized (NOT APPROVED)', 'Read Me']"
+  },
+  {
+   "check": "v2: header Promotion ID",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: header Period",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: header Channel",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: header SKU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: header Approved Discount %",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: header Approved Spend",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: header Expected EU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: header Expected Incremental EU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: header Expected GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: header Expected iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: header Approval Status",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: header Economic Recommendation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: header Approval Type",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2: unique IDs",
+   "pass": true,
+   "detail": "['V2-P01', 'V2-P03']"
+  },
+  {
+   "check": "v2: only APPROVED",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2/V2-P01: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.15"
+  },
+  {
+   "check": "v2/V2-P01: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.3"
+  },
+  {
+   "check": "v2/V2-P01: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "v2/V2-P01: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "v2/V2-P01: Policy Max Discount % numeric fraction",
+   "pass": true,
+   "detail": "None"
+  },
+  {
+   "check": "v2/V2-P01: Expected EU",
+   "pass": true,
+   "detail": "156.0 vs 156"
+  },
+  {
+   "check": "v2/V2-P01: spend",
+   "pass": true,
+   "detail": "2808.0 vs 2808"
+  },
+  {
+   "check": "v2/V2-P01: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2/V2-P01: pre-cannib GP",
+   "pass": true,
+   "detail": "1332.0000000000036 vs 1332.0000000000036"
+  },
+  {
+   "check": "v2/V2-P01: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2/V2-P01: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2/V2-P01: in golden",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2/V2-P01: Approved Spend = golden",
+   "pass": true,
+   "detail": "2808 vs 2808.0"
+  },
+  {
+   "check": "v2/V2-P01: Expected EU = golden",
+   "pass": true,
+   "detail": "156 vs 156.0"
+  },
+  {
+   "check": "v2/V2-P01: Expected GP = golden",
+   "pass": true,
+   "detail": "1332.0000000000036 vs 1332.0"
+  },
+  {
+   "check": "v2/V2-P01: Expected iROI = golden",
+   "pass": true,
+   "detail": "0.47435897435897567 vs 0.47435897435897434"
+  },
+  {
+   "check": "v2/V2-P01: Baseline EU = golden",
+   "pass": true,
+   "detail": "120 vs 120.0"
+  },
+  {
+   "check": "v2/V2-P01: Funding Base per EU (USD) = golden",
+   "pass": true,
+   "detail": "120 vs 120.0"
+  },
+  {
+   "check": "v2/V2-P01: GSV per EU (USD) = golden",
+   "pass": true,
+   "detail": "180.00000000000009 vs 180.0"
+  },
+  {
+   "check": "v2/V2-P01: Other Deductions per EU (USD) = golden",
+   "pass": true,
+   "detail": "24.999999999999982 vs 25.0"
+  },
+  {
+   "check": "v2/V2-P01: COGS per EU (USD) = golden",
+   "pass": true,
+   "detail": "40 vs 40.0"
+  },
+  {
+   "check": "v2/V2-P01: Break-even Uplift % = golden",
+   "pass": true,
+   "detail": "0.18556701030927814 vs 0.18556701030927836"
+  },
+  {
+   "check": "v2/V2-P03: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.2"
+  },
+  {
+   "check": "v2/V2-P03: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.4"
+  },
+  {
+   "check": "v2/V2-P03: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "v2/V2-P03: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "v2/V2-P03: Policy Max Discount % numeric fraction",
+   "pass": true,
+   "detail": "None"
+  },
+  {
+   "check": "v2/V2-P03: Expected EU",
+   "pass": true,
+   "detail": "168.0 vs 168"
+  },
+  {
+   "check": "v2/V2-P03: spend",
+   "pass": true,
+   "detail": "4032.0 vs 4032"
+  },
+  {
+   "check": "v2/V2-P03: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2/V2-P03: pre-cannib GP",
+   "pass": true,
+   "detail": "1488.0000000000036 vs 1488.0000000000036"
+  },
+  {
+   "check": "v2/V2-P03: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2/V2-P03: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2/V2-P03: in golden",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v2/V2-P03: Approved Spend = golden",
+   "pass": true,
+   "detail": "4032 vs 4032.0"
+  },
+  {
+   "check": "v2/V2-P03: Expected EU = golden",
+   "pass": true,
+   "detail": "168 vs 168.0"
+  },
+  {
+   "check": "v2/V2-P03: Expected GP = golden",
+   "pass": true,
+   "detail": "1488.0000000000036 vs 1488.0"
+  },
+  {
+   "check": "v2/V2-P03: Expected iROI = golden",
+   "pass": true,
+   "detail": "0.36904761904761996 vs 0.36904761904761907"
+  },
+  {
+   "check": "v2/V2-P03: Baseline EU = golden",
+   "pass": true,
+   "detail": "120 vs 120.0"
+  },
+  {
+   "check": "v2/V2-P03: Funding Base per EU (USD) = golden",
+   "pass": true,
+   "detail": "120 vs 120.0"
+  },
+  {
+   "check": "v2/V2-P03: GSV per EU (USD) = golden",
+   "pass": true,
+   "detail": "180.00000000000009 vs 180.0"
+  },
+  {
+   "check": "v2/V2-P03: Other Deductions per EU (USD) = golden",
+   "pass": true,
+   "detail": "24.999999999999982 vs 25.0"
+  },
+  {
+   "check": "v2/V2-P03: COGS per EU (USD) = golden",
+   "pass": true,
+   "detail": "40 vs 40.0"
+  },
+  {
+   "check": "v2/V2-P03: Break-even Uplift % = golden",
+   "pass": true,
+   "detail": "0.2637362637362634 vs 0.26373626373626374"
+  },
+  {
+   "check": "v2: test sheet rows are TEST AUTHORIZED",
    "pass": true,
    "detail": ""
   }

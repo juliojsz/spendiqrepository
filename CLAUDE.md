@@ -79,3 +79,8 @@ Playwright is preinstalled globally. `tests/helpers/browser.js` resolves it thro
 
 - Architecture (2026-12-02): 7 core inputs (DATA_DICTIONARY.md). No Promo Guideline. Synthetic tests load `Weekly_Sales_History_Synthetic.xlsx`; the legacy layout is covered by `tests/integration/equivalence.test.js` (must stay identical).
 - Plan quantities: V8 = bottles (`Volume_Unit`). Without it the import unit must be chosen; the synthetic pack uses EU + legacy numeric giveback (`PACK_SETTINGS`).
+- Certification (2026-12-03), feature freeze:
+  - Pack V2 golden datasets live in `SpendIQ_Synthetic_Testing_Pack_V2/` (expectations in plain Python, `expected_golden.json`).
+  - Any calc/evidence change must also keep `tests/integration/certification.test.js` passing.
+  - `RELEASE_CERTIFICATION.md` gates are computed by `npm run report`; G17 is set by `scripts/package.mjs --verify`. Never edit the gate tables by hand.
+- PromoIQ round trip: `SpendIQ_Synthetic_Testing_Pack_V2/promoiq_actuals/` holds PromoIQ-format actuals. The product master maps Material → SKU directly. Open the PromoIQ learning workspace (`.nav-btn[data-ws=learning]`) before clicking `#exportLearning`.

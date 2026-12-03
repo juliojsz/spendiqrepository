@@ -1,0 +1,50 @@
+{
+ "largeFile": {
+  "rows": 224640,
+  "bytes": 191207055,
+  "heapBeforeMB": 1,
+  "loadMs": 3457,
+  "heapAfterMB": 47,
+  "parsedCells": {
+   "sales": 224640,
+   "volume": 224640,
+   "value": 144768
+  }
+ },
+ "multiFile": {
+  "files": 4,
+  "loadMs": 3407
+ },
+ "memoryCycles": [
+  21,
+  22,
+  22,
+  22,
+  22
+ ],
+ "offline": {
+  "externalRequests": [],
+  "pageErrors": []
+ },
+ "egress": {
+  "requestSchemes": [
+   "file"
+  ],
+  "leaving": [],
+  "webSockets": [],
+  "networkApisInBundle": [],
+  "nonNamespaceUrls": [],
+  "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"
+ },
+ "browser": {
+  "engine": "Chromium",
+  "version": "158.0.8127.36",
+  "apis": {
+   "DecompressionStream": true,
+   "Blob": true,
+   "TextDecoder": true,
+   "DOMParser": true
+  },
+  "notExecuted": "Firefox and WebKit (Safari) engines are not installed in this environment; Edge shares the Chromium engine but was not run as a separate binary."
+ }
+}

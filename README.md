@@ -72,3 +72,6 @@ Copy `dist/SpendIQ.html` to the user's machine or a shared drive and check its S
 - `RELEASE_CHECKLIST.md`
 - `CHANGELOG.md`
 - `DEVELOPMENT_STATUS.md`
+
+## Release certification
+See **RELEASE_CERTIFICATION.md** (gates PASS / FAIL / NOT EXECUTED computed from the test logs) and **SECURITY_AND_CONFIDENTIALITY.md**. Golden datasets: `SpendIQ_Synthetic_Testing_Pack_V2/`.

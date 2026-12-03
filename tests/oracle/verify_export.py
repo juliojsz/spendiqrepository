@@ -15,7 +15,9 @@ PACK = ROOT / 'SpendIQ_Synthetic_Testing_Pack_V1'
 FILES = {
     'integration': ROOT / 'evidence/integration/SpendIQ_Approved_Plan_synthetic.xlsx',
     'e2e': ROOT / 'tests/fixtures/Approved_Plan_test.xlsx',
+    'v2': ROOT / 'tests/fixtures/Approved_Plan_V2.xlsx',
 }
+GOLDEN_V2 = json.loads((ROOT / 'SpendIQ_Synthetic_Testing_Pack_V2/expected_golden.json').read_text())['plan']
 TOL = 0.01
 results, failures = [], []
 
@@ -71,6 +73,14 @@ for label, path in FILES.items():
             for col, gcol in [('Approved Spend', 'Spend USD'), ('Expected EU', 'Expected EU'), ('Pre-Cannibalization GP (USD)', 'Pre-cannibal GP USD'), ('Expected GP', 'Net GP USD'), ('Expected iROI', 'Net iROI')]:
                 gv, ev = g[gcol], r[col]
                 check(f'{label}/{pid}: {col} = oracle', (gv is None and ev is None) or (gv is not None and ev is not None and abs(gv - ev) < max(TOL, 1e-9)), f'{ev} vs {gv}')
+        if label == 'v2':
+            g = GOLDEN_V2.get(pid)
+            check(f'v2/{pid}: in golden', g is not None)
+            if g:
+                for col, key in [('Approved Spend', 'spend'), ('Expected EU', 'vol'), ('Expected GP', 'netGP'), ('Expected iROI', 'netIroi'), ('Baseline EU', 'baselineEU'),
+                                 ('Funding Base per EU (USD)', 'fundingBase'), ('GSV per EU (USD)', 'gsv'), ('Other Deductions per EU (USD)', 'other'), ('COGS per EU (USD)', 'cogs'), ('Break-even Uplift %', 'beUplift')]:
+                    gv, ev = g[key], r[col]
+                    check(f'v2/{pid}: {col} = golden', (gv is None and ev is None) or (gv is not None and ev is not None and abs(gv - ev) <= 1e-6 * max(1, abs(gv))), f'{ev} vs {gv}')
     if 'Test Authorized (NOT APPROVED)' in wb.sheetnames:
         _, t = rows_of(wb['Test Authorized (NOT APPROVED)'])
         check(f'{label}: test sheet rows are TEST AUTHORIZED', all(x['Approval Status'] == 'TEST AUTHORIZED' for x in t))

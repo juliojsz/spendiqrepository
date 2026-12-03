@@ -21,17 +21,18 @@ rmSync(REL, { recursive: true, force: true });
 mkdirSync(PKG, { recursive: true });
 
 // 2. assemble
-const DOCS = ['README.md', 'USER_GUIDE.md', 'DATA_DICTIONARY.md', 'ARCHITECTURE.md', 'FINANCIAL_METHODOLOGY.md', 'CHANGELOG.md', 'TEST_REPORT.md', 'KNOWN_LIMITATIONS.md',
+const DOCS = ['README.md', 'RELEASE_CERTIFICATION.md', 'SECURITY_AND_CONFIDENTIALITY.md', 'USER_GUIDE.md', 'DATA_DICTIONARY.md', 'ARCHITECTURE.md', 'FINANCIAL_METHODOLOGY.md', 'CHANGELOG.md', 'TEST_REPORT.md', 'KNOWN_LIMITATIONS.md',
   'DEPLOYMENT_AND_ROLLBACK.md', 'CORPORATE_VALIDATION_CHECKLIST.md', 'RELEASE_CHECKLIST.md', 'REQUIREMENTS_TRACEABILITY.md', 'DEVELOPMENT_STATUS.md'];
 cpSync(path.join(root, 'dist/SpendIQ.html'), path.join(PKG, `${NAME}.html`));
 mkdirSync(path.join(PKG, 'docs'));
 for (const d of DOCS) cpSync(path.join(root, d), path.join(PKG, 'docs', d));
 const SRC = path.join(PKG, 'source');
 const skip = (p) => /node_modules|evidence[\\/]tmp|__pycache__|\.bundle$/.test(p);
-for (const item of ['src', 'scripts', 'tests', 'legacy', 'reference', 'SpendIQ_Synthetic_Testing_Pack_V1', 'package.json', 'package-lock.json', '.gitignore', 'CLAUDE.md', 'CLAUDE_CODE_MASTER_PROMPT.md', ...DOCS])
+for (const item of ['src', 'scripts', 'tests', 'legacy', 'reference', 'SpendIQ_Synthetic_Testing_Pack_V1', 'SpendIQ_Synthetic_Testing_Pack_V2', 'package.json', 'package-lock.json', '.gitignore', 'CLAUDE.md', 'CLAUDE_CODE_MASTER_PROMPT.md', ...DOCS])
   cpSync(path.join(root, item), path.join(SRC, item), { recursive: true, filter: (p) => !skip(p) });
 cpSync(path.join(root, 'evidence/legacy'), path.join(SRC, 'evidence/legacy'), { recursive: true }); // regression snapshot used by tests
 cpSync(path.join(root, 'SpendIQ_Synthetic_Testing_Pack_V1'), path.join(PKG, 'fixtures/SpendIQ_Synthetic_Testing_Pack_V1'), { recursive: true });
+cpSync(path.join(root, 'SpendIQ_Synthetic_Testing_Pack_V2'), path.join(PKG, 'fixtures/SpendIQ_Synthetic_Testing_Pack_V2'), { recursive: true, filter: (p) => !skip(p) });
 cpSync(path.join(root, 'evidence'), path.join(PKG, 'evidence'), { recursive: true, filter: (p) => !skip(p) });
 
 const htmlSha = sha(path.join(PKG, `${NAME}.html`));
@@ -43,18 +44,19 @@ writeFileSync(path.join(PKG, 'RELEASE_NOTES.md'), `# ${NAME} — Release package
 ## Contents (deliverables)
 | # | Deliverable | Path |
 |---|---|---|
-| 1 | Self-contained offline application | \`${NAME}.html\` |
+| 1 | SpendIQ_V1.0_RC.html (self-contained, offline) | \`${NAME}.html\` |
 | 2 | Complete modular source code | \`source/src\`, \`source/scripts\`, \`source/package.json\`, \`source/package-lock.json\` |
-| 3 | Automated test suite | \`source/tests\` (unit, integration, e2e, oracle, legacy) |
-| 4 | Synthetic testing fixtures and generator | \`fixtures/SpendIQ_Synthetic_Testing_Pack_V1\` (with \`generate.py\`, seed 731) |
+| 3 | Automated regression test suite | \`source/tests\` (unit, integration, certification, e2e, closed loop, performance/security, oracle, legacy) |
+| 4 | Synthetic Testing Pack V2 (golden datasets, independent Python oracle, PromoIQ actuals) | \`fixtures/SpendIQ_Synthetic_Testing_Pack_V2\` (+ Pack V1 in \`fixtures/SpendIQ_Synthetic_Testing_Pack_V1\`) |
 | 5 | Financial methodology | \`docs/FINANCIAL_METHODOLOGY.md\` |
-| 6 | Technical architecture and input data dictionary | \`docs/ARCHITECTURE.md\`, \`docs/DATA_DICTIONARY.md\` |
+| 6 | Data dictionary | \`docs/DATA_DICTIONARY.md\` |
 | 7 | User guide | \`docs/USER_GUIDE.md\` |
-| 8 | Changelog | \`docs/CHANGELOG.md\` |
-| 9 | Test report with execution evidence | \`docs/TEST_REPORT.md\`, \`evidence/\` (TAP logs, oracle report, screenshots, exports, security, performance) |
-| 10 | Known limitations | \`docs/KNOWN_LIMITATIONS.md\` |
-| 11 | Deployment and rollback | \`docs/DEPLOYMENT_AND_ROLLBACK.md\` |
-| 12 | Corporate validation checklist | \`docs/CORPORATE_VALIDATION_CHECKLIST.md\` |
+| 8 | Technical architecture | \`docs/ARCHITECTURE.md\` |
+| 9 | Test execution report and release gates | \`docs/TEST_REPORT.md\`, \`docs/RELEASE_CERTIFICATION.md\`, \`evidence/\` |
+| 10 | Known limitations (incl. confidentiality) | \`docs/KNOWN_LIMITATIONS.md\`, \`docs/SECURITY_AND_CONFIDENTIALITY.md\` |
+| 11 | Deployment instructions | \`docs/DEPLOYMENT_AND_ROLLBACK.md\` §1–3, §5 |
+| 12 | Rollback instructions | \`docs/DEPLOYMENT_AND_ROLLBACK.md\` §4 |
+| 13 | Corporate UAT checklist | \`docs/CORPORATE_VALIDATION_CHECKLIST.md\` |
 
 Also included:
 - \`docs/RELEASE_CHECKLIST.md\` and \`docs/REQUIREMENTS_TRACEABILITY.md\`;
@@ -70,7 +72,7 @@ cd source && npm ci && npm run build && npm test && npm run e2e && npm run oracl
 \`\`\`
 
 ## Verdict
-Technically verified on **synthetic data** (see docs/TEST_REPORT.md and docs/RELEASE_CHECKLIST.md).
+Technically verified Release Candidate on **synthetic data** (see docs/RELEASE_CERTIFICATION.md, docs/TEST_REPORT.md).
 **Corporate production readiness is NOT declared.** docs/CORPORATE_VALIDATION_CHECKLIST.md sections A–E are open; they must be completed on real data and signed off by RGM, Finance, Commercial and IT.
 No corporate or real commercial data is included in this package.
 `);
@@ -108,6 +110,12 @@ if (process.argv.includes('--verify')) {
   const report = { executedUtc: new Date().toISOString(), package: `${NAME}.zip`, zipSha256: sha(ZIP), htmlSha256: htmlSha, steps, pass: ok };
   mkdirSync(path.join(root, 'evidence/release'), { recursive: true });
   writeFileSync(path.join(root, 'evidence/release/artifact_verification.json'), JSON.stringify(report, null, 2));
+  // gate G17 in RELEASE_CERTIFICATION.md (the final, non-verify packaging run then ships the updated document)
+  const certP = path.join(root, 'RELEASE_CERTIFICATION.md'), cert = readFileSync(certP, 'utf8');
+  let upd = cert.replace(/\| G17 \| ([^|]+) \| \*\*[A-Z ]+\*\* \| [^\n]*/, `| G17 | $1 | **${ok ? 'PASS' : 'FAIL'}** | ${ok ? 'manifest OK, rebuild byte-identical, unit/integration/e2e/oracle pass from the extracted package' : 'see failures'} · zip sha256 ${report.zipSha256.slice(0, 16)}… · evidence/release/artifact_verification.json |`);
+  const st = [...upd.matchAll(/^\| G\d+ \|[^\n]*\| \*\*([A-Z ]+)\*\* \|/gm)].map((m) => m[1]);
+  upd = upd.replace(/\*\*Totals:\*\*[^\n]*/, `**Totals:** ${['PASS', 'FAIL', 'NOT EXECUTED', 'PENDING'].map((k) => `${k} ${st.filter((x) => x === k).length}`).join(' · ')}`);
+  writeFileSync(certP, upd);
   rmSync(t, { recursive: true, force: true });
   console.log(JSON.stringify(report, null, 2));
   process.exit(ok ? 0 : 1);

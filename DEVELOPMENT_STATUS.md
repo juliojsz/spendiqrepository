@@ -12,13 +12,16 @@
 | 4 | Docs, scale check, generated TEST_REPORT, release checklist | done |
 | 5 | Real-file parsing pass (RD exports): guideline chart, trade coverage, SKU pack, plan cases → EU, template V8 | done |
 | 6 | Final release build: security (XSS fix, CSP), performance, generator check, release package and artifact verification | done |
+| 7 | P0 units, simplified data architecture, economics confidence and decision experience | done |
+| 8 | Feature freeze and release certification: Pack V2 golden datasets, phases 1–6, DEF-24…27, gates report (RELEASE_CERTIFICATION.md) | done |
 
 ## Next steps (in priority order)
 1. Add `MASTER_BUILD_V25.txt`, `SpendIQ_V24.html` and `BW_OldParr_Test.xlsx`, then run the blocked gates (KNOWN_LIMITATIONS).
 2. Corporate validation on real RD exports: confirm the K-USD scale, the 60.50 FX, the channel map (PSMT / CEB vs PromoIQ WHS) and the thresholds.
 3. Guideline: parse the `Calendario Activaciones` period calendar and seasonal validity.
 4. Decide whether approvals must persist across sessions (they currently live in memory until export).
-5. Report the PromoIQ V26.2 initial-load `renderResults` error to its owners. It needs authorization to fix.
+5. Report the PromoIQ V26.2 initial-load `renderResults` error and PIQ-EXT-01 (post-promo economics dropped by the scope filter; 0 instead of N.A. in the Promo Memory) to the PromoIQ owners. Both need authorization to fix.
+6. Run gate G14 (Edge / Firefox / Safari) on the corporate builds.
 
 ## Resume checklist
 1. `npm install`

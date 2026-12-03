@@ -168,6 +168,7 @@ label.block{margin-top:12px}
 .lvl.HIGH{background:#eaf7ef;color:#16653f}.lvl.MEDIUM{background:#edf4fc;color:#365a83}.lvl.LOW{background:#fff5df;color:#8a5d15}.lvl.INSUFFICIENT{background:#fff0f0;color:#973a3a}
 .note-box{margin-top:8px;padding:8px 10px;border-radius:12px;background:#f5f8fc;border:1px solid #e5ebf2;color:#475467}
 .mini{table-layout:fixed}.mini td{overflow-wrap:anywhere}#labBreakEven .mini td:nth-child(1){width:40%;white-space:normal}#labBreakEven .mini td:nth-child(2){width:16%}#labBreakEven .mini td:nth-child(3){white-space:normal}
+#labFeasibility .mini th,#labBreakEven .mini th{white-space:normal;vertical-align:bottom;line-height:1.25}
 </style>
 </head>
 <body>
@@ -920,16 +921,46 @@ label.block{margin-top:12px}
     const sheet = pickSheet(wb.sheetNames, ["Promo Memory"], { pattern: /MEMORY/ });
     if (!sheet) throw new Error('Promo Memory: sheet "Promo Memory" not found.');
     const rows = await wb.readSheet(sheet);
-    const spec = { market: ["Market"], fy: ["FY", "Fiscal_Year"], period: ["Period"], channel: ["Channel"], sku: ["SKU", "Internal_SKU"], realized: ["Realized iROI"], persistent: ["Persistent iROI"], action: ["Recommended Action"] };
+    const spec = {
+      market: ["Market"],
+      fy: ["FY", "Fiscal_Year"],
+      period: ["Period"],
+      channel: ["Channel"],
+      sku: ["SKU", "Internal_SKU"],
+      realized: ["Realized iROI"],
+      persistent: ["Persistent iROI"],
+      action: ["Recommended Action"],
+      confidence: ["Confidence"],
+      spend: ["Trade Spend USD"],
+      netIncEU: ["Net Incremental EU"]
+    };
     const { headerRow, idx } = locateHeader(rows, spec, ["channel", "sku"], { context: "Promo Memory" });
-    const out = [];
+    const out = [], issues = [];
+    let notMeasured = 0;
     for (let r = headerRow + 1; r < rows.length; r++) {
       const row = rows[r];
       const sku = cleanId(cell(row, idx.sku));
       if (!sku) continue;
-      out.push({ market: text(cell(row, idx.market)), fy: text(cell(row, idx.fy)), period: text(cell(row, idx.period)), channel: canonicalChannel(cell(row, idx.channel)), sku, realized: num(cell(row, idx.realized)), persistent: num(cell(row, idx.persistent)), action: text(cell(row, idx.action)) });
+      const confidence = text(cell(row, idx.confidence)).toUpperCase();
+      const measured = !/^N\.?\s*A\.?$/.test(confidence);
+      if (!measured) notMeasured++;
+      out.push({
+        market: text(cell(row, idx.market)),
+        fy: text(cell(row, idx.fy)),
+        period: text(cell(row, idx.period)),
+        channel: canonicalChannel(cell(row, idx.channel)),
+        sku,
+        realized: measured ? num(cell(row, idx.realized)) : null,
+        persistent: measured ? num(cell(row, idx.persistent)) : null,
+        action: text(cell(row, idx.action)),
+        measured,
+        confidence: confidence || null,
+        spend: num(cell(row, idx.spend)),
+        netIncEU: num(cell(row, idx.netIncEU))
+      });
     }
-    return { rows: out, issues: [], sheet };
+    if (notMeasured) issues.push(issue("warn", "MEMORY_NOT_MEASURED", `${notMeasured} Promo Memory row(s) have Confidence "N.A." (economics not measured by PromoIQ); their iROI is read as N.A., not 0.`));
+    return { rows: out, issues, sheet };
   }
 
   // src/parsers/history.js
@@ -1233,7 +1264,7 @@ label.block{margin-top:12px}
     if (!hFiles.sales?.length && (hFiles.volume?.length || hFiles.value?.length)) issues.push({ level: "info", code: "LEGACY_HISTORY", msg: "Legacy Weekly Depletion / GSV-NSV loaders used (transition mode). Prefer the consolidated Weekly Sales History." });
     if (!history.volume.length) issues.push({ level: "warn", code: "SALES_MISSING", msg: "No Weekly Sales History loaded: no economics profiles, baselines or response evidence." });
     if (opts.extraTradeRows) history.trade.push(...opts.extraTradeRows);
-    for (const p of [planning, sku, price, cogs, customers]) issues.push(...p.issues || []);
+    for (const p of [planning, sku, price, cogs, customers, memory].filter(Boolean)) issues.push(...p.issues || []);
     const skuIds = new Set(sku.rows.map((s) => s.id));
     for (const p of planning.rows) if (p.material && !skuIds.has(p.material)) issues.push({ level: "error", code: "PLAN_SKU_UNKNOWN", msg: `${p.promoId}: SKU ${p.material} not in SKU master` });
     for (const s of skuIds) if (!cogs.map.get(s)?.perEU && cogs.map.get(s)?.perEU !== 0 && !cogs.map.get(s)?.needsPack) issues.push({ level: "warn", code: "COGS_MISSING", msg: `SKU ${s}: no COGS — DATA REVIEW (no other SKU's COGS is used).` });
@@ -1710,6 +1741,8 @@ label.block{margin-top:12px}
     if (!r.econReady || !r.baseReady) return { action: "DATA REVIEW", reason: r.econReady ? "Baseline missing." : "Economics incomplete (GSV, other deductions, COGS or funding base missing)." };
     if (!r.targetOk) return { action: "DATA REVIEW", reason: "Cannibalization > 0 without a valid target SKU with economics; net GP N.A." };
     if (mode === "D") return { action: "TEST", reason: "Break-even only — no volume assumption." };
+    if (r.blockers?.includes("DEPTH_MISSING")) return { action: "DATA REVIEW", reason: "Discount depth missing; modeled spend and net GP N.A." };
+    if (r.blockers?.includes("UPLIFT_MISSING")) return { action: "DATA REVIEW", reason: mode === "A" ? "Mode A: no observed historical response at this depth (not fabricated) — net GP N.A.; use mode C (commercial assumption) or D (break-even)." : "Uplift missing (Expected_Uplift_% / Expected_Promo_Units blank); net GP N.A." };
     if (!(r.spend > 0)) return { action: "REDESIGN", reason: "Zero modeled spend — not a priced promotion; iROI N.A." };
     if (r.netGP == null) return { action: "DATA REVIEW", reason: "Net GP not computable." };
     if (r.netIroi < 0) return { action: "REDESIGN", reason: `Net iROI ${r.netIroi.toFixed(2)}x below break-even 0.00x.` };
@@ -1787,6 +1820,12 @@ label.block{margin-top:12px}
       const p = (priceBySku.get(sku) || []).find((x2) => x2.euFactor > 0);
       return p ? p.euFactor : null;
     };
+    const usdPerEU = (p, amount) => {
+      if (!(amount > 0)) return null;
+      const usd = p.currency === "USD" ? amount : settings.fx > 0 ? amount / settings.fx : null;
+      if (usd == null) return null;
+      return p.unit === "EU" ? usd : p.euFactor > 0 ? usd / p.euFactor : null;
+    };
     const listPriceUsdPerCase = (sku, wk) => {
       const p = priceAt(sku, wk * 864e5);
       if (!p || !(p.distributor > 0)) return null;
@@ -1837,7 +1876,7 @@ label.block{margin-top:12px}
     function econBundle(sku, channel, ms) {
       const s = skuMap.get(sku);
       const p = priceAt(sku, ms);
-      const proxy = settings.allowProxy && p?.gsvList > 0 && p.euFactor > 0 && isNum(settings.proxyOtherPerEU) ? { proxy: true, proxyGsv: (p.currency === "USD" ? p.gsvList : p.gsvList / settings.fx) / p.euFactor, proxyOther: settings.proxyOtherPerEU, proxySource: "Validated proxy: Diageo GSV list price / EU + user-validated other deductions" } : {};
+      const proxy = settings.allowProxy && p && usdPerEU(p, p.gsvList) != null && isNum(settings.proxyOtherPerEU) ? { proxy: true, proxyGsv: usdPerEU(p, p.gsvList), proxyOther: settings.proxyOtherPerEU, proxySource: "Validated proxy: Diageo GSV list price / EU + user-validated other deductions" } : {};
       const e = economicsFor(ev, sku, channel, proxy);
       const cogsRec = src.cogs.map.get(sku);
       const fb = fundingBaseFor(sku, ms);
@@ -1983,13 +2022,14 @@ label.block{margin-top:12px}
       return { sizeMl, bpc, euPerCase: euFactor(sku) };
     }
     function scenarioFromPlan(p) {
-      const unit = p.volumeUnit || settings.planUnit || null;
-      const unitSource = p.volumeUnit ? `Volume_Unit "${p.volumeUnitRaw}"` : settings.planUnit ? "import-unit setting" : "no unit declared";
+      const unknownUnit = !p.volumeUnit && String(p.volumeUnitRaw ?? "").trim() !== "";
+      const unit = unknownUnit ? null : p.volumeUnit || settings.planUnit || null;
+      const unitSource = p.volumeUnit ? `Volume_Unit "${p.volumeUnitRaw}"` : unknownUnit ? `unrecognised Volume_Unit "${p.volumeUnitRaw}"` : settings.planUnit ? "import-unit setting" : "no unit declared";
       const pack = packOf(p.material);
       if (pack.sizeMl == null && p.packMl > 0) pack.sizeMl = p.packMl;
       const conv = volumeToEU(p.baselineQty, unit, { sizeMl: pack.sizeMl, bottlesPerCase: pack.bpc });
       const promoConv = volumeToEU(p.promoQty, unit, { sizeMl: pack.sizeMl, bottlesPerCase: pack.bpc });
-      const baselineConversionError = p.baselineQty != null && conv.eu == null ? `Baseline_Units ${p.baselineQty}: ${conv.error || "cannot convert"}` : null;
+      const baselineConversionError = p.baselineQty != null && conv.eu == null ? `Baseline_Units ${p.baselineQty}: ${unknownUnit ? `Volume_Unit "${p.volumeUnitRaw}" not recognised (use BOTTLES, CASES or EU)` : conv.error || "cannot convert"}` : null;
       const legacyRate = settings.forwardMode === "RATE" ? fraction(p.forwardRaw) : null;
       const forward = p.givebackRate ?? legacyRate ?? 0;
       return {
@@ -2034,8 +2074,8 @@ label.block{margin-top:12px}
       for (const [key, p] of ev.profiles) {
         if (!key.endsWith("|*")) continue;
         const sku = key.slice(0, -2), pr = priceAt(sku, (ev.latestFinWeek ?? 0) * 864e5);
-        if (!(pr?.gsvList > 0) || !(pr.euFactor > 0)) continue;
-        const listPerEU = (pr.currency === "USD" ? pr.gsvList : pr.gsvList / settings.fx) / pr.euFactor;
+        const listPerEU = pr ? usdPerEU(pr, pr.gsvList) : null;
+        if (!(listPerEU > 0)) continue;
         ratios.push(p.gsv / listPerEU);
       }
       if (!ratios.length) return { status: "UNCHECKED", median: null, msg: "No GSV list price to validate the GSV/NSV scale." };
@@ -2505,7 +2545,7 @@ label.block{margin-top:12px}
         out += `<path d="M${x2(offFrom.d)} ${T + 14} l-5 8 h10 z" fill="${color}"/>`;
         notes.push(`${color === "#b3261e" ? "Break-even" : "Habitual break-even"} above the chart from ${pct(offFrom.d)} depth (${pct(offFrom.be, 0)} required there)`);
       }
-      if (belowTo) notes.push(`${color === "#b3261e" ? "Break-even" : "Habitual break-even"} below the chart up to ${pct(belowTo.d)} depth (negative: volume may fall ${pct(-belowTo.be, 0)} and still break even)`);
+      if (belowTo) notes.push(`${color === "#b3261e" ? "Break-even" : "Habitual break-even"} below the chart up to ${pct(belowTo.d)} depth (negative: volume may fall ${pct(-belowTo.be, 1)} and still break even)`);
       if (noneFrom != null && color === "#b3261e") {
         out = `<rect x="${x2(noneFrom)}" y="${T}" width="${Math.max(2, x2(Math.min(noneTo + 0.0125, xsMax)) - x2(noneFrom))}" height="${H - T - B}" fill="#b3261e" opacity="0.06"/>` + out;
         notes.push(`No break-even possible from ${pct(noneFrom)} depth (promo GP per EU ≤ 0)`);
@@ -2682,7 +2722,7 @@ label.block{margin-top:12px}
       files.history = {};
       for (const h of HISTORY) files.history[h.id] = await Promise.all(S.history[h.id].map(buf));
       const src = await loadSources(files, { onProgress: setProgress });
-      const undeclared = src.planning.rows.filter((r) => !r.volumeUnit).length;
+      const undeclared = src.planning.rows.filter((r) => !String(r.volumeUnitRaw ?? "").trim()).length;
       if (undeclared && !readSettings().planUnit) throw new Error(`Promo plan: ${undeclared} row(s) have no Volume_Unit column/value. Select "Plan volume unit" (Bottles, Physical cases or EU) in Assumptions before Load & Match — SpendIQ never assumes the unit.`);
       await new Promise((r) => setTimeout(r, 0));
       const model = createModel(src, readSettings());
@@ -3099,7 +3139,7 @@ label.block{margin-top:12px}
       sc.forwardRisk ? m("Forward buying risk", esc(sc.forwardRisk), sc.forwardSource || "") : "",
       m("Habitual promotion", e.history.baseline.habitual ? "YES" : "No", e.history.baseline.habitualDepth != null ? `habitual depth ${pct(e.history.baseline.habitualDepth)}` : ""),
       m("Cannibal target margin", sc.cannib > 0 ? money(e.target?.margin, 2) : "—", sc.cannib > 0 ? e.target?.valid ? `${e.target.sku.id} counterfactual GP/EU (${e.target.tierLabel})` : `INVALID — ${e.target?.reason || ""} — net N.A.` : "no cannibalization"),
-      e.memory.length ? m("Promo Memory (context only)", mult(e.memory[0].realized), `realized iROI ${e.memory[0].fy} ${e.memory[0].period}; never used to infer uplift`) : ""
+      e.memory.length ? m("Promo Memory (context only)", mult(e.memory[0].realized), e.memory[0].measured === false ? `${e.memory[0].fy} ${e.memory[0].period}: economics not measured by PromoIQ (confidence N.A.)${isNum(e.memory[0].netIncEU) ? ` · measured net incremental ${eu(e.memory[0].netIncEU)} EU` : ""}; never used to infer uplift` : `realized iROI ${e.memory[0].fy} ${e.memory[0].period}; never used to infer uplift`) : ""
     ].join("");
     const resp = e.history.response;
     const beLine = [];
@@ -3149,7 +3189,7 @@ label.block{margin-top:12px}
     const rows = sv.rows.filter((x2) => x2.d > 0 && x2.d <= Math.max(0.4, (sc.discount || 0) + 0.05) + 1e-9);
     const gap = sv.current.gapPP;
     $("#labFeasibility").innerHTML = `<div>Current assumption <b>${pct(sv.currentUplift)}</b> at <b>${pct(sc.discount)}</b> · break-even <b>${pct(sv.current.beEngine)}</b> · gap <b class="${gap == null ? "" : gap < 0 ? "neg" : "pos"}">${gap == null ? "N.A." : (gap >= 0 ? "+" : "") + gap.toFixed(1) + " pp"}</b></div>
-    <table class="mini" style="margin-top:6px"><thead><tr><th>Depth</th><th>Required uplift (vs no promo)</th>${hasHab ? `<th>Required uplift (vs habitual ${pct(sv.habitualDepth)})</th>` : ""}<th>Gap vs assumption</th></tr></thead><tbody>${rows.map((x2) => `<tr class="${near(x2.d) ? "cur" : ""}"><td>${pct(x2.d)}</td><td>${pct(x2.beAbsolute)}</td>${hasHab ? `<td>${pct(x2.beHabitual)}</td>` : ""}<td>${isNum(sv.currentUplift) && isNum(x2.beAbsolute) ? ((sv.currentUplift - x2.beAbsolute) * 100 >= 0 ? "+" : "") + ((sv.currentUplift - x2.beAbsolute) * 100).toFixed(1) + " pp" : "N.A."}</td></tr>`).join("")}</tbody></table>
+    <table class="mini" style="margin-top:6px"><thead><tr><th>Depth</th><th>Required uplift (vs no promo)</th>${hasHab ? `<th>Required uplift (vs habitual ${pct(sv.habitualDepth)})</th>` : ""}<th>Gap vs assumption (vs no promo)</th></tr></thead><tbody>${rows.map((x2) => `<tr class="${near(x2.d) ? "cur" : ""}"><td>${pct(x2.d)}</td><td>${pct(x2.beAbsolute)}</td>${hasHab ? `<td>${pct(x2.beHabitual)}</td>` : ""}<td>${isNum(sv.currentUplift) && isNum(x2.beAbsolute) ? ((sv.currentUplift - x2.beAbsolute) * 100 >= 0 ? "+" : "") + ((sv.currentUplift - x2.beAbsolute) * 100).toFixed(1) + " pp" : "N.A."}</td></tr>`).join("")}</tbody></table>
     <div class="note-box"><b>Financial feasibility, not predicted demand.</b> Each row is the uplift the promotion would need to break even at that depth (giveback and cannibalization included). ${e.history.response.points.length ? "Observed response evidence is shown in the chart below." : "No observed promotional response is available for this SKU × channel, so no response curve is drawn or assumed."}${hasHab ? " The habitual column compares against the usual discount instead of no promotion." : ""}</div>`;
   }
   function renderSpendRec(e) {

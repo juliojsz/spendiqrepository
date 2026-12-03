@@ -129,3 +129,6 @@ See FINANCIAL_METHODOLOGY.md for the full formulas.
 | TRADE_COVERAGE_SHORT | Load more Trade Spend periods; evidence is sparse. |
 | All rows DATA REVIEW · cannibalization | Fill `Cannibalized_SKU` (template V8) or set `Cannibalization_%` to 0. |
 | SALES_OVERLAP | Two sales files cover the same Customer × SKU × Week. The first file is kept; check the file periods. |
+| VOLUME_UNIT_UNKNOWN / row in DATA REVIEW with "Volume_Unit … not recognised" | Use BOTTLES, CASES or EU in `Volume_Unit`. An unrecognised unit is never replaced by the import-unit setting. |
+| DATA REVIEW "Uplift missing" or "Mode A: no observed historical response at this depth" | Enter `Expected_Uplift_%`. For mode A, choose a depth with observed evidence, or use mode C or D. |
+| MEMORY_NOT_MEASURED | PromoIQ did not measure the economics of those rows. Their iROI is shown as N.A. |

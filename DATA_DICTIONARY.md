@@ -107,7 +107,11 @@ Accepted sheets: `SKU_MASTER`, `SKU MAP`, or the BW export.
 
 ## 4 · Continuous Learning (optional)
 ### Promo Memory
-**Sheet:** `Promo Memory`. Fields: `Market`, `FY`, `Period`, `Channel`, `SKU`, `Realized iROI`, `Persistent iROI`, `Recommended Action`. Shown as context only; it never infers uplift.
+**Sheet:** `Promo Memory`. Fields: `Market`, `FY`, `Period`, `Channel`, `SKU`, `Realized iROI`, `Persistent iROI`, `Recommended Action`.
+- Optional fields (PromoIQ export): `Confidence`, `Trade Spend USD`, `Net Incremental EU`.
+- When `Confidence` is "N.A.", the iROI columns are read as N.A. and the row is flagged MEMORY_NOT_MEASURED. PromoIQ V26.2 writes 0 there (PIQ-EXT-01).
+- The PromoIQ export itself (`PromoIQ_Promo_Memory_*.xlsx`, title rows above the header) is accepted directly.
+- Promo Memory is shown as context only and never infers uplift.
 
 ## Settings (explicit normalization metadata)
 

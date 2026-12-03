@@ -12,7 +12,8 @@ Synthetic testing establishes **technical readiness only**. Corporate data valid
 
 ## PromoIQ V26.2 (reference, unmodified)
 - PromoIQ throws `TypeError: Cannot read properties of undefined (reading 'length')` in `renderResults` (line 855) **on initial page load, before any file is selected**. It is recorded in `evidence/e2e/metrics.json`. Loading the SpendIQ export adds no new errors. The file was not modified (no authorization to change PromoIQ).
-- Only the Approved Plan intake (`parseApprovedPlanRows` + measurement scope) was exercised. A full PromoIQ round trip (actuals → Promo Memory → back into SpendIQ) needs PromoIQ actual-source files, which are not in the pack.
+- The full round trip was executed with synthetic actuals: SpendIQ export → PromoIQ measurement → Promo Memory → SpendIQ (CL-01…05). PromoIQ measures spend exactly, and incremental volume within 3 % of the designed truth.
+- **PIQ-EXT-01:** PromoIQ drops post-promo GSV/NSV rows outside the plan period, so realized and persistent iROI are never computed. Its export then writes 0 instead of N.A. SpendIQ reads those rows as N.A. (DEF-27). The fix belongs to the PromoIQ owner.
 - PromoIQ groups CEB channels as `WHS` and keeps PSMT separate. SpendIQ uses the V25 RD channel map. This needs business confirmation (see FINANCIAL_METHODOLOGY §8).
 - Approved Plan contract v3 no longer carries `Guideline Max`. PromoIQ's `guideline_max` is therefore empty; its parser treats it as optional (verified in E2E-13).
 
@@ -57,3 +58,15 @@ Synthetic testing establishes **technical readiness only**. Corporate data valid
 - Confidence thresholds are documented defaults (FINANCIAL_METHODOLOGY §7c). They are not calibrated on real RD data (hypothesis H-1).
 - The spend bridge needs `Regular_Price_Unit` (USD per bottle) to separate the price effect. Without it, price is combined with the currency / spend-basis residual.
 - Feasibility shows required uplift only. It does not estimate the probability of achieving it.
+
+## Release certification (2026-12-03)
+- **Browsers:** certified on Chromium 158 only. Microsoft Edge, Firefox and Safari were **NOT EXECUTED** because those engines are not installed in the build environment. The app needs `DecompressionStream` (Chrome/Edge 80+, Firefox 113+, Safari 16.4+).
+- **Performance:**
+  - Measured on synthetic data: 224,640 history rows (191 MB uncompressed XLSX) in about 4 s, with a 47 MB JS heap.
+  - Real RD exports are compressed and wider. Re-measure them during corporate validation.
+- **Confidentiality:**
+  - The exported Approved Plan carries COGS/EU and the funding base/EU, unencrypted.
+  - Price and COGS separation protects the files at rest, not the open session.
+  - See SECURITY_AND_CONFIDENTIALITY.md.
+- **Golden datasets are deliberately clean:** constant volumes, exact deductions. They certify arithmetic and rules, not the robustness of the evidence on noisy real data (hypotheses H-1…H-3).
+- **Open, blocked by missing inputs:** the V24 regression and Master Build §31 traceability (gate G18).

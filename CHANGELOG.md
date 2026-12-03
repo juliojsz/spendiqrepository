@@ -196,3 +196,38 @@ These fixes were driven by the structure of the real RD files: they were analyse
   - integration CONF-INT-01, SENS-INT-01, READY-INT-01, SPEND-REC-01;
   - browser EXP-01…07.
 - **Financial calculations.** Unchanged: oracle 30/30, V25 regression and unit-contract tests all pass.
+
+### Feature freeze & release certification (2026-12-03)
+No new product features were added. Every change below fixes a defect that was confirmed by execution, and each one has a regression test.
+
+#### Confirmed defects
+| ID | Severity | Defect | Evidence before the fix | Fix / test |
+|---|---|---|---|---|
+| DEF-24 | High | Missing depth or uplift was classified as REDESIGN "Zero modeled spend" (mode C with a blank uplift; mode A at a depth with no observed evidence). REDESIGN is override-approvable, so a row with a net GP of N.A. could be approved and exported. | Probe: `uplift=null` → REDESIGN; `mode A @37%` → REDESIGN | `decide()` returns DATA REVIEW with the reason (it is never approvable) · CERT-FIN-01 (V2-P15), CERT-ANA-01, CERT-E2E-08 |
+| DEF-25 | Low | The scale check and the tier-3 proxy divided a GSV list price with `Price_Unit = EU` by EU/case. | Synthetic SKU 770003: ratio 1.333 instead of 1.000 | Shared `usdPerEU()` honours currency and price unit · CERT-FIN-09 |
+| DEF-26 | High | An explicit but unrecognised `Volume_Unit` fell back to the import-unit setting. | "10 PALLETS" with the import unit set to Bottles → 0.8333 EU | The row's baseline is N.A. with a conversion error, and the row goes to DATA REVIEW. The UI requires the import unit only for rows whose unit is blank. · CERT-FIN-10, CERT-E2E-01 |
+| DEF-27 | Medium | A PromoIQ Promo Memory row with Confidence "N.A." carries 0 in Realized / Persistent iROI. SpendIQ showed it as a realized 0.00x. | Closed-loop export (`evidence/certification/closed_loop.json`) | `parsePromoMemory` reads those iROIs as N.A. and adds the MEMORY_NOT_MEASURED warning; the lab label says "not measured by PromoIQ" · CL-04 |
+| UI-01 | Low | Financial feasibility: the column headers overlapped; the chart note rounded to "volume may fall 0%". | Screenshot review | Headers wrap; the note shows one decimal; the gap column is labelled "vs no promo" |
+
+#### External finding (not fixed: PromoIQ is not authorized for modification)
+- **PIQ-EXT-01 (PromoIQ V26.2).** `applyMeasurementScope` keeps only the GSV/NSV rows of the approved plan periods. Post-promotion weeks (the next period) therefore have no economics. Episodes never reach `economics_ready`, and `learningRows` sums missing contributions as 0. The Promo Memory export then shows Realized iROI 0, Confidence N.A. and a value verdict built on those zeros.
+  - It was reproduced with synthetic actuals: 0 of 16 post weeks have economics.
+  - Mitigated in SpendIQ by DEF-27. It must be fixed by the PromoIQ owner.
+
+#### Oracle corrections (not engine defects)
+The first golden run showed 4 discrepancies. All of them came from the new Python oracle, which did not propagate values that do not depend on economics:
+- break-even uplift without a baseline;
+- volume lines and net EU without economics;
+- counterfactual spend without COGS.
+
+The engine output was correct in each case.
+
+#### Added (certification assets only)
+- **Synthetic Testing Pack V2.** Golden datasets with expectations computed independently in plain Python (`expected_golden.json`), plus synthetic PromoIQ actuals.
+- **Tests:**
+  - `certification.test.js`: CERT-FIN-01…10, CERT-ANA-01…07, about 1,100 golden comparisons;
+  - `certification.e2e.test.js`: CERT-E2E-01…13;
+  - `closedloop.e2e.test.js`: CL-01…05;
+  - `zz_performance_security.e2e.test.js`: PS-01…06.
+- **Python oracle:** now also checks the V2 export against the golden values. The generator check covers Pack V2.
+- **RELEASE_CERTIFICATION.md:** gates computed from the test logs. Also added SECURITY_AND_CONFIDENTIALITY.md.

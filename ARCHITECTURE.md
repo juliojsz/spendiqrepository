@@ -92,3 +92,13 @@ settings ───────────────────────�
 **Unchanged contracts.**
 - Approved Plan export, now contract **v3**: guideline columns replaced by `Policy Max Discount %` / `Policy Status`; `Decision` renamed `Economic Recommendation`. The PromoIQ V26.2 parser is still verified in E2E-13.
 - Promo Memory intake is unchanged.
+
+## 8. Certification test layers (2026-12-03)
+
+| Layer | Files | Oracle |
+|---|---|---|
+| Golden financial / analytical | `tests/integration/certification.test.js` + `tests/helpers/pack_v2.js` | `SpendIQ_Synthetic_Testing_Pack_V2/expected_golden.json` (plain Python, `generate_v2.py`) |
+| Functional browser | `tests/e2e/certification.e2e.test.js` | the same golden file |
+| Closed loop | `tests/e2e/closedloop.e2e.test.js` with the unmodified `reference/PromoIQ_V26_2.html` | `promoiq_actuals/expected_actuals.json` |
+| Performance / security | `tests/e2e/zz_performance_security.e2e.test.js` | CDP heap and network metrics, static scan |
+| Gates | `scripts/test-report.mjs` → `RELEASE_CERTIFICATION.md`; `scripts/package.mjs --verify` sets G17 | TAP logs + evidence JSON |

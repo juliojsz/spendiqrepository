@@ -85,3 +85,13 @@
 | Readiness by promotions, planned spend, SKU, channel, reason; missing record vs failed mapping vs missing effective date | `econBundle.reasons`, `renderDiagnostics` | READY-INT-01, EXP-05 | DONE |
 | Dynamic axes incl. scenario and break-even; no silent clipping; fractional EU; cents; no negative zero | `charts.js`, `format.js` | FMT-01, EXP-03, EXP-06 | DONE |
 | Absolute vs marginal outcomes separated; consistent eligible universes | `governance.portfolio` | PORT-01, EXP-07 | DONE |
+
+## Feature freeze & release certification (2026-12-03)
+| Req | Implementation / evidence | Test | Status |
+|---|---|---|---|
+| Phase 1 golden financial tests (volume, currency, scales, funding, GSV, NSV, COGS, spend, GP, iROI, break-even, forward buying, cannibalization); portfolio and counterfactual consistency | Pack V2 + `expected_golden.json` | CERT-FIN-01…10 | DONE |
+| Phase 2 modes A–D, evidence eligibility, habitual, confidence, counterfactual, sensitivity; no fabricated evidence | same | CERT-ANA-01…07, CERT-E2E-08 | DONE |
+| Phase 3 browser functional certification | `certification.e2e.test.js` | CERT-E2E-01…13 | DONE |
+| Phase 4 closed loop: export → PromoIQ ingestion; PromoIQ measurement; Promo Memory ingestion | `closedloop.e2e.test.js`, `promoiq_actuals/` | CL-01…05 | DONE. PromoIQ realized economics FAIL (PIQ-EXT-01, external) |
+| Phase 5 large / multi-file, memory, offline, browsers, no transmission, confidentiality | `zz_performance_security.e2e.test.js`, SECURITY_AND_CONFIDENTIALITY.md | PS-01…06, SEC-01/02 | DONE (Chromium). Edge / Firefox / Safari NOT EXECUTED |
+| Phase 6 release package (13 deliverables), PASS / FAIL / NOT EXECUTED gates with evidence | `scripts/package.mjs`, RELEASE_CERTIFICATION.md | artifact verification | DONE |

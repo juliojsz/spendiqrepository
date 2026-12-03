@@ -17,6 +17,9 @@ All money is in **USD** and all volume in **EU (9-litre equivalent)**. Missing i
 | Funding base / EU | PRICE_MASTER `Distributor_List_Price` per case ÷ EU per case × funding share | Used **only** as the base for funding the discount. It is never used as GSV or NSV. |
 | COGS / EU | COGS_MASTER `COGS_USD_Per_EU`, or per case ÷ `EU_Per_Case` | Only the promoted SKU's own COGS is used, never another SKU's. If missing → DATA REVIEW. |
 
+## 1a. Unrecognised units
+An explicit `Volume_Unit` that is not recognised (for example "PALLETS") makes that row's baseline N.A., and the row goes to DATA REVIEW. It is never replaced by the import-unit setting, which applies only to rows whose unit is blank (DEF-26).
+
 ## 1b. Input unit contract (P0, 2026-12-02)
 | Source | Field | Unit | Normalization |
 |---|---|---|---|
@@ -133,10 +136,12 @@ A missing policy value never triggers DATA REVIEW or TEST.
 ## 7. Economic recommendation order (`src/engine/policy.js → decide`)
 1. DATA REVIEW: economics, baseline or cannibal target missing.
 2. TEST: mode D (break-even only).
-3. REDESIGN: zero spend, net iROI < 0, or below the hurdle.
-4. OPTIMIZE: above the policy maximum discount, or above the evidenced optimum.
-5. TEST: evidence required and the uplift is not evidenced.
-6. APPROVE.
+3. DATA REVIEW: discount depth missing, or no volume assumption. In mode C the uplift is blank. In mode A there is no observed evidence at that depth: SpendIQ never fabricates it, and suggests mode C or D instead. The result is N.A., not a zero-spend promotion, and it is not approvable (DEF-24).
+4. REDESIGN: zero spend (a real 0% depth), net iROI < 0, or below the hurdle.
+5. OPTIMIZE: above the policy maximum discount, or above the evidenced optimum.
+6. TEST: evidence required and the uplift is not evidenced.
+7. TEST: economics confidence LOW or INSUFFICIENT.
+8. APPROVE.
 
 This is an **economic recommendation**. Commercial authorization is separate (§7b).
 
