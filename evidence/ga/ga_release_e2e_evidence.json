@@ -1,0 +1,148 @@
+{
+ "steps": [
+  {
+   "step": 1,
+   "what": "pilot loaded offline",
+   "rows": 57
+  },
+  {
+   "step": 2,
+   "what": "commercial override",
+   "uid": "PIL-003"
+  },
+  {
+   "step": 3,
+   "what": "edited + test authorized",
+   "uid": "PIL-008"
+  },
+  {
+   "step": 4,
+   "what": "navigated all workspaces"
+  },
+  {
+   "step": 5,
+   "what": "Load & Match without changes"
+  },
+  {
+   "step": 6,
+   "what": "both decisions still valid"
+  },
+  {
+   "step": 7,
+   "what": "funding 60 %"
+  },
+  {
+   "step": 8,
+   "what": "Load & Match"
+  },
+  {
+   "step": 9,
+   "what": "both STALE"
+  },
+  {
+   "step": 10,
+   "what": "no decision disappeared",
+   "registry": 57
+  },
+  {
+   "step": 11,
+   "what": "original snapshot accessible"
+  },
+  {
+   "step": 12,
+   "what": "justification accessible"
+  },
+  {
+   "step": 13,
+   "what": "edited parameters intact"
+  },
+  {
+   "step": 14,
+   "what": "funding restored to 50 %"
+  },
+  {
+   "step": 15,
+   "what": "no automatic re-approval"
+  },
+  {
+   "step": 16,
+   "what": "explicit re-authorization",
+   "uid": "PIL-008"
+  },
+  {
+   "step": 17,
+   "what": "other remains STALE",
+   "uid": "PIL-003"
+  },
+  {
+   "step": 18,
+   "what": "sorted and filtered"
+  },
+  {
+   "step": 19,
+   "what": "decisions stay on the intended UID",
+   "approved": "PIL-001"
+  },
+  {
+   "step": 20,
+   "what": "export verified",
+   "approved": 1,
+   "test": 1
+  }
+ ],
+ "network": [
+  {
+   "scheme": "file",
+   "url": "file:///home/user/spendiqrepository/dist/SpendIQ.html"
+  },
+  {
+   "scheme": "data",
+   "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My"
+  },
+  {
+   "scheme": "file",
+   "url": "file:///home/user/spendiqrepository/dist/SpendIQ.html"
+  }
+ ],
+ "console": [
+  {
+   "type": "error",
+   "text": "Connecting to 'https://example.invalid/' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked."
+  },
+  {
+   "type": "error",
+   "text": "Fetch API cannot load https://example.invalid/. Refused to connect because it violates the document's Content Security Policy."
+  }
+ ],
+ "pageErrors": [],
+ "cspBlockedProbe": [
+  {
+   "type": "error",
+   "text": "Connecting to 'https://example.invalid/' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked."
+  },
+  {
+   "type": "error",
+   "text": "Fetch API cannot load https://example.invalid/. Refused to connect because it violates the document's Content Security Policy."
+  }
+ ],
+ "storage": {
+  "local": 0,
+  "session": 0,
+  "idb": 0,
+  "cookies": ""
+ },
+ "newSession": {
+  "rows": 0,
+  "model": false
+ },
+ "requestSchemes": [
+  "file",
+  "data"
+ ],
+ "environment": {
+  "browser": "Chromium 158.0.8127.36",
+  "os": "linux",
+  "node": "v22.23.5",
+  "offline": true
+ }
+}

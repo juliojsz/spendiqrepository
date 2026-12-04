@@ -1,0 +1,1545 @@
+{
+ "generatedUtc": "2026-12-04T18:46:00.503Z",
+ "headerMatching": "Case-, space- and punctuation-insensitive exact alias match (hnorm in src/parsers/headers.js); \"%\" is read as \"PCT\".",
+ "inputs": [
+  {
+   "id": "planning",
+   "file": "Promo Planning Template",
+   "sheet": "1_PROMO_PLAN",
+   "grain": "Una fila por promoción (Channel × SKU × período, episodio completo)",
+   "owner": "Commercial / RGM",
+   "frequency": "Cada ciclo de planificación",
+   "optional": false,
+   "fields": [
+    {
+     "key": "promoId",
+     "header": "Promo_ID",
+     "aliases": [
+      "Promo_ID",
+      "Promo ID"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Identificador de la promoción. Debe ser único; si se repite, SpendIQ genera un UID por contenido y lo reporta.",
+     "example": "PIL-001",
+     "analysis": false
+    },
+    {
+     "key": "market",
+     "header": "Market",
+     "aliases": [
+      "Market"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Mercado (informativo).",
+     "example": "SYNTHETIC",
+     "analysis": false
+    },
+    {
+     "key": "fy",
+     "header": "Fiscal_Year",
+     "aliases": [
+      "Fiscal_Year",
+      "Fiscal Year",
+      "FY"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Año fiscal.",
+     "example": "FY27",
+     "analysis": false
+    },
+    {
+     "key": "period",
+     "header": "Period",
+     "aliases": [
+      "Period"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "P01–P12",
+     "desc": "Período fiscal de la promoción.",
+     "example": "P01",
+     "analysis": false
+    },
+    {
+     "key": "channel",
+     "header": "Channel",
+     "aliases": [
+      "Channel"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Canal canónico",
+     "desc": "Canal comercial. Debe mapear a un canal canónico (MODERNO, DDR, SMI, ON TRADE, VENTA DIRECTA, CEB (LS & WHS C/TIENDA)).",
+     "example": "MODERNO",
+     "analysis": false
+    },
+    {
+     "key": "skuSelection",
+     "header": "SKU_Selection",
+     "aliases": [
+      "SKU_Selection",
+      "SKU Selection",
+      "SKU"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Selección de SKU en el formato \"Descripción | código\".",
+     "example": "Aurora Reserve 750 | 880001",
+     "analysis": false
+    },
+    {
+     "key": "material",
+     "header": "Material",
+     "aliases": [
+      "Material"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Código SKU",
+     "desc": "Código interno del SKU (si falta se toma del final de SKU_Selection).",
+     "example": "880001",
+     "analysis": true
+    },
+    {
+     "key": "brand",
+     "header": "Brand",
+     "aliases": [
+      "Brand"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Marca (se usa para filtrar en Simulation Results).",
+     "example": "AURORA",
+     "analysis": false
+    },
+    {
+     "key": "start",
+     "header": "Start_Date",
+     "aliases": [
+      "Start_Date",
+      "Start Date"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Fecha",
+     "unit": "yyyy-mm-dd o dd/mm/yyyy",
+     "desc": "Inicio del episodio (inclusive).",
+     "example": "2026-07-06",
+     "analysis": true
+    },
+    {
+     "key": "end",
+     "header": "End_Date",
+     "aliases": [
+      "End_Date",
+      "End Date"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Fecha",
+     "unit": "yyyy-mm-dd o dd/mm/yyyy",
+     "desc": "Fin del episodio (inclusive).",
+     "example": "2026-08-02",
+     "analysis": true
+    },
+    {
+     "key": "discount",
+     "header": "Proposed_Discount_%",
+     "aliases": [
+      "Proposed_Discount_%",
+      "Proposed Discount %",
+      "Proposed Discount"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Número",
+     "unit": "Fracción (0.15) o % (15)",
+     "desc": "Profundidad de descuento propuesta.",
+     "example": "0.15",
+     "analysis": false
+    },
+    {
+     "key": "baseline",
+     "header": "Baseline_Units",
+     "aliases": [
+      "Baseline_Units",
+      "Baseline Units",
+      "Baseline EU"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Número",
+     "unit": "Según Volume_Unit",
+     "desc": "Volumen base del EPISODIO completo (sin promoción), en la unidad de Volume_Unit. Se convierte a EU una sola vez.",
+     "example": "1440",
+     "analysis": true
+    },
+    {
+     "key": "promoUnits",
+     "header": "Expected_Promo_Units",
+     "aliases": [
+      "Expected_Promo_Units",
+      "Expected Promo Units"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "Según Volume_Unit",
+     "desc": "Volumen esperado con promoción (alternativa a Expected_Uplift_%).",
+     "example": "1872",
+     "analysis": false
+    },
+    {
+     "key": "uplift",
+     "header": "Expected_Uplift_%",
+     "aliases": [
+      "Expected_Uplift_%",
+      "Expected Uplift %",
+      "Expected Uplift"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Número",
+     "unit": "Fracción o %",
+     "desc": "Uplift esperado sobre el baseline (supuesto comercial, no pronóstico).",
+     "example": "0.30",
+     "analysis": true
+    },
+    {
+     "key": "plannedSpend",
+     "header": "Planned_Trade_Spend",
+     "aliases": [
+      "Planned_Trade_Spend",
+      "Planned Trade Spend"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "USD",
+     "desc": "Inversión comercial planeada (solo para conciliación con el spend modelado).",
+     "example": "1500",
+     "analysis": false
+    },
+    {
+     "key": "cannibSku",
+     "header": "Cannibalized_SKU",
+     "aliases": [
+      "Cannibalized_SKU",
+      "Cannibalized SKU"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "Código SKU",
+     "desc": "SKU canibalizado (obligatorio si Cannibalization_% > 0).",
+     "example": "880005",
+     "analysis": false
+    },
+    {
+     "key": "cannib",
+     "header": "Cannibalization_%",
+     "aliases": [
+      "Cannibalization_%",
+      "Cannibalization %"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "Fracción o %",
+     "desc": "Porción del incremental persistente tomada del SKU canibalizado.",
+     "example": "0.25",
+     "analysis": false
+    },
+    {
+     "key": "forward",
+     "header": "Forward_Buying_Risk",
+     "aliases": [
+      "Forward_Buying_Risk",
+      "Forward Buying Risk"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "LOW / MEDIUM / HIGH",
+     "desc": "Riesgo de forward buying (cualitativo en V8; no genera giveback por sí solo).",
+     "example": "MEDIUM",
+     "analysis": false
+    },
+    {
+     "key": "giveback",
+     "header": "Giveback_%",
+     "aliases": [
+      "Giveback_%",
+      "Giveback %",
+      "Forward_Buying_%",
+      "Forward Buying %"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "Fracción o %",
+     "desc": "Giveback: porción del incremental positivo que se revierte después de la promoción.",
+     "example": "0.20",
+     "analysis": false
+    },
+    {
+     "key": "mechanic",
+     "header": "Promo_Mechanic",
+     "aliases": [
+      "Promo_Mechanic",
+      "Promo Mechanic",
+      "Mechanic"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Mecánica (por defecto Discount).",
+     "example": "Discount",
+     "analysis": false
+    },
+    {
+     "key": "volumeUnit",
+     "header": "Volume_Unit",
+     "aliases": [
+      "Volume_Unit",
+      "Volume Unit",
+      "Baseline_Unit",
+      "Units_Basis"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "BOTTLES / CASES / EU",
+     "desc": "Unidad de Baseline_Units y Expected_Promo_Units. Un valor no reconocido deja la fila en DATA REVIEW (nunca se asume).",
+     "example": "BOTTLES",
+     "analysis": true
+    },
+    {
+     "key": "packMl",
+     "header": "Pack_ml",
+     "aliases": [
+      "Pack_ml",
+      "Pack ML",
+      "Pack_ML",
+      "Bottle_Size_ML"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "ml",
+     "desc": "Tamaño de botella (respaldo si falta en el SKU Master).",
+     "example": "750",
+     "analysis": false
+    },
+    {
+     "key": "regularPrice",
+     "header": "Regular_Price_Unit",
+     "aliases": [
+      "Regular_Price_Unit",
+      "Regular Price Unit"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "USD por botella",
+     "desc": "Precio regular por botella (solo para la conciliación de spend).",
+     "example": "12.5",
+     "analysis": false
+    },
+    {
+     "key": "promoPrice",
+     "header": "Proposed_Promo_Price",
+     "aliases": [
+      "Proposed_Promo_Price",
+      "Proposed Promo Price"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "USD por botella",
+     "desc": "Precio promocional por botella (informativo).",
+     "example": "10.6",
+     "analysis": false
+    },
+    {
+     "key": "nsvUnit",
+     "header": "NSV_per_Unit",
+     "aliases": [
+      "NSV_per_Unit",
+      "NSV per Unit"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "USD por botella",
+     "desc": "NSV por botella de la plantilla (informativo; el motor usa NSV histórico).",
+     "example": "9.8",
+     "analysis": false
+    },
+    {
+     "key": "cogsUnit",
+     "header": "COGS_per_Unit",
+     "aliases": [
+      "COGS_per_Unit",
+      "COGS per Unit"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "USD por botella",
+     "desc": "COGS por botella de la plantilla (informativo; el motor usa COGS Master).",
+     "example": "3.3",
+     "analysis": false
+    }
+   ]
+  },
+  {
+   "id": "sku",
+   "file": "SKU Master",
+   "sheet": "SKU_MASTER (o SKU MAP)",
+   "grain": "Una fila por SKU",
+   "owner": "Master data / RGM",
+   "frequency": "Ante altas o cambios de empaque",
+   "optional": false,
+   "fields": [
+    {
+     "key": "id",
+     "header": "Internal_SKU",
+     "aliases": [
+      "Internal_SKU",
+      "SKU",
+      "Material"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Código SKU",
+     "desc": "Código interno del SKU.",
+     "example": "880001",
+     "analysis": false
+    },
+    {
+     "key": "variant",
+     "header": "Variant",
+     "aliases": [
+      "Variant",
+      "Individual Variant"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Descripción / variante (se muestra en la aplicación).",
+     "example": "Aurora Reserve 750",
+     "analysis": false
+    },
+    {
+     "key": "size",
+     "header": "Bottle_Size_ML",
+     "aliases": [
+      "Bottle_Size_ML",
+      "Bottle Size ML",
+      "Volume",
+      "Size",
+      "Pack_ml"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Número o texto",
+     "unit": "ml o L",
+     "desc": "Tamaño de botella (\"750ml\", \"0.75L\", 750).",
+     "example": "750",
+     "analysis": true
+    },
+    {
+     "key": "pack",
+     "header": "Package Configuration",
+     "aliases": [
+      "Package Configuration",
+      "Package_Configuration",
+      "Bottles_Per_Case",
+      "Bottles Per Case",
+      "Units_per_Case",
+      "Units Per Case"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Texto o número",
+     "unit": "Botellas por caja",
+     "desc": "Configuración de empaque (\"12X01 STANDARD\", \"04X06\" = 24) o botellas por caja.",
+     "example": "12X01 STANDARD",
+     "analysis": true
+    }
+   ]
+  },
+  {
+   "id": "customer",
+   "file": "Customer Channel Master",
+   "sheet": "CUSTOMER_MASTER",
+   "grain": "Una fila por cliente",
+   "owner": "Commercial / Sales ops",
+   "frequency": "Mensual",
+   "optional": false,
+   "fields": [
+    {
+     "key": "id",
+     "header": "Customer_ID",
+     "aliases": [
+      "Customer_ID",
+      "Customer ID",
+      "Point Of Purchase Code"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Código cliente",
+     "desc": "Código del cliente (punto de compra).",
+     "example": "670001",
+     "analysis": false
+    },
+    {
+     "key": "name",
+     "header": "Customer_Name",
+     "aliases": [
+      "Customer_Name",
+      "Customer Name"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Nombre del cliente.",
+     "example": "Fictional Outlet 001",
+     "analysis": false
+    },
+    {
+     "key": "channel",
+     "header": "Canonical_Channel",
+     "aliases": [
+      "Canonical_Channel",
+      "Canonical Channel",
+      "Channel"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Canal canónico",
+     "desc": "Canal canónico del cliente.",
+     "example": "MODERNO",
+     "analysis": false
+    },
+    {
+     "key": "status",
+     "header": "Mapping_Status",
+     "aliases": [
+      "Mapping_Status",
+      "Mapping Status"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "OBSERVED_UNIQUE",
+     "desc": "Estado del mapeo; solo OBSERVED_UNIQUE se usa por canal (vacío = OBSERVED_UNIQUE).",
+     "example": "OBSERVED_UNIQUE",
+     "analysis": false
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "file": "Price Master",
+   "sheet": "PRICE_MASTER",
+   "grain": "Una fila por SKU × vigencia",
+   "owner": "Commercial Finance (archivo separado)",
+   "frequency": "En cada cambio de lista",
+   "optional": false,
+   "fields": [
+    {
+     "key": "id",
+     "header": "Internal_SKU",
+     "aliases": [
+      "Internal_SKU",
+      "SKU"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Código SKU",
+     "desc": "Código interno del SKU.",
+     "example": "880001",
+     "analysis": false
+    },
+    {
+     "key": "variant",
+     "header": "Variant",
+     "aliases": [
+      "Variant"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Descripción.",
+     "example": "Aurora Reserve 750",
+     "analysis": false
+    },
+    {
+     "key": "size",
+     "header": "Bottle_Size_ML",
+     "aliases": [
+      "Bottle_Size_ML"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "ml",
+     "desc": "Tamaño de botella (respaldo).",
+     "example": "750",
+     "analysis": false
+    },
+    {
+     "key": "bpc",
+     "header": "Bottles_Per_Case",
+     "aliases": [
+      "Bottles_Per_Case",
+      "Bottles Per Case"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "Botellas por caja",
+     "desc": "Botellas por caja (respaldo).",
+     "example": "12",
+     "analysis": false
+    },
+    {
+     "key": "distributor",
+     "header": "Distributor_List_Price",
+     "aliases": [
+      "Distributor_List_Price",
+      "Distributor List Price"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Número",
+     "unit": "Moneda / Price_Unit",
+     "desc": "Precio de lista al distribuidor: base del funding (Funding Base/EU).",
+     "example": "120",
+     "analysis": false
+    },
+    {
+     "key": "gsvList",
+     "header": "Diageo_GSV_List_Price",
+     "aliases": [
+      "Diageo_GSV_List_Price",
+      "GSV_List_Price",
+      "GSV List Price"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "Moneda / Price_Unit",
+     "desc": "Precio de lista GSV (scale check y proxy T3 validado).",
+     "example": "180",
+     "analysis": false
+    },
+    {
+     "key": "from",
+     "header": "Effective_From",
+     "aliases": [
+      "Effective_From",
+      "Effective From"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Fecha",
+     "unit": "yyyy-mm-dd",
+     "desc": "Inicio de vigencia.",
+     "example": "2025-01-01",
+     "analysis": true
+    },
+    {
+     "key": "to",
+     "header": "Effective_To",
+     "aliases": [
+      "Effective_To",
+      "Effective To"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Fecha",
+     "unit": "yyyy-mm-dd",
+     "desc": "Fin de vigencia (vacío = vigente).",
+     "example": "",
+     "analysis": false
+    },
+    {
+     "key": "currency",
+     "header": "Currency",
+     "aliases": [
+      "Currency"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "USD / moneda local",
+     "desc": "Moneda del precio (no USD se convierte con FX).",
+     "example": "USD",
+     "analysis": false
+    },
+    {
+     "key": "unit",
+     "header": "Price_Unit",
+     "aliases": [
+      "Price_Unit",
+      "Price Unit"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "CASE / EU",
+     "desc": "Unidad del precio: caja física (por defecto) o EU.",
+     "example": "CASE",
+     "analysis": false
+    },
+    {
+     "key": "channel",
+     "header": "Price_Channel",
+     "aliases": [
+      "Price_Channel",
+      "Price Channel"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "ALL",
+     "desc": "Canal del precio; solo ALL se usa.",
+     "example": "ALL",
+     "analysis": false
+    }
+   ]
+  },
+  {
+   "id": "cogs",
+   "file": "COGS Master",
+   "sheet": "COGS_MASTER",
+   "grain": "Una fila por SKU",
+   "owner": "Commercial Finance (archivo separado, confidencial)",
+   "frequency": "Por cierre de costos",
+   "optional": false,
+   "fields": [
+    {
+     "key": "id",
+     "header": "Internal_SKU",
+     "aliases": [
+      "Internal_SKU",
+      "SKU"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Código SKU",
+     "desc": "Código interno del SKU. Nunca se usa el COGS de otro SKU.",
+     "example": "880001",
+     "analysis": false
+    },
+    {
+     "key": "desc",
+     "header": "Product_Description",
+     "aliases": [
+      "Product_Description"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Descripción.",
+     "example": "Aurora Reserve 750",
+     "analysis": false
+    },
+    {
+     "key": "size",
+     "header": "Bottle_Size_ML",
+     "aliases": [
+      "Bottle_Size_ML"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "ml",
+     "desc": "Tamaño (informativo).",
+     "example": "750",
+     "analysis": false
+    },
+    {
+     "key": "euPerCase",
+     "header": "EU_Per_Case",
+     "aliases": [
+      "EU_Per_Case"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "EU por caja",
+     "desc": "EU por caja para convertir COGS por caja.",
+     "example": "",
+     "analysis": false
+    },
+    {
+     "key": "perCase",
+     "header": "COGS_USD_Per_Case",
+     "aliases": [
+      "COGS_USD_Per_Case"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "USD por caja",
+     "desc": "COGS por caja física (se convierte con el empaque del SKU).",
+     "example": "",
+     "analysis": false
+    },
+    {
+     "key": "perEU",
+     "header": "COGS_USD_Per_EU",
+     "aliases": [
+      "COGS_USD_Per_EU"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Número",
+     "unit": "USD por EU",
+     "desc": "COGS por EU (prioritario si existe).",
+     "example": "40",
+     "analysis": true
+    },
+    {
+     "key": "currency",
+     "header": "Currency",
+     "aliases": [
+      "Currency"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "USD",
+     "desc": "Moneda.",
+     "example": "USD",
+     "analysis": false
+    },
+    {
+     "key": "status",
+     "header": "Mapping_Status",
+     "aliases": [
+      "Mapping_Status"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Estado de mapeo (informativo).",
+     "example": "SYNTHETIC",
+     "analysis": false
+    }
+   ]
+  },
+  {
+   "id": "sales",
+   "file": "Weekly Sales History",
+   "sheet": "Weekly Sales History",
+   "grain": "Customer × SKU × Week (multiarchivo; filas repetidas de un mismo archivo se suman)",
+   "owner": "Sales ops / BI",
+   "frequency": "Semanal o mensual",
+   "optional": false,
+   "fields": [
+    {
+     "key": "fy",
+     "header": "Fiscal Year Name",
+     "aliases": [
+      "Fiscal Year Name",
+      "Fiscal Year",
+      "Fiscal_Year",
+      "FY"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Año fiscal.",
+     "example": "FY26",
+     "analysis": false
+    },
+    {
+     "key": "period",
+     "header": "Fiscal Period Name",
+     "aliases": [
+      "Fiscal Period Name",
+      "Fiscal Period",
+      "Fiscal_Period",
+      "Period"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "FYxx Pyy",
+     "desc": "Período fiscal.",
+     "example": "FY26 P01",
+     "analysis": false
+    },
+    {
+     "key": "week",
+     "header": "Calendar Week",
+     "aliases": [
+      "Calendar Week",
+      "Week",
+      "Week_Start",
+      "Week Start"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Fecha",
+     "unit": "dd/mm/yyyy, ISO o serial Excel",
+     "desc": "Semana (se normaliza al lunes).",
+     "example": "07/07/2025",
+     "analysis": false
+    },
+    {
+     "key": "customer",
+     "header": "Point Of Purchase Code",
+     "aliases": [
+      "Point Of Purchase Code",
+      "Customer_ID",
+      "Customer ID",
+      "Customer Code",
+      "Customer"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Código cliente",
+     "desc": "Código del cliente.",
+     "example": "670001",
+     "analysis": false
+    },
+    {
+     "key": "segment",
+     "header": "Segment",
+     "aliases": [
+      "Segment"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Segmento (informativo).",
+     "example": "MODERNO",
+     "analysis": false
+    },
+    {
+     "key": "sku",
+     "header": "SKU",
+     "aliases": [
+      "SKU",
+      "Internal_SKU",
+      "Internal SKU",
+      "Material"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Código SKU",
+     "desc": "Código del SKU.",
+     "example": "880001",
+     "analysis": false
+    },
+    {
+     "key": "desc",
+     "header": "Individual Variant",
+     "aliases": [
+      "Individual Variant",
+      "Product_Description",
+      "Product Description",
+      "Variant"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Variante (informativo).",
+     "example": "Aurora Reserve 750",
+     "analysis": false
+    },
+    {
+     "key": "pack",
+     "header": "Volume",
+     "aliases": [
+      "Volume",
+      "Pack",
+      "Bottle_Size",
+      "Package Configuration"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Tamaño (informativo).",
+     "example": "750ml",
+     "analysis": false
+    },
+    {
+     "key": "market",
+     "header": "Country Name",
+     "aliases": [
+      "Country Name",
+      "Market",
+      "Country"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "País / mercado (informativo).",
+     "example": "SYNTHETIC",
+     "analysis": false
+    },
+    {
+     "key": "qty",
+     "header": "Depletion Volume",
+     "aliases": [
+      "Depletion Volume",
+      "Depletion_Volume"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Número",
+     "unit": "Cajas físicas (o EU según ajuste)",
+     "desc": "Volumen de depletion; negativo = devolución.",
+     "example": "10",
+     "analysis": false
+    },
+    {
+     "key": "gsv",
+     "header": "Depletion GSV",
+     "aliases": [
+      "Depletion GSV",
+      "Depletion_GSV",
+      "GSV"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Número",
+     "unit": "USD o K USD (ajuste de escala)",
+     "desc": "GSV de depletion (vacío = sin financieros; nunca se usa 0).",
+     "example": "1.8",
+     "analysis": false
+    },
+    {
+     "key": "nsv",
+     "header": "Depletion NSV",
+     "aliases": [
+      "Depletion NSV",
+      "Depletion_NSV",
+      "NSV"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Número",
+     "unit": "USD o K USD (ajuste de escala)",
+     "desc": "NSV de depletion.",
+     "example": "1.55",
+     "analysis": false
+    }
+   ]
+  },
+  {
+   "id": "trade",
+   "file": "Trade Spend History",
+   "sheet": "TRADE_SPEND",
+   "grain": "Línea de condición por factura (con signo)",
+   "owner": "Commercial Finance",
+   "frequency": "Mensual",
+   "optional": false,
+   "fields": [
+    {
+     "key": "customer",
+     "header": "Customer_ID",
+     "aliases": [
+      "Customer_ID",
+      "Customer ID"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Código cliente",
+     "desc": "Cliente.",
+     "example": "670001",
+     "analysis": true
+    },
+    {
+     "key": "sku",
+     "header": "Internal_SKU",
+     "aliases": [
+      "Internal_SKU",
+      "Internal SKU"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Código SKU",
+     "desc": "SKU.",
+     "example": "880001",
+     "analysis": true
+    },
+    {
+     "key": "channel",
+     "header": "Canonical_Channel",
+     "aliases": [
+      "Canonical_Channel",
+      "Channel"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "Canal",
+     "desc": "Canal declarado (se valida contra el maestro de clientes).",
+     "example": "MODERNO",
+     "analysis": false
+    },
+    {
+     "key": "cases",
+     "header": "Cases_Unique",
+     "aliases": [
+      "Cases_Unique",
+      "Cases Unique"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "Cajas",
+     "desc": "Cajas únicas de la línea (profundidad ponderada).",
+     "example": "13",
+     "analysis": false
+    },
+    {
+     "key": "spend",
+     "header": "Total_Trade_Spend_DOP",
+     "aliases": [
+      "Total_Trade_Spend_DOP",
+      "Total Trade Spend DOP",
+      "Spend_DOP"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Número",
+     "unit": "Moneda local",
+     "desc": "Trade spend de la línea, CON SIGNO (reversos negativos).",
+     "example": "9048",
+     "analysis": false
+    },
+    {
+     "key": "rate",
+     "header": "Discount_Rate",
+     "aliases": [
+      "Discount_Rate",
+      "Discount Rate"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "Fracción",
+     "desc": "Tasa de descuento decimal (0.15).",
+     "example": "0.15",
+     "analysis": false
+    },
+    {
+     "key": "ratePP",
+     "header": "Raw_Discount_Pct",
+     "aliases": [
+      "Raw_Discount_Pct",
+      "Raw Discount Pct"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "Puntos porcentuales",
+     "desc": "Descuento en puntos (−15); se usa solo si falta Discount_Rate.",
+     "example": "-15",
+     "analysis": false
+    },
+    {
+     "key": "date",
+     "header": "Invoice_Date",
+     "aliases": [
+      "Invoice_Date",
+      "Invoice Date"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": true,
+     "type": "Fecha",
+     "unit": "yyyy-mm-dd",
+     "desc": "Fecha de factura (define la semana y la cobertura de Trade Spend).",
+     "example": "2025-08-11",
+     "analysis": true
+    },
+    {
+     "key": "period",
+     "header": "Fiscal_Period",
+     "aliases": [
+      "Fiscal_Period",
+      "Fiscal Period"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Período fiscal (informativo).",
+     "example": "FY26 P02",
+     "analysis": false
+    },
+    {
+     "key": "material",
+     "header": "Material",
+     "aliases": [
+      "Material"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "Código",
+     "desc": "Material (respaldo del SKU).",
+     "example": "880001",
+     "analysis": false
+    },
+    {
+     "key": "desc",
+     "header": "Product_Description",
+     "aliases": [
+      "Product_Description"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Descripción (informativo).",
+     "example": "Aurora Reserve 750",
+     "analysis": false
+    },
+    {
+     "key": "invoice",
+     "header": "Invoice_ID",
+     "aliases": [
+      "Invoice_ID",
+      "Invoice ID"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Número de factura.",
+     "example": "INV-0001",
+     "analysis": false
+    },
+    {
+     "key": "position",
+     "header": "Invoice_Position",
+     "aliases": [
+      "Invoice_Position",
+      "Invoice Position"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Posición de factura.",
+     "example": "1",
+     "analysis": false
+    },
+    {
+     "key": "condition",
+     "header": "Condition_Code",
+     "aliases": [
+      "Condition_Code",
+      "Condition Code"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Código de condición.",
+     "example": "ZPR1",
+     "analysis": false
+    },
+    {
+     "key": "recordId",
+     "header": "Record_ID",
+     "aliases": [
+      "Record_ID",
+      "Record ID"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Identificador único de línea (deduplicación).",
+     "example": "RC-0001",
+     "analysis": false
+    },
+    {
+     "key": "sourceRow",
+     "header": "Source_Row",
+     "aliases": [
+      "Source_Row"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "—",
+     "desc": "Fila de origen (informativo).",
+     "example": "1",
+     "analysis": false
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "file": "Promo Memory (opcional)",
+   "sheet": "Promo Memory",
+   "grain": "Channel × SKU × Period (salida de medición post-promoción)",
+   "owner": "RGM / futuro PromoIQ",
+   "frequency": "Por ciclo de medición",
+   "optional": true,
+   "fields": [
+    {
+     "key": "market",
+     "header": "Market",
+     "aliases": [
+      "Market"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Mercado.",
+     "example": "SYNTHETIC",
+     "analysis": false
+    },
+    {
+     "key": "fy",
+     "header": "FY",
+     "aliases": [
+      "FY",
+      "Fiscal_Year"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Año fiscal.",
+     "example": "FY26",
+     "analysis": false
+    },
+    {
+     "key": "period",
+     "header": "Period",
+     "aliases": [
+      "Period"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Período.",
+     "example": "P07",
+     "analysis": false
+    },
+    {
+     "key": "channel",
+     "header": "Channel",
+     "aliases": [
+      "Channel"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Canal",
+     "desc": "Canal.",
+     "example": "MODERNO",
+     "analysis": false
+    },
+    {
+     "key": "sku",
+     "header": "SKU",
+     "aliases": [
+      "SKU",
+      "Internal_SKU"
+     ],
+     "requiredByParser": true,
+     "requiredForAnalysis": true,
+     "type": "Texto",
+     "unit": "Código SKU",
+     "desc": "SKU.",
+     "example": "880001",
+     "analysis": false
+    },
+    {
+     "key": "realized",
+     "header": "Realized iROI",
+     "aliases": [
+      "Realized iROI"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "x",
+     "desc": "iROI realizado (solo contexto; nunca infiere uplift).",
+     "example": "0.38",
+     "analysis": false
+    },
+    {
+     "key": "persistent",
+     "header": "Persistent iROI",
+     "aliases": [
+      "Persistent iROI"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "x",
+     "desc": "iROI persistente.",
+     "example": "0.29",
+     "analysis": false
+    },
+    {
+     "key": "action",
+     "header": "Recommended Action",
+     "aliases": [
+      "Recommended Action"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Acción recomendada.",
+     "example": "OPTIMIZE",
+     "analysis": false
+    },
+    {
+     "key": "confidence",
+     "header": "Confidence",
+     "aliases": [
+      "Confidence"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Texto",
+     "unit": "—",
+     "desc": "Confianza de la medición; \"N.A.\" = no medido (iROI se lee como N.A.).",
+     "example": "MEDIUM",
+     "analysis": false
+    },
+    {
+     "key": "spend",
+     "header": "Trade Spend USD",
+     "aliases": [
+      "Trade Spend USD"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "USD",
+     "desc": "Trade spend medido.",
+     "example": "2808",
+     "analysis": false
+    },
+    {
+     "key": "netIncEU",
+     "header": "Net Incremental EU",
+     "aliases": [
+      "Net Incremental EU"
+     ],
+     "requiredByParser": false,
+     "requiredForAnalysis": false,
+     "type": "Número",
+     "unit": "EU",
+     "desc": "EU incremental neto medido.",
+     "example": "34.9",
+     "analysis": false
+    }
+   ]
+  }
+ ],
+ "derived": [
+  [
+   "EU per case",
+   "bottles per case × ml / 9000",
+   "SKU Master (Package Configuration × size); respaldo PRICE_MASTER"
+  ],
+  [
+   "Baseline EU",
+   "Baseline_Units convertido con Volume_Unit (BOTTLES: × ml / 9000; CASES: × bpc × ml / 9000; EU: igual)",
+   "Promo Planning + SKU Master"
+  ],
+  [
+   "Expected EU",
+   "Baseline EU × (1 + uplift)",
+   "Motor"
+  ],
+  [
+   "Funding Base / EU",
+   "Distributor list price (USD) ÷ EU por caja × funding share",
+   "Price Master + ajustes"
+  ],
+  [
+   "GSV / EU, NSV / EU",
+   "Σ GSV × escala ÷ Σ EU (celdas con volumen positivo, ventana 52 semanas, cobertura Trade Spend, régimen de precio vigente)",
+   "Weekly Sales History"
+  ],
+  [
+   "Other deductions / EU",
+   "(Σ GSV − Σ NSV − Σ trade spend USD) ÷ Σ EU",
+   "Weekly Sales History + Trade Spend"
+  ],
+  [
+   "COGS / EU",
+   "COGS_USD_Per_EU, o COGS_USD_Per_Case ÷ EU por caja",
+   "COGS Master"
+  ],
+  [
+   "Clean baseline (EU/semana)",
+   "Mediana de semanas limpias (sin trade spend ni semana posterior) en las 26 semanas previas; mínimo 4",
+   "Historia"
+  ],
+  [
+   "Habitual discount",
+   "Mediana de la profundidad de las semanas promocionadas en las 26 semanas previas",
+   "Trade Spend"
+  ],
+  [
+   "Effective counterfactual",
+   "Modo B: habitual detectado o valor manual; modos A/C: valor manual o ajuste por defecto (0 %); modo D: 0 %",
+   "Motor"
+  ],
+  [
+   "Promotion UID",
+   "Promo_ID único; repetido → Promo_ID#hash(canal, SKU, período, fechas)",
+   "Parser"
+  ]
+ ]
+}
