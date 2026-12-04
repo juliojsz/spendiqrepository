@@ -80,7 +80,7 @@ test('CERT-E2E-05 commercial override (OPTIMIZE row) records breaches and ration
   await page.click('#resultsTable tr[data-uid="V2-P03"] [data-act=approve]');
   assert.match(await page.textContent('#ovBody'), /evidenced optimum/);
   await page.fill('#ovReason', 'Synthetic certification: account-level price point');
-  await page.click('#ovConfirm');
+  await page.check('#ovConfirmChk'); await page.click('#ovConfirm');
   const r = await rec('V2-P03');
   assert.equal(r.status, 'APPROVED'); assert.equal(r.type, 'COMMERCIAL_OVERRIDE'); assert.ok(r.breaches.some((b) => /optimum/.test(b)));
 });
@@ -163,7 +163,7 @@ test('CERT-E2E-10 stale approval invalidation on assumption change; export block
   await goto('results');
   await page.click('#resultsTable tr[data-uid="V2-P01"] [data-act=approve]');
   await page.click('#resultsTable tr[data-uid="V2-P03"] [data-act=approve]');
-  await page.fill('#ovReason', 'Re-approved after assumption review'); await page.click('#ovConfirm');
+  await page.fill('#ovReason', 'Re-approved after assumption review'); await page.check('#ovConfirmChk'); await page.click('#ovConfirm');
   await page.click('#resultsTable tr[data-uid="V2-P02"] [data-act=test]');
   assert.deepEqual(await reg(() => window.SpendIQ.state.reg.byStatus('APPROVED').map((r) => r.uid).sort()), ['V2-P01', 'V2-P03']);
 });
@@ -177,7 +177,9 @@ test('CERT-E2E-11 Decision Home: KPIs over the approved universe, lists by statu
   assert.match(k, /1 commercial override/);
   const list = await page.textContent('#decisionList');
   for (const t of ['Approved', 'Test Authorized', 'Rejected']) assert.ok(list.includes(t), t);
-  assert.match(list, /Re-approved after assumption review/);
+  await page.click('#decisionList tr[data-uid="V2-P03"] [data-act=details]');
+  assert.match(await page.textContent('#dtBody'), /Re-approved after assumption review/); // RC2 UX-03: justification in the detail dialog
+  await page.click('#dtClose');
   await page.screenshot({ path: path.join(OUT, 'cert_03_decision_home_v2.png'), fullPage: true });
 });
 

@@ -31,7 +31,7 @@ export function calc(i) {
   const econReady = [e.gsv, e.other, e.cogs, e.fundingBase].every(isNum) && e.fundingBase > 0;
   const fbOk = isNum(e.fundingBase) && e.fundingBase > 0;
   const m = (depth) => (econReady ? e.gsv - e.other - e.fundingBase * depth - e.cogs : null); // GP / EU at depth
-  const mD = d == null ? null : m(d), mCF = m(cf);
+  const mD = d == null ? null : m(d), mCF = i.cfMissing ? null : m(cf); // cfMissing: mode B without any counterfactual → N.A., never 0
   const targetNeeded = c > 0;
   // identity (a distinct, known target SKU) is enough for cannibalized EU; GP additionally needs its counterfactual margin
   const targetIdentified = !targetNeeded || !!(i.target?.exists ?? i.target?.valid);
@@ -47,7 +47,7 @@ export function calc(i) {
 
   // spend does not depend on GSV/COGS: available whenever volume, depth and funding base exist
   const spend = vol != null && d != null && fbOk ? vol * e.fundingBase * d : null;
-  const cfSpend = base != null && fbOk ? base * e.fundingBase * cf : null;
+  const cfSpend = base != null && fbOk && !i.cfMissing ? base * e.fundingBase * cf : null;
 
   const promoGP = vol != null && mD != null ? vol * mD : null;
   const cfGP = base != null && mCF != null ? base * mCF : null;
@@ -64,22 +64,46 @@ export function calc(i) {
   const cogsTotal = vol != null && econReady ? vol * e.cogs : null;
   const cfNsv = base != null && econReady ? base * (e.gsv - e.other - e.fundingBase * cf) : null;
 
-  // break-even uplift: solve netGP = 0 for u > 0
-  //   basic:          (m(cf) − m(d)) / m(d)                                   — no giveback, no cannibalization
-  //   risk-adjusted:  (m(cf) − m(d)) / (m(d) − f·m(cf) − (1−f)·c·m_t)        — the engine's break-even
-  let beUplift = null, beUpliftBasic = null, beDenominator = null;
+  // break-even uplift: root of the SAME net GP function used above (piecewise in the sign of the incremental volume).
+  //   netGP(u) / B = (1+u)·m(d) − m(cf) − max(u, 0) · [f·m(cf) + (1−f)·c·m_t]
+  //   giveback and cannibalization apply ONLY to positive incremental volume (never to a volume loss).
+  //   g0 = m(d) − m(cf) (net GP per baseline EU at u = 0):
+  //     g0 > 0 (discount below the counterfactual): root at negative uplift  u = m(cf)/m(d) − 1   (needs m(cf) ≥ 0)
+  //     g0 < 0: root at positive uplift  u = (m(cf) − m(d)) / (m(d) − f·m(cf) − (1−f)·c·m_t)   (needs denominator > 0)
+  //     g0 = 0: u = 0
+  //   basic break-even = (m(cf) − m(d)) / m(d): same equation without giveback / cannibalization.
+  let beUplift = null, beUpliftBasic = null, beDenominator = null, beBranch = null, beReason = null, beUpliftUpper = null;
   if (mD != null && mCF != null && d != null) beUpliftBasic = mD > 0 ? (mCF - mD) / mD : null;
-  if (mD != null && mCF != null && d != null && (mT != null)) {
+  const netAt = (u) => (mD == null || mCF == null || mT == null ? null : (1 + u) * mD - mCF - Math.max(u, 0) * (f * mCF + (1 - f) * c * mT)); // per baseline EU
+  if (mD != null && mCF != null && d != null && mT != null) {
     beDenominator = mD - f * mCF - (1 - f) * c * mT;
-    if (beDenominator > 0) beUplift = (mCF - mD) / beDenominator;
-  }
+    const g0 = mD - mCF, eps = 1e-12 * Math.max(1, Math.abs(mD), Math.abs(mCF));
+    if (Math.abs(g0) <= eps) { beUplift = 0; beBranch = 'ZERO'; }
+    else if (g0 > 0) {
+      beBranch = 'NEGATIVE';
+      if (mCF >= 0) beUplift = mCF / mD - 1;
+      else beReason = 'Counterfactual GP/EU is negative: the scenario beats the counterfactual at any volume (no break-even).';
+      if (beDenominator < 0) beUpliftUpper = -g0 / beDenominator; // beyond this uplift giveback / cannibalization make net GP negative again
+    } else {
+      beBranch = 'POSITIVE';
+      if (beDenominator > 0) beUplift = (mCF - mD) / beDenominator;
+      else beReason = 'Each incremental EU loses money after giveback and cannibalization: no uplift reaches break-even.';
+    }
+    // validate the root against the engine's own net GP function; never return a value that does not reconcile
+    if (beUplift != null) {
+      const res = netAt(beUplift) * (base ?? 1), tol = 1e-6 * Math.max(1, Math.abs(mCF) * (base ?? 1));
+      if (!(Math.abs(res) <= tol) || !Number.isFinite(beUplift)) { beReason = `Break-even root failed engine reconciliation (residual ${res})`; beUplift = null; }
+    }
+  } else if (mD != null && mCF != null && d != null) beReason = 'Cannibalization target margin unavailable.';
   const breakEven = mD != null && mCF != null ? {
     baselineGpPerEU: mCF, promoGpPerEU: mD, discountCostPerBaselineEU: mCF - mD,
     forwardAdjPerIncEU: f * mCF, cannibAdjPerIncEU: mT != null ? (1 - f) * c * mT : null,
-    netGpPerIncEU: beDenominator, basic: beUpliftBasic, riskAdjusted: beUplift,
+    netGpPerIncEU: beDenominator, basic: beUpliftBasic, riskAdjusted: beUplift, branch: beBranch, reason: beReason, upper: beUpliftUpper,
+    // on the negative branch the giveback / cannibalization adjustments do not apply (no positive incremental volume)
+    adjustmentsApply: beBranch === 'POSITIVE',
   } : null;
-  // mode B diagnostics
-  const tolerableVolumeLoss = mD != null && mCF != null && mD > 0 && d != null && d < cf ? 1 - mCF / mD : null;
+  // mode B diagnostics: tolerable volume loss = − break-even uplift whenever the break-even is negative
+  const tolerableVolumeLoss = beBranch === 'NEGATIVE' && beUplift != null ? -beUplift : null;
   const spendSaving = spend != null && cfSpend != null ? cfSpend - spend : null;
 
   return {
@@ -99,6 +123,7 @@ export function calc(i) {
       d == null && 'DEPTH_MISSING',
       u == null && mode !== 'D' && 'UPLIFT_MISSING',
       !targetOk && 'CANNIBAL_TARGET_INVALID',
+      i.cfMissing && 'COUNTERFACTUAL_MISSING',
     ].filter(Boolean),
   };
 }

@@ -213,14 +213,16 @@ test('E2E-15 commercial override: cancel leaves the row untouched; confirm appro
   assert.equal(await page.evaluate(() => window.SpendIQ.state.reg.get('TEST-004').status), 'DRAFT');
   await page.click('#resultsTable tr[data-uid="TEST-002"] [data-act=approve]');
   await page.fill('#ovReason', 'Defensive price point agreed with the account');
-  await page.click('#ovConfirm');
+  await page.check('#ovConfirmChk'); await page.click('#ovConfirm');
   const rec = await page.evaluate(() => { const r = window.SpendIQ.state.reg.get('TEST-002'); return { status: r.status, type: r.approvalType, breaches: r.breaches, reason: r.overrideReason }; });
   assert.equal(rec.status, 'APPROVED'); assert.equal(rec.type, 'COMMERCIAL_OVERRIDE'); assert.equal(rec.reason, 'Defensive price point agreed with the account');
   assert.ok(rec.breaches.some((b) => /below break-even/.test(b)));
   assert.match(await page.textContent('#resultsTable tr[data-uid="TEST-002"]'), /override/);
   await goto('decision');
   assert.match(await page.textContent('#decisionKpis'), /1 commercial override/);
-  assert.match(await page.textContent('#decisionList'), /Defensive price point agreed/);
+  await page.click('#decisionList tr[data-uid="TEST-002"] [data-act=details]');
+  assert.match(await page.textContent('#dtBody'), /Defensive price point agreed/); // RC2 UX-03: justification in the detail dialog
+  await page.click('#dtClose');
   await page.screenshot({ path: path.join(EVIDENCE, 'screenshots', '06_decision_home_commercial_override.png'), fullPage: true });
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#exportPlan')]);
   const f = path.join(EVIDENCE, 'e2e', 'SpendIQ_Approved_Plan_override.xlsx');

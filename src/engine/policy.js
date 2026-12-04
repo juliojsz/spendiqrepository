@@ -46,6 +46,7 @@ export function decide({ r, support, opt, discount, policy = DEFAULT_POLICY, mod
   const hurdle = policy.hurdle ?? 0;
   if (!r.econReady || !r.baseReady) return { action: 'DATA REVIEW', reason: r.econReady ? 'Baseline missing.' : 'Economics incomplete (GSV, other deductions, COGS or funding base missing).' };
   if (!r.targetOk) return { action: 'DATA REVIEW', reason: 'Cannibalization > 0 without a valid target SKU with economics; net GP N.A.' };
+  if (r.blockers?.includes('COUNTERFACTUAL_MISSING')) return { action: 'DATA REVIEW', reason: 'Mode B: no habitual discount detected for this SKU × channel — enter the counterfactual discount explicitly (never assumed 0).' };
   if (mode === 'D') return { action: 'TEST', reason: 'Break-even only — no volume assumption.' };
   // a scenario without depth or volume assumption has NO result (N.A.) — it is not a zero-spend promotion and must not be approvable
   if (r.blockers?.includes('DEPTH_MISSING')) return { action: 'DATA REVIEW', reason: 'Discount depth missing; modeled spend and net GP N.A.' };

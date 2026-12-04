@@ -1,6 +1,6 @@
 // Master-data parsers. Each takes an opened workbook and returns { rows, issues, sheet }.
 import { locateHeader, locateInWorkbook, pickSheet, cell } from './headers.js';
-import { num, fraction } from '../util/num.js';
+import { num, fraction, stableHash } from '../util/num.js';
 import { canonicalChannel, cleanId, parseDate, isoDate, duration, euPerCase, normText } from '../domain/keys.js';
 import { parseVolumeUnit } from '../domain/units.js';
 
@@ -58,10 +58,21 @@ export async function parsePlanning(wb) {
       issues.push(issue('warn', 'UPLIFT_UNITS_MISMATCH', `${promoId}: Expected_Uplift_% and Expected_Promo_Units disagree; uplift % used.`, `row ${r + 1}`));
     if (!rec.channel) issues.push(issue('warn', 'CHANNEL_UNMAPPED', `${promoId}: channel "${rec.channelRaw}" has no canonical mapping.`, `row ${r + 1}`));
     if (rec.days == null) issues.push(issue('warn', 'DATES_INVALID', `${promoId}: start/end dates missing or inverted.`, `row ${r + 1}`));
-    if (seen.has(promoId)) issues.push(issue('error', 'DUPLICATE_PROMO_ID', `Promo_ID ${promoId} repeated (rows ${seen.get(promoId)} and ${r + 1}); second occurrence suffixed.`, `row ${r + 1}`));
-    rec.uid = seen.has(promoId) ? `${promoId}#${r + 1}` : promoId;
-    seen.set(promoId, r + 1);
+    if (seen.has(promoId)) issues.push(issue('error', 'DUPLICATE_PROMO_ID', `Promo_ID ${promoId} repeated (rows ${seen.get(promoId)} and ${r + 1}); each occurrence gets a content-based UID suffix.`, `row ${r + 1}`));
+    else seen.set(promoId, r + 1);
     out.push(rec);
+  }
+  // Stable UID (RC2 BUG-01): never the row position. Unique Promo_ID → UID = Promo_ID. A repeated Promo_ID → every occurrence gets
+  // a suffix hashed from its content (channel, SKU, period, dates), so re-ordering rows never swaps identities.
+  const count = new Map();
+  for (const x of out) count.set(x.promoId, (count.get(x.promoId) || 0) + 1);
+  const used = new Map();
+  for (const x of out) {
+    if (count.get(x.promoId) === 1) { x.uid = x.promoId; continue; }
+    const base = `${x.promoId}#${stableHash([x.channelRaw, x.material, x.period, x.start, x.end]).slice(0, 6)}`;
+    const n = (used.get(base) || 0) + 1; used.set(base, n);
+    x.uid = n === 1 ? base : `${base}~${n}`;
+    if (n > 1) issues.push(issue('error', 'DUPLICATE_PROMO_ROW', `${x.promoId}: identical duplicate rows (same channel, SKU, period and dates); identity falls back to occurrence order (${x.uid}).`, `row ${x.sourceRow}`));
   }
   return { rows: out, issues, sheet };
 }

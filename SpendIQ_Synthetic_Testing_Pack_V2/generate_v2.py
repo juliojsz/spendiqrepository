@@ -151,6 +151,14 @@ def unit_eu(qty, unit, s):
     if u == 'EU': return float(qty)
     return None
 
+def breakeven(m0, m1, f, c, mT):
+    """RC2 (BUG-02): root of netGP(u)/B = (1+u)·m1 − m0 − max(u,0)·[f·m0 + (1−f)·c·mT]; giveback/cannibalization only on positive increments."""
+    if mT is None: return None
+    if abs(m1 - m0) < 1e-12: return 0.0
+    if m1 > m0: return m0 / m1 - 1 if m0 >= 0 else None          # negative-uplift root
+    den = m1 - f * m0 - (1 - f) * c * mT
+    return (m0 - m1) / den if den > 0 else None                  # positive-uplift root
+
 def calc(base, d, u, f, c, s, funding, cf=0.0, target=None, mode='C'):
     """FINANCIAL_METHODOLOGY §2–§5. Returns dict with None for N.A."""
     fb = None if s['to'] and s['to'] < PLAN_START else s['listPerEU'] * funding
@@ -168,8 +176,7 @@ def calc(base, d, u, f, c, s, funding, cf=0.0, target=None, mode='C'):
         out.update(spend=None if (base is None or u is None or d is None or fb is None) else base * (1 + u) * fb * d, netGP=None, netIroi=None, beUplift=None)
         if base is not None and fb is not None: out['cfSpend'] = base * fb * cf   # spend lines need no GSV/COGS
         if econ:  # break-even uplift is a ratio of per-EU margins: defined without a baseline
-            den = m(d) - f * m(cf) - (1 - f) * c * mT if mT is not None else None
-            out.update(beUplift=(m(cf) - m(d)) / den if den is not None and den > 0 else None, beUpliftBasic=(m(cf) - m(d)) / m(d) if m(d) > 0 else None)
+            out.update(beUplift=breakeven(m(cf), m(d), f, c, mT), beUpliftBasic=(m(cf) - m(d)) / m(d) if m(d) > 0 else None)
         return out
     vol = None if u is None else base * (1 + u)
     inc = None if vol is None else vol - base
@@ -180,8 +187,7 @@ def calc(base, d, u, f, c, s, funding, cf=0.0, target=None, mode='C'):
     netGP = None
     if vol is not None and mT is not None:
         netGP = vol * m(d) - base * m(cf) - give * m(cf) - cannEU * mT
-    den = m(d) - f * m(cf) - (1 - f) * c * mT if mT is not None else None
-    be = (m(cf) - m(d)) / den if den is not None and den > 0 else None
+    be = breakeven(m(cf), m(d), f, c, mT)
     out.update(vol=vol, inc=inc, giveback=give, cannibEU=cannEU, netEU=None if pers is None or mT is None else pers - cannEU,
                spend=spend, cfSpend=base * fb * cf, netGP=netGP, netIroi=netGP / spend if netGP is not None and spend else None,
                gpPerEU=m(d), cfGpPerEU=m(cf), beUplift=be, beUpliftBasic=(m(cf) - m(d)) / m(d) if m(d) > 0 else None)

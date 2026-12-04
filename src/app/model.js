@@ -25,6 +25,18 @@ export const DEFAULT_SETTINGS = Object.freeze({
   requireEvidence: true, // Decision Policy: commercial uplift must be evidenced to be recommended (APPROVE) — else TEST
 });
 
+const sig = (v) => (typeof v === 'number' && Number.isFinite(v) ? Number(v.toPrecision(10)) : v ?? null);
+/** Hash of what a decision is based on: scenario inputs (effective), per-EU economics, key results and the recommendation. */
+export function decisionFingerprint({ s, mode, cf, cfSource, uplift, baselineEU, econ, target, r, decision, policyCheck }) {
+  return stableHash({
+    k: [s.skuId, s.channel, s.period, s.start, s.end, mode, s.cannibSku || null],
+    i: [s.discount, cf, cfSource, uplift, baselineEU, s.forward ?? 0, s.cannib ?? 0].map(sig),
+    e: [econ.gsv, econ.other, econ.cogs, econ.fundingBase, target?.margin].map(sig),
+    r: [r.vol, r.spend, r.cfSpend, r.netGP, r.netIroi, r.beUplift, r.netEU].map(sig),
+    d: [decision.action, policyCheck.status, policyCheck.maxDiscount],
+  });
+}
+
 export function createModel(src, settingsIn = {}) {
   const settings = { ...DEFAULT_SETTINGS, ...settingsIn };
   const skuMap = new Map(src.sku.rows.map((s) => [s.id, s]));
@@ -190,7 +202,16 @@ export function createModel(src, settingsIn = {}) {
     const historyBaselineEU = hb.weeklyEU != null && isNum(weeks) ? hb.weeklyEU * weeks : null;
     const resp = sku && s.channel ? observedResponse(ev, s.skuId, s.channel, beforeWk, { regimeOf }) : { points: [], note: 'SKU or channel unmapped' };
     const mode = s.mode || 'C';
-    const cf = mode === 'B' ? (isNum(s.cfDiscount) ? s.cfDiscount : hb.habitualDepth ?? 0) : mode === 'A' || mode === 'C' ? (isNum(s.cfDiscount) ? s.cfDiscount : settings.cfDiscount) : 0;
+    // UX-01: the EFFECTIVE counterfactual discount and its source (never a silent 0 in mode B)
+    const userCf = isNum(s.cfDiscount) ? s.cfDiscount : null;
+    const cfInfo = { detected: hb.habitualDepth ?? null, habitual: !!hb.habitual, promoShare: hb.promoShare ?? null, observedWeeks: hb.observedWeeks ?? 0, user: userCf };
+    if (mode === 'B') Object.assign(cfInfo, userCf != null ? { effective: userCf, source: 'USER', label: 'User-entered counterfactual (manual override)' }
+      : hb.habitualDepth != null ? { effective: hb.habitualDepth, source: 'HABITUAL_AUTO', label: `Detected habitual discount (automatic): median depth of ${hb.observedWeeks ? Math.round((hb.promoShare || 0) * hb.observedWeeks) : 0} promoted of ${hb.observedWeeks} observed weeks${hb.habitual ? ' — habitual promotion' : ''}` }
+      : { effective: null, source: 'UNAVAILABLE', label: 'No habitual discount detected for this SKU × channel — enter the counterfactual discount explicitly' });
+    else if (mode === 'A' || mode === 'C') Object.assign(cfInfo, userCf != null ? { effective: userCf, source: 'USER', label: 'User-entered counterfactual (manual override)' }
+      : { effective: settings.cfDiscount, source: 'SETTING', label: settings.cfDiscount > 0 ? 'Default counterfactual discount (Data & Settings)' : 'No promotion (absolute comparison, 0%)' });
+    else Object.assign(cfInfo, { effective: 0, source: 'NONE', label: 'Break-even only: absolute comparison vs no promotion (0%)' });
+    const cf = cfInfo.effective ?? 0;
     let uplift = s.uplift, upliftSource = 'Commercial assumption';
     if (mode === 'A') {
       const pt = resp.points.find((p) => Math.abs(p.d - s.discount) < 0.0125 && p.confidence !== 'LOW');
@@ -206,7 +227,7 @@ export function createModel(src, settingsIn = {}) {
     const baselineSource = planBase ? (s.baselineLineage || `Commercial plan / lab input: ${s.baselineEU} EU`)
       : s.baselineConversionError ? `N.A. — ${s.baselineConversionError}`
       : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks (no plan baseline)` : `N.A. — ${hb.reason || 'no clean history'}`;
-    const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
+    const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, cfMissing: cfInfo.source === 'UNAVAILABLE', uplift, forward: s.forward, cannib: s.cannib, econ, target };
     const r = calc(baseInput);
     const policy = { maxDiscount: settings.maxDiscount, hurdle: settings.hurdle, requireEvidence: settings.requireEvidence, budget: settings.budget };
     const policyCheck = policyFor(policy, s.discount);
@@ -232,7 +253,10 @@ export function createModel(src, settingsIn = {}) {
       input: { ...s, weeks, days: dur.days, mode, cfDiscount: cf, uplift, baselineEU, baselineSource },
       sku, econ, target, result: r, reconError: reconcile(r), policy: policyCheck, history: { baseline: hb, historyBaselineEU, response: resp },
       upliftSource, support, opt, decision, memory, econConfidence, sensitivity, spendBridge,
-      fingerprint: stableHash({ dataVersion, settingsVersion, s: { ...s, uid: undefined, status: undefined } }),
+      cf: cfInfo,
+      // BUG-01: decision fingerprint = decision-relevant inputs, economics and results only (unchanged inputs → unchanged fingerprint)
+      fingerprint: decisionFingerprint({ s, mode, cf, cfSource: cfInfo.source, uplift, baselineEU, econ, target, r, decision, policyCheck }),
+      dataFingerprint: stableHash({ dataVersion, settingsVersion, s: { ...s, uid: undefined, status: undefined } }),
     };
   }
 
@@ -263,7 +287,7 @@ export function createModel(src, settingsIn = {}) {
     const forward = p.givebackRate ?? legacyRate ?? 0;
     return {
       planDiscount: p.discount, planUplift: p.uplift,
-      uid: p.uid, promoId: p.promoId, origin: 'PLAN', market: p.market, fy: p.fy, period: p.period, channel: p.channel, channelRaw: p.channelRaw,
+      uid: p.uid, promoId: p.promoId, origin: 'PLAN', brand: p.brand || '', market: p.market, fy: p.fy, period: p.period, channel: p.channel, channelRaw: p.channelRaw,
       skuId: p.material, start: p.start, end: p.end, discount: p.discount, uplift: p.uplift,
       baselineEU: conv.eu, planBaselineEU: conv.eu, baselineRaw: p.baselineQty, baselineUnit: unit, baselineConversionError,
       baselineLineage: conv.eu != null ? `Commercial plan Baseline_Units (episode total): ${conv.lineage} · unit from ${unitSource}` : null,

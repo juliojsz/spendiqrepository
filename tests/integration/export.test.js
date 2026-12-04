@@ -54,6 +54,18 @@ test('duplicate Promo_ID and blank baseline are reported, baseline stays null (n
   const cols = ['Promo_ID', 'Period', 'Channel', 'SKU_Selection', 'Proposed_Discount_%', 'Baseline_Units'].map((header) => ({ header }));
   const b = buildWorkbook([{ name: '1_PROMO_PLAN', columns: cols, rows: [['X1', 'P01', 'SMI', 'B | 990001', 0.1, null], ['X1', 'P01', 'SMI', 'B | 990001', 0.1, 500]] }]);
   const r = await parsePlanning(await openWorkbook(b, { inflateRaw }));
-  assert.equal(r.rows[0].baselineQty, null); assert.equal(r.rows[1].uid, 'X1#3');
-  assert.ok(r.issues.some((i) => i.code === 'DUPLICATE_PROMO_ID'));
+  assert.equal(r.rows[0].baselineQty, null);
+  // RC2 (BUG-01): UIDs are content-based, never row positions (the RC1 assertion uid === 'X1#3' encoded the position-based defect)
+  assert.notEqual(r.rows[0].uid, r.rows[1].uid); assert.match(r.rows[0].uid, /^X1#[0-9a-z]{6}$/); assert.equal(r.rows[1].uid, r.rows[0].uid + '~2');
+  assert.ok(r.issues.some((i) => i.code === 'DUPLICATE_PROMO_ID')); assert.ok(r.issues.some((i) => i.code === 'DUPLICATE_PROMO_ROW'));
+});
+test('RC2 duplicate Promo_ID with different content: UIDs survive re-ordering of the rows', async () => {
+  const cols = ['Promo_ID', 'Period', 'Channel', 'SKU_Selection', 'Proposed_Discount_%', 'Baseline_Units'].map((header) => ({ header }));
+  const A = ['X1', 'P01', 'SMI', 'B | 990001', 0.1, 100], B = ['X1', 'P02', 'DDR', 'B | 990002', 0.1, 200], C = ['Y9', 'P01', 'SMI', 'B | 990003', 0.1, 300];
+  const parse = async (rows) => (await parsePlanning(await openWorkbook(buildWorkbook([{ name: '1_PROMO_PLAN', columns: cols, rows }]), { inflateRaw }))).rows;
+  const one = await parse([A, B, C]), two = await parse([C, B, A]);
+  const key = (x) => x.channel + '|' + x.material + '|' + x.period;
+  const m1 = new Map(one.map((x) => [key(x), x.uid])), m2 = new Map(two.map((x) => [key(x), x.uid]));
+  for (const [k, uid] of m1) assert.equal(m2.get(k), uid, k);
+  assert.equal(m1.get('SMI|990003|P01'), 'Y9');
 });

@@ -21,7 +21,7 @@ test('non-compliant rows need an explicit commercial override; DATA REVIEW is ne
   const red = { ...ev('REDESIGN'), result: { netGP: -100, spend: 1000, netIroi: -0.1, netEU: 5 }, policy: { status: 'EXCEEDS', maxDiscount: 0.1 }, input: { discount: 0.15, mode: 'C' } };
   g.upsert(sc('R'), red);
   assert.throws(() => g.setStatus('R', STATUS.TEST), /blocked/);
-  const r = g.setStatus('R', STATUS.APPROVED, { override: { reason: 'Defensive JBP commitment' } });
+  const r = g.setStatus('R', STATUS.APPROVED, { override: { reason: 'Defensive JBP commitment', confirmed: true } });
   assert.equal(r.status, STATUS.APPROVED); assert.equal(r.approvalType, 'COMMERCIAL_OVERRIDE'); assert.equal(r.overrideReason, 'Defensive JBP commitment');
   assert.ok(r.breaches.some((b) => /policy maximum/.test(b))); assert.ok(r.breaches.some((b) => /below break-even/.test(b)));
   g.upsert(sc('D'), ev('DATA REVIEW'));

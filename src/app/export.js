@@ -3,8 +3,8 @@
 import { buildWorkbook } from '../xlsx/writer.js';
 import { STATUS, STATUS_LABEL } from './governance.js';
 
-export const ENGINE_VERSION = 'SpendIQ 1.0.0-rc.1';
-export const CONTRACT_VERSION = 'SPENDIQ-PROMOIQ-APPROVED-PLAN v3';
+import { ENGINE_VERSION, CONTRACT_VERSION } from './version.js';
+export { ENGINE_VERSION, CONTRACT_VERSION };
 
 export const APPROVED_COLUMNS = [
   ['Promotion ID', 'text', (r) => r.promoId],
@@ -67,7 +67,7 @@ export const APPROVED_COLUMNS = [
   ['Override Reason', 'text', (r) => r.overrideReason || ''],
   ['Approval Date', 'text', (r) => (r.decidedAt || '').slice(0, 10)],
   ['Approval Timestamp', 'text', (r) => r.decidedAt || ''],
-  ['Data Fingerprint', 'text', (r) => r.fingerprint],
+  ['Data Fingerprint', 'text', (r) => r.evaluation.dataFingerprint ?? r.fingerprint],
   ['Engine Version', 'text', () => ENGINE_VERSION],
   ['Contract Version', 'text', () => CONTRACT_VERSION],
 ];
