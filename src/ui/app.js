@@ -20,6 +20,7 @@ function show(page) {
   $$('.page').forEach((p) => p.classList.toggle('active', p.id === page));
   $$('#nav button').forEach((b) => b.classList.toggle('active', b.dataset.page === page));
   $('#pageTitle').textContent = TITLES[page];
+  window.scrollTo({ top: 0, behavior: 'instant' }); // UX-03: the sticky header never hides the workspace title after navigating from a scrolled page
   if (page === 'plan') renderLab();
   if (page === 'decision') renderDecision();
 }
@@ -111,7 +112,7 @@ function applySettings() {
   const planById = new Map(S.src.planning.rows.map((p) => [p.uid, p]));
   for (const rec of S.reg.live()) {
     const p = rec.origin === 'PLAN' && planById.get(rec.uid);
-    if (!p || rec.scenario.baselineEU !== rec.scenario.planBaselineEU) continue;
+    if (!p || rec.edited || rec.scenario.baselineEU !== rec.scenario.planBaselineEU) continue; // user-edited scenarios are never overwritten from the plan (BUG-01)
     const f = S.model.scenarioFromPlan(p);
     for (const k of ['baselineEU', 'planBaselineEU', 'baselineRaw', 'baselineUnit', 'baselineConversionError', 'baselineLineage', 'promoRaw', 'promoEU', 'promoLineage', 'forward', 'forwardRisk', 'forwardSource', 'planPricesPerEU']) rec.scenario[k] = f[k];
   }

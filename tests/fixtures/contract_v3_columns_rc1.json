@@ -1,0 +1,257 @@
+{
+ "source": "git tag v1.0.0-rc.1 src/app/export.js",
+ "columns": [
+  {
+   "header": "Promotion ID",
+   "type": "text"
+  },
+  {
+   "header": "SpendIQ UID",
+   "type": "text"
+  },
+  {
+   "header": "Market",
+   "type": "text"
+  },
+  {
+   "header": "FY",
+   "type": "text"
+  },
+  {
+   "header": "Period",
+   "type": "text"
+  },
+  {
+   "header": "Channel",
+   "type": "text"
+  },
+  {
+   "header": "SKU",
+   "type": "text"
+  },
+  {
+   "header": "Brand",
+   "type": "text"
+  },
+  {
+   "header": "Variant",
+   "type": "text"
+  },
+  {
+   "header": "Size",
+   "type": "int"
+  },
+  {
+   "header": "Mechanic",
+   "type": "text"
+  },
+  {
+   "header": "Start Date",
+   "type": "text"
+  },
+  {
+   "header": "End Date",
+   "type": "text"
+  },
+  {
+   "header": "Duration Days",
+   "type": "int"
+  },
+  {
+   "header": "Duration Weeks",
+   "type": "dec"
+  },
+  {
+   "header": "Approved Discount %",
+   "type": "pct"
+  },
+  {
+   "header": "Counterfactual Discount %",
+   "type": "pct"
+  },
+  {
+   "header": "Policy Max Discount %",
+   "type": "pct"
+  },
+  {
+   "header": "Policy Status",
+   "type": "text"
+  },
+  {
+   "header": "Recommended Discount %",
+   "type": "pct"
+  },
+  {
+   "header": "Baseline EU",
+   "type": "dec"
+  },
+  {
+   "header": "Baseline Source",
+   "type": "text"
+  },
+  {
+   "header": "Baseline Units (raw)",
+   "type": "dec"
+  },
+  {
+   "header": "Baseline Unit (raw)",
+   "type": "text"
+  },
+  {
+   "header": "Baseline Lineage",
+   "type": "text"
+  },
+  {
+   "header": "Expected Promo Units (raw)",
+   "type": "dec"
+  },
+  {
+   "header": "Forward Buying Risk (qualitative)",
+   "type": "text"
+  },
+  {
+   "header": "Expected Uplift %",
+   "type": "pct"
+  },
+  {
+   "header": "Uplift Source",
+   "type": "text"
+  },
+  {
+   "header": "Expected EU",
+   "type": "dec"
+  },
+  {
+   "header": "Expected Incremental EU",
+   "type": "dec"
+  },
+  {
+   "header": "Forward Buying %",
+   "type": "pct"
+  },
+  {
+   "header": "Giveback EU",
+   "type": "dec"
+  },
+  {
+   "header": "Cannibalized SKU",
+   "type": "text"
+  },
+  {
+   "header": "Cannibalization %",
+   "type": "pct"
+  },
+  {
+   "header": "Cannibalized EU",
+   "type": "dec"
+  },
+  {
+   "header": "Net Incremental EU",
+   "type": "dec"
+  },
+  {
+   "header": "GSV per EU (USD)",
+   "type": "money"
+  },
+  {
+   "header": "Other Deductions per EU (USD)",
+   "type": "money"
+  },
+  {
+   "header": "COGS per EU (USD)",
+   "type": "money"
+  },
+  {
+   "header": "Funding Base per EU (USD)",
+   "type": "money"
+  },
+  {
+   "header": "Economics Tier",
+   "type": "text"
+  },
+  {
+   "header": "Commercial Planned Spend USD",
+   "type": "money"
+  },
+  {
+   "header": "Approved Spend",
+   "type": "money"
+  },
+  {
+   "header": "Expected GSV (USD)",
+   "type": "money"
+  },
+  {
+   "header": "Expected NSV (USD)",
+   "type": "money"
+  },
+  {
+   "header": "Expected Incremental NSV (USD)",
+   "type": "money"
+  },
+  {
+   "header": "Pre-Cannibalization GP (USD)",
+   "type": "money"
+  },
+  {
+   "header": "Expected GP",
+   "type": "money"
+  },
+  {
+   "header": "Pre-Cannibalization iROI (x)",
+   "type": "mult"
+  },
+  {
+   "header": "Expected iROI",
+   "type": "mult"
+  },
+  {
+   "header": "Break-even Uplift %",
+   "type": "pct"
+  },
+  {
+   "header": "Mode",
+   "type": "text"
+  },
+  {
+   "header": "Economic Recommendation",
+   "type": "text"
+  },
+  {
+   "header": "Approval Status",
+   "type": "text"
+  },
+  {
+   "header": "Approval Type",
+   "type": "text"
+  },
+  {
+   "header": "Policy Breaches",
+   "type": "text"
+  },
+  {
+   "header": "Override Reason",
+   "type": "text"
+  },
+  {
+   "header": "Approval Date",
+   "type": "text"
+  },
+  {
+   "header": "Approval Timestamp",
+   "type": "text"
+  },
+  {
+   "header": "Data Fingerprint",
+   "type": "text"
+  },
+  {
+   "header": "Engine Version",
+   "type": "text"
+  },
+  {
+   "header": "Contract Version",
+   "type": "text"
+  }
+ ]
+}
