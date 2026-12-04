@@ -1,0 +1,1361 @@
+{
+ "ref": "ga-baseline-rc2",
+ "commit": "2c7b0bb535211f2faaf13f4702187a7280be082e",
+ "version": "1.0.0-rc.2",
+ "generatedUtc": "2026-12-04T18:40:35.574Z",
+ "runtimeDependencies": {},
+ "devDependencies": {
+  "esbuild": "0.25.10"
+ },
+ "lockfilePackages": [
+  {
+   "name": "@esbuild/aix-ppc64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/android-arm",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/android-arm64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/android-x64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/darwin-arm64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/darwin-x64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/freebsd-arm64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/freebsd-x64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/linux-arm",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/linux-arm64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/linux-ia32",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/linux-loong64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/linux-mips64el",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/linux-ppc64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/linux-riscv64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/linux-s390x",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/linux-x64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/netbsd-arm64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/netbsd-x64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/openbsd-arm64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/openbsd-x64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/openharmony-arm64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/sunos-x64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/win32-arm64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/win32-ia32",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "@esbuild/win32-x64",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": true
+  },
+  {
+   "name": "esbuild",
+   "version": "0.25.10",
+   "dev": true,
+   "optional": false
+  }
+ ],
+ "files": [
+  {
+   "path": ".gitignore",
+   "category": "other",
+   "sha256": "10b8b0d61eff374388190340c5337df0efc85030ec1c99a803700fc28880582e"
+  },
+  {
+   "path": "ARCHITECTURE.md",
+   "category": "documentation",
+   "sha256": "9dee32638faf95322a0c80dd934edbb2adb77e3f0478611f82735dd12ebe66c1"
+  },
+  {
+   "path": "CHANGELOG.md",
+   "category": "documentation",
+   "sha256": "ca83e24157f8e3fbd1ef5184f010b12c3fa6dabc0e2aebb3f6b8328454f9d6f1"
+  },
+  {
+   "path": "CLAUDE.md",
+   "category": "documentation",
+   "sha256": "39a44488589f0226a05706b5b3b228a6802c916c9e0d66cdad444b5cfa2101e1"
+  },
+  {
+   "path": "CLAUDE_CODE_MASTER_PROMPT.md",
+   "category": "documentation",
+   "sha256": "fed51a7e0bab00713cdb00dd843e2ed1709b8055a052a36fc4fd60029278186d"
+  },
+  {
+   "path": "CORPORATE_VALIDATION_CHECKLIST.md",
+   "category": "documentation",
+   "sha256": "90f99929f3e23edd94588091991b496ab91b9a6890632123e364d65ef71466c0"
+  },
+  {
+   "path": "DATA_DICTIONARY.md",
+   "category": "documentation",
+   "sha256": "29e9b20169ce0af312f221e768a08e07c7d251883ae71d15c6b0a0956f33fb77"
+  },
+  {
+   "path": "DEPLOYMENT_AND_ROLLBACK.md",
+   "category": "documentation",
+   "sha256": "e8aefab461fbacd5acbe0f8c4300fccac7b827fbef7da220ea1d0185589b6a47"
+  },
+  {
+   "path": "DEVELOPMENT_STATUS.md",
+   "category": "documentation",
+   "sha256": "c7b9312555a31c11dd3794c0049f60853ae1d9b3f794314f2d372d0a1b21c24e"
+  },
+  {
+   "path": "FINANCIAL_METHODOLOGY.md",
+   "category": "documentation",
+   "sha256": "50dfedf476bd612bfd5741a885c7e49d4a61f48c965096ee1922de1f8ba9e22e"
+  },
+  {
+   "path": "KNOWN_LIMITATIONS.md",
+   "category": "documentation",
+   "sha256": "f86f9845c94129655172d64d69f5d92f3285cd1fde64a2d011ec6afedd172e8c"
+  },
+  {
+   "path": "RC2/SpendIQ_1.0_RC2_Release_Notes.md",
+   "category": "documentation",
+   "sha256": "484902bfbb0258b305930631daa966c2404f74ef0d560eaae5b1fe2a5a1e2db1"
+  },
+  {
+   "path": "RC2/SpendIQ_RC2_Contract_v3_Validation.md",
+   "category": "documentation",
+   "sha256": "01b2c8b46c1153d81b2afcc68037aaefdae54f50230f346e99966abe01b34e38"
+  },
+  {
+   "path": "RC2/SpendIQ_RC2_Deployment_Guide.md",
+   "category": "documentation",
+   "sha256": "15546ac7934a218048f839a4dc7e54982fd31c5a6894c25fd830234e272ba2ff"
+  },
+  {
+   "path": "RC2/SpendIQ_RC2_QA_Report.md",
+   "category": "documentation",
+   "sha256": "1de18ccf0ec6290c7713c6329372adf40cb8431e8ccf665b109c6ecf619adea9"
+  },
+  {
+   "path": "RC2/SpendIQ_RC2_Remediation_Report.md",
+   "category": "documentation",
+   "sha256": "d4aa257155c5821d6e2952522eeb8a8c828be0317334eaf1a95bb1273f39eec0"
+  },
+  {
+   "path": "README.md",
+   "category": "documentation",
+   "sha256": "20acc42484082b99657f1696d062a2a82ace7bea5569a43f21785ba84d2c3487"
+  },
+  {
+   "path": "RELEASE_CERTIFICATION.md",
+   "category": "documentation",
+   "sha256": "d8c4a8029ab27cef2a1cf9269123a802fd12ca5e56adbdbfa09009dbc5a03cd5"
+  },
+  {
+   "path": "RELEASE_CHECKLIST.md",
+   "category": "documentation",
+   "sha256": "39cc012286dfea55aa37b20f3e60acd50549669a0bdacda40c22bd340cc19509"
+  },
+  {
+   "path": "REQUIREMENTS_TRACEABILITY.md",
+   "category": "documentation",
+   "sha256": "6113cda095d00ab1ae124876b3e36fc155f22c8ada9cbab2b44bc21ca95d5cad"
+  },
+  {
+   "path": "SECURITY_AND_CONFIDENTIALITY.md",
+   "category": "documentation",
+   "sha256": "8ae306d2d35527b3cc3c4f2ea7d75922bc3dd6e105e3d67135d969710db2a26b"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/README.md",
+   "category": "synthetic fixtures",
+   "sha256": "6f875c66cb37fba0b55411023efb88bfbf2fb029b05c7b114bdce03b491534a8"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/expected/Expected_Results.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "3a8592c468d835423af705d1529d01222d5d41e61aa619fcc8d5a9682c5163ac"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/expected/expected_results.json",
+   "category": "synthetic fixtures",
+   "sha256": "d294a18cc0a0436a19ea83e64ec2e90fac4265b37c5cc95f6b23f7ee4a8381e9"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/generate_rc2_pilot.py",
+   "category": "synthetic fixtures",
+   "sha256": "66e36e5dcd9d1418836a34649deb22f6d1d222b0c098d6280ea102369e4c6c80"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/inputs/RC2_COGS_Master.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "87235af1f535bb665ffb8d47360a8cb4e0ebc08e0358cfc229edc060889d328c"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/inputs/RC2_Customer_Channel_Master.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "0a7299614fd44173ac1db1ae0adb64ee0970bd7f9ec5cb6b84d00ea1badbb24b"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/inputs/RC2_Price_Master.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "3c99e02da40473e01dd5db1f0c5d7bee6208950b754f8839e9e448eafc7b1261"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/inputs/RC2_Promo_Memory.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "87b8d2a35bf3453d5713214b6388182babadfb021855debfa49dc81a3d8eaf23"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/inputs/RC2_Promo_Planning_Template.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "99323b190c7f4236482fcdd2b26f832c836fa3e0e020bd9cb52f4df56487c6fb"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/inputs/RC2_SKU_Master.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "bb95b3f50634d1050c8802942729424f6f356dd12c2d3b3303abd06917664760"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/inputs/RC2_Trade_Spend_History.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "7a9a5a2e7b21dc18c40f99e38da6bb68f3c1521a74d35541e1f55e8edb1d50d2"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/inputs/RC2_Weekly_Sales_History_FY26_H1.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "5f45521685cf9e1aa593d1205502d968845f83024ba337c7fe52c4e2e095943a"
+  },
+  {
+   "path": "SpendIQ_RC2_Corporate_Pilot_Synthetic/inputs/RC2_Weekly_Sales_History_FY26_H2.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "08183d52dd060e1864ae5aecf5355b0d5a07cce336d9fa195be2e7bf97a5b195"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/COGS_Master_Synthetic.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "8bb0cc3e071498df121ef522ebd2adb1fd5464ee1ee792b2a4d3e9f3e87f3844"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/Customer_Channel_Master_Synthetic.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "12384faa90f93132ef9d3daa44c0a55de24edd0739b4893ec56844b9d8073fd0"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/Expected_Results.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "b75dde158ba843b330d694841f24a1436876aeeadd671bf7a80939dd112a4508"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/GSV_NSV_Synthetic.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "09b62899294910d3d3c272f76b9b0b4166bb72862e2c6e3d70a14d804c233c3e"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/Price_Master_Synthetic.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "cb921cde26b810d7dc7eb525ab3d23bb734286c9099439fe3e465c141cdec18b"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/Promo_Guideline_Synthetic.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "367242340a705bdb207349450df33c1e041db15b5a87f8505127a6c7e9fcee0f"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/Promo_Memory_Synthetic.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "8e4426e7135ab560a367d91bd9d3a3986d721687661ea691f93a37e144705f4f"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/Promo_Planning_Synthetic.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "6eeccd3aa2d94dbb851bb31501cf7904b481d8a53e238370459b401d63dde467"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/README.md",
+   "category": "synthetic fixtures",
+   "sha256": "427cc4aa873f7c19472d2f79db90f2d2687eaba14ad3c97098377cab6b2b227c"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/SKU_Master_Synthetic.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "d08cac039db5d8860faca2b6fd56e88ca78188a84a23026ec11348da74bd2024"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/Trade_Spend_Synthetic.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "ab446c926e0ebb62b2c0322b604025a397e4e6317b3b138ca134ae4c08ad7fe5"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/Weekly_Depletions_Synthetic.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "e259043fa01dcd8c3bb68ba0109bc13c89d5126f86c819c4f4073aaff3bc90dd"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/Weekly_Sales_History_Synthetic.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "11d3f897d4f13055a84a19b60d76d774347acba224553f1414faca1c18fcb3de"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/generate.py",
+   "category": "synthetic fixtures",
+   "sha256": "7d978f3492ebb3cf948c1c5d9cd9fd1b3c19eb665db7e119fa8fe5bd013e626d"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V1/manifest.json",
+   "category": "synthetic fixtures",
+   "sha256": "a18efad749b2c863f98f9cb2f096f646e004900d22e266e32a431f35df0ae438"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/COGS_Master_V2.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "fa2e0c5fd3f25601db65aea8517a97663a981b374ecc862c892250310f3ae43a"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/Customer_Channel_Master_V2.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "0b7a7b984a0e7c97dc555cf964f1faecb17639a6e365d62ace55e0f0defa72eb"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/Expected_Results_V2.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "9c24da3eadc3fcc011f0e4c6482ce0001e52630be0fe74677b6e097e2b278799"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/Price_Master_V2.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "b65a9b13e68be6804ba1156ae224204a116c560501707b70904a91490f9cf857"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/Promo_Memory_V2.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "9160d459e397dda4cc042c422c3e7a2a1eb1705c9bcda4d2e1c96bb4b20ccd6d"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/Promo_Planning_V2.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "ea2e66cd3dd08716d288ef7d06cf9acc3b634fbda313f18d0b41b75cb10c50ba"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/README.md",
+   "category": "synthetic fixtures",
+   "sha256": "b82140980376be54516cc1ee191720da381d5975809198ecb1450503bc1e18f3"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/SKU_Master_V2.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "058752988e943304f5892936f91cea42ef4999756a5eb972e3da2def30b1a0eb"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/Trade_Spend_V2.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "4fd0da1cb19248bf43fe805199d8217711d128c15972dbda7486363d688af426"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/Weekly_Sales_History_V2_H1.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "42190e0df8f7d7094c38a37aed140efa4b614d995f902b93015693837f926d14"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/Weekly_Sales_History_V2_H2.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "5344def2d599dec5af72799f941d879f943869e44fd8df7615022c2e1bc3cb23"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/expected_golden.json",
+   "category": "synthetic fixtures",
+   "sha256": "fd7e45b2e52a2722164d16aab6baba5b1bf8433e04bbf0c39e67d0b5190661e3"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/generate_promoiq_actuals.py",
+   "category": "synthetic fixtures",
+   "sha256": "d3a103fc211cdfa1c450c8c95c885946658af5a9f21338933980c6caf259c527"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/generate_v2.py",
+   "category": "synthetic fixtures",
+   "sha256": "cfae781b506cb90bd886daf7fd13003520b63ae28bd7aa018d6addc5ce51c346"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/manifest.json",
+   "category": "synthetic fixtures",
+   "sha256": "ff1b770cb2efff0aedb454536a5e919b989af985a91812e1770eb0680ca06f33"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/promoiq_actuals/PromoIQ_COGS.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "59bdec20a32e619d21b2e9cbc70922d70ead26e4ee2e629f91fbbb747e70025d"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/promoiq_actuals/PromoIQ_GSV_NSV_Actuals.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "261b1a84abf04d58022e312d4882e7cd0d897584b832389da38e47733a484aab"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/promoiq_actuals/PromoIQ_Price_List.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "eeda8439672204030aeed7f7701a215613eae7ea7348e3a6a3f362f4df0b7538"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/promoiq_actuals/PromoIQ_Product_Master.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "d0d617e0ff83b1eba09941697684fe4ae640d958f302c7f7e71ab3ed1eaac244"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/promoiq_actuals/PromoIQ_Trade_Spend_Actuals.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "ea1e0821fab448b9f022e148d27ad64a471eb9a57ce329dffdfd4b53104562a7"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/promoiq_actuals/PromoIQ_Weekly_Depletion_Actuals.xlsx",
+   "category": "synthetic fixtures",
+   "sha256": "948eb3016987837f972eec51c02c619c99fa475ca689f2d4be9d4f6df1157db8"
+  },
+  {
+   "path": "SpendIQ_Synthetic_Testing_Pack_V2/promoiq_actuals/expected_actuals.json",
+   "category": "synthetic fixtures",
+   "sha256": "26bafaa5586245d685cecdc6a14824c9a9a6dd68ea629fb40f9d8f7431ab4f5a"
+  },
+  {
+   "path": "SpendIQ_V25 (1).html",
+   "category": "other",
+   "sha256": "217b60ee14712571528378370013a101d03cebffcdde0330163bf5d9ca40c6ab"
+  },
+  {
+   "path": "TEST_REPORT.md",
+   "category": "documentation",
+   "sha256": "3ffb48b9da48fa96918cfc0a73fa69be3fc5d6cf600162025ab3c7ee0f8b9c3c"
+  },
+  {
+   "path": "USER_GUIDE.md",
+   "category": "documentation",
+   "sha256": "ce365ca0bd647123a4cd23775762ac4eabe2b083c67d417df1f98c9353c55a6a"
+  },
+  {
+   "path": "dist/SpendIQ.html",
+   "category": "build output",
+   "sha256": "f655ab2bb83ac34c98f9031455169af535386a1ed071a48eb608d4b838cd4653"
+  },
+  {
+   "path": "dist/SpendIQ.html.sha256",
+   "category": "build output",
+   "sha256": "442dff16fa69c41236e3263660e2a1591c5a655c8a7d4b0d159c5d0c6742e346"
+  },
+  {
+   "path": "evidence/certification/PromoIQ_Promo_Memory_from_V2.xlsx",
+   "category": "other",
+   "sha256": "c89c552ae92c08af3d8b218a2d77cf2d0a026bf496b4c85d5498f16270abb6b7"
+  },
+  {
+   "path": "evidence/certification/SpendIQ_Approved_Plan_V2.xlsx",
+   "category": "other",
+   "sha256": "bdf5810e42ee5aa58fcd72dc32c46f517d7724eb8a0644c1949d65659a29dd6d"
+  },
+  {
+   "path": "evidence/certification/cert_01_results_v2.png",
+   "category": "other",
+   "sha256": "6c3e2b2cf56641f15ab461a4f8c97ec7de940603df5e9b019f6b6932d23703c6"
+  },
+  {
+   "path": "evidence/certification/cert_02_lab_mode_b_habitual.png",
+   "category": "other",
+   "sha256": "dcbb1695060c61a32f8c38ecd0812119632f5829e4a67badd6816b58ee5a83cd"
+  },
+  {
+   "path": "evidence/certification/cert_03_decision_home_v2.png",
+   "category": "other",
+   "sha256": "3c41382f4963d759ab850b9113b27abb5f69c384e4cfc2a5e6f0c924af5525dd"
+  },
+  {
+   "path": "evidence/certification/cert_04_promo_memory_from_promoiq.png",
+   "category": "other",
+   "sha256": "a77c1cc5c7b6470df0f7a5e26b111bed15e810f2ee89d50902612c51c4191d41"
+  },
+  {
+   "path": "evidence/certification/closed_loop.json",
+   "category": "other",
+   "sha256": "61bd18cf56673efb309507066af3a0b15e0a96c1c34ae0306376fe033f0b9f83"
+  },
+  {
+   "path": "evidence/certification/e2e_metrics.json",
+   "category": "other",
+   "sha256": "4fd25539bac6452d983b5c16556a7809ac79a69360d541f49e6ac7da5c9a072f"
+  },
+  {
+   "path": "evidence/certification/golden_comparison.json",
+   "category": "other",
+   "sha256": "2a3170ea4472a316c751fc829d6625315966b4f6e74a41cf033d8cbc4fd222f2"
+  },
+  {
+   "path": "evidence/certification/performance_security.json",
+   "category": "other",
+   "sha256": "aacefe523c63eef97ef837101c8a67d90f4ff16843289a14f16a6b5157213c35"
+  },
+  {
+   "path": "evidence/e2e/SpendIQ_Approved_Plan_e2e.xlsx",
+   "category": "other",
+   "sha256": "6d090936304d35d8429ad44d062814b838421235c1b308789f6f1e28f40b326e"
+  },
+  {
+   "path": "evidence/e2e/SpendIQ_Approved_Plan_override.xlsx",
+   "category": "other",
+   "sha256": "3b06817868e9fdf07e33786856017f7f86d524398c2033f61d8456985efe1233"
+  },
+  {
+   "path": "evidence/e2e/labWaterfall.svg",
+   "category": "other",
+   "sha256": "444a63689952d8086cdc04566b964daa2ff757eea7aaa546e974fe7f569acb7a"
+  },
+  {
+   "path": "evidence/e2e/labWaterfall@2x.png",
+   "category": "other",
+   "sha256": "a5532efc2262ea98dae175a146f31d23df27afaade113a753ba8b96a2cba3545"
+  },
+  {
+   "path": "evidence/e2e/labWaterfall@4x.png",
+   "category": "other",
+   "sha256": "a3658340bad032105aa3f12a82ba3a969f0ebc679582fc61bbd7b429e45cbb9e"
+  },
+  {
+   "path": "evidence/e2e/metrics.json",
+   "category": "other",
+   "sha256": "abe08048156fea7c630d590dc3cbc78fd566e2c2cb9dbae2339d842144166d79"
+  },
+  {
+   "path": "evidence/e2e/promoiq_closed_loop.json",
+   "category": "other",
+   "sha256": "16062b1d0d60678ce845510eca9d23109c5314c4538a6690b7e6826c7df9441f"
+  },
+  {
+   "path": "evidence/e2e/security.json",
+   "category": "other",
+   "sha256": "cd573d57bc5ac72074fdcb89bbfb95a34dad60d293810086cfcb754d1dc71326"
+  },
+  {
+   "path": "evidence/integration/SpendIQ_Approved_Plan_synthetic.xlsx",
+   "category": "other",
+   "sha256": "5dc63130b0ced4c0ef82b456b6d3e98d5501dfe4ec267a70462ab202c1efe768"
+  },
+  {
+   "path": "evidence/legacy/legacy_results.png",
+   "category": "other",
+   "sha256": "59916e64f64305816c88026d75e89204a0bac94ead8311e53776e8f2d3f64474"
+  },
+  {
+   "path": "evidence/legacy/legacy_run.json",
+   "category": "other",
+   "sha256": "3ce423408678803a2bc7b32cdd295e2221e4cd890bb5201f5ef2516f96376eeb"
+  },
+  {
+   "path": "evidence/oracle/oracle_report.json",
+   "category": "other",
+   "sha256": "21bdb28eb2df5fe77e699dc19882bd52b11d5a83d26acca3ae96d214590f0731"
+  },
+  {
+   "path": "evidence/performance/perf.json",
+   "category": "other",
+   "sha256": "089b2aab3e7db8bbf34d9d35d885eea6e372deae15870e68992be8e0607c9faf"
+  },
+  {
+   "path": "evidence/rc2/SpendIQ_RC2_Approved_Plan_pilot.xlsx",
+   "category": "other",
+   "sha256": "4ea91b365d627d1ef6f8f8b973973d00dbd16a94c9748655d6f7c37d0a314f0f"
+  },
+  {
+   "path": "evidence/rc2/contract_v3_validation.json",
+   "category": "other",
+   "sha256": "8a2cd4137dcec52e18e896b3490a2e0788fa5fd0f807b72bce84fb2bf324b791"
+  },
+  {
+   "path": "evidence/rc2/header_layout.json",
+   "category": "other",
+   "sha256": "ebc825ff6472aa60ab8ec5040cb3b691b24f22e8cfad30ce342792d3d7d9d77d"
+  },
+  {
+   "path": "evidence/rc2/performance_rc1_vs_rc2.json",
+   "category": "other",
+   "sha256": "d7bd58ed8728357f72234d166d1c8f3be117036e5840bf5c6f094eaf288d58c5"
+  },
+  {
+   "path": "evidence/rc2/pilot_engine_comparison.json",
+   "category": "other",
+   "sha256": "d349bdf012168b01f5053353ec18b048845d89f024ed094366d5f8d8bf675b2b"
+  },
+  {
+   "path": "evidence/rc2/pilot_workflow_evidence.json",
+   "category": "other",
+   "sha256": "2421b90b3d7f3e48467b4e65d76a7d9c480bb6fffb820f2a3efcc7527def5b92"
+  },
+  {
+   "path": "evidence/rc2/rc2_01_results_sorted_netgp_desc.png",
+   "category": "other",
+   "sha256": "a9b61c9a9f706847804e59bfdf8e5767beb5f44b5f77479e4e2da710102cc080"
+  },
+  {
+   "path": "evidence/rc2/rc2_02_lab_habitual_mode_b.png",
+   "category": "other",
+   "sha256": "ff6e4804d704b43327138d3b3b469e5c4950379d8f059879a92661ce1224577f"
+  },
+  {
+   "path": "evidence/rc2/rc2_03_after_override.png",
+   "category": "other",
+   "sha256": "a8b42e9cad05fe08adb9f4abaac728bbf3982b66dbf07fe1b943d0c6daa343dd"
+  },
+  {
+   "path": "evidence/rc2/rc2_04_decision_detail.png",
+   "category": "other",
+   "sha256": "1e6acc116c8a9c8cfec675884cbcf0612ec16c6bd320305c41df5c50a6c70c4f"
+  },
+  {
+   "path": "evidence/rc2/rc2_05_stale_detail.png",
+   "category": "other",
+   "sha256": "c0784e0633bbf7d83efd48cc10c2c220c0bb3070f90d44c264baa712bb05961d"
+  },
+  {
+   "path": "evidence/rc2/rc2_06_decision_home_final.png",
+   "category": "other",
+   "sha256": "7cf6c20fd0099bbce3cbce3217d41b764578e3b18403f443cfdc5e71476ccbd2"
+  },
+  {
+   "path": "evidence/rc2/release_verification.json",
+   "category": "other",
+   "sha256": "93dc9c6c1ea3d190611dce1a4dd055415bd97d7aa627594649206542f3a9cf6c"
+  },
+  {
+   "path": "evidence/rc2/test-logs/e2e.tap",
+   "category": "other",
+   "sha256": "7acc4be6511ac18e857d79b6d5703d7be0db2aad4cd0c154379fe5097b2d7ea0"
+  },
+  {
+   "path": "evidence/rc2/test-logs/int.tap",
+   "category": "other",
+   "sha256": "79effeb07b59a22c8bfcc465c01248304c2f52b7e12a46e1c327817e0688a9ca"
+  },
+  {
+   "path": "evidence/rc2/test-logs/package_e2e.tap",
+   "category": "other",
+   "sha256": "c6c4a224e2c09d5f318a2f24c110bd4012f5dcb03f22ecc950de824c1db1beaa"
+  },
+  {
+   "path": "evidence/rc2/test-logs/package_unit_integration.tap",
+   "category": "other",
+   "sha256": "b56b9a9625e7c97349e7c324738b9b2f1b6cc8099b780bba4e63ea4baa21e1e6"
+  },
+  {
+   "path": "evidence/rc2/test-logs/unit.tap",
+   "category": "other",
+   "sha256": "a7a7eed576763b142c217a7894a23490609dc078ecfcb1e19752c4e028db27ef"
+  },
+  {
+   "path": "evidence/screenshots/01_simulation_results.png",
+   "category": "other",
+   "sha256": "e26d81fb4b5b612531047af40c5697b648385665d120002f827fd077fcf846df"
+  },
+  {
+   "path": "evidence/screenshots/02_plan_a_promotion.png",
+   "category": "other",
+   "sha256": "bfeac06ffece57ce414a05a5ffbaa6047a6e35d7e34b0ed560012791e7433bc4"
+  },
+  {
+   "path": "evidence/screenshots/03_decision_home.png",
+   "category": "other",
+   "sha256": "4e5ede548e9a94e1c97f79ff3bcc07650e9e1ec8335585f01214b826d543f1a1"
+  },
+  {
+   "path": "evidence/screenshots/04_data_settings.png",
+   "category": "other",
+   "sha256": "215c2fbaca23763a03a6c0376263f5f8d1dc7bd86a09eae21119b7010dadf89f"
+  },
+  {
+   "path": "evidence/screenshots/05_promoiq_scope_from_spendiq_export.png",
+   "category": "other",
+   "sha256": "b856a14c8fd00f41b6dd5000d051309f70685b2cfad57a3aee325e980b236fd3"
+  },
+  {
+   "path": "evidence/screenshots/06_decision_home_commercial_override.png",
+   "category": "other",
+   "sha256": "71f8acc98d3bb3849d3385fee5ede390e9115517bc3436666ee773a79f98873d"
+  },
+  {
+   "path": "evidence/screenshots/07_units_bottles_lineage.png",
+   "category": "other",
+   "sha256": "13d21bf3f30a4a43456fc7424f94152087046832d031d33eb2f46eecf0f36390"
+  },
+  {
+   "path": "evidence/screenshots/08_feasibility_breakeven_confidence.png",
+   "category": "other",
+   "sha256": "f583a590fbe4ed34c87dd611708d89875d9800f2d4ef8ca9dde73e4544999935"
+  },
+  {
+   "path": "evidence/test-logs/e2e.tap",
+   "category": "other",
+   "sha256": "f461dafeb43b05ebd3ff24be1a48b4c1376a01bf4807bb956d9446ad8980be59"
+  },
+  {
+   "path": "evidence/test-logs/int.tap",
+   "category": "other",
+   "sha256": "7e8176676044e7747d908b506b05e340a97f7bce7374eac0b04c1e52632c0d3f"
+  },
+  {
+   "path": "evidence/test-logs/unit.tap",
+   "category": "other",
+   "sha256": "0e58d5816f193cee0498056d4f0c120f1149c972c875cf68cde426229527bade"
+  },
+  {
+   "path": "evidence/units/before_after.json",
+   "category": "other",
+   "sha256": "e4e978a504280b32865379d54909e98102b3e2455dd85bfd30b002d038a99619"
+  },
+  {
+   "path": "evidence/units/before_after.md",
+   "category": "documentation",
+   "sha256": "0504ffe1aea7e20c0750083a5a34dca8b749618446ed9fa1b0d036803aacb1e0"
+  },
+  {
+   "path": "lab_chart.png",
+   "category": "other",
+   "sha256": "2e944c22f58623741615db3a984b9fadb5a046e8ea0764d781702f2481c4f5ac"
+  },
+  {
+   "path": "lab_panels.png",
+   "category": "other",
+   "sha256": "8277afcf11a6db3fc422fd9c08d12d8c78fefde214e86e14ef01fd5f6130fb46"
+  },
+  {
+   "path": "legacy/SpendIQ_V25.html",
+   "category": "other",
+   "sha256": "217b60ee14712571528378370013a101d03cebffcdde0330163bf5d9ca40c6ab"
+  },
+  {
+   "path": "package-lock.json",
+   "category": "dependency manifest",
+   "sha256": "cfba9c4256387cd4ce726207f3f065ff6c05aa5339d3120326836a8d22154eee"
+  },
+  {
+   "path": "package.json",
+   "category": "dependency manifest",
+   "sha256": "a16ba39a272a72f6e816adb5e85c31f097ab1009350a5e139ed1c6203a3582f1"
+  },
+  {
+   "path": "ready.png",
+   "category": "other",
+   "sha256": "a91aba51d4629afbe32728ba16dbd6a2f589cfe4281727480dcdfd56e0aff38a"
+  },
+  {
+   "path": "reference/PromoIQ_V26_2.html",
+   "category": "other",
+   "sha256": "5b1bcb21b28c1cd93321519523037143da795d9a2926633f5692d3984a89cc28"
+  },
+  {
+   "path": "scripts/build.mjs",
+   "category": "build / release scripts",
+   "sha256": "b97ac1d4653aa71924a654698a5cb51449f60a8cee9d8ecc708a003dfbc12ac8"
+  },
+  {
+   "path": "scripts/package.mjs",
+   "category": "build / release scripts",
+   "sha256": "b712b256ef1be0a18399c4bee4a2d71859da755b9f2de8636587daba2ccb274a"
+  },
+  {
+   "path": "scripts/perf-compare.mjs",
+   "category": "build / release scripts",
+   "sha256": "2fa725b6d5c76cec88c8b28ff99f1afeb814f909fb0bcac40f462afb1bc1eca3"
+  },
+  {
+   "path": "scripts/rc2-release.mjs",
+   "category": "build / release scripts",
+   "sha256": "4c81dc7098ec2f36248276d06e13d4dfe0552a8d6643f30b03ada94891ae50f0"
+  },
+  {
+   "path": "scripts/test-report.mjs",
+   "category": "build / release scripts",
+   "sha256": "b9bd84b5e728e76c9ae4dc6c34b353e55df9644ad569673265c950890cb93be1"
+  },
+  {
+   "path": "src/app/export.js",
+   "category": "production: export contract",
+   "sha256": "ef2bebb0bc186bcafae1c533b685eec54f6b7dff422235caf29a0869255f6b63"
+  },
+  {
+   "path": "src/app/governance.js",
+   "category": "production: decision governance",
+   "sha256": "c0bc3f2a44006a58ee6f71d173d9f6e0e90311d71c0ec7eb4179df9ef067e067"
+  },
+  {
+   "path": "src/app/loader.js",
+   "category": "production: model / loader",
+   "sha256": "2a5ff4afab7e65ca37e7875590a661205ba0777d242f33bb473ee8292d3e63a2"
+  },
+  {
+   "path": "src/app/model.js",
+   "category": "production: model / loader",
+   "sha256": "f5cec4baae336f0885b40726e65a990a062004d0a99039a3598353abc9a29e9e"
+  },
+  {
+   "path": "src/app/version.js",
+   "category": "production: version metadata",
+   "sha256": "39f815ee76db442621a1c49c567a45f0a334b2d509a1e05cc934348ef2034621"
+  },
+  {
+   "path": "src/domain/keys.js",
+   "category": "production: domain / utilities / xlsx",
+   "sha256": "1d797e7d02f1d30a9999deeb2e54a4e435029344974c8fb867dbdc3468400814"
+  },
+  {
+   "path": "src/domain/units.js",
+   "category": "production: domain / utilities / xlsx",
+   "sha256": "827fc38451365a256133ccd5d73cd0fed073d94b09a3607d8ebcf5a18f488f3f"
+  },
+  {
+   "path": "src/engine/calc.js",
+   "category": "production: financial engine",
+   "sha256": "cc86022e1e205f4d3a0f812dd86cf3ea8d4bb8633ead290f0978845f86f7ebf7"
+  },
+  {
+   "path": "src/engine/evidence.js",
+   "category": "production: financial engine",
+   "sha256": "60be71846be2220e095cbf1993dc12c633f36724704aa2556dde1832bfdbee36"
+  },
+  {
+   "path": "src/engine/policy.js",
+   "category": "production: financial engine",
+   "sha256": "2ab4d0c0a95ae13407d070ac4d7ec3a042db7e8204fe369c3c4f8f48cb16ca98"
+  },
+  {
+   "path": "src/engine/trade.js",
+   "category": "production: financial engine",
+   "sha256": "1252ab620399b52b678ff1bf435ceb13b577f7f5c3597547d390a660446d29f7"
+  },
+  {
+   "path": "src/parsers/headers.js",
+   "category": "production: input parsers",
+   "sha256": "b832376a9f95e2552bdaf0f817936c0d117eb0ecd6fe7d0fca58d09fac3b9d71"
+  },
+  {
+   "path": "src/parsers/history.js",
+   "category": "production: input parsers",
+   "sha256": "8bb873544f778669af019757d4f326811620cf7dc705927efdb17fd466d263a9"
+  },
+  {
+   "path": "src/parsers/masters.js",
+   "category": "production: input parsers",
+   "sha256": "d72b0b24480ad52e3d52dccff905b0dc85a58f7981fbd2aa6c92737a5fdcd2be"
+  },
+  {
+   "path": "src/ui/app.js",
+   "category": "production: user interface",
+   "sha256": "3240bb7a9fc5b40a8fb43c5005a6dfafcdb2d78038c667532bd5211671ec024c"
+  },
+  {
+   "path": "src/ui/charts.js",
+   "category": "production: user interface",
+   "sha256": "af74653c9ca2fe2075347227ac437e27119e90e3f3f3618d0168b356710f2993"
+  },
+  {
+   "path": "src/ui/index.html",
+   "category": "production: user interface",
+   "sha256": "451623889aa32080289edaed1cc11a2b6300f70dd2301e2646a8734563d29687"
+  },
+  {
+   "path": "src/ui/styles.css",
+   "category": "production: user interface",
+   "sha256": "c997f8dceb43d74162313a042b35fed528c21ba39a7328f991abde14cc360998"
+  },
+  {
+   "path": "src/util/format.js",
+   "category": "production: domain / utilities / xlsx",
+   "sha256": "c4e3f46bd3047b6741ca3137f4165949a6e3edfc05f896dc00e135842c46095b"
+  },
+  {
+   "path": "src/util/num.js",
+   "category": "production: domain / utilities / xlsx",
+   "sha256": "cfb3228b2848205a3b948e1d322867ca804b0cfd7a9d5ab70ade36711ae81b2b"
+  },
+  {
+   "path": "src/xlsx/reader.js",
+   "category": "production: domain / utilities / xlsx",
+   "sha256": "724e6bbd3e22f8f14a58c162a01adbdd4eed27db64d90ec8c12c32138b0b3c1d"
+  },
+  {
+   "path": "src/xlsx/writer.js",
+   "category": "production: domain / utilities / xlsx",
+   "sha256": "81b9fcd1a40904216243122206620699a244fd2e51f57feae9b3668bdcb682ee"
+  },
+  {
+   "path": "tests/e2e/app.e2e.test.js",
+   "category": "tests",
+   "sha256": "21c03f6e6dec074c11717bc6e7428581a7c054d431a540297e94cfaaa5e5299f"
+  },
+  {
+   "path": "tests/e2e/certification.e2e.test.js",
+   "category": "tests",
+   "sha256": "575a2e8adc5d9b0cee1b9c82d57092cabe66ac979c41545e90e28019e0f2ed29"
+  },
+  {
+   "path": "tests/e2e/closedloop.e2e.test.js",
+   "category": "tests",
+   "sha256": "2df93a8dd57c903e8a049773f623cdf2f14688b6620aede83982b758b05f0434"
+  },
+  {
+   "path": "tests/e2e/experience.e2e.test.js",
+   "category": "tests",
+   "sha256": "e55667f6baf75b049b278b8d88a8f861d2c79f736be5d62e5082744a6a340947"
+  },
+  {
+   "path": "tests/e2e/rc2_pilot.e2e.test.js",
+   "category": "tests",
+   "sha256": "2f84e036211446f8b7f9b56798b1cff4033aaa2b11299af4fe00abe578484cca"
+  },
+  {
+   "path": "tests/e2e/security.e2e.test.js",
+   "category": "tests",
+   "sha256": "f25f42062d7a0e24a2208fcf1eec765e7d180c89d5a98067d2fae06995cbcb8d"
+  },
+  {
+   "path": "tests/e2e/units.e2e.test.js",
+   "category": "tests",
+   "sha256": "4224b9c1368a2d99b7951cff3a0b63287ce4c6c9ffcc31405bf265eefa98cc0e"
+  },
+  {
+   "path": "tests/e2e/zz_performance_security.e2e.test.js",
+   "category": "tests",
+   "sha256": "a96ceffbb725f9857e4257e63432a88a668d136ad0f42cc06fe7dd3d59670fe8"
+  },
+  {
+   "path": "tests/fixtures/Approved_Plan_RC2_contract.xlsx",
+   "category": "tests",
+   "sha256": "840c71767f71915318c50e603b38cb8d1e4ef4b6e748f63f7ba122d4e7c25b15"
+  },
+  {
+   "path": "tests/fixtures/Approved_Plan_V2.xlsx",
+   "category": "tests",
+   "sha256": "bdf5810e42ee5aa58fcd72dc32c46f517d7724eb8a0644c1949d65659a29dd6d"
+  },
+  {
+   "path": "tests/fixtures/Approved_Plan_test.xlsx",
+   "category": "tests",
+   "sha256": "6d090936304d35d8429ad44d062814b838421235c1b308789f6f1e28f40b326e"
+  },
+  {
+   "path": "tests/fixtures/closed_loop/PromoIQ_Promo_Memory_from_V2.xlsx",
+   "category": "tests",
+   "sha256": "c89c552ae92c08af3d8b218a2d77cf2d0a026bf496b4c85d5498f16270abb6b7"
+  },
+  {
+   "path": "tests/fixtures/contract_v3_columns_rc1.json",
+   "category": "tests",
+   "sha256": "6567882138e25be02b6cf28237b2cc9da9db5fed887acc640f9797c23410e9d6"
+  },
+  {
+   "path": "tests/fixtures/units/Units_COGS_Master.xlsx",
+   "category": "tests",
+   "sha256": "83ddbfc85161b4ab8be4be0e423131d41a1f995f0c0e0303eb513d1f5d9044d0"
+  },
+  {
+   "path": "tests/fixtures/units/Units_Customer_Master.xlsx",
+   "category": "tests",
+   "sha256": "0047155bfe9eb2a5cb95d7b4f72c5f28bdb8a19524c7512a2bdadb2ab6d922d5"
+  },
+  {
+   "path": "tests/fixtures/units/Units_GSV_NSV.xlsx",
+   "category": "tests",
+   "sha256": "0b6994a4b4a12f1af5e0c78a2295b728a8d25d4bd67304ac1c7dcc95c6c0374d"
+  },
+  {
+   "path": "tests/fixtures/units/Units_Price_Master.xlsx",
+   "category": "tests",
+   "sha256": "0c1a4ba54695be18fc72f62c53266df968e0bf9affe327e5d0cf835d5f57f55c"
+  },
+  {
+   "path": "tests/fixtures/units/Units_Promo_Plan_V8.xlsx",
+   "category": "tests",
+   "sha256": "5fbf836468dd2040cf7ed5340b69fc8b3b63ccf3e39a377d6a2efe83814460ef"
+  },
+  {
+   "path": "tests/fixtures/units/Units_SKU_Mapping.xlsx",
+   "category": "tests",
+   "sha256": "727458dce76d6e019fce655e2f9a58d7b2f6ab6358a40111692e2d770d547564"
+  },
+  {
+   "path": "tests/fixtures/units/Units_Trade_Spend.xlsx",
+   "category": "tests",
+   "sha256": "c8cdc5c4f81fb612e842ab34895fbd3cbcb8dc80fd55497a27283016e4bfe26f"
+  },
+  {
+   "path": "tests/fixtures/units/Units_Weekly_Depletion.xlsx",
+   "category": "tests",
+   "sha256": "826f5f50ef7ccfea74dcae4a19bc0321c1ca0bcb91caccf359cb94aea71b30bb"
+  },
+  {
+   "path": "tests/fixtures/units/Units_Weekly_Sales_History.xlsx",
+   "category": "tests",
+   "sha256": "b4f450da50b0e13176733dddf01a7e888fae3a0ac56175001533d12afe9b9ab5"
+  },
+  {
+   "path": "tests/fixtures/units/expected_units.json",
+   "category": "tests",
+   "sha256": "5bedfa1c1637b46f350c371a8ed2bb1e62a55cff35a85b6cdacafc51b4e44378"
+  },
+  {
+   "path": "tests/fixtures/units/generate_units.py",
+   "category": "tests",
+   "sha256": "4cfcfa9e6b963fc8052ab36cefd37d65b84517c5cc10aee622cbcf303942c608"
+  },
+  {
+   "path": "tests/helpers/browser.js",
+   "category": "tests",
+   "sha256": "32486c872c16e6d0f17b640aa937aea8fca2948de4728ff15e719d2eaff9dcef"
+  },
+  {
+   "path": "tests/helpers/node-xlsx.js",
+   "category": "tests",
+   "sha256": "7f2130deb767ddc92fd95b0bf685e35fc9ae9a933f095b8972baa078ab8622b0"
+  },
+  {
+   "path": "tests/helpers/pack.js",
+   "category": "tests",
+   "sha256": "7d8f8458caedae4a29eb7fe7998461e237b808b46c5f657818bdba5153ee2b94"
+  },
+  {
+   "path": "tests/helpers/pack_rc2.js",
+   "category": "tests",
+   "sha256": "49c75f1b2ffd542e41d71659b4e5a045ee1fb9ae3bfcf6c40c19eab0c7e0fee6"
+  },
+  {
+   "path": "tests/helpers/pack_v2.js",
+   "category": "tests",
+   "sha256": "d5add4b883c0693573d3abb4773d7018ec704502b2c422a9431d190e5e10f18f"
+  },
+  {
+   "path": "tests/integration/certification.test.js",
+   "category": "tests",
+   "sha256": "b9f851505a5a8dbc5a4a2d985af56fee88de50f6edf24984fa9c138b7def0c8f"
+  },
+  {
+   "path": "tests/integration/equivalence.test.js",
+   "category": "tests",
+   "sha256": "977fcae70e8257a9608841178936aaf31b033adad1c2f09f7ec47881d41e658d"
+  },
+  {
+   "path": "tests/integration/export.rc2.test.js",
+   "category": "tests",
+   "sha256": "fb4a9fe52ef875dee13a188675f0dcc006e79c4c33673eec174c4ff918a3ebe4"
+  },
+  {
+   "path": "tests/integration/export.test.js",
+   "category": "tests",
+   "sha256": "494c513d2a041b3f570cb51c153161cd7793d9ec6cbb3a6641dcb9142670bd77"
+  },
+  {
+   "path": "tests/integration/governance.rc2.test.js",
+   "category": "tests",
+   "sha256": "b3d7d18d0eb28e072c84fdfd999794ca3772b5b2cbcd20e8446a57b414be1900"
+  },
+  {
+   "path": "tests/integration/pack.test.js",
+   "category": "tests",
+   "sha256": "2248b773307aecff26e325f75129d07e1fe41d499a0a29b846f1ce0fbe42e63b"
+  },
+  {
+   "path": "tests/integration/performance.test.js",
+   "category": "tests",
+   "sha256": "74311764f46f5f8e89c2d456252fd33002beddc9b3f7d626d315f56ce2de7aca"
+  },
+  {
+   "path": "tests/integration/pilot.rc2.test.js",
+   "category": "tests",
+   "sha256": "50f60df7e246c2b4259a9e1fcf676501d9a59a0b65bc8296d81bada039c47990"
+  },
+  {
+   "path": "tests/integration/regression.test.js",
+   "category": "tests",
+   "sha256": "59eccfd62f06b79b40eb8240aa64660b0117bd6b1d0ec871e00d722aa3a19898"
+  },
+  {
+   "path": "tests/integration/units.test.js",
+   "category": "tests",
+   "sha256": "3365ea1ff79e9b1b523c90df016b3aa2b62dc4505cd39fd2af50911ecaf9f331"
+  },
+  {
+   "path": "tests/legacy/run_legacy.mjs",
+   "category": "tests",
+   "sha256": "b2a2c664df3364fc1b25ad862644552eba9df4b5632e0ebf3adefe1d26e3c8a6"
+  },
+  {
+   "path": "tests/oracle/verify_export.py",
+   "category": "tests",
+   "sha256": "85787df1fcc66c1fdba0c02a1a68d29d7e87d56ea0a9b87f962b7ba8a75b1f28"
+  },
+  {
+   "path": "tests/oracle/verify_generator.py",
+   "category": "tests",
+   "sha256": "bd30f474a689248a002f92688712d8784c7cd0bfefd488ebad1c4f2c426a77b0"
+  },
+  {
+   "path": "tests/unit/breakeven.rc2.test.js",
+   "category": "tests",
+   "sha256": "20824fea2d5ead4f22d6f065b6f4b570e7762e3b878b6036234f1cf8003722de"
+  },
+  {
+   "path": "tests/unit/calc.oracle.test.js",
+   "category": "tests",
+   "sha256": "4090ae582b3455bedb00305ffd4a4f442f301244a3e828a0b637a790e60130fa"
+  },
+  {
+   "path": "tests/unit/confidence.test.js",
+   "category": "tests",
+   "sha256": "2a4d1fe593d5fdfa3cbe296776ce0610dda2b522e6096ff691876e2e2eefc3be"
+  },
+  {
+   "path": "tests/unit/coverage.rc2.test.js",
+   "category": "tests",
+   "sha256": "303ad24008667121c86d261645f8365beb9df2383239c2b7e348df9c3e8eb0c9"
+  },
+  {
+   "path": "tests/unit/domain.test.js",
+   "category": "tests",
+   "sha256": "2c13748db34c625e2e7b44611b2e0ed938c5c8f000808bc1611cb97663b50dbb"
+  },
+  {
+   "path": "tests/unit/governance.test.js",
+   "category": "tests",
+   "sha256": "ae36d45ccbef34dca4ab46d41cb8b274a1183081c51226a3025d8fd7ce61e434"
+  },
+  {
+   "path": "tests/unit/policy.test.js",
+   "category": "tests",
+   "sha256": "23212b11426d745cda059a32f8bbcfd95fa9b45912bdeef13b5b0a171f1331c3"
+  },
+  {
+   "path": "tests/unit/realformat.test.js",
+   "category": "tests",
+   "sha256": "06234ee4b5e0444d8bb02e73cabc50607daf3af64a908b24de2da08e307502e0"
+  },
+  {
+   "path": "tests/unit/realformat2.test.js",
+   "category": "tests",
+   "sha256": "6bb103797b0fa53cf814364ca4d7689d20a2fdd91798f5245ab736941d4d4972"
+  },
+  {
+   "path": "tests/unit/sales.test.js",
+   "category": "tests",
+   "sha256": "c82e595bfc4a9aa803bea9a49b2dc1ff01d6351166d792bc83655c11888a043a"
+  },
+  {
+   "path": "tests/unit/sku.test.js",
+   "category": "tests",
+   "sha256": "09f5c313b671ae65761604b8e56cc2c9992182523e1e18c0a9dca3799a73b360"
+  },
+  {
+   "path": "tests/unit/trade.test.js",
+   "category": "tests",
+   "sha256": "c7ac20f0069a3407efd7bb9d59b0dff34bf7ee8b8cf193d6ddedeb5e077e6281"
+  },
+  {
+   "path": "tests/unit/xlsx.test.js",
+   "category": "tests",
+   "sha256": "f95a641e5f1feebff443fcce2e397b9f2efada21ce9d33a2062bc1afc146f80d"
+  }
+ ],
+ "productionLogic": [
+  {
+   "path": "src/app/export.js",
+   "sha256": "ef2bebb0bc186bcafae1c533b685eec54f6b7dff422235caf29a0869255f6b63"
+  },
+  {
+   "path": "src/app/governance.js",
+   "sha256": "c0bc3f2a44006a58ee6f71d173d9f6e0e90311d71c0ec7eb4179df9ef067e067"
+  },
+  {
+   "path": "src/app/loader.js",
+   "sha256": "2a5ff4afab7e65ca37e7875590a661205ba0777d242f33bb473ee8292d3e63a2"
+  },
+  {
+   "path": "src/app/model.js",
+   "sha256": "f5cec4baae336f0885b40726e65a990a062004d0a99039a3598353abc9a29e9e"
+  },
+  {
+   "path": "src/app/version.js",
+   "sha256": "39f815ee76db442621a1c49c567a45f0a334b2d509a1e05cc934348ef2034621"
+  },
+  {
+   "path": "src/domain/keys.js",
+   "sha256": "1d797e7d02f1d30a9999deeb2e54a4e435029344974c8fb867dbdc3468400814"
+  },
+  {
+   "path": "src/domain/units.js",
+   "sha256": "827fc38451365a256133ccd5d73cd0fed073d94b09a3607d8ebcf5a18f488f3f"
+  },
+  {
+   "path": "src/engine/calc.js",
+   "sha256": "cc86022e1e205f4d3a0f812dd86cf3ea8d4bb8633ead290f0978845f86f7ebf7"
+  },
+  {
+   "path": "src/engine/evidence.js",
+   "sha256": "60be71846be2220e095cbf1993dc12c633f36724704aa2556dde1832bfdbee36"
+  },
+  {
+   "path": "src/engine/policy.js",
+   "sha256": "2ab4d0c0a95ae13407d070ac4d7ec3a042db7e8204fe369c3c4f8f48cb16ca98"
+  },
+  {
+   "path": "src/engine/trade.js",
+   "sha256": "1252ab620399b52b678ff1bf435ceb13b577f7f5c3597547d390a660446d29f7"
+  },
+  {
+   "path": "src/parsers/headers.js",
+   "sha256": "b832376a9f95e2552bdaf0f817936c0d117eb0ecd6fe7d0fca58d09fac3b9d71"
+  },
+  {
+   "path": "src/parsers/history.js",
+   "sha256": "8bb873544f778669af019757d4f326811620cf7dc705927efdb17fd466d263a9"
+  },
+  {
+   "path": "src/parsers/masters.js",
+   "sha256": "d72b0b24480ad52e3d52dccff905b0dc85a58f7981fbd2aa6c92737a5fdcd2be"
+  },
+  {
+   "path": "src/ui/app.js",
+   "sha256": "3240bb7a9fc5b40a8fb43c5005a6dfafcdb2d78038c667532bd5211671ec024c"
+  },
+  {
+   "path": "src/ui/charts.js",
+   "sha256": "af74653c9ca2fe2075347227ac437e27119e90e3f3f3618d0168b356710f2993"
+  },
+  {
+   "path": "src/ui/index.html",
+   "sha256": "451623889aa32080289edaed1cc11a2b6300f70dd2301e2646a8734563d29687"
+  },
+  {
+   "path": "src/ui/styles.css",
+   "sha256": "c997f8dceb43d74162313a042b35fed528c21ba39a7328f991abde14cc360998"
+  },
+  {
+   "path": "src/util/format.js",
+   "sha256": "c4e3f46bd3047b6741ca3137f4165949a6e3edfc05f896dc00e135842c46095b"
+  },
+  {
+   "path": "src/util/num.js",
+   "sha256": "cfb3228b2848205a3b948e1d322867ca804b0cfd7a9d5ab70ade36711ae81b2b"
+  },
+  {
+   "path": "src/xlsx/reader.js",
+   "sha256": "724e6bbd3e22f8f14a58c162a01adbdd4eed27db64d90ec8c12c32138b0b3c1d"
+  },
+  {
+   "path": "src/xlsx/writer.js",
+   "sha256": "81b9fcd1a40904216243122206620699a244fd2e51f57feae9b3668bdcb682ee"
+  }
+ ]
+}

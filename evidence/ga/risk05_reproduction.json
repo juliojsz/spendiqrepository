@@ -1,0 +1,43 @@
+{
+ "clean": {
+  "gsvPerEU": 200,
+  "otherPerEU": 40,
+  "eu": 2000,
+  "matchedCoverage": 1,
+  "topCustomerShare": 0.5,
+  "duplicateFinancialRecords": 0,
+  "returnedEU": 0
+ },
+ "fullDuplicateOfEveryFinancialRow": {
+  "gsvPerEU": 200,
+  "otherPerEU": 40,
+  "eu": 4000,
+  "matchedCoverage": 1,
+  "topCustomerShare": 0.5,
+  "duplicateFinancialRecords": 20,
+  "returnedEU": 0
+ },
+ "duplicateOfOneCustomerFinancialRows": {
+  "gsvPerEU": 200,
+  "otherPerEU": 43.333333333333336,
+  "eu": 3000,
+  "matchedCoverage": 1,
+  "topCustomerShare": 0.6666666666666666,
+  "duplicateFinancialRecords": 10,
+  "returnedEU": 0
+ },
+ "returnOnlyCellsWithNegativeFinancials": {
+  "gsvPerEU": 200,
+  "otherPerEU": 40,
+  "eu": 2000,
+  "matchedCoverage": 1,
+  "topCustomerShare": 0.5,
+  "duplicateFinancialRecords": 0,
+  "returnedEU": 40
+ },
+ "findings": {
+  "fullDuplicate": "per-EU economics unchanged; profile EU (confidence volume check) doubled; coverage stays 100 % and the duplicates are reported",
+  "partialDuplicate": "other deductions/EU shift from 40 to 43.3333 (duplicated customer weighted twice); duplicates are reported in diagnostics but NOT removed from economics",
+  "returns": "return-only cells (negative volume and negative financials) are excluded from per-EU economics (only cells with positive net volume enter); they are reported as returned EU in the coverage diagnostics"
+ }
+}

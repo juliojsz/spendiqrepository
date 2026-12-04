@@ -224,7 +224,7 @@ test('RC2-09 [steps 18-20] export the Approved Plan; programmatic validation; TE
   for (const a of app) {
     const x = rows.find((r) => r['Promotion ID'] === a.uid);
     assert.equal(x['Approved Spend'], a.spend); assert.equal(x['Expected GP'], a.gp); assert.equal(x['Counterfactual Discount %'] ?? 0, a.cf);
-    assert.equal(x['Approval Status'], 'APPROVED'); assert.equal(x['Economic Recommendation'], a.action); assert.equal(x['Engine Version'], 'SpendIQ 1.0.0-rc.2'); assert.equal(x['Contract Version'], 'SPENDIQ-PROMOIQ-APPROVED-PLAN v3');
+    assert.equal(x['Approval Status'], 'APPROVED'); assert.equal(x['Economic Recommendation'], a.action); assert.equal(x['Engine Version'], await page.evaluate(() => window.SpendIQ.version)); // GA: version-specific literal replaced by the app's own version constant assert.equal(x['Contract Version'], 'SPENDIQ-PROMOIQ-APPROVED-PLAN v3');
     assert.equal(x['Data Fingerprint'], a.fp);
     if (a.type === 'COMMERCIAL_OVERRIDE') { assert.equal(x['Approval Type'], 'COMMERCIAL OVERRIDE'); assert.equal(x['Override Reason'], REASON); }
   }

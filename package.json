@@ -1,6 +1,6 @@
 {
   "name": "spendiq",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "SpendIQ RGM promotion scenario engine \u2014 offline single-file build",
