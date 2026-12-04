@@ -1,0 +1,578 @@
+{
+ "contract": "SPENDIQ-PROMOIQ-APPROVED-PLAN v3",
+ "producer": "SpendIQ 1.0.0",
+ "sheets": [
+  "Approved Plan",
+  "Test Authorized (NOT APPROVED)",
+  "Read Me"
+ ],
+ "fields": [
+  {
+   "position": 1,
+   "name": "Promotion ID",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Commercial Promo_ID from the planning file (or the lab ID for lab-created scenarios).",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 2,
+   "name": "SpendIQ UID",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Stable promotion identity. Equals Promo_ID when unique; Promo_ID#<content hash> when the Promo_ID is repeated; SIQ-<period>-<channel>-<sku>-<seq> for lab scenarios. Never a row position. Join key for planned-vs-actual.",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 3,
+   "name": "Market",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Market from the plan.",
+   "unit": "—",
+   "nullable": "empty string allowed"
+  },
+  {
+   "position": 4,
+   "name": "FY",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Fiscal year from the plan (e.g. FY27).",
+   "unit": "—",
+   "nullable": "empty string allowed"
+  },
+  {
+   "position": 5,
+   "name": "Period",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Fiscal period (P01–P12).",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 6,
+   "name": "Channel",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Canonical channel (MODERNO, DDR, SMI, ON TRADE, VENTA DIRECTA, CEB (LS & WHS C/TIENDA)).",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 7,
+   "name": "SKU",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Internal SKU code.",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 8,
+   "name": "Brand",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "NOTE (RC1 semantics, frozen): the SKU Master variant/description — not the plan Brand column.",
+   "unit": "—",
+   "nullable": "empty string allowed"
+  },
+  {
+   "position": 9,
+   "name": "Variant",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "SKU label (variant + size).",
+   "unit": "—",
+   "nullable": "empty string allowed"
+  },
+  {
+   "position": 10,
+   "name": "Size",
+   "type": "int",
+   "valueType": "integer",
+   "semantics": "Bottle size.",
+   "unit": "ml",
+   "nullable": "yes"
+  },
+  {
+   "position": 11,
+   "name": "Mechanic",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Promotion mechanic (default Discount).",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 12,
+   "name": "Start Date",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Episode start, inclusive.",
+   "unit": "ISO yyyy-mm-dd",
+   "nullable": "empty string allowed"
+  },
+  {
+   "position": 13,
+   "name": "End Date",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Episode end, inclusive.",
+   "unit": "ISO yyyy-mm-dd",
+   "nullable": "empty string allowed"
+  },
+  {
+   "position": 14,
+   "name": "Duration Days",
+   "type": "int",
+   "valueType": "integer",
+   "semantics": "Inclusive days between start and end.",
+   "unit": "days",
+   "nullable": "yes"
+  },
+  {
+   "position": 15,
+   "name": "Duration Weeks",
+   "type": "dec",
+   "valueType": "number (decimal)",
+   "semantics": "Duration Days / 7.",
+   "unit": "weeks",
+   "nullable": "yes"
+  },
+  {
+   "position": 16,
+   "name": "Approved Discount %",
+   "type": "pct",
+   "valueType": "number (fraction, Excel % format)",
+   "semantics": "Proposed (approved) discount depth.",
+   "unit": "fraction (0.15 = 15 %)",
+   "nullable": "no"
+  },
+  {
+   "position": 17,
+   "name": "Counterfactual Discount %",
+   "type": "pct",
+   "valueType": "number (fraction, Excel % format)",
+   "semantics": "EFFECTIVE counterfactual used by the engine (0 for absolute comparison; habitual or manual value in mode B). Full precision.",
+   "unit": "fraction",
+   "nullable": "yes"
+  },
+  {
+   "position": 18,
+   "name": "Policy Max Discount %",
+   "type": "pct",
+   "valueType": "number (fraction, Excel % format)",
+   "semantics": "Optional Decision Policy cap at decision time.",
+   "unit": "fraction",
+   "nullable": "yes"
+  },
+  {
+   "position": 19,
+   "name": "Policy Status",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "NONE (no cap) | WITHIN | EXCEEDS.",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 20,
+   "name": "Recommended Discount %",
+   "type": "pct",
+   "valueType": "number (fraction, Excel % format)",
+   "semantics": "Evidenced optimum depth (max net GP among evidenced depths), if any.",
+   "unit": "fraction",
+   "nullable": "yes"
+  },
+  {
+   "position": 21,
+   "name": "Baseline EU",
+   "type": "dec",
+   "valueType": "number (decimal)",
+   "semantics": "Counterfactual volume of the whole episode (B).",
+   "unit": "EU (9 L)",
+   "nullable": "yes"
+  },
+  {
+   "position": 22,
+   "name": "Baseline Source",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Lineage text of the baseline (plan conversion or clean history × weeks).",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 23,
+   "name": "Baseline Units (raw)",
+   "type": "dec",
+   "valueType": "number (decimal)",
+   "semantics": "Baseline_Units exactly as entered in the plan.",
+   "unit": "plan unit",
+   "nullable": "yes"
+  },
+  {
+   "position": 24,
+   "name": "Baseline Unit (raw)",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Unit of Baseline Units (raw): BOTTLES | PHYSICAL | EU.",
+   "unit": "—",
+   "nullable": "empty string allowed"
+  },
+  {
+   "position": 25,
+   "name": "Baseline Lineage",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Same lineage text as Baseline Source (kept for compatibility).",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 26,
+   "name": "Expected Promo Units (raw)",
+   "type": "dec",
+   "valueType": "number (decimal)",
+   "semantics": "Expected_Promo_Units as entered.",
+   "unit": "plan unit",
+   "nullable": "yes"
+  },
+  {
+   "position": 27,
+   "name": "Forward Buying Risk (qualitative)",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Forward_Buying_Risk text from the plan.",
+   "unit": "—",
+   "nullable": "empty string allowed"
+  },
+  {
+   "position": 28,
+   "name": "Expected Uplift %",
+   "type": "pct",
+   "valueType": "number (fraction, Excel % format)",
+   "semantics": "Uplift used by the engine (commercial assumption, or observed median in mode A). SIGNED.",
+   "unit": "fraction",
+   "nullable": "yes"
+  },
+  {
+   "position": 29,
+   "name": "Uplift Source",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Commercial assumption | observed median at depth | not used (mode D).",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 30,
+   "name": "Expected EU",
+   "type": "dec",
+   "valueType": "number (decimal)",
+   "semantics": "B × (1 + uplift).",
+   "unit": "EU",
+   "nullable": "yes"
+  },
+  {
+   "position": 31,
+   "name": "Expected Incremental EU",
+   "type": "dec",
+   "valueType": "number (decimal)",
+   "semantics": "GROSS incremental volume V − B. SIGNED (negative for a volume loss).",
+   "unit": "EU",
+   "nullable": "yes"
+  },
+  {
+   "position": 32,
+   "name": "Forward Buying %",
+   "type": "pct",
+   "valueType": "number (fraction, Excel % format)",
+   "semantics": "Giveback rate applied to POSITIVE incremental volume only.",
+   "unit": "fraction",
+   "nullable": "no (0 when none)"
+  },
+  {
+   "position": 33,
+   "name": "Giveback EU",
+   "type": "dec",
+   "valueType": "number (decimal)",
+   "semantics": "max(V − B, 0) × giveback rate.",
+   "unit": "EU",
+   "nullable": "yes"
+  },
+  {
+   "position": 34,
+   "name": "Cannibalized SKU",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Target SKU of cannibalization.",
+   "unit": "—",
+   "nullable": "empty string allowed"
+  },
+  {
+   "position": 35,
+   "name": "Cannibalization %",
+   "type": "pct",
+   "valueType": "number (fraction, Excel % format)",
+   "semantics": "Share of positive persistent incremental taken from the target.",
+   "unit": "fraction",
+   "nullable": "no (0 when none)"
+  },
+  {
+   "position": 36,
+   "name": "Cannibalized EU",
+   "type": "dec",
+   "valueType": "number (decimal)",
+   "semantics": "max(persistent, 0) × cannibalization rate.",
+   "unit": "EU",
+   "nullable": "yes"
+  },
+  {
+   "position": 37,
+   "name": "Net Incremental EU",
+   "type": "dec",
+   "valueType": "number (decimal)",
+   "semantics": "Persistent incremental − cannibalized EU. SIGNED.",
+   "unit": "EU",
+   "nullable": "yes"
+  },
+  {
+   "position": 38,
+   "name": "GSV per EU (USD)",
+   "type": "money",
+   "valueType": "number (USD)",
+   "semantics": "Historical GSV per EU (economics tier source).",
+   "unit": "USD/EU",
+   "nullable": "yes"
+  },
+  {
+   "position": 39,
+   "name": "Other Deductions per EU (USD)",
+   "type": "money",
+   "valueType": "number (USD)",
+   "semantics": "(GSV − NSV − recorded trade spend) per EU.",
+   "unit": "USD/EU",
+   "nullable": "yes"
+  },
+  {
+   "position": 40,
+   "name": "COGS per EU (USD)",
+   "type": "money",
+   "valueType": "number (USD)",
+   "semantics": "COGS per EU of the SKU (CONFIDENTIAL).",
+   "unit": "USD/EU",
+   "nullable": "yes"
+  },
+  {
+   "position": 41,
+   "name": "Funding Base per EU (USD)",
+   "type": "money",
+   "valueType": "number (USD)",
+   "semantics": "Distributor list price per EU × funding share (CONFIDENTIAL).",
+   "unit": "USD/EU",
+   "nullable": "yes"
+  },
+  {
+   "position": 42,
+   "name": "Economics Tier",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "T1 SKU×Channel | T2 SKU×Market | T3 Validated proxy | T4 DATA REVIEW.",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 43,
+   "name": "Commercial Planned Spend USD",
+   "type": "money",
+   "valueType": "number (USD)",
+   "semantics": "Planned_Trade_Spend from the plan (commercial estimate).",
+   "unit": "USD",
+   "nullable": "yes"
+  },
+  {
+   "position": 44,
+   "name": "Approved Spend",
+   "type": "money",
+   "valueType": "number (USD)",
+   "semantics": "MODELED spend = Expected EU × Funding Base/EU × depth.",
+   "unit": "USD",
+   "nullable": "yes"
+  },
+  {
+   "position": 45,
+   "name": "Expected GSV (USD)",
+   "type": "money",
+   "valueType": "number (USD)",
+   "semantics": "Expected EU × GSV/EU.",
+   "unit": "USD",
+   "nullable": "yes"
+  },
+  {
+   "position": 46,
+   "name": "Expected NSV (USD)",
+   "type": "money",
+   "valueType": "number (USD)",
+   "semantics": "GSV − other deductions − modeled spend.",
+   "unit": "USD",
+   "nullable": "yes"
+  },
+  {
+   "position": 47,
+   "name": "Expected Incremental NSV (USD)",
+   "type": "money",
+   "valueType": "number (USD)",
+   "semantics": "Episode NSV − counterfactual NSV.",
+   "unit": "USD",
+   "nullable": "yes"
+  },
+  {
+   "position": 48,
+   "name": "Pre-Cannibalization GP (USD)",
+   "type": "money",
+   "valueType": "number (USD)",
+   "semantics": "Promo GP − counterfactual GP − giveback GP.",
+   "unit": "USD",
+   "nullable": "yes"
+  },
+  {
+   "position": 49,
+   "name": "Expected GP",
+   "type": "money",
+   "valueType": "number (USD)",
+   "semantics": "NET incremental GP (after giveback and cannibalization). SIGNED.",
+   "unit": "USD",
+   "nullable": "yes"
+  },
+  {
+   "position": 50,
+   "name": "Pre-Cannibalization iROI (x)",
+   "type": "mult",
+   "valueType": "number (multiple, x)",
+   "semantics": "Pre-cannibalization GP / modeled spend.",
+   "unit": "x",
+   "nullable": "yes"
+  },
+  {
+   "position": 51,
+   "name": "Expected iROI",
+   "type": "mult",
+   "valueType": "number (multiple, x)",
+   "semantics": "Net incremental GP / modeled spend (blank when spend = 0).",
+   "unit": "x",
+   "nullable": "yes"
+  },
+  {
+   "position": 52,
+   "name": "Break-even Uplift %",
+   "type": "pct",
+   "valueType": "number (fraction, Excel % format)",
+   "semantics": "Exact root of the engine net GP (piecewise; may be NEGATIVE when the depth is below the counterfactual).",
+   "unit": "fraction",
+   "nullable": "yes"
+  },
+  {
+   "position": 53,
+   "name": "Mode",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "A | B | C | D.",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 54,
+   "name": "Economic Recommendation",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Engine recommendation at export time (equals the decision snapshot for every APPROVED row): APPROVE | TEST | OPTIMIZE | REDESIGN.",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 55,
+   "name": "Approval Status",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "APPROVED on sheet \"Approved Plan\"; TEST AUTHORIZED on the separate NOT APPROVED sheet.",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 56,
+   "name": "Approval Type",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "COMPLIANT | COMMERCIAL OVERRIDE (empty on the test sheet).",
+   "unit": "—",
+   "nullable": "empty string allowed"
+  },
+  {
+   "position": 57,
+   "name": "Policy Breaches",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Rules not met at approval, \" | \" separated (overrides only).",
+   "unit": "—",
+   "nullable": "empty string allowed"
+  },
+  {
+   "position": 58,
+   "name": "Override Reason",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Mandatory commercial justification of an override (≥ 20 characters, ≥ 3 words); plain text cell.",
+   "unit": "—",
+   "nullable": "empty string for compliant rows"
+  },
+  {
+   "position": 59,
+   "name": "Approval Date",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Decision date.",
+   "unit": "ISO yyyy-mm-dd",
+   "nullable": "no"
+  },
+  {
+   "position": 60,
+   "name": "Approval Timestamp",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Decision timestamp (UTC).",
+   "unit": "ISO 8601",
+   "nullable": "no"
+  },
+  {
+   "position": 61,
+   "name": "Data Fingerprint",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Hash of loaded data + settings + scenario (RC1 meaning). Changes whenever inputs, settings or the scenario change; not a decision identifier.",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 62,
+   "name": "Engine Version",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Producing SpendIQ engine (e.g. SpendIQ 1.0.0).",
+   "unit": "—",
+   "nullable": "no"
+  },
+  {
+   "position": 63,
+   "name": "Contract Version",
+   "type": "text",
+   "valueType": "string",
+   "semantics": "Always SPENDIQ-PROMOIQ-APPROVED-PLAN v3.",
+   "unit": "—",
+   "nullable": "no"
+  }
+ ]
+}
