@@ -7,7 +7,7 @@ Synthetic testing establishes **technical readiness only**. Corporate data valid
 |---|---|---|
 | `SpendIQ_V24.html` | V24 regression NOT EXECUTED (V25 regression is automated in `tests/integration/regression.test.js`). | Add the file; extend `tests/legacy/run_legacy.mjs`. |
 | `MASTER_BUILD_V25.txt` | The §31 test list and the "complete fields of the original Master Build" for the export cannot be traced line by line. The requirements come from `CLAUDE_CODE_MASTER_PROMPT.md`. | Add the file; update `REQUIREMENTS_TRACEABILITY.md`. |
-| `BW_OldParr_Test.xlsx` | The 11 BW/Old Parr eligible promotions test and the SKU 799674 DATA REVIEW check are NOT EXECUTED. The equivalent behaviour (missing-COGS SKU stays visible as DATA REVIEW) is tested on synthetic SKU 990030. | Add the controlled test file (do not commit real commercial data unless authorized). |
+| `the controlled BW test file` | The 11 BW eligible promotions test and the a real SKU (code withheld) DATA REVIEW check are NOT EXECUTED. The equivalent behaviour (missing-COGS SKU stays visible as DATA REVIEW) is tested on synthetic SKU 990030. | Add the controlled test file (do not commit real commercial data unless authorized). |
 | Real RD exports (Trade Spend, Weekly Depletion, GSV/NSV) | The K-USD scale default, the 60.50 FX and the real column variants are unvalidated on real data. | Corporate validation run outside this repo. |
 
 ## PromoIQ V26.2 (reference, unmodified)

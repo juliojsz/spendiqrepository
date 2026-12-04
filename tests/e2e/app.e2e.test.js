@@ -1,7 +1,7 @@
 // Browser E2E on the built dist/SpendIQ.html with Chromium (Playwright) and the synthetic pack.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { chromium, openApp, loadPackInUi, rowsOf, EVIDENCE } from '../helpers/browser.js';
 import { ROOT, PACK } from '../helpers/node-xlsx.js';
@@ -174,7 +174,7 @@ test('E2E-12 assumption change marks decided rows STALE; export disabled until r
   await shot('04_data_settings');
 });
 
-test('E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export', async () => {
+test('E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export', { skip: existsSync(path.join(ROOT, 'reference/PromoIQ_V26_2.html')) ? false : 'NOT RUN: reference/PromoIQ_V26_2.html not present' }, async () => {
   const p2 = await browser.newPage();
   const perr = [];
   p2.on('pageerror', (e) => perr.push(e.message));

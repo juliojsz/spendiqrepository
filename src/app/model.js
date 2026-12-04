@@ -130,7 +130,7 @@ export function createModel(src, settingsIn = {}) {
     const s = skuMap.get(sku);
     const p = priceAt(sku, ms);
     const proxy = settings.allowProxy && p && usdPerEU(p, p.gsvList) != null && isNum(settings.proxyOtherPerEU)
-      ? { proxy: true, proxyGsv: usdPerEU(p, p.gsvList), proxyOther: settings.proxyOtherPerEU, proxySource: 'Validated proxy: Diageo GSV list price / EU + user-validated other deductions' } : {};
+      ? { proxy: true, proxyGsv: usdPerEU(p, p.gsvList), proxyOther: settings.proxyOtherPerEU, proxySource: 'Validated proxy: GSV list price / EU + user-validated other deductions' } : {};
     const e = economicsFor(ev, sku, channel, proxy);
     const cogsRec = src.cogs.map.get(sku); // never another SKU's COGS
     const fb = fundingBaseFor(sku, ms);

@@ -74,7 +74,7 @@ Technical QA on synthetic data is complete (see TEST_REPORT.md). The items below
 |---|---|---|
 | F1 | V24 regression (`SpendIQ_V24.html` not provided) | ☐ blocked |
 | F2 | Master Build §31 test list (`MASTER_BUILD_V25.txt` not provided) | ☐ blocked |
-| F3 | BW / Old Parr controlled test with SKU 799674 DATA REVIEW (SKU not in the plan provided) | ☐ partial |
+| F3 | BW controlled test with a real SKU (code withheld) DATA REVIEW (SKU not in the plan provided) | ☐ partial |
 
 ## Sign-off
 | Role | Name | Date | Decision |

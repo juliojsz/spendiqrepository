@@ -16,7 +16,7 @@
 | 8 | Feature freeze and release certification: Pack V2 golden datasets, phases 1–6, DEF-24…27, gates report (RELEASE_CERTIFICATION.md) | done |
 
 ## Next steps (in priority order)
-1. Add `MASTER_BUILD_V25.txt`, `SpendIQ_V24.html` and `BW_OldParr_Test.xlsx`, then run the blocked gates (KNOWN_LIMITATIONS).
+1. Add `MASTER_BUILD_V25.txt`, `SpendIQ_V24.html` and `the controlled BW test file`, then run the blocked gates (KNOWN_LIMITATIONS).
 2. Corporate validation on real RD exports: confirm the K-USD scale, the 60.50 FX, the channel map (PSMT / CEB vs PromoIQ WHS) and the thresholds.
 3. Guideline: parse the `Calendario Activaciones` period calendar and seasonal validity.
 4. Decide whether approvals must persist across sessions (they currently live in memory until export).

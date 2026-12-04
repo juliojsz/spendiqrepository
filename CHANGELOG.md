@@ -114,7 +114,7 @@ These fixes were driven by the structure of the real RD files: they were analyse
 - **Spend reconciliation.** Commercial planned spend is reported over the same eligible universe as modeled spend and net GP; the all-rows total is shown as secondary.
 - **Extended synthetic UNIT fixture** (`tests/fixtures/units/generate_units.py`): five packs (12×700, 12×1000, 24×375, 48×200, 6×750 ml), a V8 plan in bottles, per-case masters and Trade Spend with both rate fields. Expected results are computed independently in Python.
 - **Before/after reconciliation:** `evidence/units/before_after.md`.
-- **Templates.** V8 blank and the BW / Old Parr test plan gain column AV `Volume_Unit` (dropdown Bottles / Cases / EU). The test plan is filled with "Bottles".
+- **Templates.** V8 blank and the BW test plan gain column AV `Volume_Unit` (dropdown Bottles / Cases / EU). The test plan is filled with "Bottles".
 - **New tests:**
   - P0-UNITS-01…06 (integration);
   - UNITS-FIX (5 packs vs the Python oracle, plus before/after);
@@ -167,7 +167,7 @@ These fixes were driven by the structure of the real RD files: they were analyse
 
 #### Hypotheses (not confirmed; need real data or business input)
 - **H-1.** On real RD history, customer concentration and NSV/EU dispersion may push many SKU × channel profiles to MEDIUM/LOW confidence. The default thresholds are documented starting points, not validated values.
-- **H-2.** The planned vs modeled spend gap on the real BW/Old Parr plan is probably dominated by the funding base (distributor price vs the price used by Commercial) and by currency, if `Planned_Trade_Spend` was entered in DOP. The bridge now quantifies this, but the root cause needs Commercial confirmation.
+- **H-2.** The planned vs modeled spend gap on the real BW plan is probably dominated by the funding base (distributor price vs the price used by Commercial) and by currency, if `Planned_Trade_Spend` was entered in DOP. The bridge now quantifies this, but the root cause needs Commercial confirmation.
 - **H-3.** With only 14 weeks of real Trade Spend, the detected habitual depth may be unstable. The habitual-counterfactual sensitivity should be read with that in mind.
 
 #### Added

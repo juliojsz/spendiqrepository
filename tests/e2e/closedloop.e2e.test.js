@@ -2,7 +2,7 @@
 // SpendIQ Approved Plan (V2) → PromoIQ ingestion → PromoIQ measurement on synthetic actuals → Promo Memory export → SpendIQ ingestion.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { chromium, openApp, EVIDENCE } from '../helpers/browser.js';
 import { ROOT, inflateRaw, sheetObjects } from '../helpers/node-xlsx.js';
@@ -11,6 +11,8 @@ import { openWorkbook } from '../../src/xlsx/reader.js';
 import { parsePromoMemory } from '../../src/parsers/masters.js';
 
 const OUT = path.join(EVIDENCE, 'certification');
+// reference/PromoIQ_V26_2.html is a user-supplied, unmodified file that is NOT distributed in RC2 packages: without it these tests are NOT RUN (skipped), never PASS
+const PIQ = path.join(ROOT, 'reference/PromoIQ_V26_2.html'), SKIP = existsSync(PIQ) ? false : 'NOT RUN: reference/PromoIQ_V26_2.html not present';
 const ACT = path.join(PACK_V2, 'promoiq_actuals');
 const PLAN = path.join(ROOT, 'tests/fixtures/Approved_Plan_V2.xlsx');
 const MEMORY = path.join(OUT, 'PromoIQ_Promo_Memory_from_V2.xlsx');
@@ -20,6 +22,7 @@ const report = { truth };
 
 before(async () => {
   mkdirSync(OUT, { recursive: true });
+  if (SKIP) return;
   browser = await chromium.launch();
   piq = await browser.newPage({ acceptDownloads: true });
   piq.on('pageerror', (e) => piqErrors.push(e.message));
@@ -28,9 +31,9 @@ before(async () => {
   await piq.waitForTimeout(400);
   report.promoiqPreexistingErrors = piqErrors.splice(0); // PromoIQ V26.2 throws once on open (own defect, documented)
 });
-after(async () => { writeFileSync(path.join(OUT, 'closed_loop.json'), JSON.stringify(report, null, 1)); await browser.close(); });
+after(async () => { if (SKIP) return; writeFileSync(path.join(OUT, 'closed_loop.json'), JSON.stringify(report, null, 1)); await browser.close(); });
 
-test('CL-01 PromoIQ ingests the actual SpendIQ V2 Approved Plan export (contract v3)', async () => {
+test('CL-01 PromoIQ ingests the actual SpendIQ V2 Approved Plan export (contract v3)', { skip: SKIP }, async () => {
   await piq.setInputFiles('#planFile', PLAN);
   await piq.waitForFunction(() => document.querySelector('#scopePanel')?.style.display === 'block', null, { timeout: 30000 });
   const out = await piq.evaluate(() => ({ plan: APPROVED_PLAN, validation: PLAN_VALIDATION, status: document.querySelector('#scopeStatus').textContent }));
@@ -47,7 +50,7 @@ test('CL-01 PromoIQ ingests the actual SpendIQ V2 Approved Plan export (contract
   assert.deepEqual(piqErrors, []);
 });
 
-test('CL-02 PromoIQ measurement on synthetic actuals: spend exact, baseline and incremental volume vs designed truth', async () => {
+test('CL-02 PromoIQ measurement on synthetic actuals: spend exact, baseline and incremental volume vs designed truth', { skip: SKIP }, async () => {
   for (const [id, f] of [['#promoFile', 'PromoIQ_Trade_Spend_Actuals.xlsx'], ['#histFile', 'PromoIQ_Weekly_Depletion_Actuals.xlsx'], ['#mappingFile', 'PromoIQ_Product_Master.xlsx'],
     ['#priceFile', 'PromoIQ_Price_List.xlsx'], ['#cogsFile', 'PromoIQ_COGS.xlsx'], ['#valueFile', 'PromoIQ_GSV_NSV_Actuals.xlsx']]) await piq.setInputFiles(id, path.join(ACT, f));
   await piq.click('#loadBtn');
@@ -81,7 +84,7 @@ test('CL-02 PromoIQ measurement on synthetic actuals: spend exact, baseline and 
   report.PIQ_EXT_01 = { episodeEconomicsReady: m.episodes.map((e) => e.economics_ready), postWeeksWithEconomics: m.postWeeksWithEconomics, postWeeks: m.postWeeks, exportedRealized: L.realized, exportedConfidence: L.confidence };
 });
 
-test('CL-03 PromoIQ Promo Memory export (download) is produced at the Channel × SKU × Period grain', async () => {
+test('CL-03 PromoIQ Promo Memory export (download) is produced at the Channel × SKU × Period grain', { skip: SKIP }, async () => {
   await piq.click('.nav-btn[data-ws=learning]');
   const [dl] = await Promise.all([piq.waitForEvent('download'), piq.click('#exportLearning')]);
   await dl.saveAs(MEMORY);
@@ -91,7 +94,7 @@ test('CL-03 PromoIQ Promo Memory export (download) is produced at the Channel ×
   assert.ok(wb.sheetNames.includes('Promo Memory'));
 });
 
-test('CL-04 SpendIQ ingests the PromoIQ Promo Memory: unmeasured economics stay N.A. (never 0), measured volume kept', async () => {
+test('CL-04 SpendIQ ingests the PromoIQ Promo Memory: unmeasured economics stay N.A. (never 0), measured volume kept', { skip: SKIP }, async () => {
   const parsed = await parsePromoMemory(await openWorkbook(readFileSync(MEMORY), { inflateRaw }));
   report.spendiqIngestion = parsed;
   const r = parsed.rows.find((x) => x.sku === truth.sku && x.channel === truth.channel);

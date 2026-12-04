@@ -16,6 +16,8 @@ FILES = {
     'integration': ROOT / 'evidence/integration/SpendIQ_Approved_Plan_synthetic.xlsx',
     'e2e': ROOT / 'tests/fixtures/Approved_Plan_test.xlsx',
     'v2': ROOT / 'tests/fixtures/Approved_Plan_V2.xlsx',
+    'rc2': ROOT / 'tests/fixtures/Approved_Plan_RC2_contract.xlsx',
+    'rc2_pilot_e2e': ROOT / 'evidence/rc2/SpendIQ_RC2_Approved_Plan_pilot.xlsx',
 }
 GOLDEN_V2 = json.loads((ROOT / 'SpendIQ_Synthetic_Testing_Pack_V2/expected_golden.json').read_text())['plan']
 TOL = 0.01

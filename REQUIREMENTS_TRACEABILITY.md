@@ -70,7 +70,7 @@
 | V25 regression | DONE (`regression.test.js`) |
 | V24 regression | BLOCKED |
 | Master Build §31 test list | BLOCKED |
-| BW / Old Parr 11 promotions; SKU 799674 DATA REVIEW | BLOCKED (equivalent synthetic: TEST-030) |
+| BW 11 promotions; a real SKU (code withheld) DATA REVIEW | BLOCKED (equivalent synthetic: TEST-030) |
 | Navigation, sliders, single approval, re-approval without duplicate, clear, SKU / channel change, stale, export, load errors | DONE (E-01…E-12) |
 | Performance, memory, console errors | DONE on synthetic pack (metrics.json); real-size data not tested |
 | Real financial reconciliation | NOT EXECUTED: needs corporate data, outside scope |

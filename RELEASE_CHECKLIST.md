@@ -17,7 +17,7 @@
 | 9d | Release artifact integrity: release HTML = built HTML (SHA-256); full E2E executed against the release file; package rebuilt from extracted source | `evidence/release/artifact_verification.json` | PASS (2026-12-02: manifest 132/132, byte-identical rebuild, 156 unit+integration, 16 E2E on release HTML, 140 oracle) |
 | 10 | V24 regression | — | **BLOCKED** (file missing) |
 | 11 | Master Build §31 tests | — | **BLOCKED** (file missing) |
-| 12 | BW / Old Parr controlled test (11 promos, SKU 799674) | — | **BLOCKED** (file missing) |
+| 12 | BW controlled test (11 promos, a real SKU (code withheld)) | — | **BLOCKED** (file missing) |
 | 13 | Real corporate data validation (scale, FX, mapping, reconciliation) | — | **NOT EXECUTED** (outside scope; corporate) |
 | 14 | Finance / business approval of methodology and thresholds | — | **NOT EXECUTED** (separate from QA) |
 | 15 | Edge / Chrome desktop smoke test by a user | — | **NOT EXECUTED** |

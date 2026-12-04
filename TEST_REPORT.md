@@ -28,7 +28,7 @@
 |---|---|---|---|
 | NE-01 | V24 regression | NOT EXECUTED | `SpendIQ_V24.html` not in repository |
 | NE-02 | Master Build §31 test list | NOT EXECUTED | `MASTER_BUILD_V25.txt` not in repository |
-| NE-03 | BW / Old Parr 11 eligible promotions; SKU 799674 DATA REVIEW | NOT EXECUTED | `BW_OldParr_Test.xlsx` not in repository (synthetic equivalent: TEST-030) |
+| NE-03 | BW 11 eligible promotions; a real SKU (code withheld) DATA REVIEW | NOT EXECUTED | `the controlled BW test file` not in repository (synthetic equivalent: TEST-030) |
 | NE-04 | Real corporate data reconciliation | NOT EXECUTED | Outside scope (corporate validation) |
 | NE-05 | Edge / Chrome desktop manual run | NOT EXECUTED | Only Playwright Chromium is available in this environment |
 | NE-06 | PromoIQ actuals → Promo Memory → SpendIQ full round trip | NOT EXECUTED | No PromoIQ actual-source fixtures; Approved Plan intake was tested (E2E-13) |
