@@ -19,6 +19,8 @@ export function buildEvidence(h, ctx) {
   const cellKey = (c, s, w) => c + '|' + s + '|' + w;
   // cell-level maps
   const volCell = new Map();
+  // DATA-01: positive (sales) and returned (negative) EU per cell kept separately for the coverage basis; volCell stays signed (economics)
+  const volPos = new Map(), volNeg = new Map(), volZero = new Map();
   let volNoFactor = 0;
   const series = new Map(); // sku|ch → Map wk → {eu, custs:Set}
   const market = new Map(); // sku → Map wk → eu
@@ -27,6 +29,7 @@ export function buildEvidence(h, ctx) {
     if (eu == null) { volNoFactor++; continue; }
     const k = cellKey(r.cust, r.sku, r.wk);
     volCell.set(k, (volCell.get(k) || 0) + eu);
+    if (eu > 0) volPos.set(k, (volPos.get(k) || 0) + eu); else if (eu < 0) volNeg.set(k, (volNeg.get(k) || 0) - eu); else volZero.set(k, (volZero.get(k) || 0) + 1);
     const ch = ctx.customers.get(r.cust)?.channel;
     if (ch) {
       let s = series.get(sk(r.sku, ch));
@@ -89,12 +92,31 @@ export function buildEvidence(h, ctx) {
       fin.set(key, a);
     }
   }
-  // volume EU in the same window (to measure how much of the volume has matched financial records)
-  const volWindow = new Map();
-  for (const [k, eu] of volCell) {
+  // DATA-01 coverage basis: eligible universe = Customer × SKU × Week cells inside the trailing window, inside Trade Spend coverage and in the
+  // current price regime (the same filters as the economics numerator). Matched = eligible cells that have a GSV/NSV record (boolean per cell,
+  // so duplicate financial records can never inflate it). Ratio on POSITIVE sales EU; returns and signed net volume are reconciled separately.
+  const finCount = new Map();
+  for (const r of h.value) { const k = cellKey(r.cust, r.sku, r.wk); finCount.set(k, (finCount.get(k) || 0) + 1); }
+  const cov = new Map();
+  const covOf = (key) => { let c = cov.get(key); if (!c) cov.set(key, (c = { eligiblePosEU: 0, matchedPosEU: 0, unmatchedPosEU: 0, returnedEU: 0, signedNetEU: 0, eligibleCells: 0, matchedCells: 0, zeroVolumeCells: 0, duplicateFinancialRecords: 0, financialWithoutVolume: 0 })); return c; };
+  const inWindow = (sku, wk) => wk > windowStart && wk <= latestFinWeek && covered(wk) && (!ctx.regimeOf || ctx.regimeOf(sku, wk) === ctx.regimeOf(sku, latestFinWeek));
+  for (const k of new Set([...volPos.keys(), ...volNeg.keys(), ...volZero.keys()])) {
     const [cust, sku, wkS] = k.split('|'); const wk = +wkS;
-    if (wk <= windowStart || wk > latestFinWeek || !covered(wk)) continue;
-    for (const key of keysOf(sku, cust)) volWindow.set(key, (volWindow.get(key) || 0) + eu);
+    if (!inWindow(sku, wk)) continue;
+    const pos = volPos.get(k) || 0, neg = volNeg.get(k) || 0, matched = finCount.has(k);
+    for (const key of keysOf(sku, cust)) {
+      const c = covOf(key);
+      c.eligibleCells++; c.eligiblePosEU += pos; c.returnedEU += neg; c.signedNetEU += pos - neg;
+      if (matched) { c.matchedCells++; c.matchedPosEU += pos; } else c.unmatchedPosEU += pos;
+      if (!pos && !neg) c.zeroVolumeCells++;
+      if ((finCount.get(k) || 0) > 1) c.duplicateFinancialRecords += finCount.get(k) - 1;
+    }
+  }
+  for (const [k, n] of finCount) {
+    if (volPos.has(k) || volNeg.has(k) || volZero.has(k)) continue;
+    const [cust, sku, wkS] = k.split('|');
+    if (!inWindow(sku, +wkS)) continue;
+    for (const key of keysOf(sku, cust)) covOf(key).financialWithoutVolume += n;
   }
   const profiles = new Map();
   for (const [key, a] of fin) {
@@ -108,7 +130,9 @@ export function buildEvidence(h, ctx) {
     const cv = (xs) => { const m = xs.reduce((x, y) => x + y, 0) / (xs.length || 1); return xs.length > 1 && m !== 0 ? stdev(xs) / Math.abs(m) : null; };
     const topCust = Math.max(...a.byCust.values());
     const diag = { eu: a.eu, weeks: a.weeks.size, customers: a.byCust.size, topCustomerShare: a.eu > 0 ? topCust / a.eu : null,
-      gsvCV: cv(wkGsv), nsvCV: cv(wkNsv), lastWeek: a.last, matchedCoverage: volWindow.get(key) > 0 ? a.eu / volWindow.get(key) : null,
+      gsvCV: cv(wkGsv), nsvCV: cv(wkNsv), lastWeek: a.last,
+      // N.A. (never clipped) when there is no positive eligible volume
+      matchedCoverage: cov.get(key)?.eligiblePosEU > 0 ? cov.get(key).matchedPosEU / cov.get(key).eligiblePosEU : null, coverage: cov.get(key) || null,
       regimeExcludedCells: regimeExcl.get(key) || 0, regimeShare: a.cells / (a.cells + (regimeExcl.get(key) || 0)) };
     profiles.set(key, { key, gsv, nsv, ts, other: Math.max(0, other), otherRaw: other, eu: a.eu, cells: a.cells, weeks: a.weeks.size, first: a.first, last: a.last, ready: issues.length === 0, issues, diag });
   }
