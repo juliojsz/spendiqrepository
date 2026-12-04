@@ -16,7 +16,9 @@
     "legacy": "node tests/legacy/run_legacy.mjs",
     "package": "node scripts/package.mjs",
     "release": "npm run report && node scripts/package.mjs --verify && node scripts/package.mjs",
-    "generator": "python3 -I tests/oracle/verify_generator.py"
+    "generator": "python3 -I tests/oracle/verify_generator.py",
+    "rc2-release": "node scripts/rc2-release.mjs",
+    "perf:compare": "node scripts/perf-compare.mjs"
   },
   "devDependencies": {
     "esbuild": "0.25.10"

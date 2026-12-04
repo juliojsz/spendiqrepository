@@ -27,6 +27,17 @@ with tempfile.TemporaryDirectory() as tmp:
         res['V2/' + str(rel)] = a.sheetnames == b.sheetnames and all(list(a[s].iter_rows(values_only=True)) == list(b[s].iter_rows(values_only=True)) for s in a.sheetnames)
     for j in ['expected_golden.json', 'manifest.json', 'promoiq_actuals/expected_actuals.json']:
         res['V2/' + j] = (PACK2 / j).read_text() == (tmp / j).read_text()
+# RC2 corporate pilot pack: regenerate and compare inputs + expected workbooks cell by cell and the expectations JSON
+PILOT = ROOT / 'SpendIQ_RC2_Corporate_Pilot_Synthetic'
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = pathlib.Path(tmp)
+    shutil.copy(PILOT / 'generate_rc2_pilot.py', tmp / 'generate_rc2_pilot.py')
+    subprocess.run([sys.executable, '-I', 'generate_rc2_pilot.py'], cwd=tmp, check=True, capture_output=True)
+    for f in sorted((PILOT / 'inputs').glob('*.xlsx')) + sorted((PILOT / 'expected').glob('*.xlsx')):
+        rel = f.relative_to(PILOT)
+        a, b = load_workbook(f, read_only=True), load_workbook(tmp / rel, read_only=True)
+        res['RC2/' + str(rel)] = a.sheetnames == b.sheetnames and all(list(a[s].iter_rows(values_only=True)) == list(b[s].iter_rows(values_only=True)) for s in a.sheetnames)
+    res['RC2/expected/expected_results.json'] = (PILOT / 'expected/expected_results.json').read_text() == (tmp / 'expected/expected_results.json').read_text()
 out = {'executed_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'python': sys.version.split()[0],
        'workbooks_identical_cell_by_cell': res, 'manifest_identical': manifest, 'pass': all(res.values()) and manifest}
 (ROOT / 'evidence/release').mkdir(parents=True, exist_ok=True)

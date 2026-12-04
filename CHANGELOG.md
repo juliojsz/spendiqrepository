@@ -231,3 +231,24 @@ The engine output was correct in each case.
   - `zz_performance_security.e2e.test.js`: PS-01…06.
 - **Python oracle:** now also checks the V2 export against the golden values. The generator check covers Pack V2.
 - **RELEASE_CERTIFICATION.md:** gates computed from the test logs. Also added SECURITY_AND_CONFIDENTIALITY.md.
+
+## 1.0.0-rc.2 — Corporate pilot remediation (2026-12-04)
+Stabilization release. Details: `RC2/SpendIQ_RC2_Remediation_Report.md`; executed results: `RC2/SpendIQ_RC2_QA_Report.md`.
+
+| ID | Priority | Confirmed root cause | Fix |
+|---|---|---|---|
+| BUG-01 | P0 | `loadAll()` called `S.reg.clearAll()`. Also: position-based UIDs for repeated Promo IDs; `applySettings()` overwrote Lab-edited parameters | Decision snapshots separate from the simulation; decision fingerprint; `reconcile()` (STALE with reason, ARCHIVED, RESTORED); content-based UIDs; edited rows protected; failed loads keep state |
+| BUG-02 | P0 | The break-even used the positive-increment formula for negative roots: −5.376 % displayed, −1,182.80 USD residual | Piecewise root of the engine's own net GP, validated against the engine; N.A. with a reason; tolerable loss = −BE |
+| GOV-01 | P1 | Justification optional in the UI and unvalidated in `setStatus` | `validateJustification` + explicit confirmation in the decision layer |
+| DATA-01 | P1 | Coverage denominator netted returns (143 %); duplicate financial rows inflated the numerator (182 %); price-regime filter on the numerator only | Positive-volume cell basis, same universe, diagnostics, N.A. instead of clipping |
+| UX-01 | P1 | Mode B showed 0 % while using the habitual depth; with no habitual depth it silently used 0 % | Effective counterfactual with source and exact value; N.A. / DATA REVIEW when unavailable |
+| UX-02 | P1 | No sorting; only recommendation/status filters | 22 sortable columns, search and filters, labelled filtered-view KPIs |
+| UX-03 | P2 | Long justifications inflated Decision Home rows; the header could hide the title after navigation | Compact table, detail dialog, instant scroll reset |
+
+**Oracle correction:** the V2 Python oracle had copied the defective negative-branch break-even; 30 sensitivity values changed.
+**Tests added:**
+- unit: `breakeven.rc2`, `coverage.rc2`;
+- integration: `governance.rc2`, `pilot.rc2`, `export.rc2`;
+- E2E: `rc2_pilot` (20-step workflow).
+
+**Synthetic pack:** `SpendIQ_RC2_Corporate_Pilot_Synthetic` (57 promotions).

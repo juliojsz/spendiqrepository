@@ -84,3 +84,11 @@ Playwright is preinstalled globally. `tests/helpers/browser.js` resolves it thro
   - Any calc/evidence change must also keep `tests/integration/certification.test.js` passing.
   - `RELEASE_CERTIFICATION.md` gates are computed by `npm run report`; G17 is set by `scripts/package.mjs --verify`. Never edit the gate tables by hand.
 - PromoIQ round trip: `SpendIQ_Synthetic_Testing_Pack_V2/promoiq_actuals/` holds PromoIQ-format actuals. The product master maps Material → SKU directly. Open the PromoIQ learning workspace (`.nav-btn[data-ws=learning]`) before clicking `#exportLearning`.
+- RC2 (2026-12-04):
+  - Decision state is separate from simulation (`governance.js`: `rec.decision` snapshot, `history`, `reconcile()` on Load & Match, `ARCHIVED`).
+  - Never call `clearAll()` on Load & Match.
+  - Break-even is the piecewise root validated against the engine (`calc.js`).
+  - Overrides need `{ reason, confirmed: true }`.
+  - Coverage uses the positive-volume cell basis.
+  - Release: `npm run rc2-release` (gates, QA report, package, verification).
+  - RC2 packages exclude `legacy/`, `reference/` and the original mandate (they contain real product names).

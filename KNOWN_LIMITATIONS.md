@@ -70,3 +70,10 @@ Synthetic testing establishes **technical readiness only**. Corporate data valid
   - See SECURITY_AND_CONFIDENTIALITY.md.
 - **Golden datasets are deliberately clean:** constant volumes, exact deductions. They certify arithmetic and rules, not the robustness of the evidence on noisy real data (hypotheses H-1…H-3).
 - **Open, blocked by missing inputs:** the V24 regression and Master Build §31 traceability (gate G18).
+
+## RC2 (2026-12-04)
+- **Session-only decisions.** Decisions persist within the browser session (navigation, recalculation, Load & Match, settings changes), not across restarts. This is by design: there is no browser storage of business data.
+- **Identical duplicate plan rows** (same Promo ID, channel, SKU, period and dates) can only be told apart by order (`DUPLICATE_PROMO_ROW`).
+- **Contract v3 limits.** It cannot carry the counterfactual source, the decision fingerprint or the decision history. A v4 is proposed in `RC2/SpendIQ_RC2_Contract_v3_Validation.md`.
+- **Coverage on real data.** Coverage now uses positive volume. Real profiles that showed above 100 % in RC1 may now fail the 80 % check.
+- **RC2 packages exclude user-supplied files.** `legacy/`, `reference/` and the original mandate are excluded because they contain real product names. Closed-loop tests are NOT RUN from the package.
