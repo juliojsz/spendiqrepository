@@ -1,0 +1,27 @@
+{
+ "executedUtc": "2026-12-04T17:02:40.254Z",
+ "verify": {
+  "executed": true,
+  "npmCi": true,
+  "rebuild": true,
+  "byteIdenticalHtml": true,
+  "unitIntegration": {
+   "exit": 0,
+   "pass": 236,
+   "fail": 0,
+   "skipped": 0
+  },
+  "e2eAgainstReleaseHtml": {
+   "exit": 0,
+   "pass": 56,
+   "fail": 0,
+   "skipped": 5
+  },
+  "pass": true
+ },
+ "scan": {
+  "hits": [],
+  "companyHeaderAlias": 15,
+  "files": 200
+ }
+}

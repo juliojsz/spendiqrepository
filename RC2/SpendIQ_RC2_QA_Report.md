@@ -37,7 +37,363 @@ node scripts/rc2-release.mjs
 `scripts/rc2-release.mjs` re-runs everything, then regenerates this report and the release package.
 
 <!-- QA:BEGIN (scripts/rc2-release.mjs — generated, do not edit) -->
-Not yet generated.
+Generated 2026-12-04T17:02:40.260Z · version 1.0.0-rc.2 · Node v22.23.5 · dist/SpendIQ.html 243.9 KB sha256 f655ab2bb83ac34c…
+
+## Summary
+| Suite | Scope | PASS | FAIL | NOT RUN | Exit | Duration |
+|---|---|---:|---:|---:|---:|---:|
+| UNIT | Unit | 93 | 0 | 0 | 0 | 0.4 s |
+| INT | Integration (real synthetic workbooks) | 143 | 0 | 0 | 0 | 6.7 s |
+| E2E | Browser E2E (Chromium, built single-file app) | 61 | 0 | 0 | 0 | 105.5 s |
+| ORACLE | Independent Python/openpyxl verification of exported XLSX (V1, V2, RC2 contract, RC2 pilot export) | 292 | 0 | 0 | 0 | 0.3 s |
+| GENERATOR | Synthetic generators reproduce every fixture cell by cell (Pack V1, Pack V2, RC2 pilot) | 42 | 0 | 0 | 0 | 37.8 s |
+
+## Release gates (mandate §18)
+| Gate | Requirement | Status | Evidence |
+|---|---|---|---|
+| G01 | BUG-01 resolved (decision persistence and invalidation) | **PASS** | 6/6 PASS · governance.rc2 + rc2_pilot e2e |
+| G02 | BUG-02 resolved (negative-uplift break-even reconciles) | **PASS** | 9/9 PASS · breakeven.rc2 + rc2_pilot e2e |
+| G03 | All P0 acceptance tests pass | **PASS** | 15/15 PASS |
+| G04 | Mandatory override justification works | **PASS** | 3/3 PASS |
+| G05 | Coverage reconciliation mathematically valid | **PASS** | 5/5 PASS |
+| G06 | Effective counterfactual visible and consistent | **PASS** | 3/3 PASS |
+| G07 | Sorting and filtering preserve decision identity | **PASS** | 2/2 PASS |
+| G08 | Approved Plan export reconciles (contract v3) | **PASS** | 3/3 PASS · Python oracle 292/292 |
+| G09 | Existing critical regression tests pass | **PASS** | 264/264 PASS (all pre-RC2 unit, integration, certification and E2E tests) |
+| G10 | Synthetic end-to-end pilot passes | **PASS** | 16/16 PASS · 57 promotions, 20-step workflow |
+| G11 | Executable application tested (release HTML; extracted package rebuilt byte-identical and re-tested) | **PASS** | rebuild byte-identical true; unit+integration 236 pass / 0 fail; E2E vs release HTML 56 pass / 0 fail / 5 not run |
+| G12 | No unauthorized network behavior within the tested scope | **PASS** | 3/3 PASS · request schemes: file |
+| G13 | No confidential information in release artifacts | **PASS** | 200 files scanned (zip contents incl. xlsx XML); 0 findings; note: input header alias "Diageo_GSV_List_Price" appears 15× (column name for template compatibility, no data) |
+| G14 | Performance: no material regression vs RC1 (equivalent synthetic workloads) | **PASS** | pilot: Load & Match 1313 → 1297 ms, slider 2.3 → 2.3 ms, stable true; large: Load & Match 4168 → 4009 ms, slider 2.6 → 2.6 ms, stable true · measured 2026-12-04T16:45:03.490Z |
+| G15 | Browser compatibility beyond Chromium (Edge, Firefox, Safari) | **NOT RUN** | engines not installed in the build environment |
+| G16 | Corporate acceptance test with real data, IT / InfoSec approval | **NOT RUN** | outside the development environment by design |
+
+**Recommendation for corporate acceptance testing: GO.**
+- Basis: every critical gate (G01–G14) is PASS.
+- G15 and G16 are NOT RUN by environment or by design. They are conditions of the corporate acceptance test, not of this release candidate.
+- This is **not** a production or General Availability approval.
+
+## Performance (RC1 vs RC2, same machine, medians of 3 runs)
+Environment: Linux 6.18.44-fc-v1252, 4 CPU (Intel(R) Xeon(R) Processor @ 2.30GHz), 16 GB RAM, Node v22.23.5, Chromium 158.0.8127.36. Measured 2026-12-04T16:45:03.490Z.
+
+| Workload | Version | Initial load ms | Load & Match ms | Slider ms/update | Filter ms | Sort ms | Decision Home ms | Export ms | Heap MB | Stable after 3× Load & Match |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| RC2 pilot pack (57 promotions, 2 history files) | RC1 | 31 | 1313 | 2.3 | 4 | N.A. (no sorting in RC1) | 0.5 | 3.8 | 4 | yes |
+| RC2 pilot pack (57 promotions, 2 history files) | RC2 | 36 | 1297 | 2.3 | 6.8 | 12.1 | 11 | 12.6 | 4 | yes |
+| Pack V1 masters + 4× history in one workbook (224,640 rows, 182 MB) | RC1 | 32 | 4168 | 2.6 | 7.8 | N.A. (no sorting in RC1) | 0.7 | 5 | 48 | yes |
+| Pack V1 masters + 4× history in one workbook (224,640 rows, 182 MB) | RC2 | 37 | 4009 | 2.6 | 6.1 | 6.2 | 7.9 | 5.8 | 48 | yes |
+
+## Test cases
+Expected result = the behaviour stated in the test description; every assertion in the cited test must hold.
+
+| ID | Test description (expected behaviour) | Actual result | Evidence |
+|---|---|---|---|
+| UNIT-001 | BE-RC2-01 negative uplift, giveback 0%: results and break-even independent of giveback | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-002 | BE-RC2-01 negative uplift, giveback 10%: results and break-even independent of giveback | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-003 | BE-RC2-01 negative uplift, giveback 20%: results and break-even independent of giveback | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-004 | BE-RC2-01 negative uplift, giveback 50%: results and break-even independent of giveback | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-005 | BE-RC2-02 positive uplift: giveback reduces GP and raises the required break-even; root reconciles | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-006 | BE-RC2-03 positive uplift with cannibalization reconciles at the unrounded root | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-007 | BE-RC2-04 unreachable / degenerate cases give N.A. with a reason, never NaN or Infinity | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-008 | BE-RC2-05 reconciliation sweep: every feasible root is a root of the engine (random synthetic grid) | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-009 | oracle TEST-001 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-010 | oracle TEST-002 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-011 | oracle TEST-003 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-012 | oracle TEST-004 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-013 | oracle TEST-005 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-014 | oracle TEST-006 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-015 | oracle TEST-007 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-016 | oracle TEST-008 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-017 | oracle TEST-009 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-018 | oracle TEST-010 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-019 | oracle TEST-011 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-020 | oracle TEST-012 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-021 | oracle TEST-013 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-022 | oracle TEST-014 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-023 | oracle TEST-015 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-024 | oracle TEST-016 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-025 | oracle TEST-017 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-026 | oracle TEST-018 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-027 | oracle TEST-019 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-028 | oracle TEST-020 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-029 | oracle TEST-021 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-030 | oracle TEST-022 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-031 | oracle TEST-023 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-032 | oracle TEST-024 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-033 | oracle TEST-025 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-034 | oracle TEST-026 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-035 | oracle TEST-027 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-036 | oracle TEST-028 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-037 | oracle TEST-029 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-038 | oracle TEST-030 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-039 | zero spend → iROI N.A. (edge) | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-040 | missing COGS → GP N.A., not zero; spend still modeled | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-041 | cannibalization without valid target keeps pre-cannib GP, net N.A. | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-042 | break-even uplift makes net GP zero | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-043 | counterfactual discount (mode B): compares against habitual depth, not zero | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-044 | duration is inclusive days/7 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-045 | CONF-01 exact match with strong history → HIGH; reliability is independent of the source tier | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-046 | CONF-02 exact match but thin, concentrated, dispersed or stale history is NOT high confidence | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-047 | CONF-03 thresholds are configurable | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-048 | CONF-04 low-confidence economics never yield an automated APPROVE (capped at TEST) | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-049 | BE-01 basic and risk-adjusted break-even; the engine net GP at the displayed break-even is zero | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-050 | BE-02 habitual counterfactual break-even (negative when depth < habitual) and no break-even when promo GP/EU ≤ 0 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-051 | FMT-01 no negative zero; cents when whole dollars would hide the value; fractional EU for small volumes | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-052 | PORT-01 absolute and marginal outcomes are not pooled into one iROI; one universe for GP, spend and EU | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-053 | DATA-01 synthetic acceptance: 100 matched + 20 unmatched positive EU + 10 returned → 83.3333 %; signed net 110 EU | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-054 | DATA-01 duplicate financial records are counted as duplicates, never as extra matched volume | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-055 | DATA-01 a return-only cell never pushes coverage above 100 % (RC1: 143 %) | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-056 | DATA-01 no positive eligible volume → coverage N.A. and the confidence check fails (never imputed) | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-057 | num keeps missing as null, never 0 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-058 | fraction preserves sign and disambiguates percent points (V25 rate() defect) | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-059 | dates: ISO, dd/mm/yyyy (RD), Excel serial, epoch ms | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-060 | weekKey anchors to Monday regardless of input format | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-061 | inclusive duration days/7 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-062 | RD channel rules preserved; unmapped → null (Total Market only) | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-063 | EU per case = bottles × ml / 9000 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-064 | fiscal year July start | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-065 | stableHash deterministic and key-order independent | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-066 | one approval approves exactly one row | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-067 | non-compliant rows need an explicit commercial override; DATA REVIEW is never approvable | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-068 | re-approval / edit upserts same id without duplicating | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-069 | lab IDs are generated once and are immutable on re-save | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-070 | data/assumption change invalidates decided rows (STALE); drafts untouched | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-071 | portfolio uses one valid universe for GP and spend; planned spend separate | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-072 | Decision Policy: no cap by default; optional maximum discount | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-073 | economic recommendation order: data review → test(D) → redesign → policy/optimum → evidence → approve | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-074 | no guideline anywhere: a missing guideline can never produce DATA REVIEW or TEST | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-075 | assumption support: no extrapolation, LOW confidence rejected, above-range rejected | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-076 | optimizer: N.A. without evidence; optional cap and budget respected | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-077 | empty <si/> keeps shared-string indices; phonetic text excluded | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-078 | BW-style export parses: header row 8, "WC dd/mm/yyyy" week, carried labels, total row skipped | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-079 | week label variants | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-080 | V7 template formula rows (Promo_ID 0, Material 0, no SKU) are not promotions | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-081 | SALES-01 OLAP headers; volume and value emitted from one row; GSV/NSV blanks stay missing (volume-only) | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-082 | SALES-02 repeated Customer × SKU × Week rows in one file are summed once (pivot split), totals ignored | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-083 | SALES-03 missing value columns produce a diagnostic error listing accepted names | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-084 | size parsing: litres and millilitres | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-085 | units per case from Package Configuration | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-086 | BW SKU export parses from any sheet name; EU per case = bottles × ml / 9000 | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-087 | reversal only: positive + signed reversal = 800 (original sign preserved) | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-088 | Cases_Unique counted once per invoice = 10; repeated cases flagged none | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-089 | duplicate Record_ID removed; legitimate second condition kept | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-090 | unmapped customer and channel conflicts separated | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-091 | effective discount is spend/(cases×list price), distinct from max condition rate | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-092 | writer → reader round trip keeps types, blanks and special characters | PASS | evidence/rc2/test-logs/unit.tap |
+| UNIT-093 | reader rejects non-xlsx input with a clear error | PASS | evidence/rc2/test-logs/unit.tap |
+| INT-001 | CERT-FIN-01 golden plan, funding 100%: units, currency, scale, funding, GSV, other, COGS, spend, GP, iROI, break-even, forward buying, cannibalization, decision | PASS | evidence/rc2/test-logs/int.tap |
+| INT-002 | CERT-FIN-02 golden plan, funding 60%: funding base and every downstream metric | PASS | evidence/rc2/test-logs/int.tap |
+| INT-003 | CERT-FIN-03 P&L identities hold for every computable row (GSV − other − spend = NSV; NSV − COGS = promo GP; net GP bridge) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-004 | CERT-FIN-04 economics per SKU recovered exactly from history (FX on trade spend, K-USD scale, physical cases → EU) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-005 | CERT-FIN-09 scale check honours Price_Unit EU (DEF-25): every SKU GSV/EU equals its GSV list price/EU | PASS | evidence/rc2/test-logs/int.tap |
+| INT-006 | CERT-FIN-10 an explicit but unrecognised Volume_Unit is N.A. even when an import unit is set (DEF-26) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-007 | CERT-FIN-05 volume conversion golden cases (bottles, cases, EU, unknown unit → N.A.) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-008 | CERT-FIN-06 trade reconciliation: duplicates, reversals, gross, net, FX | PASS | evidence/rc2/test-logs/int.tap |
+| INT-009 | CERT-FIN-07 multi-file history: overlapping week counted once | PASS | evidence/rc2/test-logs/int.tap |
+| INT-010 | CERT-FIN-08 portfolio aggregation and counterfactual consistency (absolute vs marginal never pooled) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-011 | CERT-ANA-01 optimization modes A, B, C, D (evidence never fabricated) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-012 | CERT-ANA-02 evidence eligibility: observed response points (depth, n, median, IQR, confidence) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-013 | CERT-ANA-03 habitual promotion handling: habitual flag, habitual depth, clean baseline not identifiable | PASS | evidence/rc2/test-logs/int.tap |
+| INT-014 | CERT-ANA-04 economics confidence classification (HIGH / MEDIUM / LOW / INSUFFICIENT) and failed checks | PASS | evidence/rc2/test-logs/int.tap |
+| INT-015 | CERT-ANA-05 decision policy: cap, hurdle, evidence requirement, confidence cap | PASS | evidence/rc2/test-logs/int.tap |
+| INT-016 | CERT-ANA-06 financial sensitivity: break-even uplift by depth (absolute and vs habitual) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-017 | CERT-ANA-07 data review rows are never approvable and carry a reason | PASS | evidence/rc2/test-logs/int.tap |
+| INT-018 | UNITS-FIX-01 plan V8 declares Volume_Unit = Bottles on every row; no import-unit setting needed | PASS | evidence/rc2/test-logs/int.tap |
+| INT-019 | UNITS-FIX UNIT-001 (700 ml × 12) matches the independent oracle | PASS | evidence/rc2/test-logs/int.tap |
+| INT-020 | UNITS-FIX UNIT-002 (1000 ml × 12) matches the independent oracle | PASS | evidence/rc2/test-logs/int.tap |
+| INT-021 | UNITS-FIX UNIT-003 (375 ml × 24) matches the independent oracle | PASS | evidence/rc2/test-logs/int.tap |
+| INT-022 | UNITS-FIX UNIT-004 (200 ml × 48) matches the independent oracle | PASS | evidence/rc2/test-logs/int.tap |
+| INT-023 | UNITS-FIX UNIT-005 (750 ml × 6) matches the independent oracle | PASS | evidence/rc2/test-logs/int.tap |
+| INT-024 | UNITS-FIX-REC before/after reconciliation over the same eligible universe | PASS | evidence/rc2/test-logs/int.tap |
+| INT-025 | SPEND-REC-01 planned vs modeled spend bridge: sequential effects sum exactly; funding and discount explained; nothing forced | PASS | evidence/rc2/test-logs/int.tap |
+| INT-026 | ARCH-EQ-01 synthetic pack: consolidated Weekly Sales History ≡ legacy depletion + GSV/NSV (30 promotions, all financial fields) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-027 | ARCH-EQ-02 unit fixture (5 packs, bottles plan): consolidated ≡ legacy | PASS | evidence/rc2/test-logs/int.tap |
+| INT-028 | ARCH-EQ-03 the same sales file loaded twice is not double counted (overlap reported) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-029 | ARCH-EQ-04 sales and legacy loaded together: legacy overlap is ignored, not added | PASS | evidence/rc2/test-logs/int.tap |
+| INT-030 | ARCH-EQ-05 the application runs without any Promo Guideline input | PASS | evidence/rc2/test-logs/int.tap |
+| INT-031 | CONTRACT-01 v3 field list, order and types identical to RC1 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-032 | CONTRACT-02 approved universe, exclusions, precision, governance fields, formula injection, structure | PASS | evidence/rc2/test-logs/int.tap |
+| INT-033 | export contains only APPROVED rows on "Approved Plan"; test rows on separate sheet | PASS | evidence/rc2/test-logs/int.tap |
+| INT-034 | typed numeric cells: percentages are fractions, money numeric, blanks for N.A. | PASS | evidence/rc2/test-logs/int.tap |
+| INT-035 | SKU MAP alternative path parses (no SKU_MASTER sheet) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-036 | duplicate Promo_ID and blank baseline are reported, baseline stays null (not 0) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-037 | RC2 duplicate Promo_ID with different content: UIDs survive re-ordering of the rows | PASS | evidence/rc2/test-logs/int.tap |
+| INT-038 | BUG-01 acceptance: override + test survive navigation-equivalent re-renders; funding 50→60 + Load & Match → both STALE; snapshots kept; explicit re-decision | PASS | evidence/rc2/test-logs/int.tap |
+| INT-039 | BUG-01 re-import: reordered rows keep identity; removed rows are archived with their decision; new rows are DRAFT; returning rows need re-decision | PASS | evidence/rc2/test-logs/int.tap |
+| INT-040 | GOV-01 justification rules in the decision layer (no bypass) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-041 | all sources parsed with expected row counts (manifest.json) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-042 | historical engine reproduces oracle TEST-001 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-043 | historical engine reproduces oracle TEST-002 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-044 | historical engine reproduces oracle TEST-003 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-045 | historical engine reproduces oracle TEST-004 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-046 | historical engine reproduces oracle TEST-005 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-047 | historical engine reproduces oracle TEST-006 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-048 | historical engine reproduces oracle TEST-007 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-049 | historical engine reproduces oracle TEST-008 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-050 | historical engine reproduces oracle TEST-009 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-051 | historical engine reproduces oracle TEST-010 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-052 | historical engine reproduces oracle TEST-011 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-053 | historical engine reproduces oracle TEST-012 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-054 | historical engine reproduces oracle TEST-013 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-055 | historical engine reproduces oracle TEST-014 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-056 | historical engine reproduces oracle TEST-015 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-057 | historical engine reproduces oracle TEST-016 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-058 | historical engine reproduces oracle TEST-017 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-059 | historical engine reproduces oracle TEST-018 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-060 | historical engine reproduces oracle TEST-019 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-061 | historical engine reproduces oracle TEST-020 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-062 | historical engine reproduces oracle TEST-021 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-063 | historical engine reproduces oracle TEST-022 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-064 | historical engine reproduces oracle TEST-023 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-065 | historical engine reproduces oracle TEST-024 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-066 | historical engine reproduces oracle TEST-025 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-067 | historical engine reproduces oracle TEST-026 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-068 | historical engine reproduces oracle TEST-027 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-069 | historical engine reproduces oracle TEST-028 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-070 | historical engine reproduces oracle TEST-029 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-071 | historical engine reproduces oracle TEST-030 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-072 | economics derived from history equal the oracle inputs (GSV 120, other 10, COGS 60, funding 100, target GP 50) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-073 | missing financial history → tier 4 DATA REVIEW but spend still modeled (TEST-029) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-074 | missing COGS stays visible as DATA REVIEW, no other SKU COGS used (TEST-030) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-075 | cannibalization without target: pre-cannib GP kept, net N.A., approval blocked (TEST-005) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-076 | zero spend → iROI N.A. (TEST-001, TEST-006) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-077 | no Promo Guideline: 25% rows are judged on economics only (REDESIGN), never TEST/DATA REVIEW for a missing guideline | PASS | evidence/rc2/test-logs/int.tap |
+| INT-078 | optional Decision Policy maximum discount restores a cap (OPTIMIZE above it) without a guideline file | PASS | evidence/rc2/test-logs/int.tap |
+| INT-079 | APPROVE only where the commercial uplift is evidenced in history and net iROI clears hurdle | PASS | evidence/rc2/test-logs/int.tap |
+| INT-080 | habitual discount SKU: clean baseline not identifiable, flagged as habitual (kind 1, TEST-002) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-081 | baseline has no temporal leakage: future weeks cannot change it | PASS | evidence/rc2/test-logs/int.tap |
+| INT-082 | wrong GSV/NSV scale is detectable (K USD on absolute data inflates GSV/EU ×1000) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-083 | FX and funding move spend/economics consistently | PASS | evidence/rc2/test-logs/int.tap |
+| INT-084 | trade reconciliation on full file: no duplicates, all mapped, net = gross | PASS | evidence/rc2/test-logs/int.tap |
+| INT-085 | performance: 30 evaluations < 2 s | PASS | evidence/rc2/test-logs/int.tap |
+| INT-086 | blank plan baseline falls back to clean history × duration, labelled (no arbitrary value) | PASS | evidence/rc2/test-logs/int.tap |
+| INT-087 | cannibalized SKU accepted as code, "Label \| code" or exact label; specific reasons otherwise | PASS | evidence/rc2/test-logs/int.tap |
+| INT-088 | P0-UNITS-01 bottles → EU: 1,397 bottles × 700 ml / 9000 = 108.65555556 EU; expected 141.25222222 EU | PASS | evidence/rc2/test-logs/int.tap |
+| INT-089 | P0-UNITS-02 the old defect value (bottles read as cases = 1,303.86666667 EU) only appears when cases are declared | PASS | evidence/rc2/test-logs/int.tap |
+| INT-090 | P0-UNITS-03 Volume_Unit column overrides the import setting; EU input is not converted again | PASS | evidence/rc2/test-logs/int.tap |
+| INT-091 | P0-UNITS-04 no silent default: undeclared unit → baseline N.A. (DATA REVIEW), never history-substituted | PASS | evidence/rc2/test-logs/int.tap |
+| INT-092 | P0-UNITS-05 plan episode totals are never multiplied by duration | PASS | evidence/rc2/test-logs/int.tap |
+| INT-093 | P0-UNITS-06 Forward_Buying_Risk is qualitative by default (no giveback); numeric rate only under the legacy setting | PASS | evidence/rc2/test-logs/int.tap |
+| INT-094 | SKU mapping Package Configuration drives EU/case (priority over PRICE_MASTER) for plan cases and funding base | PASS | evidence/rc2/test-logs/int.tap |
+| INT-095 | trade coverage: weeks outside the Trade Spend window are never clean, and economics use covered weeks only | PASS | evidence/rc2/test-logs/int.tap |
+| INT-096 | CONF-INT-01 synthetic economics are HIGH confidence; stricter thresholds cap APPROVE at TEST without changing financials | PASS | evidence/rc2/test-logs/int.tap |
+| INT-097 | SENS-INT-01 feasibility without evidence: no response points invented; gap = assumption − break-even; habitual column | PASS | evidence/rc2/test-logs/int.tap |
+| INT-098 | READY-INT-01 missing record vs missing effective date vs failed mapping are distinguished | PASS | evidence/rc2/test-logs/int.tap |
+| INT-099 | PERF-01 model build + 30 evaluations on 4× history within budget | PASS | evidence/rc2/test-logs/int.tap |
+| INT-100 | PILOT-01 all 57 promotions equal the independent expectations at funding 50% | PASS | evidence/rc2/test-logs/int.tap |
+| INT-101 | PILOT-01 all 57 promotions equal the independent expectations at funding 60% | PASS | evidence/rc2/test-logs/int.tap |
+| INT-102 | PILOT-02 portfolio = Σ net GP / Σ modeled spend over the eligible universe; decision mix | PASS | evidence/rc2/test-logs/int.tap |
+| INT-103 | PILOT-03 lab workflow on the habitual SKU (mode B): effective counterfactual 8.7654 %, discount reduction, negative uplift, giveback | PASS | evidence/rc2/test-logs/int.tap |
+| INT-104 | PILOT-04 coverage with returns, reversals and unmatched sales; confidence classes | PASS | evidence/rc2/test-logs/int.tap |
+| INT-105 | legacy snapshot has 30 rows and no errors | PASS | evidence/rc2/test-logs/int.tap |
+| INT-106 | regression TEST-001 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-107 | regression TEST-002 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-108 | regression TEST-003 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-109 | regression TEST-004 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-110 | regression TEST-005 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-111 | regression TEST-006 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-112 | regression TEST-007 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-113 | regression TEST-008 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-114 | regression TEST-009 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-115 | regression TEST-010 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-116 | regression TEST-011 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-117 | regression TEST-012 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-118 | regression TEST-013 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-119 | regression TEST-014 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-120 | regression TEST-015 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-121 | regression TEST-016 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-122 | regression TEST-017 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-123 | regression TEST-018 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-124 | regression TEST-019 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-125 | regression TEST-020 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-126 | regression TEST-021 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-127 | regression TEST-022 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-128 | regression TEST-023 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-129 | regression TEST-024 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-130 | regression TEST-025 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-131 | regression TEST-026 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-132 | regression TEST-027 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-133 | regression TEST-028 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-134 | regression TEST-029 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-135 | regression TEST-030 | PASS | evidence/rc2/test-logs/int.tap |
+| INT-136 | UNITS-FIX-01 plan V8 declares Volume_Unit = Bottles on every row; no import-unit setting needed | PASS | evidence/rc2/test-logs/int.tap |
+| INT-137 | UNITS-FIX UNIT-001 (700 ml × 12) matches the independent oracle | PASS | evidence/rc2/test-logs/int.tap |
+| INT-138 | UNITS-FIX UNIT-002 (1000 ml × 12) matches the independent oracle | PASS | evidence/rc2/test-logs/int.tap |
+| INT-139 | UNITS-FIX UNIT-003 (375 ml × 24) matches the independent oracle | PASS | evidence/rc2/test-logs/int.tap |
+| INT-140 | UNITS-FIX UNIT-004 (200 ml × 48) matches the independent oracle | PASS | evidence/rc2/test-logs/int.tap |
+| INT-141 | UNITS-FIX UNIT-005 (750 ml × 6) matches the independent oracle | PASS | evidence/rc2/test-logs/int.tap |
+| INT-142 | UNITS-FIX-REC before/after reconciliation over the same eligible universe | PASS | evidence/rc2/test-logs/int.tap |
+| INT-143 | SPEND-REC-01 planned vs modeled spend bridge: sequential effects sum exactly; funding and discount explained; nothing forced | PASS | evidence/rc2/test-logs/int.tap |
+| E2E-001 | E2E-01 load error handling: missing required sources reported inline, no crash | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-002 | E2E-02 Load & Match with the synthetic pack; 30 rows; no console errors | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-003 | E2E-03 displayed values reconcile with the independent oracle | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-004 | E2E-04 single-row approval approves exactly one row | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-005 | E2E-05 open in Plan, slider edit → STALE, re-approve upserts same ID (no duplicate) | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-006 | E2E-06 scenario persists across navigation | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-007 | E2E-07 context change (SKU) detaches and resets baseline from clean history; Clear has no arbitrary baseline | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-008 | E2E-08 new lab scenario: TEST decision → authorize test (never counted as approved) | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-009 | E2E-09 approve remaining evidenced rows individually; Decision Home KPIs use one universe | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-010 | E2E-10 export Approved Plan XLSX (download) | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-011 | E2E-11 chart export SVG and PNG 2x/4x | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-012 | E2E-12 assumption change marks decided rows STALE; export disabled until re-approval | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-013 | E2E-13 closed loop: real PromoIQ V26.2 parser reads the SpendIQ export | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-014 | E2E-15 commercial override: cancel leaves the row untouched; confirm approves with breaches visible and exported | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-015 | E2E-14 no console errors across the session | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-016 | CERT-E2E-01 imports: V2 pack (7 core inputs, 2 Weekly Sales History files, Promo Memory) with production-style settings | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-017 | CERT-E2E-02 every plan row in the app equals the golden oracle (spend, net GP, iROI, break-even, decision) | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-018 | CERT-E2E-03 navigation across the four workspaces renders without errors | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-019 | CERT-E2E-04 individual approval (compliant) approves exactly one row; DATA REVIEW rows cannot be approved | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-020 | CERT-E2E-05 commercial override (OPTIMIZE row) records breaches and rationale; cancel leaves the row untouched | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-021 | CERT-E2E-06 controlled test authorization (TEST row) is never counted as approved | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-022 | CERT-E2E-07 rejection and reset | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-023 | CERT-E2E-08 scenario creation in the lab, modes A / B / C / D, against the golden modes | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-024 | CERT-E2E-09 editing an approved row → STALE; re-approval upserts the same ID | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-025 | CERT-E2E-10 stale approval invalidation on assumption change; export blocked until re-decided | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-026 | CERT-E2E-11 Decision Home: KPIs over the approved universe, lists by status, override visible | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-027 | CERT-E2E-12 XLSX export: Approved Plan sheet only APPROVED rows, golden values, test sheet separate | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-028 | CERT-E2E-13 no console or page errors across the certification session | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-029 | CL-01 PromoIQ ingests the actual SpendIQ V2 Approved Plan export (contract v3) | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-030 | CL-02 PromoIQ measurement on synthetic actuals: spend exact, baseline and incremental volume vs designed truth | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-031 | CL-03 PromoIQ Promo Memory export (download) is produced at the Channel × SKU × Period grain | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-032 | CL-04 SpendIQ ingests the PromoIQ Promo Memory: unmeasured economics stay N.A. (never 0), measured volume kept | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-033 | CL-05 measured Promo Memory (SpendIQ format) reaches the evaluation as context only | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-034 | EXP-01 opening an existing promotion preserves Commercial Planned Spend and shows the spend reconciliation | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-035 | EXP-02 break-even explained reconciles with the engine (net GP at break-even = $0) | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-036 | EXP-03 no evidence: feasibility table + annotated chart, no fabricated curve | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-037 | EXP-04 economics confidence panel separates tier from reliability | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-038 | EXP-05 data readiness reports promotions, planned spend, SKUs, channels and categorized causes | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-039 | EXP-06 no negative-zero labels anywhere (results, lab, decision home) | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-040 | EXP-07 absolute and marginal (habitual) outcomes are not pooled into one iROI | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-041 | RC2-01 [steps 1-3] load the synthetic pilot, validate data readiness, review the portfolio | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-042 | RC2-02 [steps 4-5] UX-02 sort by Net GP (asc/desc, N.A. last), sort by iROI/spend/depth/period, filter recommendations | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-043 | RC2-03 [steps 6-10] habitual promotion in the lab: UX-01 effective counterfactual, discount reduction, negative uplift, giveback, BUG-02 reconciliation | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-044 | RC2-04 [steps 11-13] authorize the edited test; GOV-01 override validation in the UI; Decision Home segregation (UX-03) | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-045 | RC2-05 [steps 14-16] BUG-01: funding 50%→60% + Load & Match → both decisions STALE, snapshots and edits preserved, approved totals exclude them | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-046 | RC2-06 [step 17] restore 50% → no automatic re-approval; explicit re-approval of one; idempotent Load & Match preserves it | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-047 | RC2-07 UX-02 decisions after sorting / filtering touch only the intended UID; reset keeps decisions | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-048 | RC2-08 failed import keeps the last valid state | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-049 | RC2-09 [steps 18-20] export the Approved Plan; programmatic validation; TEST and STALE excluded; KPIs = exported universe | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-050 | RC2-11 UX-03 sticky header never hides the workspace title (1280/1440/1920 px, zoom 100/125/150 %), after navigating from a scrolled page | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-051 | RC2-10 no console or page errors in the pilot session | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-052 | SEC-01 hostile strings in plan / SKU master / guideline are rendered inert | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-053 | SEC-02 no network requests; CSP blocks fetch and external resources | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-054 | UNITS-E2E-01 legacy plan without Volume_Unit is rejected until the import unit is selected | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-055 | UNITS-E2E-02 V8 plan in bottles: 1,397 bottles × 700 ml → 108.66 EU, expected 141.25 EU, lineage shown | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-056 | PS-01 large file: 4× synthetic history in one workbook loads within budget | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-057 | PS-02 multi-file: the same history split in 4 workbooks gives identical results | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-058 | PS-03 memory: 5 consecutive Load & Match cycles do not accumulate heap | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-059 | PS-04 offline: network disabled; V2 load, approval and XLSX export work | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-060 | PS-05 egress: CDP network log over a full session shows only file:/data:/blob:; static scan clean | PASS | evidence/rc2/test-logs/e2e.tap |
+| E2E-061 | PS-06 browser compatibility: engine recorded, required APIs present | PASS | evidence/rc2/test-logs/e2e.tap |
+
+Additional evidence:
+- `evidence/rc2/pilot_workflow_evidence.json` (20 steps);
+- `evidence/rc2/pilot_engine_comparison.json`;
+- `evidence/rc2/contract_v3_validation.json`;
+- `evidence/rc2/header_layout.json`;
+- `evidence/rc2/performance_rc1_vs_rc2.json`;
+- `evidence/rc2/release_verification.json`;
+- screenshots `evidence/rc2/*.png`.
 <!-- QA:END -->
 
 ## Known limitations

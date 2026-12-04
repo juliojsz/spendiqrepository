@@ -1,0 +1,352 @@
+{
+ "executedUtc": "2026-12-04T16:45:03.490Z",
+ "environment": {
+  "os": "Linux 6.18.44-fc-v1252",
+  "cpus": 4,
+  "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "memGB": 16,
+  "node": "v22.23.5",
+  "chromium": "158.0.8127.36"
+ },
+ "runs": 3,
+ "workloads": {
+  "pilot": {
+   "label": "RC2 pilot pack (57 promotions, 2 history files)",
+   "summary": {
+    "RC1": {
+     "initialLoadMs": 31,
+     "loadMatchMs": 1313,
+     "sliderMs": 2.3,
+     "filterMs": 4,
+     "sortMs": null,
+     "decisionHomeMs": 0.5,
+     "exportMs": 3.8,
+     "heapMB": 4,
+     "stable": true,
+     "documentListeners": [
+      1,
+      1,
+      1
+     ]
+    },
+    "RC2": {
+     "initialLoadMs": 36,
+     "loadMatchMs": 1297,
+     "sliderMs": 2.3,
+     "filterMs": 6.8,
+     "sortMs": 12.1,
+     "decisionHomeMs": 11,
+     "exportMs": 12.6,
+     "heapMB": 4,
+     "stable": true,
+     "documentListeners": [
+      2,
+      2,
+      2
+     ]
+    }
+   },
+   "raw": {
+    "RC1": [
+     {
+      "initialLoadMs": 48,
+      "loadMatchMs": 1259,
+      "rows": 57,
+      "sliderMs": 2.2000000001862645,
+      "filterMs": 4,
+      "sortMs": null,
+      "approvals": 12,
+      "decisionHomeMs": 0.40000000037252903,
+      "exportMs": 3.7999999998137355,
+      "repeatLoadMatchMs": [
+       1269,
+       570,
+       524
+      ],
+      "registryBefore": 57,
+      "registryAfter": 57,
+      "rowsAfterRepeats": 57,
+      "heapMB": 4,
+      "documentListeners": 1
+     },
+     {
+      "initialLoadMs": 30,
+      "loadMatchMs": 1313,
+      "rows": 57,
+      "sliderMs": 2.3000000002793968,
+      "filterMs": 4.2999999998137355,
+      "sortMs": null,
+      "approvals": 12,
+      "decisionHomeMs": 0.7000000001862645,
+      "exportMs": 4.7000000001862645,
+      "repeatLoadMatchMs": [
+       1303,
+       298,
+       232
+      ],
+      "registryBefore": 57,
+      "registryAfter": 57,
+      "rowsAfterRepeats": 57,
+      "heapMB": 4,
+      "documentListeners": 1
+     },
+     {
+      "initialLoadMs": 31,
+      "loadMatchMs": 1327,
+      "rows": 57,
+      "sliderMs": 2.6999999997206032,
+      "filterMs": 3.900000000372529,
+      "sortMs": null,
+      "approvals": 12,
+      "decisionHomeMs": 0.5,
+      "exportMs": 3.3000000002793968,
+      "repeatLoadMatchMs": [
+       1330,
+       209,
+       195
+      ],
+      "registryBefore": 57,
+      "registryAfter": 57,
+      "rowsAfterRepeats": 57,
+      "heapMB": 4,
+      "documentListeners": 1
+     }
+    ],
+    "RC2": [
+     {
+      "initialLoadMs": 37,
+      "loadMatchMs": 1327,
+      "rows": 57,
+      "sliderMs": 2.3000000002793968,
+      "filterMs": 7.399999999906868,
+      "sortMs": 12.100000000093132,
+      "approvals": 12,
+      "decisionHomeMs": 9.099999999627471,
+      "exportMs": 12.599999999627471,
+      "repeatLoadMatchMs": [
+       229,
+       1369,
+       202
+      ],
+      "registryBefore": 57,
+      "registryAfter": 57,
+      "rowsAfterRepeats": 57,
+      "heapMB": 4,
+      "documentListeners": 2
+     },
+     {
+      "initialLoadMs": 36,
+      "loadMatchMs": 232,
+      "rows": 57,
+      "sliderMs": 2.2000000001862645,
+      "filterMs": 4.600000000093132,
+      "sortMs": 9.600000000093132,
+      "approvals": 12,
+      "decisionHomeMs": 11,
+      "exportMs": 6.599999999627471,
+      "repeatLoadMatchMs": [
+       204,
+       187,
+       182
+      ],
+      "registryBefore": 57,
+      "registryAfter": 57,
+      "rowsAfterRepeats": 57,
+      "heapMB": 4,
+      "documentListeners": 2
+     },
+     {
+      "initialLoadMs": 33,
+      "loadMatchMs": 1297,
+      "rows": 57,
+      "sliderMs": 3.6000000000931323,
+      "filterMs": 6.7999999998137355,
+      "sortMs": 13,
+      "approvals": 12,
+      "decisionHomeMs": 13.399999999906868,
+      "exportMs": 15.899999999906868,
+      "repeatLoadMatchMs": [
+       230,
+       218,
+       179
+      ],
+      "registryBefore": 57,
+      "registryAfter": 57,
+      "rowsAfterRepeats": 57,
+      "heapMB": 4,
+      "documentListeners": 2
+     }
+    ]
+   }
+  },
+  "large": {
+   "label": "Pack V1 masters + 4× history in one workbook (224,640 rows, 182 MB)",
+   "summary": {
+    "RC1": {
+     "initialLoadMs": 32,
+     "loadMatchMs": 4168,
+     "sliderMs": 2.6,
+     "filterMs": 7.8,
+     "sortMs": null,
+     "decisionHomeMs": 0.7,
+     "exportMs": 5,
+     "heapMB": 48,
+     "stable": true,
+     "documentListeners": [
+      1,
+      1,
+      1
+     ]
+    },
+    "RC2": {
+     "initialLoadMs": 37,
+     "loadMatchMs": 4009,
+     "sliderMs": 2.6,
+     "filterMs": 6.1,
+     "sortMs": 6.2,
+     "decisionHomeMs": 7.9,
+     "exportMs": 5.8,
+     "heapMB": 48,
+     "stable": true,
+     "documentListeners": [
+      2,
+      2,
+      2
+     ]
+    }
+   },
+   "raw": {
+    "RC1": [
+     {
+      "initialLoadMs": 28,
+      "loadMatchMs": 4168,
+      "rows": 30,
+      "sliderMs": 2.5,
+      "filterMs": 7.800000000279397,
+      "sortMs": null,
+      "approvals": 4,
+      "decisionHomeMs": 1,
+      "exportMs": 5.699999999720603,
+      "repeatLoadMatchMs": [
+       4039,
+       2847,
+       3022
+      ],
+      "registryBefore": 30,
+      "registryAfter": 30,
+      "rowsAfterRepeats": 30,
+      "heapMB": 48,
+      "documentListeners": 1
+     },
+     {
+      "initialLoadMs": 32,
+      "loadMatchMs": 3979,
+      "rows": 30,
+      "sliderMs": 2.599999999627471,
+      "filterMs": 8,
+      "sortMs": null,
+      "approvals": 4,
+      "decisionHomeMs": 0.7000000001862645,
+      "exportMs": 4,
+      "repeatLoadMatchMs": [
+       4067,
+       2977,
+       3295
+      ],
+      "registryBefore": 30,
+      "registryAfter": 30,
+      "rowsAfterRepeats": 30,
+      "heapMB": 48,
+      "documentListeners": 1
+     },
+     {
+      "initialLoadMs": 38,
+      "loadMatchMs": 4296,
+      "rows": 30,
+      "sliderMs": 2.7000000001862645,
+      "filterMs": 6.100000000093132,
+      "sortMs": null,
+      "approvals": 4,
+      "decisionHomeMs": 0.6000000000931323,
+      "exportMs": 5,
+      "repeatLoadMatchMs": [
+       3987,
+       3001,
+       3039
+      ],
+      "registryBefore": 30,
+      "registryAfter": 30,
+      "rowsAfterRepeats": 30,
+      "heapMB": 48,
+      "documentListeners": 1
+     }
+    ],
+    "RC2": [
+     {
+      "initialLoadMs": 38,
+      "loadMatchMs": 4009,
+      "rows": 30,
+      "sliderMs": 2.3999999999068677,
+      "filterMs": 6,
+      "sortMs": 6.2000000001862645,
+      "approvals": 4,
+      "decisionHomeMs": 7.900000000372529,
+      "exportMs": 6,
+      "repeatLoadMatchMs": [
+       3073,
+       3138,
+       3256
+      ],
+      "registryBefore": 30,
+      "registryAfter": 30,
+      "rowsAfterRepeats": 30,
+      "heapMB": 48,
+      "documentListeners": 2
+     },
+     {
+      "initialLoadMs": 37,
+      "loadMatchMs": 3305,
+      "rows": 30,
+      "sliderMs": 2.6000000000931323,
+      "filterMs": 6.100000000093132,
+      "sortMs": 6.2000000001862645,
+      "approvals": 4,
+      "decisionHomeMs": 4.100000000093132,
+      "exportMs": 5.7999999998137355,
+      "repeatLoadMatchMs": [
+       3037,
+       3242,
+       4370
+      ],
+      "registryBefore": 30,
+      "registryAfter": 30,
+      "rowsAfterRepeats": 30,
+      "heapMB": 48,
+      "documentListeners": 2
+     },
+     {
+      "initialLoadMs": 37,
+      "loadMatchMs": 4505,
+      "rows": 30,
+      "sliderMs": 4.5,
+      "filterMs": 10.200000000186265,
+      "sortMs": 10.300000000279397,
+      "approvals": 4,
+      "decisionHomeMs": 9,
+      "exportMs": 5.100000000093132,
+      "repeatLoadMatchMs": [
+       3332,
+       4340,
+       3198
+      ],
+      "registryBefore": 30,
+      "registryAfter": 30,
+      "rowsAfterRepeats": 30,
+      "heapMB": 48,
+      "documentListeners": 2
+     }
+    ]
+   }
+  }
+ }
+}

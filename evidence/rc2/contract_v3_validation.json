@@ -1,0 +1,186 @@
+{
+ "contract": "SPENDIQ-PROMOIQ-APPROVED-PLAN v3",
+ "engine": "SpendIQ 1.0.0-rc.2",
+ "checks": [
+  {
+   "name": "same number of fields",
+   "pass": true,
+   "detail": "63 vs 63"
+  },
+  {
+   "name": "same headers, order and types",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-019 stale",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "sheet names",
+   "pass": true,
+   "detail": "Approved Plan|Test Authorized (NOT APPROVED)|Read Me"
+  },
+  {
+   "name": "sheet names valid for Excel",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "only APPROVED rows",
+   "pass": true,
+   "detail": "PIL-001,PIL-003,PIL-010"
+  },
+  {
+   "name": "TEST / STALE / REJECTED / DRAFT excluded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "test sheet holds only TEST AUTHORIZED",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-001 spend full precision",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-001 GP full precision",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-001 iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-001 counterfactual",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-001 recommendation preserved",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-001 versions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-001 approval timestamp",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-003 spend full precision",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-003 GP full precision",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-003 iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-003 counterfactual",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-003 recommendation preserved",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-003 versions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-003 approval timestamp",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-010 spend full precision",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-010 GP full precision",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-010 iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-010 counterfactual",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-010 recommendation preserved",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-010 versions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PIL-010 approval timestamp",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "effective habitual counterfactual exported exactly (8.7654 %)",
+   "pass": true,
+   "detail": "0.087654"
+  },
+  {
+   "name": "signed (negative) break-even exported",
+   "pass": true,
+   "detail": "-0.01844962138084627"
+  },
+  {
+   "name": "override justification exported verbatim",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "approval type",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no formula cells anywhere (user text can never execute)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "workbook parts present",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "approved KPI iROI = Σ GP / Σ spend of the exported rows (not an average of row iROIs)",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,8028 @@
+{
+ "comparisons": 1337,
+ "failed": 0,
+ "log": [
+  {
+   "label": "PIL-001 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 uplift @50%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 vol @50%",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 spend @50%",
+   "expected": 1404,
+   "actual": 1404,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 netGP @50%",
+   "expected": 2736,
+   "actual": 2736.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 netIroi @50%",
+   "expected": 1.9487179487179487,
+   "actual": 1.9487179487179513,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 beUplift @50%",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 decision @50%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-002 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 uplift @50%",
+   "expected": 0.45,
+   "actual": 0.45,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 vol @50%",
+   "expected": 174,
+   "actual": 174,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 spend @50%",
+   "expected": 1566,
+   "actual": 1566,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 netGP @50%",
+   "expected": 4644,
+   "actual": 4644.000000000004,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 netIroi @50%",
+   "expected": 2.9655172413793105,
+   "actual": 2.9655172413793127,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 beUplift @50%",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-003 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 uplift @50%",
+   "expected": 0.4,
+   "actual": 0.4,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 discount @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 vol @50%",
+   "expected": 168,
+   "actual": 168,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 spend @50%",
+   "expected": 2016,
+   "actual": 2016,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 netGP @50%",
+   "expected": 3504,
+   "actual": 3504.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 netIroi @50%",
+   "expected": 1.7380952380952381,
+   "actual": 1.73809523809524,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 beUplift @50%",
+   "expected": 0.11650485436893204,
+   "actual": 0.1165048543689319,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 decision @50%",
+   "expected": "OPTIMIZE",
+   "actual": "OPTIMIZE",
+   "pass": true
+  },
+  {
+   "label": "PIL-004 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 uplift @50%",
+   "expected": 0.18,
+   "actual": 0.18,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 vol @50%",
+   "expected": 141.6,
+   "actual": 141.6,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 spend @50%",
+   "expected": 849.6,
+   "actual": 849.6,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 netGP @50%",
+   "expected": 1634.3999999999996,
+   "actual": 1634.4000000000015,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 netIroi @50%",
+   "expected": 1.9237288135593216,
+   "actual": 1.9237288135593238,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 beUplift @50%",
+   "expected": 0.05504587155963303,
+   "actual": 0.05504587155963297,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 decision @50%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-005 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 uplift @50%",
+   "expected": 0.086906,
+   "actual": 0.086906,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 vol @50%",
+   "expected": 130.42872,
+   "actual": 130.42872,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 spend @50%",
+   "expected": 1173.85848,
+   "actual": 1173.85848,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 netGP @50%",
+   "expected": 25.444320000000516,
+   "actual": 25.444320000000516,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 netIroi @50%",
+   "expected": 0.02167579860223058,
+   "actual": 0.02167579860223058,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 beUplift @50%",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 decision @50%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-006 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 uplift @50%",
+   "expected": -0.05,
+   "actual": -0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 vol @50%",
+   "expected": 114,
+   "actual": 114,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 spend @50%",
+   "expected": 1026,
+   "actual": 1026,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 netGP @50%",
+   "expected": -1716,
+   "actual": -1716.0000000000018,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 netIroi @50%",
+   "expected": -1.672514619883041,
+   "actual": -1.6725146198830427,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 beUplift @50%",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-007 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 uplift @50%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 vol @50%",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 spend @50%",
+   "expected": 1404,
+   "actual": 1404,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 netGP @50%",
+   "expected": 1080,
+   "actual": 1080.0000000000027,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 netIroi @50%",
+   "expected": 0.7692307692307693,
+   "actual": 0.7692307692307712,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 beUplift @50%",
+   "expected": 0.15,
+   "actual": 0.1499999999999998,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 decision @50%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-008 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 uplift @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 vol @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 spend @50%",
+   "expected": 720,
+   "actual": 720,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 netGP @50%",
+   "expected": 1580,
+   "actual": 1580,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 netIroi @50%",
+   "expected": 2.1944444444444446,
+   "actual": 2.1944444444444446,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 beUplift @50%",
+   "expected": 0.05504587155963303,
+   "actual": 0.05504587155963303,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-009 baselineEU @50%",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 uplift @50%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 vol @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 spend @50%",
+   "expected": 300,
+   "actual": 300,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 netGP @50%",
+   "expected": 850,
+   "actual": 850,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 netIroi @50%",
+   "expected": 2.8333333333333335,
+   "actual": 2.8333333333333335,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 beUplift @50%",
+   "expected": 0.05504587155963303,
+   "actual": 0.05504587155963303,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-010 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 uplift @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 fundingBase @50%",
+   "expected": 55,
+   "actual": 55,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 vol @50%",
+   "expected": 114.99999999999999,
+   "actual": 114.99999999999999,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 spend @50%",
+   "expected": 632.5,
+   "actual": 632.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 netGP @50%",
+   "expected": 1092.4999999999982,
+   "actual": 1092.4999999999945,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 netIroi @50%",
+   "expected": 1.7272727272727244,
+   "actual": 1.7272727272727186,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 beUplift @50%",
+   "expected": 0.0502283105022831,
+   "actual": 0.050228310502283206,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-011 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 uplift @50%",
+   "expected": -0.02,
+   "actual": -0.02,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 discount @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 fundingBase @50%",
+   "expected": 55,
+   "actual": 55,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 vol @50%",
+   "expected": 98,
+   "actual": 98,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 spend @50%",
+   "expected": 269.5,
+   "actual": 269.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 netGP @50%",
+   "expected": -499.5,
+   "actual": -499.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 netIroi @50%",
+   "expected": -1.8534322820037106,
+   "actual": -1.8534322820037106,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 beUplift @50%",
+   "expected": 0.024498886414253896,
+   "actual": 0.024498886414253948,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-012 baselineEU @50%",
+   "expected": 56,
+   "actual": 56,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 uplift @50%",
+   "expected": 0.35,
+   "actual": 0.35,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 fundingBase @50%",
+   "expected": 128.57142857142856,
+   "actual": 128.57142857142856,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 vol @50%",
+   "expected": 75.60000000000001,
+   "actual": 75.60000000000001,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 spend @50%",
+   "expected": 972,
+   "actual": 972,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 netGP @50%",
+   "expected": 1478,
+   "actual": 1478.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 netIroi @50%",
+   "expected": 1.5205761316872428,
+   "actual": 1.5205761316872466,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 beUplift @50%",
+   "expected": 0.11464968152866246,
+   "actual": 0.11464968152866228,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-013 baselineEU @50%",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 uplift @50%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 fundingBase @50%",
+   "expected": 75,
+   "actual": 75,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 vol @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 spend @50%",
+   "expected": 375,
+   "actual": 375,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 netGP @50%",
+   "expected": 1025,
+   "actual": 1024.999999999999,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 netIroi @50%",
+   "expected": 2.7333333333333334,
+   "actual": 2.7333333333333307,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 beUplift @50%",
+   "expected": 0.05660377358490566,
+   "actual": 0.05660377358490568,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-014 baselineEU @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 uplift @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 discount @50%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 fundingBase @50%",
+   "expected": 70,
+   "actual": 70,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 vol @50%",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 spend @50%",
+   "expected": 1155,
+   "actual": 1155,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 netGP @50%",
+   "expected": -465,
+   "actual": -465,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 netIroi @50%",
+   "expected": -0.4025974025974026,
+   "actual": -0.4025974025974026,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 beUplift @50%",
+   "expected": 0.1794871794871795,
+   "actual": 0.1794871794871795,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-015 baselineEU @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 uplift @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 discount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 fundingBase @50%",
+   "expected": 70,
+   "actual": 70,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 vol @50%",
+   "expected": 63,
+   "actual": 63,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 spend @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 netGP @50%",
+   "expected": 345,
+   "actual": 345,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 netIroi @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 beUplift @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-016 baselineEU @50%",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 uplift @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 fundingBase @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 vol @50%",
+   "expected": 12,
+   "actual": 12,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 spend @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 netGP @50%",
+   "expected": 150,
+   "actual": 150,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 netIroi @50%",
+   "expected": 2.5,
+   "actual": 2.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 beUplift @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-017 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 uplift @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 fundingBase @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 vol @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 spend @50%",
+   "expected": 600,
+   "actual": 600,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 netGP @50%",
+   "expected": 1500,
+   "actual": 1500,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 netIroi @50%",
+   "expected": 2.5,
+   "actual": 2.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 beUplift @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-018 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 uplift @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 discount @50%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 fundingBase @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 vol @50%",
+   "expected": 105,
+   "actual": 105,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 spend @50%",
+   "expected": 1575,
+   "actual": 1575,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 netGP @50%",
+   "expected": -1050,
+   "actual": -1050,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 netIroi @50%",
+   "expected": -0.6666666666666666,
+   "actual": -0.6666666666666666,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 beUplift @50%",
+   "expected": 0.16666666666666666,
+   "actual": 0.16666666666666666,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-019 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 uplift @50%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 vol @50%",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 spend @50%",
+   "expected": 1404,
+   "actual": 1404,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 netGP @50%",
+   "expected": 2736,
+   "actual": 2736.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 netIroi @50%",
+   "expected": 1.9487179487179487,
+   "actual": 1.9487179487179513,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 beUplift @50%",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 decision @50%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-020 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 uplift @50%",
+   "expected": 0.45,
+   "actual": 0.45,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 vol @50%",
+   "expected": 174,
+   "actual": 174,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 spend @50%",
+   "expected": 1566,
+   "actual": 1566,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 netGP @50%",
+   "expected": 4644,
+   "actual": 4644.000000000004,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 netIroi @50%",
+   "expected": 2.9655172413793105,
+   "actual": 2.9655172413793127,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 beUplift @50%",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-021 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 uplift @50%",
+   "expected": 0.4,
+   "actual": 0.4,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 discount @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 vol @50%",
+   "expected": 168,
+   "actual": 168,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 spend @50%",
+   "expected": 2016,
+   "actual": 2016,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 netGP @50%",
+   "expected": 3504,
+   "actual": 3504.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 netIroi @50%",
+   "expected": 1.7380952380952381,
+   "actual": 1.73809523809524,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 beUplift @50%",
+   "expected": 0.11650485436893204,
+   "actual": 0.1165048543689319,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 decision @50%",
+   "expected": "OPTIMIZE",
+   "actual": "OPTIMIZE",
+   "pass": true
+  },
+  {
+   "label": "PIL-022 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 uplift @50%",
+   "expected": 0.18,
+   "actual": 0.18,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 vol @50%",
+   "expected": 141.6,
+   "actual": 141.6,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 spend @50%",
+   "expected": 849.6,
+   "actual": 849.6,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 netGP @50%",
+   "expected": 1634.3999999999996,
+   "actual": 1634.4000000000015,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 netIroi @50%",
+   "expected": 1.9237288135593216,
+   "actual": 1.9237288135593238,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 beUplift @50%",
+   "expected": 0.05504587155963303,
+   "actual": 0.05504587155963297,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 decision @50%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-023 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 uplift @50%",
+   "expected": 0.086906,
+   "actual": 0.086906,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 vol @50%",
+   "expected": 130.42872,
+   "actual": 130.42872,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 spend @50%",
+   "expected": 1173.85848,
+   "actual": 1173.85848,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 netGP @50%",
+   "expected": 25.444320000000516,
+   "actual": 25.444320000000516,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 netIroi @50%",
+   "expected": 0.02167579860223058,
+   "actual": 0.02167579860223058,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 beUplift @50%",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 decision @50%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-024 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 uplift @50%",
+   "expected": -0.05,
+   "actual": -0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 vol @50%",
+   "expected": 114,
+   "actual": 114,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 spend @50%",
+   "expected": 1026,
+   "actual": 1026,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 netGP @50%",
+   "expected": -1716,
+   "actual": -1716.0000000000018,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 netIroi @50%",
+   "expected": -1.672514619883041,
+   "actual": -1.6725146198830427,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 beUplift @50%",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-025 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 uplift @50%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 vol @50%",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 spend @50%",
+   "expected": 1404,
+   "actual": 1404,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 netGP @50%",
+   "expected": 1080,
+   "actual": 1080.0000000000027,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 netIroi @50%",
+   "expected": 0.7692307692307693,
+   "actual": 0.7692307692307712,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 beUplift @50%",
+   "expected": 0.15,
+   "actual": 0.1499999999999998,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 decision @50%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-026 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 uplift @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 vol @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 spend @50%",
+   "expected": 720,
+   "actual": 720,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 netGP @50%",
+   "expected": 1580,
+   "actual": 1580,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 netIroi @50%",
+   "expected": 2.1944444444444446,
+   "actual": 2.1944444444444446,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 beUplift @50%",
+   "expected": 0.05504587155963303,
+   "actual": 0.05504587155963303,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-027 baselineEU @50%",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 uplift @50%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 vol @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 spend @50%",
+   "expected": 300,
+   "actual": 300,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 netGP @50%",
+   "expected": 850,
+   "actual": 850,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 netIroi @50%",
+   "expected": 2.8333333333333335,
+   "actual": 2.8333333333333335,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 beUplift @50%",
+   "expected": 0.05504587155963303,
+   "actual": 0.05504587155963303,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-028 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 uplift @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 fundingBase @50%",
+   "expected": 55,
+   "actual": 55,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 vol @50%",
+   "expected": 114.99999999999999,
+   "actual": 114.99999999999999,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 spend @50%",
+   "expected": 632.5,
+   "actual": 632.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 netGP @50%",
+   "expected": 1092.4999999999982,
+   "actual": 1092.4999999999945,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 netIroi @50%",
+   "expected": 1.7272727272727244,
+   "actual": 1.7272727272727186,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 beUplift @50%",
+   "expected": 0.0502283105022831,
+   "actual": 0.050228310502283206,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-029 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 uplift @50%",
+   "expected": -0.02,
+   "actual": -0.02,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 discount @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 fundingBase @50%",
+   "expected": 55,
+   "actual": 55,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 vol @50%",
+   "expected": 98,
+   "actual": 98,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 spend @50%",
+   "expected": 269.5,
+   "actual": 269.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 netGP @50%",
+   "expected": -499.5,
+   "actual": -499.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 netIroi @50%",
+   "expected": -1.8534322820037106,
+   "actual": -1.8534322820037106,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 beUplift @50%",
+   "expected": 0.024498886414253896,
+   "actual": 0.024498886414253948,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-030 baselineEU @50%",
+   "expected": 56,
+   "actual": 56,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 uplift @50%",
+   "expected": 0.35,
+   "actual": 0.35,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 fundingBase @50%",
+   "expected": 128.57142857142856,
+   "actual": 128.57142857142856,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 vol @50%",
+   "expected": 75.60000000000001,
+   "actual": 75.60000000000001,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 spend @50%",
+   "expected": 972,
+   "actual": 972,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 netGP @50%",
+   "expected": 1478,
+   "actual": 1478.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 netIroi @50%",
+   "expected": 1.5205761316872428,
+   "actual": 1.5205761316872466,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 beUplift @50%",
+   "expected": 0.11464968152866246,
+   "actual": 0.11464968152866228,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-031 baselineEU @50%",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 uplift @50%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 fundingBase @50%",
+   "expected": 75,
+   "actual": 75,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 vol @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 spend @50%",
+   "expected": 375,
+   "actual": 375,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 netGP @50%",
+   "expected": 1025,
+   "actual": 1024.999999999999,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 netIroi @50%",
+   "expected": 2.7333333333333334,
+   "actual": 2.7333333333333307,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 beUplift @50%",
+   "expected": 0.05660377358490566,
+   "actual": 0.05660377358490568,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-032 baselineEU @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 uplift @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 discount @50%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 fundingBase @50%",
+   "expected": 70,
+   "actual": 70,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 vol @50%",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 spend @50%",
+   "expected": 1155,
+   "actual": 1155,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 netGP @50%",
+   "expected": -465,
+   "actual": -465,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 netIroi @50%",
+   "expected": -0.4025974025974026,
+   "actual": -0.4025974025974026,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 beUplift @50%",
+   "expected": 0.1794871794871795,
+   "actual": 0.1794871794871795,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-033 baselineEU @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 uplift @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 discount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 fundingBase @50%",
+   "expected": 70,
+   "actual": 70,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 vol @50%",
+   "expected": 63,
+   "actual": 63,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 spend @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 netGP @50%",
+   "expected": 345,
+   "actual": 345,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 netIroi @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 beUplift @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-034 baselineEU @50%",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 uplift @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 fundingBase @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 vol @50%",
+   "expected": 12,
+   "actual": 12,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 spend @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 netGP @50%",
+   "expected": 150,
+   "actual": 150,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 netIroi @50%",
+   "expected": 2.5,
+   "actual": 2.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 beUplift @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-035 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 uplift @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 fundingBase @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 vol @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 spend @50%",
+   "expected": 600,
+   "actual": 600,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 netGP @50%",
+   "expected": 1500,
+   "actual": 1500,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 netIroi @50%",
+   "expected": 2.5,
+   "actual": 2.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 beUplift @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-036 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 uplift @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 discount @50%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 fundingBase @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 vol @50%",
+   "expected": 105,
+   "actual": 105,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 spend @50%",
+   "expected": 1575,
+   "actual": 1575,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 netGP @50%",
+   "expected": -1050,
+   "actual": -1050,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 netIroi @50%",
+   "expected": -0.6666666666666666,
+   "actual": -0.6666666666666666,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 beUplift @50%",
+   "expected": 0.16666666666666666,
+   "actual": 0.16666666666666666,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-037 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 uplift @50%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 vol @50%",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 spend @50%",
+   "expected": 1404,
+   "actual": 1404,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 netGP @50%",
+   "expected": 2736,
+   "actual": 2736.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 netIroi @50%",
+   "expected": 1.9487179487179487,
+   "actual": 1.9487179487179513,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 beUplift @50%",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 decision @50%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-038 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 uplift @50%",
+   "expected": 0.45,
+   "actual": 0.45,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 vol @50%",
+   "expected": 174,
+   "actual": 174,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 spend @50%",
+   "expected": 1566,
+   "actual": 1566,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 netGP @50%",
+   "expected": 4644,
+   "actual": 4644.000000000004,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 netIroi @50%",
+   "expected": 2.9655172413793105,
+   "actual": 2.9655172413793127,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 beUplift @50%",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-039 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 uplift @50%",
+   "expected": 0.4,
+   "actual": 0.4,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 discount @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 vol @50%",
+   "expected": 168,
+   "actual": 168,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 spend @50%",
+   "expected": 2016,
+   "actual": 2016,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 netGP @50%",
+   "expected": 3504,
+   "actual": 3504.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 netIroi @50%",
+   "expected": 1.7380952380952381,
+   "actual": 1.73809523809524,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 beUplift @50%",
+   "expected": 0.11650485436893204,
+   "actual": 0.1165048543689319,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 decision @50%",
+   "expected": "OPTIMIZE",
+   "actual": "OPTIMIZE",
+   "pass": true
+  },
+  {
+   "label": "PIL-040 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 uplift @50%",
+   "expected": 0.18,
+   "actual": 0.18,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 vol @50%",
+   "expected": 141.6,
+   "actual": 141.6,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 spend @50%",
+   "expected": 849.6,
+   "actual": 849.6,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 netGP @50%",
+   "expected": 1634.3999999999996,
+   "actual": 1634.4000000000015,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 netIroi @50%",
+   "expected": 1.9237288135593216,
+   "actual": 1.9237288135593238,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 beUplift @50%",
+   "expected": 0.05504587155963303,
+   "actual": 0.05504587155963297,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 decision @50%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-041 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 uplift @50%",
+   "expected": 0.086906,
+   "actual": 0.086906,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 vol @50%",
+   "expected": 130.42872,
+   "actual": 130.42872,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 spend @50%",
+   "expected": 1173.85848,
+   "actual": 1173.85848,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 netGP @50%",
+   "expected": 25.444320000000516,
+   "actual": 25.444320000000516,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 netIroi @50%",
+   "expected": 0.02167579860223058,
+   "actual": 0.02167579860223058,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 beUplift @50%",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 decision @50%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-042 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 uplift @50%",
+   "expected": -0.05,
+   "actual": -0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 vol @50%",
+   "expected": 114,
+   "actual": 114,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 spend @50%",
+   "expected": 1026,
+   "actual": 1026,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 netGP @50%",
+   "expected": -1716,
+   "actual": -1716.0000000000018,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 netIroi @50%",
+   "expected": -1.672514619883041,
+   "actual": -1.6725146198830427,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 beUplift @50%",
+   "expected": 0.08490566037735849,
+   "actual": 0.0849056603773584,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-043 baselineEU @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 uplift @50%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 discount @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 vol @50%",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 spend @50%",
+   "expected": 1404,
+   "actual": 1404,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 netGP @50%",
+   "expected": 1080,
+   "actual": 1080.0000000000027,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 netIroi @50%",
+   "expected": 0.7692307692307693,
+   "actual": 0.7692307692307712,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 beUplift @50%",
+   "expected": 0.15,
+   "actual": 0.1499999999999998,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 decision @50%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-044 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 uplift @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 vol @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 spend @50%",
+   "expected": 720,
+   "actual": 720,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 netGP @50%",
+   "expected": 1580,
+   "actual": 1580,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 netIroi @50%",
+   "expected": 2.1944444444444446,
+   "actual": 2.1944444444444446,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 beUplift @50%",
+   "expected": 0.05504587155963303,
+   "actual": 0.05504587155963303,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-045 baselineEU @50%",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 uplift @50%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 fundingBase @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 vol @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 spend @50%",
+   "expected": 300,
+   "actual": 300,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 netGP @50%",
+   "expected": 850,
+   "actual": 850,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 netIroi @50%",
+   "expected": 2.8333333333333335,
+   "actual": 2.8333333333333335,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 beUplift @50%",
+   "expected": 0.05504587155963303,
+   "actual": 0.05504587155963303,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-046 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 uplift @50%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 fundingBase @50%",
+   "expected": 55,
+   "actual": 55,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 vol @50%",
+   "expected": 114.99999999999999,
+   "actual": 114.99999999999999,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 spend @50%",
+   "expected": 632.5,
+   "actual": 632.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 netGP @50%",
+   "expected": 1092.4999999999982,
+   "actual": 1092.4999999999945,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 netIroi @50%",
+   "expected": 1.7272727272727244,
+   "actual": 1.7272727272727186,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 beUplift @50%",
+   "expected": 0.0502283105022831,
+   "actual": 0.050228310502283206,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-047 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 uplift @50%",
+   "expected": -0.02,
+   "actual": -0.02,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 discount @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 fundingBase @50%",
+   "expected": 55,
+   "actual": 55,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 vol @50%",
+   "expected": 98,
+   "actual": 98,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 spend @50%",
+   "expected": 269.5,
+   "actual": 269.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 netGP @50%",
+   "expected": -499.5,
+   "actual": -499.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 netIroi @50%",
+   "expected": -1.8534322820037106,
+   "actual": -1.8534322820037106,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 beUplift @50%",
+   "expected": 0.024498886414253896,
+   "actual": 0.024498886414253948,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-048 baselineEU @50%",
+   "expected": 56,
+   "actual": 56,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 uplift @50%",
+   "expected": 0.35,
+   "actual": 0.35,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 fundingBase @50%",
+   "expected": 128.57142857142856,
+   "actual": 128.57142857142856,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 vol @50%",
+   "expected": 75.60000000000001,
+   "actual": 75.60000000000001,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 spend @50%",
+   "expected": 972,
+   "actual": 972,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 netGP @50%",
+   "expected": 1478,
+   "actual": 1478.0000000000036,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 netIroi @50%",
+   "expected": 1.5205761316872428,
+   "actual": 1.5205761316872466,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 beUplift @50%",
+   "expected": 0.11464968152866246,
+   "actual": 0.11464968152866228,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-049 baselineEU @50%",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 uplift @50%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 fundingBase @50%",
+   "expected": 75,
+   "actual": 75,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 vol @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 spend @50%",
+   "expected": 375,
+   "actual": 375,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 netGP @50%",
+   "expected": 1025,
+   "actual": 1024.999999999999,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 netIroi @50%",
+   "expected": 2.7333333333333334,
+   "actual": 2.7333333333333307,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 beUplift @50%",
+   "expected": 0.05660377358490566,
+   "actual": 0.05660377358490568,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-050 baselineEU @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 uplift @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 discount @50%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 fundingBase @50%",
+   "expected": 70,
+   "actual": 70,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 vol @50%",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 spend @50%",
+   "expected": 1155,
+   "actual": 1155,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 netGP @50%",
+   "expected": -465,
+   "actual": -465,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 netIroi @50%",
+   "expected": -0.4025974025974026,
+   "actual": -0.4025974025974026,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 beUplift @50%",
+   "expected": 0.1794871794871795,
+   "actual": 0.1794871794871795,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-051 baselineEU @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 uplift @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 discount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 fundingBase @50%",
+   "expected": 70,
+   "actual": 70,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 vol @50%",
+   "expected": 63,
+   "actual": 63,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 spend @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 netGP @50%",
+   "expected": 345,
+   "actual": 345,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 netIroi @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 beUplift @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-052 baselineEU @50%",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 uplift @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 fundingBase @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 vol @50%",
+   "expected": 12,
+   "actual": 12,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 spend @50%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 netGP @50%",
+   "expected": 150,
+   "actual": 150,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 netIroi @50%",
+   "expected": 2.5,
+   "actual": 2.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 beUplift @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-053 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 uplift @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 fundingBase @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 vol @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 spend @50%",
+   "expected": 600,
+   "actual": 600,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 netGP @50%",
+   "expected": 1500,
+   "actual": 1500,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 netIroi @50%",
+   "expected": 2.5,
+   "actual": 2.5,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 beUplift @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 decision @50%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-054 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 uplift @50%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 discount @50%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 fundingBase @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 vol @50%",
+   "expected": 105,
+   "actual": 105,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 spend @50%",
+   "expected": 1575,
+   "actual": 1575,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 netGP @50%",
+   "expected": -1050,
+   "actual": -1050,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 netIroi @50%",
+   "expected": -0.6666666666666666,
+   "actual": -0.6666666666666666,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 beUplift @50%",
+   "expected": 0.16666666666666666,
+   "actual": 0.16666666666666666,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 decision @50%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-055 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 uplift @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 fundingBase @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 vol @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 spend @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 netGP @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 netIroi @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 beUplift @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 decision @50%",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "PIL-056 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 uplift @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 fundingBase @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 vol @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 spend @50%",
+   "expected": 600,
+   "actual": 600,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 netGP @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 netIroi @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 beUplift @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 decision @50%",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "PIL-057 baselineEU @50%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 uplift @50%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 discount @50%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 cfDiscount @50%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 fundingBase @50%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 vol @50%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 spend @50%",
+   "expected": 600,
+   "actual": 600,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 netGP @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 netIroi @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 beUplift @50%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 decision @50%",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "PIL-001 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 uplift @60%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 vol @60%",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 spend @60%",
+   "expected": 1684.8,
+   "actual": 1684.8,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 netGP @60%",
+   "expected": 2455.199999999999,
+   "actual": 2455.2000000000007,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 netIroi @60%",
+   "expected": 1.4572649572649568,
+   "actual": 1.4572649572649576,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 beUplift @60%",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "PIL-001 decision @60%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-002 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 uplift @60%",
+   "expected": 0.45,
+   "actual": 0.45,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 vol @60%",
+   "expected": 174,
+   "actual": 174,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 spend @60%",
+   "expected": 1879.1999999999998,
+   "actual": 1879.1999999999998,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 netGP @60%",
+   "expected": 4330.799999999999,
+   "actual": 4330.800000000003,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 netIroi @60%",
+   "expected": 2.304597701149425,
+   "actual": 2.304597701149427,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 beUplift @60%",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "PIL-002 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-003 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 uplift @60%",
+   "expected": 0.4,
+   "actual": 0.4,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 discount @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 vol @60%",
+   "expected": 168,
+   "actual": 168,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 spend @60%",
+   "expected": 2419.2000000000003,
+   "actual": 2419.2000000000003,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 netGP @60%",
+   "expected": 3100.7999999999993,
+   "actual": 3100.800000000003,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 netIroi @60%",
+   "expected": 1.2817460317460314,
+   "actual": 1.2817460317460327,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 beUplift @60%",
+   "expected": 0.14314115308151099,
+   "actual": 0.14314115308151085,
+   "pass": true
+  },
+  {
+   "label": "PIL-003 decision @60%",
+   "expected": "OPTIMIZE",
+   "actual": "OPTIMIZE",
+   "pass": true
+  },
+  {
+   "label": "PIL-004 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 uplift @60%",
+   "expected": 0.18,
+   "actual": 0.18,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 vol @60%",
+   "expected": 141.6,
+   "actual": 141.6,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 spend @60%",
+   "expected": 1019.52,
+   "actual": 1019.52,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 netGP @60%",
+   "expected": 1464.4800000000014,
+   "actual": 1464.4800000000032,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 netIroi @60%",
+   "expected": 1.436440677966103,
+   "actual": 1.4364406779661048,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 beUplift @60%",
+   "expected": 0.0667903525046381,
+   "actual": 0.06679035250463804,
+   "pass": true
+  },
+  {
+   "label": "PIL-004 decision @60%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-005 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 uplift @60%",
+   "expected": 0.086906,
+   "actual": 0.086906,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 vol @60%",
+   "expected": 130.42872,
+   "actual": 130.42872,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 spend @60%",
+   "expected": 1408.630176,
+   "actual": 1408.630176,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 netGP @60%",
+   "expected": -209.3273760000011,
+   "actual": -209.3273760000011,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 netIroi @60%",
+   "expected": -0.148603501164809,
+   "actual": -0.148603501164809,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 beUplift @60%",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "PIL-005 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-006 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 uplift @60%",
+   "expected": -0.05,
+   "actual": -0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 vol @60%",
+   "expected": 114,
+   "actual": 114,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 spend @60%",
+   "expected": 1231.2,
+   "actual": 1231.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 netGP @60%",
+   "expected": -1921.2000000000007,
+   "actual": -1921.2000000000025,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 netIroi @60%",
+   "expected": -1.5604288499025347,
+   "actual": -1.560428849902536,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 beUplift @60%",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "PIL-006 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-007 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 uplift @60%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 vol @60%",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 spend @60%",
+   "expected": 1684.8,
+   "actual": 1684.8,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 netGP @60%",
+   "expected": 799.1999999999989,
+   "actual": 799.1999999999998,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 netIroi @60%",
+   "expected": 0.47435897435897373,
+   "actual": 0.4743589743589743,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 beUplift @60%",
+   "expected": 0.18556701030927858,
+   "actual": 0.1855670103092783,
+   "pass": true
+  },
+  {
+   "label": "PIL-007 decision @60%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-008 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 uplift @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 vol @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 spend @60%",
+   "expected": 864,
+   "actual": 864,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 netGP @60%",
+   "expected": 1436.0000000000018,
+   "actual": 1436.0000000000018,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 netIroi @60%",
+   "expected": 1.6620370370370392,
+   "actual": 1.6620370370370392,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 beUplift @60%",
+   "expected": 0.0667903525046381,
+   "actual": 0.0667903525046381,
+   "pass": true
+  },
+  {
+   "label": "PIL-008 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-009 baselineEU @60%",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 uplift @60%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 vol @60%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 spend @60%",
+   "expected": 360,
+   "actual": 360,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 netGP @60%",
+   "expected": 790.0000000000009,
+   "actual": 790.0000000000009,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 netIroi @60%",
+   "expected": 2.194444444444447,
+   "actual": 2.194444444444447,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 beUplift @60%",
+   "expected": 0.0667903525046381,
+   "actual": 0.0667903525046381,
+   "pass": true
+  },
+  {
+   "label": "PIL-009 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-010 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 uplift @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 fundingBase @60%",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 vol @60%",
+   "expected": 114.99999999999999,
+   "actual": 114.99999999999999,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 spend @60%",
+   "expected": 759,
+   "actual": 759,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 netGP @60%",
+   "expected": 966,
+   "actual": 965.9999999999945,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 netIroi @60%",
+   "expected": 1.2727272727272727,
+   "actual": 1.2727272727272656,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 beUplift @60%",
+   "expected": 0.060885608856088506,
+   "actual": 0.06088560885608863,
+   "pass": true
+  },
+  {
+   "label": "PIL-010 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-011 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 uplift @60%",
+   "expected": -0.02,
+   "actual": -0.02,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 discount @60%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 fundingBase @60%",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 vol @60%",
+   "expected": 98,
+   "actual": 98,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 spend @60%",
+   "expected": 323.40000000000003,
+   "actual": 323.40000000000003,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 netGP @60%",
+   "expected": -553.4000000000015,
+   "actual": -553.4000000000015,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 netIroi @60%",
+   "expected": -1.7111935683364299,
+   "actual": -1.7111935683364299,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 beUplift @60%",
+   "expected": 0.029543419874664384,
+   "actual": 0.029543419874664443,
+   "pass": true
+  },
+  {
+   "label": "PIL-011 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-012 baselineEU @60%",
+   "expected": 56,
+   "actual": 56,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 uplift @60%",
+   "expected": 0.35,
+   "actual": 0.35,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 fundingBase @60%",
+   "expected": 154.28571428571425,
+   "actual": 154.28571428571425,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 vol @60%",
+   "expected": 75.60000000000001,
+   "actual": 75.60000000000001,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 spend @60%",
+   "expected": 1166.3999999999999,
+   "actual": 1166.3999999999999,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 netGP @60%",
+   "expected": 1283.6000000000022,
+   "actual": 1283.6000000000058,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 netIroi @60%",
+   "expected": 1.100480109739371,
+   "actual": 1.1004801097393742,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 beUplift @60%",
+   "expected": 0.1408083441981746,
+   "actual": 0.14080834419817437,
+   "pass": true
+  },
+  {
+   "label": "PIL-012 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-013 baselineEU @60%",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 uplift @60%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 fundingBase @60%",
+   "expected": 90,
+   "actual": 90,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 vol @60%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 spend @60%",
+   "expected": 450,
+   "actual": 450,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 netGP @60%",
+   "expected": 950,
+   "actual": 949.9999999999991,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 netIroi @60%",
+   "expected": 2.111111111111111,
+   "actual": 2.111111111111109,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 beUplift @60%",
+   "expected": 0.06870229007633588,
+   "actual": 0.06870229007633591,
+   "pass": true
+  },
+  {
+   "label": "PIL-013 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-014 baselineEU @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 uplift @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 discount @60%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 fundingBase @60%",
+   "expected": 84,
+   "actual": 84,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 vol @60%",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 spend @60%",
+   "expected": 1386,
+   "actual": 1386,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 netGP @60%",
+   "expected": -696,
+   "actual": -696,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 netIroi @60%",
+   "expected": -0.5021645021645021,
+   "actual": -0.5021645021645021,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 beUplift @60%",
+   "expected": 0.22340425531914893,
+   "actual": 0.22340425531914893,
+   "pass": true
+  },
+  {
+   "label": "PIL-014 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-015 baselineEU @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 uplift @60%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 discount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 fundingBase @60%",
+   "expected": 84,
+   "actual": 84,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 vol @60%",
+   "expected": 63,
+   "actual": 63,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 spend @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 netGP @60%",
+   "expected": 345,
+   "actual": 345,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 netIroi @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 beUplift @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-015 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-016 baselineEU @60%",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 uplift @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 fundingBase @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 vol @60%",
+   "expected": 12,
+   "actual": 12,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 spend @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 netGP @60%",
+   "expected": 138,
+   "actual": 138,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 netIroi @60%",
+   "expected": 1.9166666666666667,
+   "actual": 1.9166666666666667,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 beUplift @60%",
+   "expected": 0.06060606060606061,
+   "actual": 0.06060606060606061,
+   "pass": true
+  },
+  {
+   "label": "PIL-016 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-017 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 uplift @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 fundingBase @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 vol @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 spend @60%",
+   "expected": 720,
+   "actual": 720,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 netGP @60%",
+   "expected": 1380,
+   "actual": 1380,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 netIroi @60%",
+   "expected": 1.9166666666666667,
+   "actual": 1.9166666666666667,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 beUplift @60%",
+   "expected": 0.06060606060606061,
+   "actual": 0.06060606060606061,
+   "pass": true
+  },
+  {
+   "label": "PIL-017 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-018 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 uplift @60%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 discount @60%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 fundingBase @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 vol @60%",
+   "expected": 105,
+   "actual": 105,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 spend @60%",
+   "expected": 1890,
+   "actual": 1890,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 netGP @60%",
+   "expected": -1365,
+   "actual": -1365,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 netIroi @60%",
+   "expected": -0.7222222222222222,
+   "actual": -0.7222222222222222,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 beUplift @60%",
+   "expected": 0.20689655172413793,
+   "actual": 0.20689655172413793,
+   "pass": true
+  },
+  {
+   "label": "PIL-018 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-019 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 uplift @60%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 vol @60%",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 spend @60%",
+   "expected": 1684.8,
+   "actual": 1684.8,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 netGP @60%",
+   "expected": 2455.199999999999,
+   "actual": 2455.2000000000007,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 netIroi @60%",
+   "expected": 1.4572649572649568,
+   "actual": 1.4572649572649576,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 beUplift @60%",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "PIL-019 decision @60%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-020 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 uplift @60%",
+   "expected": 0.45,
+   "actual": 0.45,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 vol @60%",
+   "expected": 174,
+   "actual": 174,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 spend @60%",
+   "expected": 1879.1999999999998,
+   "actual": 1879.1999999999998,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 netGP @60%",
+   "expected": 4330.799999999999,
+   "actual": 4330.800000000003,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 netIroi @60%",
+   "expected": 2.304597701149425,
+   "actual": 2.304597701149427,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 beUplift @60%",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "PIL-020 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-021 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 uplift @60%",
+   "expected": 0.4,
+   "actual": 0.4,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 discount @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 vol @60%",
+   "expected": 168,
+   "actual": 168,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 spend @60%",
+   "expected": 2419.2000000000003,
+   "actual": 2419.2000000000003,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 netGP @60%",
+   "expected": 3100.7999999999993,
+   "actual": 3100.800000000003,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 netIroi @60%",
+   "expected": 1.2817460317460314,
+   "actual": 1.2817460317460327,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 beUplift @60%",
+   "expected": 0.14314115308151099,
+   "actual": 0.14314115308151085,
+   "pass": true
+  },
+  {
+   "label": "PIL-021 decision @60%",
+   "expected": "OPTIMIZE",
+   "actual": "OPTIMIZE",
+   "pass": true
+  },
+  {
+   "label": "PIL-022 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 uplift @60%",
+   "expected": 0.18,
+   "actual": 0.18,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 vol @60%",
+   "expected": 141.6,
+   "actual": 141.6,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 spend @60%",
+   "expected": 1019.52,
+   "actual": 1019.52,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 netGP @60%",
+   "expected": 1464.4800000000014,
+   "actual": 1464.4800000000032,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 netIroi @60%",
+   "expected": 1.436440677966103,
+   "actual": 1.4364406779661048,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 beUplift @60%",
+   "expected": 0.0667903525046381,
+   "actual": 0.06679035250463804,
+   "pass": true
+  },
+  {
+   "label": "PIL-022 decision @60%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-023 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 uplift @60%",
+   "expected": 0.086906,
+   "actual": 0.086906,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 vol @60%",
+   "expected": 130.42872,
+   "actual": 130.42872,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 spend @60%",
+   "expected": 1408.630176,
+   "actual": 1408.630176,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 netGP @60%",
+   "expected": -209.3273760000011,
+   "actual": -209.3273760000011,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 netIroi @60%",
+   "expected": -0.148603501164809,
+   "actual": -0.148603501164809,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 beUplift @60%",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "PIL-023 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-024 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 uplift @60%",
+   "expected": -0.05,
+   "actual": -0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 vol @60%",
+   "expected": 114,
+   "actual": 114,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 spend @60%",
+   "expected": 1231.2,
+   "actual": 1231.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 netGP @60%",
+   "expected": -1921.2000000000007,
+   "actual": -1921.2000000000025,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 netIroi @60%",
+   "expected": -1.5604288499025347,
+   "actual": -1.560428849902536,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 beUplift @60%",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "PIL-024 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-025 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 uplift @60%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 vol @60%",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 spend @60%",
+   "expected": 1684.8,
+   "actual": 1684.8,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 netGP @60%",
+   "expected": 799.1999999999989,
+   "actual": 799.1999999999998,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 netIroi @60%",
+   "expected": 0.47435897435897373,
+   "actual": 0.4743589743589743,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 beUplift @60%",
+   "expected": 0.18556701030927858,
+   "actual": 0.1855670103092783,
+   "pass": true
+  },
+  {
+   "label": "PIL-025 decision @60%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-026 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 uplift @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 vol @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 spend @60%",
+   "expected": 864,
+   "actual": 864,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 netGP @60%",
+   "expected": 1436.0000000000018,
+   "actual": 1436.0000000000018,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 netIroi @60%",
+   "expected": 1.6620370370370392,
+   "actual": 1.6620370370370392,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 beUplift @60%",
+   "expected": 0.0667903525046381,
+   "actual": 0.0667903525046381,
+   "pass": true
+  },
+  {
+   "label": "PIL-026 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-027 baselineEU @60%",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 uplift @60%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 vol @60%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 spend @60%",
+   "expected": 360,
+   "actual": 360,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 netGP @60%",
+   "expected": 790.0000000000009,
+   "actual": 790.0000000000009,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 netIroi @60%",
+   "expected": 2.194444444444447,
+   "actual": 2.194444444444447,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 beUplift @60%",
+   "expected": 0.0667903525046381,
+   "actual": 0.0667903525046381,
+   "pass": true
+  },
+  {
+   "label": "PIL-027 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-028 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 uplift @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 fundingBase @60%",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 vol @60%",
+   "expected": 114.99999999999999,
+   "actual": 114.99999999999999,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 spend @60%",
+   "expected": 759,
+   "actual": 759,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 netGP @60%",
+   "expected": 966,
+   "actual": 965.9999999999945,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 netIroi @60%",
+   "expected": 1.2727272727272727,
+   "actual": 1.2727272727272656,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 beUplift @60%",
+   "expected": 0.060885608856088506,
+   "actual": 0.06088560885608863,
+   "pass": true
+  },
+  {
+   "label": "PIL-028 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-029 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 uplift @60%",
+   "expected": -0.02,
+   "actual": -0.02,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 discount @60%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 fundingBase @60%",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 vol @60%",
+   "expected": 98,
+   "actual": 98,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 spend @60%",
+   "expected": 323.40000000000003,
+   "actual": 323.40000000000003,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 netGP @60%",
+   "expected": -553.4000000000015,
+   "actual": -553.4000000000015,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 netIroi @60%",
+   "expected": -1.7111935683364299,
+   "actual": -1.7111935683364299,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 beUplift @60%",
+   "expected": 0.029543419874664384,
+   "actual": 0.029543419874664443,
+   "pass": true
+  },
+  {
+   "label": "PIL-029 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-030 baselineEU @60%",
+   "expected": 56,
+   "actual": 56,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 uplift @60%",
+   "expected": 0.35,
+   "actual": 0.35,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 fundingBase @60%",
+   "expected": 154.28571428571425,
+   "actual": 154.28571428571425,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 vol @60%",
+   "expected": 75.60000000000001,
+   "actual": 75.60000000000001,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 spend @60%",
+   "expected": 1166.3999999999999,
+   "actual": 1166.3999999999999,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 netGP @60%",
+   "expected": 1283.6000000000022,
+   "actual": 1283.6000000000058,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 netIroi @60%",
+   "expected": 1.100480109739371,
+   "actual": 1.1004801097393742,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 beUplift @60%",
+   "expected": 0.1408083441981746,
+   "actual": 0.14080834419817437,
+   "pass": true
+  },
+  {
+   "label": "PIL-030 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-031 baselineEU @60%",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 uplift @60%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 fundingBase @60%",
+   "expected": 90,
+   "actual": 90,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 vol @60%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 spend @60%",
+   "expected": 450,
+   "actual": 450,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 netGP @60%",
+   "expected": 950,
+   "actual": 949.9999999999991,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 netIroi @60%",
+   "expected": 2.111111111111111,
+   "actual": 2.111111111111109,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 beUplift @60%",
+   "expected": 0.06870229007633588,
+   "actual": 0.06870229007633591,
+   "pass": true
+  },
+  {
+   "label": "PIL-031 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-032 baselineEU @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 uplift @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 discount @60%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 fundingBase @60%",
+   "expected": 84,
+   "actual": 84,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 vol @60%",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 spend @60%",
+   "expected": 1386,
+   "actual": 1386,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 netGP @60%",
+   "expected": -696,
+   "actual": -696,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 netIroi @60%",
+   "expected": -0.5021645021645021,
+   "actual": -0.5021645021645021,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 beUplift @60%",
+   "expected": 0.22340425531914893,
+   "actual": 0.22340425531914893,
+   "pass": true
+  },
+  {
+   "label": "PIL-032 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-033 baselineEU @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 uplift @60%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 discount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 fundingBase @60%",
+   "expected": 84,
+   "actual": 84,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 vol @60%",
+   "expected": 63,
+   "actual": 63,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 spend @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 netGP @60%",
+   "expected": 345,
+   "actual": 345,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 netIroi @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 beUplift @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-033 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-034 baselineEU @60%",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 uplift @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 fundingBase @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 vol @60%",
+   "expected": 12,
+   "actual": 12,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 spend @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 netGP @60%",
+   "expected": 138,
+   "actual": 138,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 netIroi @60%",
+   "expected": 1.9166666666666667,
+   "actual": 1.9166666666666667,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 beUplift @60%",
+   "expected": 0.06060606060606061,
+   "actual": 0.06060606060606061,
+   "pass": true
+  },
+  {
+   "label": "PIL-034 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-035 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 uplift @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 fundingBase @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 vol @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 spend @60%",
+   "expected": 720,
+   "actual": 720,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 netGP @60%",
+   "expected": 1380,
+   "actual": 1380,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 netIroi @60%",
+   "expected": 1.9166666666666667,
+   "actual": 1.9166666666666667,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 beUplift @60%",
+   "expected": 0.06060606060606061,
+   "actual": 0.06060606060606061,
+   "pass": true
+  },
+  {
+   "label": "PIL-035 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-036 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 uplift @60%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 discount @60%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 fundingBase @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 vol @60%",
+   "expected": 105,
+   "actual": 105,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 spend @60%",
+   "expected": 1890,
+   "actual": 1890,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 netGP @60%",
+   "expected": -1365,
+   "actual": -1365,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 netIroi @60%",
+   "expected": -0.7222222222222222,
+   "actual": -0.7222222222222222,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 beUplift @60%",
+   "expected": 0.20689655172413793,
+   "actual": 0.20689655172413793,
+   "pass": true
+  },
+  {
+   "label": "PIL-036 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-037 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 uplift @60%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 vol @60%",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 spend @60%",
+   "expected": 1684.8,
+   "actual": 1684.8,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 netGP @60%",
+   "expected": 2455.199999999999,
+   "actual": 2455.2000000000007,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 netIroi @60%",
+   "expected": 1.4572649572649568,
+   "actual": 1.4572649572649576,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 beUplift @60%",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "PIL-037 decision @60%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-038 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 uplift @60%",
+   "expected": 0.45,
+   "actual": 0.45,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 vol @60%",
+   "expected": 174,
+   "actual": 174,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 spend @60%",
+   "expected": 1879.1999999999998,
+   "actual": 1879.1999999999998,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 netGP @60%",
+   "expected": 4330.799999999999,
+   "actual": 4330.800000000003,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 netIroi @60%",
+   "expected": 2.304597701149425,
+   "actual": 2.304597701149427,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 beUplift @60%",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "PIL-038 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-039 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 uplift @60%",
+   "expected": 0.4,
+   "actual": 0.4,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 discount @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 vol @60%",
+   "expected": 168,
+   "actual": 168,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 spend @60%",
+   "expected": 2419.2000000000003,
+   "actual": 2419.2000000000003,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 netGP @60%",
+   "expected": 3100.7999999999993,
+   "actual": 3100.800000000003,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 netIroi @60%",
+   "expected": 1.2817460317460314,
+   "actual": 1.2817460317460327,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 beUplift @60%",
+   "expected": 0.14314115308151099,
+   "actual": 0.14314115308151085,
+   "pass": true
+  },
+  {
+   "label": "PIL-039 decision @60%",
+   "expected": "OPTIMIZE",
+   "actual": "OPTIMIZE",
+   "pass": true
+  },
+  {
+   "label": "PIL-040 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 uplift @60%",
+   "expected": 0.18,
+   "actual": 0.18,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 vol @60%",
+   "expected": 141.6,
+   "actual": 141.6,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 spend @60%",
+   "expected": 1019.52,
+   "actual": 1019.52,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 netGP @60%",
+   "expected": 1464.4800000000014,
+   "actual": 1464.4800000000032,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 netIroi @60%",
+   "expected": 1.436440677966103,
+   "actual": 1.4364406779661048,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 beUplift @60%",
+   "expected": 0.0667903525046381,
+   "actual": 0.06679035250463804,
+   "pass": true
+  },
+  {
+   "label": "PIL-040 decision @60%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-041 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 uplift @60%",
+   "expected": 0.086906,
+   "actual": 0.086906,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 vol @60%",
+   "expected": 130.42872,
+   "actual": 130.42872,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 spend @60%",
+   "expected": 1408.630176,
+   "actual": 1408.630176,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 netGP @60%",
+   "expected": -209.3273760000011,
+   "actual": -209.3273760000011,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 netIroi @60%",
+   "expected": -0.148603501164809,
+   "actual": -0.148603501164809,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 beUplift @60%",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "PIL-041 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-042 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 uplift @60%",
+   "expected": -0.05,
+   "actual": -0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 vol @60%",
+   "expected": 114,
+   "actual": 114,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 spend @60%",
+   "expected": 1231.2,
+   "actual": 1231.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 netGP @60%",
+   "expected": -1921.2000000000007,
+   "actual": -1921.2000000000025,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 netIroi @60%",
+   "expected": -1.5604288499025347,
+   "actual": -1.560428849902536,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 beUplift @60%",
+   "expected": 0.10364683301343582,
+   "actual": 0.1036468330134357,
+   "pass": true
+  },
+  {
+   "label": "PIL-042 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-043 baselineEU @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 uplift @60%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 discount @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 vol @60%",
+   "expected": 156,
+   "actual": 156,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 spend @60%",
+   "expected": 1684.8,
+   "actual": 1684.8,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 netGP @60%",
+   "expected": 799.1999999999989,
+   "actual": 799.1999999999998,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 netIroi @60%",
+   "expected": 0.47435897435897373,
+   "actual": 0.4743589743589743,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 beUplift @60%",
+   "expected": 0.18556701030927858,
+   "actual": 0.1855670103092783,
+   "pass": true
+  },
+  {
+   "label": "PIL-043 decision @60%",
+   "expected": "APPROVE",
+   "actual": "APPROVE",
+   "pass": true
+  },
+  {
+   "label": "PIL-044 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 uplift @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 vol @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 spend @60%",
+   "expected": 864,
+   "actual": 864,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 netGP @60%",
+   "expected": 1436.0000000000018,
+   "actual": 1436.0000000000018,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 netIroi @60%",
+   "expected": 1.6620370370370392,
+   "actual": 1.6620370370370392,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 beUplift @60%",
+   "expected": 0.0667903525046381,
+   "actual": 0.0667903525046381,
+   "pass": true
+  },
+  {
+   "label": "PIL-044 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-045 baselineEU @60%",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 uplift @60%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 fundingBase @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 vol @60%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 spend @60%",
+   "expected": 360,
+   "actual": 360,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 netGP @60%",
+   "expected": 790.0000000000009,
+   "actual": 790.0000000000009,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 netIroi @60%",
+   "expected": 2.194444444444447,
+   "actual": 2.194444444444447,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 beUplift @60%",
+   "expected": 0.0667903525046381,
+   "actual": 0.0667903525046381,
+   "pass": true
+  },
+  {
+   "label": "PIL-045 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-046 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 uplift @60%",
+   "expected": 0.15,
+   "actual": 0.15,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 fundingBase @60%",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 vol @60%",
+   "expected": 114.99999999999999,
+   "actual": 114.99999999999999,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 spend @60%",
+   "expected": 759,
+   "actual": 759,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 netGP @60%",
+   "expected": 966,
+   "actual": 965.9999999999945,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 netIroi @60%",
+   "expected": 1.2727272727272727,
+   "actual": 1.2727272727272656,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 beUplift @60%",
+   "expected": 0.060885608856088506,
+   "actual": 0.06088560885608863,
+   "pass": true
+  },
+  {
+   "label": "PIL-046 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-047 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 uplift @60%",
+   "expected": -0.02,
+   "actual": -0.02,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 discount @60%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 fundingBase @60%",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 vol @60%",
+   "expected": 98,
+   "actual": 98,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 spend @60%",
+   "expected": 323.40000000000003,
+   "actual": 323.40000000000003,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 netGP @60%",
+   "expected": -553.4000000000015,
+   "actual": -553.4000000000015,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 netIroi @60%",
+   "expected": -1.7111935683364299,
+   "actual": -1.7111935683364299,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 beUplift @60%",
+   "expected": 0.029543419874664384,
+   "actual": 0.029543419874664443,
+   "pass": true
+  },
+  {
+   "label": "PIL-047 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-048 baselineEU @60%",
+   "expected": 56,
+   "actual": 56,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 uplift @60%",
+   "expected": 0.35,
+   "actual": 0.35,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 fundingBase @60%",
+   "expected": 154.28571428571425,
+   "actual": 154.28571428571425,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 vol @60%",
+   "expected": 75.60000000000001,
+   "actual": 75.60000000000001,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 spend @60%",
+   "expected": 1166.3999999999999,
+   "actual": 1166.3999999999999,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 netGP @60%",
+   "expected": 1283.6000000000022,
+   "actual": 1283.6000000000058,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 netIroi @60%",
+   "expected": 1.100480109739371,
+   "actual": 1.1004801097393742,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 beUplift @60%",
+   "expected": 0.1408083441981746,
+   "actual": 0.14080834419817437,
+   "pass": true
+  },
+  {
+   "label": "PIL-048 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-049 baselineEU @60%",
+   "expected": 40,
+   "actual": 40,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 uplift @60%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 fundingBase @60%",
+   "expected": 90,
+   "actual": 90,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 vol @60%",
+   "expected": 50,
+   "actual": 50,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 spend @60%",
+   "expected": 450,
+   "actual": 450,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 netGP @60%",
+   "expected": 950,
+   "actual": 949.9999999999991,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 netIroi @60%",
+   "expected": 2.111111111111111,
+   "actual": 2.111111111111109,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 beUplift @60%",
+   "expected": 0.06870229007633588,
+   "actual": 0.06870229007633591,
+   "pass": true
+  },
+  {
+   "label": "PIL-049 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-050 baselineEU @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 uplift @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 discount @60%",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 fundingBase @60%",
+   "expected": 84,
+   "actual": 84,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 vol @60%",
+   "expected": 66,
+   "actual": 66,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 spend @60%",
+   "expected": 1386,
+   "actual": 1386,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 netGP @60%",
+   "expected": -696,
+   "actual": -696,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 netIroi @60%",
+   "expected": -0.5021645021645021,
+   "actual": -0.5021645021645021,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 beUplift @60%",
+   "expected": 0.22340425531914893,
+   "actual": 0.22340425531914893,
+   "pass": true
+  },
+  {
+   "label": "PIL-050 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-051 baselineEU @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 uplift @60%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 discount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 fundingBase @60%",
+   "expected": 84,
+   "actual": 84,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 vol @60%",
+   "expected": 63,
+   "actual": 63,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 spend @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 netGP @60%",
+   "expected": 345,
+   "actual": 345,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 netIroi @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 beUplift @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-051 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-052 baselineEU @60%",
+   "expected": 10,
+   "actual": 10,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 uplift @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 fundingBase @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 vol @60%",
+   "expected": 12,
+   "actual": 12,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 spend @60%",
+   "expected": 72,
+   "actual": 72,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 netGP @60%",
+   "expected": 138,
+   "actual": 138,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 netIroi @60%",
+   "expected": 1.9166666666666667,
+   "actual": 1.9166666666666667,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 beUplift @60%",
+   "expected": 0.06060606060606061,
+   "actual": 0.06060606060606061,
+   "pass": true
+  },
+  {
+   "label": "PIL-052 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-053 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 uplift @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 fundingBase @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 vol @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 spend @60%",
+   "expected": 720,
+   "actual": 720,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 netGP @60%",
+   "expected": 1380,
+   "actual": 1380,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 netIroi @60%",
+   "expected": 1.9166666666666667,
+   "actual": 1.9166666666666667,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 beUplift @60%",
+   "expected": 0.06060606060606061,
+   "actual": 0.06060606060606061,
+   "pass": true
+  },
+  {
+   "label": "PIL-053 decision @60%",
+   "expected": "TEST",
+   "actual": "TEST",
+   "pass": true
+  },
+  {
+   "label": "PIL-054 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 uplift @60%",
+   "expected": 0.05,
+   "actual": 0.05,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 discount @60%",
+   "expected": 0.3,
+   "actual": 0.3,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 fundingBase @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 vol @60%",
+   "expected": 105,
+   "actual": 105,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 spend @60%",
+   "expected": 1890,
+   "actual": 1890,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 netGP @60%",
+   "expected": -1365,
+   "actual": -1365,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 netIroi @60%",
+   "expected": -0.7222222222222222,
+   "actual": -0.7222222222222222,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 beUplift @60%",
+   "expected": 0.20689655172413793,
+   "actual": 0.20689655172413793,
+   "pass": true
+  },
+  {
+   "label": "PIL-054 decision @60%",
+   "expected": "REDESIGN",
+   "actual": "REDESIGN",
+   "pass": true
+  },
+  {
+   "label": "PIL-055 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 uplift @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 fundingBase @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 vol @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 spend @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 netGP @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 netIroi @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 beUplift @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-055 decision @60%",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "PIL-056 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 uplift @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 fundingBase @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 vol @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 spend @60%",
+   "expected": 720,
+   "actual": 720,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 netGP @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 netIroi @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 beUplift @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-056 decision @60%",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "PIL-057 baselineEU @60%",
+   "expected": 100,
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 uplift @60%",
+   "expected": 0.2,
+   "actual": 0.2,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 discount @60%",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 cfDiscount @60%",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 fundingBase @60%",
+   "expected": 60,
+   "actual": 60,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 vol @60%",
+   "expected": 120,
+   "actual": 120,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 spend @60%",
+   "expected": 720,
+   "actual": 720,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 netGP @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 netIroi @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 beUplift @60%",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "PIL-057 decision @60%",
+   "expected": "DATA REVIEW",
+   "actual": "DATA REVIEW",
+   "pass": true
+  },
+  {
+   "label": "valid n",
+   "expected": 51,
+   "actual": 51,
+   "pass": true
+  },
+  {
+   "label": "net GP",
+   "expected": 52706.53296,
+   "actual": 52706.532960000026,
+   "pass": true
+  },
+  {
+   "label": "spend",
+   "expected": 48295.37544,
+   "actual": 48295.37544,
+   "pass": true
+  },
+  {
+   "label": "pooled iROI",
+   "expected": 1.091337058254785,
+   "actual": 1.0913370582547857,
+   "pass": true
+  },
+  {
+   "label": "effective counterfactual (full precision)",
+   "expected": 0.087654,
+   "actual": 0.087654,
+   "pass": true
+  },
+  {
+   "label": "lab 0.1/0.15/0 vol",
+   "expected": 114.99999999999999,
+   "actual": 114.99999999999999,
+   "pass": true
+  },
+  {
+   "label": "lab 0.1/0.15/0 spend",
+   "expected": 632.5,
+   "actual": 632.5,
+   "pass": true
+  },
+  {
+   "label": "lab 0.1/0.15/0 cfSpend",
+   "expected": 482.097,
+   "actual": 482.097,
+   "pass": true
+  },
+  {
+   "label": "lab 0.1/0.15/0 netGP",
+   "expected": 1574.5969999999961,
+   "actual": 1574.5969999999943,
+   "pass": true
+  },
+  {
+   "label": "lab 0.1/0.15/0 netIroi",
+   "expected": 2.489481422924895,
+   "actual": 2.489481422924892,
+   "pass": true
+  },
+  {
+   "label": "lab 0.1/0.15/0 beUplift",
+   "expected": 0.006201187214611978,
+   "actual": 0.006201187214611991,
+   "pass": true
+  },
+  {
+   "label": "lab 0.1/0.15/0 tolerableVolumeLoss",
+   "expected": null,
+   "actual": null,
+   "pass": true
+  },
+  {
+   "label": "net GP at break-even",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "effective counterfactual (full precision)",
+   "expected": 0.087654,
+   "actual": 0.087654,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.15/0 vol",
+   "expected": 114.99999999999999,
+   "actual": 114.99999999999999,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.15/0 spend",
+   "expected": 316.25,
+   "actual": 316.25,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.15/0 cfSpend",
+   "expected": 482.097,
+   "actual": 482.097,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.15/0 netGP",
+   "expected": 1890.8469999999961,
+   "actual": 1890.8469999999943,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.15/0 netIroi",
+   "expected": 5.97896284584979,
+   "actual": 5.978962845849784,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.15/0 beUplift",
+   "expected": -0.01844962138084627,
+   "actual": -0.01844962138084627,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.15/0 tolerableVolumeLoss",
+   "expected": 0.01844962138084627,
+   "actual": 0.01844962138084627,
+   "pass": true
+  },
+  {
+   "label": "net GP at break-even",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "effective counterfactual (full precision)",
+   "expected": 0.087654,
+   "actual": 0.087654,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0 vol",
+   "expected": 97,
+   "actual": 97,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0 spend",
+   "expected": 266.75,
+   "actual": 266.75,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0 cfSpend",
+   "expected": 482.097,
+   "actual": 482.097,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0 netGP",
+   "expected": -129.65300000000207,
+   "actual": -129.65300000000025,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0 netIroi",
+   "expected": -0.48604686035614647,
+   "actual": -0.48604686035613964,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0 beUplift",
+   "expected": -0.01844962138084627,
+   "actual": -0.01844962138084627,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0 tolerableVolumeLoss",
+   "expected": 0.01844962138084627,
+   "actual": 0.01844962138084627,
+   "pass": true
+  },
+  {
+   "label": "net GP at break-even",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "effective counterfactual (full precision)",
+   "expected": 0.087654,
+   "actual": 0.087654,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0.2 vol",
+   "expected": 97,
+   "actual": 97,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0.2 spend",
+   "expected": 266.75,
+   "actual": 266.75,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0.2 cfSpend",
+   "expected": 482.097,
+   "actual": 482.097,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0.2 netGP",
+   "expected": -129.65300000000207,
+   "actual": -129.65300000000025,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0.2 netIroi",
+   "expected": -0.48604686035614647,
+   "actual": -0.48604686035613964,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0.2 beUplift",
+   "expected": -0.01844962138084627,
+   "actual": -0.01844962138084627,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.03/0.2 tolerableVolumeLoss",
+   "expected": 0.01844962138084627,
+   "actual": 0.01844962138084627,
+   "pass": true
+  },
+  {
+   "label": "net GP at break-even",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "effective counterfactual (full precision)",
+   "expected": 0.087654,
+   "actual": 0.087654,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.08/0.2 vol",
+   "expected": 92,
+   "actual": 92,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.08/0.2 spend",
+   "expected": 253,
+   "actual": 253,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.08/0.2 cfSpend",
+   "expected": 482.097,
+   "actual": 482.097,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.08/0.2 netGP",
+   "expected": -690.9030000000021,
+   "actual": -690.9030000000002,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.08/0.2 netIroi",
+   "expected": -2.73084189723321,
+   "actual": -2.7308418972332027,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.08/0.2 beUplift",
+   "expected": -0.01844962138084627,
+   "actual": -0.01844962138084627,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.08/0.2 tolerableVolumeLoss",
+   "expected": 0.01844962138084627,
+   "actual": 0.01844962138084627,
+   "pass": true
+  },
+  {
+   "label": "net GP at break-even",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "effective counterfactual (full precision)",
+   "expected": 0.087654,
+   "actual": 0.087654,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.1/0.2 vol",
+   "expected": 110.00000000000001,
+   "actual": 110.00000000000001,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.1/0.2 spend",
+   "expected": 302.50000000000006,
+   "actual": 302.50000000000006,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.1/0.2 cfSpend",
+   "expected": 482.097,
+   "actual": 482.097,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.1/0.2 netGP",
+   "expected": 1109.2389399999993,
+   "actual": 1109.238939999998,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.1/0.2 netIroi",
+   "expected": 3.6669055867768563,
+   "actual": 3.666905586776852,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.1/0.2 beUplift",
+   "expected": -0.01844962138084627,
+   "actual": -0.01844962138084627,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/0.1/0.2 tolerableVolumeLoss",
+   "expected": 0.01844962138084627,
+   "actual": 0.01844962138084627,
+   "pass": true
+  },
+  {
+   "label": "net GP at break-even",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "effective counterfactual (full precision)",
+   "expected": 0.087654,
+   "actual": 0.087654,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.01/0.2 vol",
+   "expected": 99,
+   "actual": 99,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.01/0.2 spend",
+   "expected": 272.25,
+   "actual": 272.25,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.01/0.2 cfSpend",
+   "expected": 482.097,
+   "actual": 482.097,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.01/0.2 netGP",
+   "expected": 94.84699999999793,
+   "actual": 94.84699999999975,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.01/0.2 netIroi",
+   "expected": 0.3483820018365397,
+   "actual": 0.3483820018365464,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.01/0.2 beUplift",
+   "expected": -0.01844962138084627,
+   "actual": -0.01844962138084627,
+   "pass": true
+  },
+  {
+   "label": "lab 0.05/-0.01/0.2 tolerableVolumeLoss",
+   "expected": 0.01844962138084627,
+   "actual": 0.01844962138084627,
+   "pass": true
+  },
+  {
+   "label": "net GP at break-even",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "label": "K9 coverage",
+   "expected": 0.9568627450980393,
+   "actual": 0.9568627450980393,
+   "pass": true
+  },
+  {
+   "label": "eligible",
+   "expected": 765,
+   "actual": 765,
+   "pass": true
+  },
+  {
+   "label": "returned",
+   "expected": 5,
+   "actual": 5,
+   "pass": true
+  },
+  {
+   "label": "signed net",
+   "expected": 760,
+   "actual": 760,
+   "pass": true
+  },
+  {
+   "label": "880001|MODERNO",
+   "expected": "HIGH",
+   "actual": "HIGH",
+   "pass": true
+  },
+  {
+   "label": "880001|DDR",
+   "expected": "HIGH",
+   "actual": "HIGH",
+   "pass": true
+  },
+  {
+   "label": "880001|SMI",
+   "expected": "MEDIUM",
+   "actual": "MEDIUM",
+   "pass": true
+  },
+  {
+   "label": "880002|DDR",
+   "expected": "HIGH",
+   "actual": "HIGH",
+   "pass": true
+  },
+  {
+   "label": "880003|SMI",
+   "expected": "MEDIUM",
+   "actual": "MEDIUM",
+   "pass": true
+  },
+  {
+   "label": "880004|ON TRADE",
+   "expected": "LOW",
+   "actual": "LOW",
+   "pass": true
+  },
+  {
+   "label": "880005|MODERNO",
+   "expected": "HIGH",
+   "actual": "HIGH",
+   "pass": true
+  },
+  {
+   "label": "880008|DDR",
+   "expected": "INSUFFICIENT",
+   "actual": "INSUFFICIENT",
+   "pass": true
+  },
+  {
+   "label": "880009|MODERNO",
+   "expected": "HIGH",
+   "actual": "HIGH",
+   "pass": true
+  },
+  {
+   "label": "duplicate trade",
+   "expected": 1,
+   "actual": 1,
+   "pass": true
+  },
+  {
+   "label": "reversals",
+   "expected": -4000,
+   "actual": -4000,
+   "pass": true
+  },
+  {
+   "label": "net DOP",
+   "expected": 1159999.894208,
+   "actual": 1159999.8942080012,
+   "pass": true
+  }
+ ]
+}
