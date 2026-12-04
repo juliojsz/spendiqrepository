@@ -1,0 +1,94 @@
+// Documentation screenshots captured from the FINAL executable (dist/SpendIQ.html) with the synthetic RC2 pilot pack only.
+// Usage: node scripts/ga/screenshots.mjs <out_dir>
+import { mkdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { chromium, DIST } from '../../tests/helpers/browser.js';
+import { PILOT_IN, PILOT_FILES } from '../../tests/helpers/pack_rc2.js';
+
+const OUT = path.resolve(process.argv[2] || 'docs_src/ga/img'); mkdirSync(OUT, { recursive: true });
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, offline: true, acceptDownloads: true });
+const page = await ctx.newPage();
+const log = [];
+const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+// element captures: page scrolled to the top, full-page capture clipped to the element (the sticky header stays at the top of the page and never overlaps)
+const el = async (sel, name) => {
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(120);
+  const box = await page.locator(sel).first().evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height }; });
+  await page.screenshot({ path: path.join(OUT, name + '.png'), fullPage: true, clip: { x: Math.max(0, box.x - 4), y: Math.max(0, box.y - 4), width: box.width + 8, height: box.height + 8 } }); log.push(name);
+};
+const full = async (name) => { await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(150); await page.screenshot({ path: path.join(OUT, name + '.png') }); log.push(name); };
+const range = (sel, v) => page.$eval(sel, (e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+await page.goto(DIST);
+await full('s00_start');
+await page.click('[data-page=data]');
+for (const [k, v] of Object.entries(PILOT_FILES)) if (k !== 'history') await page.setInputFiles(`input[data-src=${k}]`, path.join(PILOT_IN, v));
+for (const [k, list] of Object.entries(PILOT_FILES.history)) await page.setInputFiles(`input[data-hist=${k}]`, list.map((f) => path.join(PILOT_IN, f)));
+await page.fill('#setFx', '58'); await page.fill('#setFunding', '50'); await page.selectOption('#setScale', '1000'); await page.selectOption('#setForwardMode', 'QUALITATIVE');
+await full('s01_data_settings');
+await el('#sec-masters', 's02_inputs_masters');
+await el('.card:has(#setFx)', 's03_assumptions');
+await page.click('#loadBtn');
+await page.waitForFunction(() => /complete/i.test(document.querySelector('#loadStatus').textContent), null, { timeout: 120000 });
+await page.click('[data-page=data]');
+await el('#dataHealth', 's04_data_health');
+await el('#reconCard', 's05_trade_recon');
+await page.click('[data-page=results]');
+await full('s06_results_overview');
+await el('#resultsKpis', 's07_results_kpis');
+await el('#resultsDiag', 's08_data_readiness');
+await page.click('th[data-sort=netGP]'); await page.click('th[data-sort=netGP]');
+await el('.table-wrap', 's09_results_sorted');
+await page.selectOption('#fltChannel', 'DDR');
+await el('#resultsFilters', 's10_filters');
+await el('.table-wrap', 's11_results_filtered');
+await page.click('#fltReset');
+await page.click('#resultsTable tr[data-uid="PIL-001"] [data-act=plan]');
+await full('s12_lab_overview');
+await el('.card:has(#labChannel)', 's13_lab_inputs');
+await el('#labKpis', 's14_lab_kpis');
+await el('#labDecision', 's15_lab_decision');
+await el('#labMasters', 's16_lab_masters');
+await el('.card:has(#labBreakEven)', 's17_lab_breakeven');
+await el('.card:has(#labConfidence)', 's18_lab_confidence');
+await el('.card:has(#labFeasibility)', 's19_lab_feasibility');
+await el('.card:has(#labSpendRec)', 's20_lab_spendrec');
+await el('.card:has(#labResponse)', 's21_lab_response');
+await el('.card:has(#labWaterfall)', 's22_lab_waterfall');
+// habitual promotion in mode B: effective counterfactual, discount reduction, volume loss, giveback
+await page.click('[data-page=results]');
+await page.click('#resultsTable tr[data-uid="PIL-010"] [data-act=plan]');
+await page.fill('#labBase', '100'); await page.dispatchEvent('#labBase', 'change');
+await page.selectOption('#labMode', 'B'); await page.dispatchEvent('#labMode', 'change');
+await range('#labDiscount', 5); await range('#labUplift', -1);
+await page.evaluate(() => { const d = document.querySelector('details.adv, .card details'); if (d) d.open = true; });
+await range('#labForward', 20);
+await el('.card:has(#labChannel)', 's23_lab_mode_b_inputs');
+await el('#labKpis', 's24_lab_mode_b_kpis');
+await el('.card:has(#labBreakEven)', 's25_lab_mode_b_breakeven');
+await page.click('#labTest');
+// commercial override dialog
+await page.click('[data-page=results]');
+await page.click('#resultsTable tr[data-uid="PIL-003"] [data-act=approve]');
+await page.fill('#ovReason', 'Actividad defensiva acordada con la cuenta clave en el plan conjunto (ejemplo ficticio)');
+await page.check('#ovConfirmChk');
+await el('#overrideModal .modal-card', 's26_override_dialog');
+await page.click('#ovConfirm');
+await page.click('#resultsTable tr[data-uid="PIL-001"] [data-act=approve]');
+await page.click('[data-page=decision]');
+await full('s27_decision_home');
+await el('#decisionKpis', 's28_decision_kpis');
+await page.click('#decisionList tr[data-uid="PIL-003"] [data-act=details]');
+await el('#detailModal .modal-card', 's29_decision_detail');
+await page.click('#dtClose');
+// STALE after a funding change + Load & Match
+await page.click('[data-page=data]'); await page.fill('#setFunding', '60'); await page.dispatchEvent('#setFunding', 'change');
+await page.click('#loadBtn'); await page.waitForFunction(() => /complete/i.test(document.querySelector('#loadStatus').textContent));
+await page.click('[data-page=decision]');
+await el('#decisionList', 's30_decision_home_stale');
+await page.click('#decisionList tr[data-uid="PIL-003"] [data-act=details]');
+await el('#detailModal .modal-card', 's31_stale_detail');
+await page.click('#dtClose');
+writeFileSync(path.join(OUT, 'screenshots.json'), JSON.stringify({ source: 'dist/SpendIQ.html (SpendIQ 1.0.0)', data: 'SpendIQ_RC2_Corporate_Pilot_Synthetic (fictitious)', browser: 'Chromium ' + b.version(), offline: true, images: log, pageErrors: errs }, null, 1));
+await b.close();
+console.log(log.length, 'screenshots;', errs.length, 'page errors');

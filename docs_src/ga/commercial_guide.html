@@ -1,0 +1,195 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>SpendIQ 1.0 — Commercial User Guide</title><link rel="stylesheet" href="doc.css"></head><body>
+<section class="cover">
+  <div class="band"><div class="sub">Guía de usuario · Equipo Comercial</div><h1>SpendIQ 1.0</h1><div class="sub">Simulación financiera y gobierno de decisiones de promociones a nivel Channel × SKU × Period</div></div>
+  <div>
+    <table class="meta">
+      <tr><td>Versión de la aplicación</td><td><b>SpendIQ 1.0.0</b></td></tr>
+      <tr><td>Contrato de exportación</td><td>SPENDIQ-PROMOIQ-APPROVED-PLAN v3</td></tr>
+      <tr><td>Audiencia</td><td>Equipo Comercial (Key Account, Channel, Trade Marketing)</td></tr>
+      <tr><td>Datos de los ejemplos</td><td>100 % ficticios (paquete sintético “RC2 Corporate Pilot”). Las imágenes son capturas reales de la aplicación final.</td></tr>
+      <tr><td>Estado</td><td>Paquete de release preparado para distribución controlada. La autorización corporativa formal de uso en producción es independiente de este documento.</td></tr>
+    </table>
+    <p class="muted small">SpendIQ es una herramienta de modelado financiero de escenarios y apoyo a la decisión comercial. No pronostica la demanda, no garantiza la rentabilidad de ninguna promoción y no reemplaza los procesos formales de aprobación de la compañía.</p>
+  </div>
+</section>
+
+<h2>Contenido</h2>
+<ol class="toc">
+<li>Introducción</li><li>Primeros pasos</li><li>Simulation Results</li><li>Plan a Promotion</li><li>Gobierno de decisiones</li><li>Decision Home</li><li>Limitaciones de la sesión</li><li>Flujo de trabajo práctico</li><li>Glosario rápido</li>
+</ol>
+
+<h2>A · Introducción</h2>
+<h3>Qué es SpendIQ</h3>
+<p>SpendIQ es una aplicación local (un solo archivo HTML) que evalúa, <b>antes de ejecutarlas</b>, las promociones del plan comercial. Para cada promoción calcula, con un único motor financiero, el volumen esperado, la inversión modelada (Modeled Spend), la ganancia bruta incremental neta (Net Incremental GP), el retorno sobre la inversión (Net iROI) y el uplift mínimo necesario para no perder valor (Break-even Uplift). Después permite registrar la decisión comercial de cada promoción y exportar el plan aprobado.</p>
+<h3>Qué no es SpendIQ</h3>
+<ul>
+<li>No es un pronosticador de demanda: el uplift que usted ingresa es un <b>supuesto comercial</b>, no una predicción.</li>
+<li>No mide resultados reales después de la promoción (esa es la función del futuro PromoIQ).</li>
+<li>No es un sistema de aprobación corporativa: no identifica usuarios ni reemplaza las firmas formales.</li>
+<li>No guarda datos automáticamente entre sesiones.</li>
+</ul>
+<h3>Por qué evaluar antes de ejecutar</h3>
+<p>Un descuento se paga sobre <b>todo</b> el volumen vendido durante la promoción, incluido el volumen que se habría vendido sin promoción. Por eso una promoción necesita generar suficiente volumen incremental para compensar ese costo. SpendIQ hace visible esa aritmética antes de comprometer la inversión.</p>
+<h3>Factibilidad financiera vs. evidencia de demanda</h3>
+<div class="kpi-grid">
+<div><b>Factibilidad financiera</b><br>¿Cuánto uplift necesitaría la promoción para no perder valor? Es aritmética (márgenes, descuento, giveback, canibalización). Siempre se puede calcular si hay datos económicos.</div>
+<div><b>Evidencia de demanda</b><br>¿Se ha observado históricamente ese uplift a esa profundidad, en este SKU × canal? Depende de la historia disponible. Si no hay evidencia, SpendIQ <b>no inventa</b> una curva de respuesta.</div>
+</div>
+<h3>Rol de RGM y Commercial Finance</h3>
+<p>RGM y Commercial Finance mantienen los maestros (precios, COGS, mapeos), definen los supuestos (FX, funding share, escala monetaria, política de decisión) y revisan las promociones que no cumplen la política. El equipo comercial propone, simula y decide dentro de ese marco.</p>
+<h3>SpendIQ y el futuro PromoIQ</h3>
+<p>SpendIQ planifica y decide; exporta el <b>Approved Plan</b> (contrato v3). PromoIQ, en un proyecto futuro separado, medirá los resultados reales de las promociones aprobadas y devolverá aprendizajes (<b>Promo Memory</b>), que SpendIQ muestra solo como contexto. La integración completa con PromoIQ <b>aún no está certificada</b>.</p>
+
+<h2 class="pb">B · Primeros pasos</h2>
+<h3>Abrir la aplicación</h3>
+<p>Abra <code>SpendIQ_1.0.0.html</code> con doble clic. Navegador probado: Google Chrome / Chromium (versión 110 o superior). Microsoft Edge (basado en Chromium) debería comportarse igual, pero <b>no se probó como binario separado</b>; Firefox y Safari no se probaron. No requiere Internet ni instalación.</p>
+<figure><img src="img/s00_start.png"><figcaption>Pantalla inicial: cuatro espacios de trabajo en la barra lateral.</figcaption></figure>
+<h3>Preparar los archivos</h3>
+<p>Use las plantillas del paquete (<code>04_Input_Templates</code>). La primera hoja de cada plantilla es la que se importa, con los encabezados en la fila 1; la hoja “Instrucciones” explica cada columna. Encabezados en azul oscuro son obligatorios para el importador; en verde azulado, necesarios para el análisis; en gris, opcionales.</p>
+<table><tr><th>#</th><th>Insumo</th><th>Contenido</th><th>Responsable sugerido</th></tr>
+<tr><td>1</td><td>Promo Planning Template</td><td>Una fila por promoción: canal, SKU, período, fechas, descuento, baseline (con Volume_Unit), uplift esperado, giveback, canibalización, spend planeado.</td><td>Comercial / RGM</td></tr>
+<tr><td>2</td><td>SKU Master</td><td>Código, descripción, tamaño y configuración de empaque.</td><td>Master data</td></tr>
+<tr><td>3</td><td>Customer Channel Master</td><td>Canal canónico de cada cliente.</td><td>Sales ops</td></tr>
+<tr><td>4</td><td>Price Master</td><td>Precio de lista al distribuidor y vigencias (archivo separado).</td><td>Commercial Finance</td></tr>
+<tr><td>5</td><td>COGS Master</td><td>Costo por EU o por caja (archivo separado y confidencial).</td><td>Commercial Finance</td></tr>
+<tr><td>6</td><td>Weekly Sales History</td><td>Volumen, GSV y NSV por cliente × SKU × semana (uno o varios archivos).</td><td>BI / Sales ops</td></tr>
+<tr><td>7</td><td>Trade Spend History</td><td>Líneas de trade spend con signo (reversos negativos).</td><td>Commercial Finance</td></tr>
+<tr><td>8</td><td>Promo Memory (opcional)</td><td>Resultados medidos de promociones anteriores (solo contexto).</td><td>RGM / PromoIQ</td></tr></table>
+<h3>Cargar los insumos y ejecutar Load &amp; Match</h3>
+<ol><li>Vaya a <b>Data &amp; Settings</b> y seleccione cada archivo con <b>Choose</b> (historia: <b>+ Add</b>, admite varios archivos).</li>
+<li>Revise los <b>Assumptions</b> con RGM: FX, Funding share %, escala GSV/NSV, unidad de depletion, unidad del plan (solo si no hay Volume_Unit) y Forward_Buying_Risk.</li>
+<li>Pulse <b>Load &amp; Match</b>. Al terminar, la aplicación abre Simulation Results.</li></ol>
+<figure><img src="img/s02_inputs_masters.png"><figcaption>Sección Master Data del Data Import Center.</figcaption></figure>
+<figure><img src="img/s03_assumptions.png"><figcaption>Assumptions y Decision Policy.</figcaption></figure>
+<h3>Interpretar la preparación de datos</h3>
+<p>En Data &amp; Settings revise: el resumen de sesión y el <b>Scale check</b> (OK; si dice SUSPECT, revise la escala USD/K USD o el FX), la conciliación de Trade Spend y la lista de <b>Data issues</b> (cada aviso tiene un código). En Simulation Results, el panel <b>Data readiness</b> resume por qué hay promociones sin economía completa (registro faltante, mapeo fallido, fecha de precio no vigente, historia insuficiente, dato del plan, baja confianza).</p>
+<figure><img src="img/s05_trade_recon.png"><figcaption>Conciliación de Trade Spend (gross, reversos, neto, duplicados, cobertura).</figcaption></figure>
+
+<h2 class="pb">C · Simulation Results</h2>
+<figure><img src="img/s06_results_overview.png"><figcaption>Simulation Results con el piloto sintético (57 promociones ficticias).</figcaption></figure>
+<h3>Revisar el portafolio y sus KPIs</h3>
+<p>Los KPIs superiores cubren <b>siempre todo el portafolio</b> (no cambian con los filtros):</p>
+<ul><li><b>Commercial planned spend</b>: la inversión que planeó Comercial.</li>
+<li><b>Modeled spend</b>: la inversión que calcula SpendIQ (volumen esperado × precio de lista al distribuidor por EU × funding share × descuento).</li>
+<li><b>Net incremental GP</b> y <b>Portfolio net iROI</b> (Σ GP ÷ Σ spend, nunca un promedio de iROIs). Si el portafolio mezcla escenarios absolutos y marginales (modo B), se muestran por separado.</li>
+<li><b>Approved</b>: cuántas promociones están aprobadas, en prueba o STALE.</li></ul>
+<figure><img src="img/s08_data_readiness.png"><figcaption>Data readiness: causas de economía incompleta, por promoción, spend, SKU y canal.</figcaption></figure>
+<h3>Ordenar y filtrar</h3>
+<p>Haga clic en cualquier encabezado para ordenar (▲ ascendente, ▼ descendente). Los montos y porcentajes se ordenan numéricamente, los períodos en orden fiscal y los valores N.A. siempre quedan al final. Use la búsqueda y los filtros de canal, período, marca, SKU, recomendación y estado; <b>Reset view</b> los limpia. Cuando hay filtros, una línea indica “Filtered view … not the portfolio” con los totales de las filas visibles. Ordenar o filtrar <b>nunca</b> cambia una decisión ni los resultados.</p>
+<figure><img src="img/s09_results_sorted.png"><figcaption>Tabla ordenada por Net GP de mayor a menor.</figcaption></figure>
+<figure class="small"><img src="img/s10_filters.png"><figcaption>Búsqueda y filtros.</figcaption></figure>
+<h3>Identificar creación y destrucción de valor</h3>
+<ul><li><b>Crea valor</b>: Net GP positivo y Net iROI mayor que 0.00x (o que el hurdle definido). La columna <b>Uplift vs BE</b> es positiva (verde).</li>
+<li><b>Destruye valor</b>: Net GP negativo, iROI negativo, Uplift vs BE en rojo. Recomendación REDESIGN.</li>
+<li><b>Requiere evidencia</b>: recomendación TEST (positiva, pero el uplift no está respaldado por la historia) o confianza económica LOW / INSUFFICIENT.</li></ul>
+<p>Para abrir una promoción pulse <b>Plan</b> en su fila.</p>
+
+<h2 class="pb">D · Plan a Promotion</h2>
+<figure><img src="img/s12_lab_overview.png"><figcaption>Plan a Promotion con una promoción ficticia abierta (PIL-001).</figcaption></figure>
+<h3>Scenario Inputs</h3>
+<p><b>Channel / Period / SKU</b> definen el contexto (cambiarlos crea un escenario nuevo). <b>Start / End date</b> delimitan el episodio. <b>Baseline EU</b> es el volumen del episodio completo sin promoción, en EU (cajas de 9 litros). <b>Mode</b> elige la base de comparación. <b>Counterfactual / habitual discount %</b> es el descuento contra el que se compara (vacío = automático).</p>
+<figure class="tall"><img src="img/s13_lab_inputs.png" style="max-height:150mm"><figcaption>Scenario Inputs: contexto, baseline, modo, contrafactual efectivo y palancas.</figcaption></figure>
+<h3>Palancas: descuento y uplift esperado</h3>
+<p><b>Discount depth</b> es el descuento propuesto. <b>Expected uplift</b> es el aumento de volumen que usted supone frente al contrafactual. Todo se recalcula al instante. Recuerde: el uplift es un supuesto, no un pronóstico.</p>
+<h3>Modos de escenario</h3>
+<table><tr><th>Modo</th><th>Uso</th></tr>
+<tr><td>C · Commercial assumption</td><td>Por defecto. Usa el uplift ingresado y compara contra “sin promoción” (0 %) o el contrafactual que usted indique.</td></tr>
+<tr><td>A · Absolute (historical evidence)</td><td>Toma el uplift observado en la historia a esa profundidad. Si no hay evidencia, el resultado es N.A. (nunca se inventa).</td></tr>
+<tr><td>B · Marginal vs habitual discount</td><td>Compara contra el descuento habitual detectado (o el que usted indique). Útil para decidir si reducir o profundizar un descuento recurrente.</td></tr>
+<tr><td>D · Break-even only</td><td>No usa uplift: muestra solo el uplift necesario para no perder valor.</td></tr></table>
+<p><b>Contrafactual efectivo:</b> debajo del campo se muestra siempre el valor que usa el motor y su origen (automático, manual o por defecto). En modo B, si no se detecta un descuento habitual, SpendIQ pide ingresarlo: nunca supone 0 %.</p>
+<h3>Advanced levers: Forward Buying y Cannibalization</h3>
+<ul><li><b>Forward buying / giveback</b>: porción del volumen incremental que se “devuelve” después de la promoción (compras adelantadas). Solo se aplica cuando el volumen incremental es positivo.</li>
+<li><b>Cannibalization</b>: porción del incremental persistente que se toma de otro SKU (debe indicar el <b>Cannibalized SKU</b>). Resta el margen que ese SKU habría generado.</li></ul>
+<h3>Live Scenario Impact</h3>
+<figure class="small"><img src="img/s14_lab_kpis.png"><figcaption>Expected EU, Modeled spend, Net incremental GP, Net iROI, Break-even uplift y Net incremental EU.</figcaption></figure>
+<p>Ejemplo ficticio (PIL-001): baseline 120 EU, descuento 15 %, uplift 30 % → 156 EU esperados, Modeled Spend 1,404 USD, Net Incremental GP 2,736 USD, Net iROI 1.95x, Break-even uplift 8.5 %. El uplift supuesto (30 %) supera el break-even (8.5 %) por 21.5 puntos.</p>
+<figure class="small"><img src="img/s15_lab_decision.png"><figcaption>Recomendación económica y profundidad recomendada por la evidencia.</figcaption></figure>
+<h3>Financial Feasibility</h3>
+<p>Tabla del uplift requerido a cada profundidad (contra “sin promoción” y, si existe, contra el descuento habitual) y la brecha frente a su supuesto. <b>No es una predicción de demanda.</b></p>
+<figure><img src="img/s19_lab_feasibility.png" style="max-height:140mm"><figcaption>Financial feasibility por profundidad.</figcaption></figure>
+<h3>Break-even Explained</h3>
+<p>Desglosa el margen por EU con y sin descuento, el costo del descuento sobre el volumen base, los ajustes de giveback y canibalización, y verifica que el motor da Net GP = $0.00 en el break-even.</p>
+<figure><img src="img/s17_lab_breakeven.png"><figcaption>Break-even explained (reconciliado con el motor).</figcaption></figure>
+<div class="tip"><b>Break-even negativo.</b> Si usted <b>reduce</b> un descuento habitual (modo B), el break-even puede ser negativo: indica cuánto volumen se puede perder sin perder valor (“tolerable volume loss”). En ese caso el giveback y la canibalización no se aplican, porque no hay volumen incremental positivo.</div>
+<figure><img src="img/s25_lab_mode_b_breakeven.png"><figcaption>Ejemplo ficticio en modo B: descuento habitual 8.77 %, propuesta 5 %, break-even −1.8 %.</figcaption></figure>
+<h3>Response Evidence</h3>
+<p>El gráfico muestra los uplifts observados en la historia (puntos azules con rango intercuartil) por profundidad, la línea de break-even y su supuesto (◆). Si no hay semanas promocionadas comparables, se muestra solo la factibilidad financiera, sin curva.</p>
+<figure><img src="img/s21_lab_response.png"><figcaption>Response evidence &amp; feasibility.</figcaption></figure>
+<h3>Net GP Bridge y Spend Reconciliation</h3>
+<p>El <b>Net GP bridge</b> descompone el resultado: costo del descuento sobre el volumen base, GP del volumen incremental, giveback y canibalización. La <b>Spend reconciliation</b> explica paso a paso la diferencia entre el spend planeado por Comercial y el spend modelado (funding share, volumen, precio, descuento, moneda); no se fuerza a coincidir.</p>
+<figure class="small"><img src="img/s22_lab_waterfall.png"><figcaption>Net GP bridge.</figcaption></figure>
+<figure class="small"><img src="img/s20_lab_spendrec.png"><figcaption>Spend reconciliation.</figcaption></figure>
+
+<h2 class="pb">E · Gobierno de decisiones</h2>
+<h3>Recomendación económica (la calcula SpendIQ)</h3>
+<table><tr><th>Recomendación</th><th>Cuándo</th></tr>
+<tr><td><span class="pill p-dr">DATA REVIEW</span></td><td>Falta economía (GSV, otras deducciones, COGS o precio vigente), baseline, unidad válida, descuento, uplift, contrafactual en modo B o SKU canibalizado válido. No se puede aprobar.</td></tr>
+<tr><td><span class="pill p-test">TEST</span> (modo D)</td><td>Solo break-even: no hay supuesto de volumen.</td></tr>
+<tr><td><span class="pill p-red">REDESIGN</span></td><td>Spend cero (no es una promoción con precio), Net iROI negativo o por debajo del hurdle.</td></tr>
+<tr><td><span class="pill p-opt">OPTIMIZE</span></td><td>Profundidad mayor que el máximo de la política o que la profundidad óptima evidenciada.</td></tr>
+<tr><td><span class="pill p-test">TEST</span></td><td>Positiva, pero el uplift no está respaldado por la historia, o la confianza económica es LOW / INSUFFICIENT.</td></tr>
+<tr><td><span class="pill p-approve">APPROVE</span></td><td>Cumple todo lo anterior.</td></tr></table>
+<h3>Estado de decisión comercial (lo registra usted)</h3>
+<table><tr><th>Estado</th><th>Significado</th></tr>
+<tr><td>DRAFT</td><td>Sin decisión.</td></tr>
+<tr><td>APPROVED</td><td>Aprobada. Si la recomendación era APPROVE es “Compliant”; si no, es un <b>Commercial Override</b>.</td></tr>
+<tr><td>TEST AUTHORIZED</td><td>Autorizada como prueba controlada. <b>Nunca</b> cuenta como aprobada ni se exporta como tal.</td></tr>
+<tr><td>REJECTED</td><td>Rechazada.</td></tr>
+<tr><td>STALE</td><td>Tenía una decisión, pero cambiaron sus datos o supuestos: debe decidirse de nuevo.</td></tr>
+<tr><td>ARCHIVED</td><td>La promoción ya no está en el archivo de planificación cargado; su decisión se conserva en la sesión.</td></tr></table>
+<p><b>Recomendación ≠ decisión.</b> La recomendación es económica y la calcula el motor; la decisión es comercial y la registra una persona.</p>
+<h3>Por qué una promoción positiva puede requerir TEST</h3>
+<p>Si el resultado es positivo solo gracias a un uplift que nunca se ha observado a esa profundidad, el riesgo está en el supuesto, no en la aritmética. Una prueba controlada genera la evidencia que falta.</p>
+<h3>Por qué una promoción negativa puede aprobarse</h3>
+<p>Puede haber razones comerciales válidas (defensa de una cuenta, compromiso de volumen en un plan conjunto). SpendIQ lo permite como <b>Commercial Override</b> con total visibilidad:</p>
+<ul><li>Se muestran la recomendación, los resultados y las reglas incumplidas.</li>
+<li>Se exige una <b>justificación</b> (mínimo 20 caracteres y 3 palabras; no se aceptan textos vacíos ni de relleno) y marcar la <b>confirmación</b>.</li>
+<li>La recomendación y los resultados <b>no cambian</b>; todo se exporta con el plan.</li>
+<li><b>Cancel</b> no registra nada.</li></ul>
+<figure><img src="img/s26_override_dialog.png" style="max-height:95mm"><figcaption>Diálogo de Commercial Override (texto de ejemplo ficticio).</figcaption></figure>
+
+<h2 class="pb">F · Decision Home</h2>
+<figure><img src="img/s27_decision_home.png"><figcaption>Decision Home: KPIs del plan aprobado y promociones por estado.</figcaption></figure>
+<p>Los KPIs (Approved modeled spend, Approved net GP, Approved net iROI, planned spend, net incremental EU) se calculan solo con las promociones <b>APPROVED</b>: coinciden con el archivo exportado. Las listas por estado son compactas; <b>Details</b> abre el detalle completo:</p>
+<ul><li>Recomendación actual y recomendación al momento de decidir.</li>
+<li>Justificación comercial completa y reglas incumplidas (risk flags).</li>
+<li>Economía “At decision” vs “Current” (snapshot histórico).</li>
+<li>Motivo de invalidación (si está STALE) e historial de la sesión.</li></ul>
+<figure><img src="img/s29_decision_detail.png" style="max-height:120mm"><figcaption>Detalle de una decisión (Commercial Override).</figcaption></figure>
+<h3>Invalidación y reautorización</h3>
+<p>Si cambia un supuesto (por ejemplo el funding share de 50 % a 60 %) y ejecuta Load &amp; Match, las promociones aprobadas o en prueba cuya base cambió pasan a <b>STALE</b>, con el motivo (“Funding base/EU 60.0000 → 72.0000; …”). Ninguna desaparece y ninguna se reaprueba sola, ni siquiera si vuelve al valor anterior: decida de nuevo de forma explícita.</p>
+<figure><img src="img/s30_decision_home_stale.png" style="max-height:90mm"><figcaption>Decisiones STALE después de un cambio de funding share.</figcaption></figure>
+<h3>Export Approved Plan</h3>
+<p>El archivo <code>SpendIQ_Approved_Plan_&lt;fecha&gt;.xlsx</code> tiene tres hojas: <b>Approved Plan</b> (solo APPROVED), <b>Test Authorized (NOT APPROVED)</b> y <b>Read Me</b>. STALE, REJECTED, DRAFT y ARCHIVED no se exportan. El botón se deshabilita si no hay aprobadas.</p>
+
+<h2 class="pb">G · Limitaciones de la sesión</h2>
+<div class="warn"><ul style="margin:0">
+<li>Las decisiones y los datos cargados se conservan <b>solo en la sesión activa</b> del navegador (navegación, recálculos, Load &amp; Match).</li>
+<li><b>Cerrar o recargar la pestaña elimina la sesión</b>: no hay guardado automático.</li>
+<li><b>Exporte el Approved Plan antes de terminar.</b></li>
+<li>SpendIQ no identifica al usuario que aprueba y <b>no reemplaza</b> la aprobación corporativa formal.</li>
+<li>El archivo exportado incluye COGS/EU y precio de distribuidor/EU: compártalo solo con personas autorizadas.</li></ul></div>
+
+<h2>H · Flujo de trabajo práctico</h2>
+<div class="flow"><div>Propuesta comercial<br><span class="muted small">plantilla de plan</span></div><span>→</span><div>Simulación en SpendIQ<br><span class="muted small">Load &amp; Match</span></div><span>→</span><div>Revisión RGM<br><span class="muted small">readiness, confianza</span></div><span>→</span><div>Rediseño o prueba<br><span class="muted small">Plan a Promotion</span></div><span>→</span><div>Decisión comercial<br><span class="muted small">Approve / Test / Override</span></div><span>→</span><div>Export Approved Plan<br><span class="muted small">contrato v3</span></div><span>→</span><div>Evaluación futura<br><span class="muted small">PromoIQ (proyecto separado)</span></div></div>
+<ol><li>Comercial completa la plantilla de planificación.</li>
+<li>Se cargan los siete insumos y se ejecuta Load &amp; Match.</li>
+<li>RGM revisa Data readiness y la confianza económica; se ordena por Net GP para priorizar.</li>
+<li>Las promociones REDESIGN / OPTIMIZE se ajustan en Plan a Promotion; las TEST se autorizan como prueba.</li>
+<li>Comercial registra las decisiones (con justificación si es override).</li>
+<li>Se exporta el Approved Plan y se lleva al proceso formal de aprobación.</li></ol>
+
+<h2>Glosario rápido</h2>
+<table><tr><th>Término</th><th>Definición</th></tr>
+<tr><td>EU</td><td>Equivalent Unit: caja de 9 litros. Todo el volumen se expresa en EU.</td></tr>
+<tr><td>Baseline EU</td><td>Volumen del episodio sin promoción.</td></tr>
+<tr><td>Modeled Spend</td><td>Expected EU × Funding Base/EU × descuento.</td></tr>
+<tr><td>Funding Base/EU</td><td>Precio de lista al distribuidor por EU × funding share.</td></tr>
+<tr><td>Net Incremental GP</td><td>GP con promoción − GP del contrafactual − GP del giveback − GP canibalizado.</td></tr>
+<tr><td>Net iROI</td><td>Net Incremental GP ÷ Modeled Spend.</td></tr>
+<tr><td>Break-even Uplift</td><td>Uplift con el que Net GP = 0.</td></tr>
+<tr><td>Contrafactual</td><td>Situación de comparación: sin promoción (0 %) o descuento habitual.</td></tr>
+<tr><td>Economics Confidence</td><td>Confiabilidad de la economía histórica: HIGH, MEDIUM, LOW, INSUFFICIENT.</td></tr>
+<tr><td>N.A.</td><td>No disponible. Nunca significa cero.</td></tr></table>
+</body></html>

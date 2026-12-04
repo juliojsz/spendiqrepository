@@ -1,0 +1,199 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>SpendIQ 1.0 — RGM Technical Manual</title><link rel="stylesheet" href="doc.css"></head><body>
+<section class="cover">
+  <div class="band"><div class="sub">Manual técnico · RGM, Commercial Finance y mantenimiento</div><h1>SpendIQ 1.0</h1><div class="sub">Arquitectura, datos, metodología financiera, evidencia histórica, confianza económica y gobierno de decisiones</div></div>
+  <div><table class="meta">
+    <tr><td>Versión</td><td><b>SpendIQ 1.0.0</b> (funcionalmente equivalente a 1.0.0-rc.2)</td></tr>
+    <tr><td>Contrato de exportación</td><td>SPENDIQ-PROMOIQ-APPROVED-PLAN v3 (63 campos, congelado)</td></tr>
+    <tr><td>Fuente de verdad</td><td>Código fuente <code>src/</code>; este manual describe lo implementado, verificado contra el código.</td></tr>
+    <tr><td>Ejemplos</td><td>Datos ficticios (fixture marginal obligatorio y piloto sintético RC2).</td></tr>
+  </table>
+  <p class="muted small">Convenciones: dinero en USD; volumen en EU (cajas de 9 litros); porcentajes como fracciones (0.15 = 15 %); <b>N.A.</b> = no disponible (null), nunca 0.</p></div>
+</section>
+
+<h2>Contenido</h2>
+<ol class="toc"><li>A · Arquitectura del sistema</li><li>B · Arquitectura de datos</li><li>C · Metodología financiera</li><li>D · Metodología de respuesta histórica</li><li>E · Confianza económica</li><li>F · Gobierno de decisiones</li><li>G · Resolución de problemas</li><li>H · Mantenimiento</li><li>Anexo · Fixture marginal de referencia</li></ol>
+
+<h2>A · Arquitectura del sistema</h2>
+<h3>A.1 Aplicación</h3>
+<p>Un único archivo HTML autocontenido (JavaScript y CSS embebidos, generado con esbuild desde <code>src/</code>). Se ejecuta en el navegador; no hay servidor, base de datos ni dependencias en tiempo de ejecución. La Content Security Policy bloquea toda conexión (<code>default-src 'none'; connect-src 'none'</code>). Las decisiones viven en memoria de la pestaña.</p>
+<table><tr><th>Módulo</th><th>Responsabilidad</th></tr>
+<tr><td><code>xlsx/reader.js</code>, <code>xlsx/writer.js</code></td><td>Lectura ZIP + XML de hojas (DecompressionStream en el navegador) y escritor XLSX tipado (celdas de texto, nunca fórmulas).</td></tr>
+<tr><td><code>parsers/headers.js</code></td><td>Localización de encabezados por alias exactos normalizados; errores diagnósticos con alias aceptados.</td></tr>
+<tr><td><code>parsers/masters.js</code>, <code>parsers/history.js</code></td><td>Plan, SKU, clientes, precios, COGS, Promo Memory; Weekly Sales History y Trade Spend.</td></tr>
+<tr><td><code>domain/units.js</code>, <code>domain/keys.js</code></td><td>Contrato de unidades (botellas / cajas / EU), canales canónicos, fechas, semanas (lunes), duración inclusiva.</td></tr>
+<tr><td><code>engine/trade.js</code></td><td>Conciliación de trade spend: duplicados, reversos, mapeo, descuento efectivo.</td></tr>
+<tr><td><code>engine/evidence.js</code></td><td>Series semanales, perfiles económicos y tiers, baseline limpio, respuesta observada, soporte del supuesto, confianza, cobertura.</td></tr>
+<tr><td><code>engine/calc.js</code></td><td><b>El</b> cálculo financiero (modos A–D) y la conciliación P&amp;L.</td></tr>
+<tr><td><code>engine/policy.js</code></td><td>Decision Policy opcional, optimizador y recomendación económica.</td></tr>
+<tr><td><code>app/model.js</code></td><td>Índices de la sesión; <code>evaluate(scenario)</code> es el único productor de resultados.</td></tr>
+<tr><td><code>app/governance.js</code></td><td>Registro de decisiones, estados, snapshots, historial, STALE, reconciliación en Load &amp; Match, KPIs de portafolio.</td></tr>
+<tr><td><code>app/export.js</code>, <code>app/version.js</code></td><td>Approved Plan (contrato v3) y versiones.</td></tr>
+<tr><td><code>ui/*</code></td><td>Los cuatro espacios de trabajo.</td></tr></table>
+<h3>A.2 Flujo de datos</h3>
+<div class="flow"><div>Archivos XLSX</div><span>→</span><div>Parsers<br><span class="small muted">encabezados, tipos, unidades</span></div><span>→</span><div>Normalización y mapeo<br><span class="small muted">canal, SKU, semana, EU</span></div><span>→</span><div>Evidencia histórica<br><span class="small muted">perfiles, baseline, respuesta</span></div><span>→</span><div>Motor financiero<br><span class="small muted">calc()</span></div><span>→</span><div>Recomendación<br><span class="small muted">decide()</span></div><span>→</span><div>Registro de decisiones</div><span>→</span><div>Export v3</div></div>
+<p><b>Load &amp; Match</b>: (1) parsea todos los insumos; (2) construye el modelo (precios, trade conciliado, evidencia); (3) convierte cada fila del plan en escenario; (4) evalúa todo <b>antes</b> de tocar el estado (si algo falla, la sesión anterior se conserva); (5) reconcilia el registro de decisiones (sección F).</p>
+
+<h2 class="pb">B · Arquitectura de datos</h2>
+<p>La fuente completa de campos, alias, tipos y unidades es <code>SpendIQ_1.0_Input_Data_Dictionary.xlsx</code>, generado automáticamente del código de los parsers. Los encabezados se reconocen sin distinguir mayúsculas, espacios ni signos de puntuación (“%” se lee como “PCT”), contra la lista exacta de alias.</p>
+<table><tr><th>Insumo</th><th>Hoja</th><th>Grano</th><th>Obligatorios (importador)</th><th>Validaciones / errores comunes</th><th>Actualización · dueño</th></tr>
+<tr><td>Promo Planning Template</td><td>1_PROMO_PLAN</td><td>Promoción (episodio)</td><td>Promo_ID, Channel, SKU_Selection, Proposed_Discount_%, Period</td><td>Promo_ID repetido (UID por contenido); canal no canónico; fechas inválidas; Volume_Unit desconocido → DATA REVIEW; uplift vs unidades inconsistente.</td><td>Cada ciclo · Comercial/RGM</td></tr>
+<tr><td>SKU Master</td><td>SKU_MASTER / SKU MAP</td><td>SKU</td><td>Internal_SKU (o SKU/Material), Variant</td><td>Empaque ilegible (usa PRICE_MASTER); atributos en conflicto; filas “Total” ignoradas.</td><td>Altas/cambios · Master data</td></tr>
+<tr><td>Customer Channel Master</td><td>CUSTOMER_MASTER</td><td>Cliente</td><td>Customer_ID, Canonical_Channel</td><td>Solo OBSERVED_UNIQUE; cliente en dos canales → sin canal.</td><td>Mensual · Sales ops</td></tr>
+<tr><td>Price Master</td><td>PRICE_MASTER</td><td>SKU × vigencia</td><td>Internal_SKU, Distributor_List_Price</td><td>Price_Unit distinto de CASE/EU se ignora; moneda ≠ USD se convierte con FX; sin vigencia en la fecha → “Missing effective date”.</td><td>Cambio de lista · Commercial Finance</td></tr>
+<tr><td>COGS Master</td><td>COGS_MASTER</td><td>SKU</td><td>Internal_SKU (+ COGS por EU o por caja)</td><td>COGS faltante o negativo → DATA REVIEW; COGS en conflicto → excluido; nunca se usa el COGS de otro SKU.</td><td>Cierre de costos · Commercial Finance</td></tr>
+<tr><td>Weekly Sales History</td><td>Weekly Sales History</td><td>Customer × SKU × Week</td><td>Calendar Week, Point Of Purchase Code, SKU, Depletion Volume, Depletion GSV, Depletion NSV</td><td>Semana ilegible; GSV/NSV vacíos (no entran a denominadores); filas repetidas en un archivo se suman (SALES_ROWS_MERGED); solapes entre archivos (SALES_OVERLAP).</td><td>Semanal/mensual · BI</td></tr>
+<tr><td>Trade Spend History</td><td>TRADE_SPEND</td><td>Línea de condición</td><td>Total_Trade_Spend_DOP, Invoice_ID (análisis: Customer_ID, Internal_SKU, Invoice_Date)</td><td>Discount_Rate &gt; 1 no es decimal; desacuerdo con Raw_Discount_Pct; SKU fuera del maestro.</td><td>Mensual · Commercial Finance</td></tr>
+<tr><td>Promo Memory (opcional)</td><td>Promo Memory</td><td>Channel × SKU × Period</td><td>Channel, SKU</td><td>Confidence “N.A.” → iROI se lee como N.A. (MEMORY_NOT_MEASURED).</td><td>Por medición · RGM/PromoIQ</td></tr></table>
+<h3>B.1 Unidades, moneda y escala</h3>
+<ul><li><b>Plan</b>: Baseline_Units y Expected_Promo_Units en la unidad de <code>Volume_Unit</code> (BOTTLES, CASES o EU; sinónimos reconocidos: Botellas/Units, Cajas/CS/Physical, 9L). Sin columna, la unidad se elige en Data &amp; Settings; nunca se asume.</li>
+<li><b>Historia</b>: Depletion Volume en cajas físicas (convertidas con EU/caja del SKU) o ya en EU (ajuste). GSV/NSV en USD o K USD (ajuste de escala).</li>
+<li><b>Trade spend</b>: moneda local con signo; USD = monto ÷ FX.</li>
+<li><b>Precios</b>: por caja física (por defecto) o por EU; moneda ≠ USD ÷ FX.</li></ul>
+<h3>B.2 Mapeos</h3>
+<p>SKU por código exacto (o “Descripción | código”); canal del cliente desde el Customer Channel Master (el canal declarado en Trade Spend se valida y, si no coincide, la línea queda sin canal). Los clientes sin canal cuentan solo para el mercado total (tier T2).</p>
+
+<h2 class="pb">C · Metodología financiera</h2>
+<p>Notación: B = Baseline EU; u = uplift (con signo); d = descuento propuesto; cf = descuento contrafactual efectivo; G = GSV/EU; O = otras deducciones/EU; C = COGS/EU; F = Funding Base/EU; f = giveback; c = canibalización; m<sub>T</sub> = margen contrafactual del SKU canibalizado.</p>
+<table><tr><th>Métrica</th><th>Definición (implementada)</th><th>Unidad</th><th>Límites / casos borde</th></tr>
+<tr><td>EU por caja</td><td>botellas por caja × ml ÷ 9000</td><td>EU/caja</td><td>Empaque del SKU Master; respaldo PRICE_MASTER (aviso PACK_MISMATCH si difieren).</td></tr>
+<tr><td>Conversión a EU</td><td>BOTTLES: q × ml ÷ 9000 · CASES: q × bpc × ml ÷ 9000 · EU: q</td><td>EU</td><td>Sin tamaño/empaque → N.A. con error; unidad no reconocida → N.A.</td></tr>
+<tr><td>Baseline EU (B)</td><td>Baseline del plan convertido (total del episodio). Si está vacío: baseline limpio semanal × semanas del episodio.</td><td>EU</td><td>Error de conversión → N.A. (nunca se reemplaza por historia).</td></tr>
+<tr><td>Expected EU (V)</td><td>B × (1 + u)</td><td>EU</td><td>Modo D: N.A.; modo A sin evidencia: N.A.</td></tr>
+<tr><td>Gross incremental (ΔV)</td><td>V − B</td><td>EU</td><td>Puede ser negativo.</td></tr>
+<tr><td>Giveback EU</td><td>max(ΔV, 0) × f</td><td>EU</td><td>Solo sobre incremental positivo.</td></tr>
+<tr><td>Persistent EU</td><td>ΔV − Giveback</td><td>EU</td><td></td></tr>
+<tr><td>Cannibalized EU</td><td>max(Persistent, 0) × c</td><td>EU</td><td>c &gt; 0 requiere SKU canibalizado válido.</td></tr>
+<tr><td>Net incremental EU</td><td>Persistent − Cannibalized</td><td>EU</td><td>N.A. si el objetivo no tiene economía.</td></tr>
+<tr><td>Funding Base/EU (F)</td><td>Distributor_List_Price en USD ÷ EU/caja (o directo si Price_Unit = EU) × funding share</td><td>USD/EU</td><td>Sin precio vigente o sin empaque → N.A. (DATA REVIEW).</td></tr>
+<tr><td>Margen GP/EU m(x)</td><td>G − O − F × x − C</td><td>USD/EU</td><td>m(cf) contrafactual; m(d) promocional.</td></tr>
+<tr><td>Modeled Spend</td><td>V × F × d</td><td>USD</td><td>d = 0 → 0 (REDESIGN, iROI N.A.).</td></tr>
+<tr><td>Counterfactual spend</td><td>B × F × cf</td><td>USD</td><td>N.A. si cf no disponible (modo B).</td></tr>
+<tr><td>Spend Savings</td><td>Counterfactual spend − Modeled Spend</td><td>USD</td><td>Relevante cuando d &lt; cf.</td></tr>
+<tr><td>Net Incremental GP</td><td>V·m(d) − B·m(cf) − Giveback·m(cf) − Cannibalized·m<sub>T</sub></td><td>USD</td><td>N.A. si falta economía, baseline, uplift o el objetivo de canibalización.</td></tr>
+<tr><td>Net iROI</td><td>Net Incremental GP ÷ Modeled Spend</td><td>x</td><td>N.A. si spend = 0 o GP N.A.</td></tr>
+<tr><td>GSV / NSV / COGS del episodio</td><td>GSV = V·G; NSV = GSV − V·O − Spend; COGS = V·C; Promo GP = NSV − COGS</td><td>USD</td><td>Identidad verificada en cada evaluación (reconcile).</td></tr>
+<tr><td>m<sub>T</sub></td><td>G<sub>T</sub> − O<sub>T</sub> − C<sub>T</sub> del SKU canibalizado (sin descuento)</td><td>USD/EU</td><td>Objetivo igual al SKU promovido o sin economía → N.A.</td></tr></table>
+<h3>C.1 Ejemplo resuelto (ficticio, PIL-001 del piloto, funding 50 %)</h3>
+<pre>G = 180   O = 25   C = 40   Precio distribuidor = 120 USD/caja, 12 × 750 ml → 1.0 EU/caja
+F = 120 × 0.50 = 60 USD/EU          B = 1,440 botellas × 750 / 9000 = 120 EU
+d = 15 %   u = 30 %   cf = 0 %      V = 120 × 1.30 = 156 EU
+m(d) = 180 − 25 − 60×0.15 − 40 = 106      m(cf) = 180 − 25 − 0 − 40 = 115
+Modeled Spend = 156 × 60 × 0.15 = 1,404 USD
+Net Incremental GP = 156×106 − 120×115 = 16,536 − 13,800 = 2,736 USD     Net iROI = 2,736 / 1,404 = 1.95x
+Break-even uplift = (115 − 106) / 106 = 8.49 %</pre>
+<h3>C.2 Break-even Uplift (solver por tramos, validado contra el motor)</h3>
+<div class="formula">netGP(u)/B = (1+u)·m(d) − m(cf) − max(u,0)·[ f·m(cf) + (1−f)·c·m<sub>T</sub> ]</div>
+<ul><li>Si m(d) &gt; m(cf) (descuento por debajo del contrafactual): raíz <b>negativa</b> u* = m(cf)/m(d) − 1 (requiere m(cf) ≥ 0). Giveback y canibalización <b>no</b> aplican: no hay incremental positivo.</li>
+<li>Si m(d) &lt; m(cf): raíz <b>positiva</b> u* = (m(cf) − m(d)) / (m(d) − f·m(cf) − (1−f)·c·m<sub>T</sub>), si el denominador es positivo; si no, N.A. (“cada EU incremental pierde dinero”).</li>
+<li>Si m(d) = m(cf): u* = 0.</li>
+<li>Cada raíz se reevalúa con el motor; si el residuo supera la tolerancia (1e-6 relativa) no se muestra (N.A. con motivo). Se informa una raíz superior cuando giveback/canibalización vuelven negativo el GP a uplifts altos.</li>
+<li><b>Basic break-even</b> = (m(cf) − m(d)) / m(d) (sin giveback ni canibalización). <b>Tolerable volume loss</b> = −u* cuando u* &lt; 0. Break-even volume = B × (1 + u*).</li></ul>
+<h3>C.3 Financial feasibility</h3>
+<p>Para d = 0 %, 2.5 %, …, max(40 %, d + 10 %): uplift requerido contra cf = 0 (absoluto) y contra el descuento habitual (si existe), con el mismo solver. No es una predicción de demanda.</p>
+<h3>C.4 Spend reconciliation</h3>
+<p>Sustitución secuencial desde el spend planeado: (1) residuo moneda/base = planeado − volumen del plan × precio del plan × descuento del plan; (2) funding share; (3) volumen modelado vs del plan; (4) precio de lista por EU vs precio regular de la plantilla por EU; (5) descuento del escenario vs del plan. La suma cierra exactamente en el Modeled Spend; no se fuerza la coincidencia.</p>
+<h3>C.5 Agregación de portafolio</h3>
+<p>Universo elegible: filas con Net GP disponible y Modeled Spend &gt; 0. Net GP, spend, planned spend y net EU se suman sobre ese mismo universo. <b>Portfolio iROI = Σ Net GP ÷ Σ Modeled Spend</b> (nunca promedio de iROIs). Escenarios absolutos (cf = 0) y marginales (cf &gt; 0) se reportan por separado y no se agregan en un iROI común.</p>
+<h3>C.6 Fichas por métrica</h3><p>Para cada métrica: insumos, casos borde, ejemplo sintético, interpretación y limitación. Los ejemplos usan el fixture marginal (Anexo) o el piloto ficticio.</p><table><tr><th>Métrica (unidad)</th><th>Insumos</th><th>Casos borde</th><th>Ejemplo sintético</th><th>Interpretación</th><th>Limitación</th></tr><tr><td><b>EU conversion</b><br><span class="muted">EU</span></td><td>Cantidad, Volume_Unit, ml, botellas por caja</td><td>Unidad no reconocida o empaque faltante → N.A. (DATA REVIEW)</td><td>1,440 botellas × 750 / 9000 = 120 EU; 120 cajas × 12 × 750 / 9000 = 120 EU</td><td>Toda comparación de volumen se hace en EU</td><td>El empaque del SKU Master prevalece sobre PRICE_MASTER</td></tr><tr><td><b>Baseline volume</b><br><span class="muted">EU (episodio)</span></td><td>Baseline_Units del plan, o baseline limpio semanal × semanas</td><td>Plan vacío sin historia limpia → N.A.; error de conversión → N.A.</td><td>Plan: 120 EU. Historia: 30 EU/semana × 4 semanas = 120 EU</td><td>Volumen que se vendería sin la promoción</td><td>Baseline comercial: responsabilidad del planificador; el histórico es una mediana asociativa</td></tr><tr><td><b>Expected volume</b><br><span class="muted">EU</span></td><td>B, u</td><td>Modo D o modo A sin evidencia → N.A.</td><td>120 × (1 + 0.30) = 156 EU</td><td>Volumen del episodio con promoción</td><td>u es un supuesto (o mediana observada en modo A)</td></tr><tr><td><b>Gross incremental volume</b><br><span class="muted">EU</span></td><td>V, B</td><td>Negativo si u < 0</td><td>156 − 120 = 36 EU</td><td>Volumen adicional (o perdido)</td><td>No distingue fuentes de volumen</td></tr><tr><td><b>Net incremental volume</b><br><span class="muted">EU</span></td><td>ΔV, f, c</td><td>Objetivo de canibalización inválido → N.A.</td><td>f = 20 %, c = 25 %: 36 − 7.2 = 28.8; 28.8 × 0.25 = 7.2 → 21.6 EU</td><td>Incremental que se queda después de giveback y canibalización</td><td>f y c son supuestos comerciales</td></tr><tr><td><b>GSV/EU · NSV/EU</b><br><span class="muted">USD/EU</span></td><td>Weekly Sales History (× escala), EU</td><td>Sin celdas con volumen positivo o < 4 semanas → T4</td><td>ΣGSV 2,000,000 ÷ ΣEU 10,000 = 200 USD/EU</td><td>Precio bruto y neto histórico por EU</td><td>Promedio del régimen vigente, 52 semanas</td></tr><tr><td><b>Other deductions/EU</b><br><span class="muted">USD/EU</span></td><td>ΣGSV, ΣNSV, Σtrade spend USD, ΣEU</td><td>Negativo → perfil no listo (revisar escala/FX)</td><td>(2,000,000 − 1,400,000 − 300,000) ÷ 10,000 = 30</td><td>Deducciones no promocionales por EU</td><td>Incluye todo lo que no es trade spend registrado</td></tr><tr><td><b>COGS/EU</b><br><span class="muted">USD/EU</span></td><td>COGS Master; EU/caja si viene por caja</td><td>Faltante → DATA REVIEW</td><td>21 USD/caja ÷ 0.4667 EU/caja = 45 USD/EU</td><td>Costo del producto por EU</td><td>Nunca se toma de otro SKU</td></tr><tr><td><b>Funding Base/EU</b><br><span class="muted">USD/EU</span></td><td>Precio distribuidor, moneda, Price_Unit, EU/caja, funding share</td><td>Sin vigencia → Missing effective date</td><td>120 USD/caja ÷ 1.0 × 50 % = 60 USD/EU</td><td>Base sobre la que se paga el descuento</td><td>Supone el descuento sobre precio de lista al distribuidor</td></tr><tr><td><b>Counterfactual margin m(cf)</b><br><span class="muted">USD/EU</span></td><td>G, O, F, C, cf</td><td>cf no disponible en modo B → N.A.</td><td>200 − 30 − 100 × 0.10 − 50 = 110</td><td>GP por EU en la situación de comparación</td><td>cf = 0 en modos A/C por defecto</td></tr><tr><td><b>Promotional margin m(d)</b><br><span class="muted">USD/EU</span></td><td>G, O, F, C, d</td><td>m(d) ≤ 0 → break-even básico N.A.</td><td>200 − 30 − 100 × 0.05 − 50 = 115</td><td>GP por EU con el descuento propuesto</td><td>—</td></tr><tr><td><b>Modeled Spend</b><br><span class="muted">USD</span></td><td>V, F, d</td><td>d = 0 → 0 (REDESIGN)</td><td>970 × 100 × 0.05 = 4,850</td><td>Inversión de la compañía en la promoción</td><td>Solo la porción financiada (funding share)</td></tr><tr><td><b>Net Incremental GP</b><br><span class="muted">USD</span></td><td>V, B, m(d), m(cf), giveback, canibalizado, m<sub>T</sub></td><td>Cualquier insumo N.A. → N.A.</td><td>970 × 115 − 1,000 × 110 = 1,550</td><td>Valor creado vs la situación de comparación</td><td>Asociativo; no incluye efectos de largo plazo</td></tr><tr><td><b>Net iROI</b><br><span class="muted">x</span></td><td>Net GP, Modeled Spend</td><td>Spend 0 → N.A.</td><td>1,550 ÷ 4,850 = 0.3196x</td><td>Retorno por dólar invertido; 0.00x = equilibrio</td><td>En portafolio: Σ GP ÷ Σ spend</td></tr><tr><td><b>Break-even Uplift</b><br><span class="muted">fracción</span></td><td>m(d), m(cf), f, c, m<sub>T</sub></td><td>Sin raíz factible → N.A. con motivo</td><td>110/115 − 1 = −4.3478 %</td><td>Uplift mínimo (o pérdida máxima tolerable)</td><td>Validado contra el motor (residuo ≤ USD 0.01)</td></tr><tr><td><b>Spend Savings</b><br><span class="muted">USD</span></td><td>Spend contrafactual, Modeled Spend</td><td>cf N.A. → N.A.</td><td>10,000 − 4,850 = 5,150</td><td>Ahorro al reducir un descuento habitual</td><td>Relevante en modo B</td></tr><tr><td><b>Giveback</b><br><span class="muted">EU / USD</span></td><td>ΔV, f, m(cf)</td><td>ΔV ≤ 0 → 0</td><td>ΔV = 40, f = 20 %: 8 EU × m(cf)</td><td>Compras adelantadas que se revierten</td><td>Solo incremental positivo; f no se estima</td></tr><tr><td><b>Cannibalization</b><br><span class="muted">EU / USD</span></td><td>Persistente, c, m<sub>T</sub></td><td>Objetivo inválido → net N.A.</td><td>28.8 × 25 % = 7.2 EU × m<sub>T</sub></td><td>Margen perdido en el SKU canibalizado</td><td>m<sub>T</sub> = margen contrafactual del objetivo</td></tr><tr><td><b>Financial feasibility</b><br><span class="muted">fracción por profundidad</span></td><td>Mismo solver por profundidad 0–40 %</td><td>Sin raíz → N.A. en esa fila</td><td>15 %: 8.5 % requerido vs 30 % supuesto → +21.5 pp</td><td>Qué tan exigente es cada profundidad</td><td>No es demanda pronosticada</td></tr><tr><td><b>Portfolio aggregation</b><br><span class="muted">USD, x</span></td><td>Filas con Net GP y spend > 0</td><td>Mezcla absoluto/marginal → iROI no se agrega</td><td>Σ GP 6,240 ÷ Σ spend 3,420 = 1.82x (dos aprobadas)</td><td>Rendimiento del conjunto</td><td>Igual universo para GP, spend y EU</td></tr></table>
+<div class="note"><b>Limitaciones.</b> El uplift es un supuesto o una observación asociativa, no una elasticidad causal. Giveback y canibalización son insumos comerciales (no se estiman). Las otras deducciones/EU son un promedio histórico del régimen de precio vigente.</div>
+
+<h2 class="pb">D · Metodología de respuesta histórica</h2>
+<h3>D.1 Cobertura de Trade Spend</h3>
+<p>El período cubierto va de la primera a la última semana con líneas de trade spend. Solo dentro de esa cobertura se sabe si una semana fue promocionada; fuera de ella ninguna semana es “limpia” y los GSV/NSV no entran a la economía.</p>
+<h3>D.2 Baseline limpio</h3>
+<p>Ventana de 26 semanas <b>antes</b> del inicio (sin fuga temporal). Semana limpia = tiene volumen, está cubierta, sin trade spend y no es la semana siguiente a una promocionada. Baseline semanal = mediana de semanas limpias (mínimo 4; si no, N.A.).</p>
+<h3>D.3 Promoción habitual</h3>
+<p>Habitual si más del 50 % de las semanas observadas fueron promocionadas. <b>Descuento habitual</b> = mediana de la profundidad semanal (ponderada por cajas) de las semanas promocionadas en la ventana. Es el contrafactual automático del modo B.</p>
+<h3>D.4 Régimen de precio</h3>
+<p>Solo celdas del régimen de precio vigente (misma fila de PRICE_MASTER efectiva) entran a la economía; las semanas promocionadas de otro régimen se excluyen de la evidencia de respuesta.</p>
+<h3>D.5 Evidencia de respuesta</h3>
+<p>Para cada semana promocionada previa al inicio (con tasa y cajas válidas): uplift = EU de la semana ÷ baseline limpio previo − 1; profundidad redondeada a 2.5 pp. Por profundidad: mediana tras filtrar atípicos (1.5 × IQR), n, IQR y confianza: <b>HIGH</b> (n ≥ 8 e IQR ≤ 25 pp), <b>MEDIUM</b> (n ≥ 4), <b>LOW</b>.</p>
+<h3>D.6 Profundidades soportadas y supuestos</h3>
+<p>Un supuesto está <b>evidenciado</b> si existe un punto a ±1.25 pp que no sea LOW y el uplift no supera max(Q3, mediana + 5 pp). No se extrapola fuera de profundidades observadas. El modo A usa la mediana observada; sin evidencia, N.A. El optimizador elige, entre profundidades evidenciadas (no LOW), la de mayor Net GP que cumpla hurdle, tope de política y presupuesto.</p>
+<h3>D.7 Promo Memory</h3>
+<p>Se muestra como contexto (iROI realizado del mismo SKU × canal). <b>Nunca</b> se usa para inferir uplift. Filas con Confidence “N.A.” se leen como no medidas.</p>
+<div class="warn">La evidencia histórica es <b>asociativa</b>: compara semanas promocionadas con su baseline previo. No controla estacionalidad, precio de la competencia ni otros factores; no es una estimación causal de elasticidad.</div>
+
+<h2>E · Confianza económica</h2>
+<h3>E.1 Jerarquía de fuentes (tiers)</h3>
+<table><tr><th>Tier</th><th>Fuente</th></tr>
+<tr><td>T1 SKU×Channel</td><td>Perfil del SKU en el canal (listo: GSV/EU &gt; 0, otras deducciones ≥ 0, ≥ 4 semanas financieras).</td></tr>
+<tr><td>T2 SKU×Market</td><td>Perfil del SKU en todo el mercado (incluye clientes sin canal), ponderado por EU.</td></tr>
+<tr><td>T3 Validated proxy</td><td>Solo si se habilita explícitamente: GSV de lista ÷ EU + otras deducciones validadas por el usuario.</td></tr>
+<tr><td>T4 DATA REVIEW</td><td>Sin historia financiera, sin COGS o sin Funding Base.</td></tr></table>
+<p>Perfil: últimas 52 semanas hasta la última semana financiera, dentro de la cobertura de Trade Spend y del régimen vigente. GSV/EU = ΣGSV×escala ÷ ΣEU; otras deducciones/EU = (ΣGSV − ΣNSV − Σtrade spend USD) ÷ ΣEU, sobre celdas con volumen neto positivo.</p>
+<h3>E.2 Cobertura (DATA-01)</h3>
+<p>Volume with matched GSV/NSV = EU positivo de celdas elegibles con registro financiero ÷ EU positivo de celdas elegibles (mismo universo: ventana, cobertura y régimen). Devoluciones, volumen neto con signo, no conciliado, duplicados financieros y celdas en cero se informan aparte. Sin volumen positivo: N.A. Nunca se recorta artificialmente.</p>
+<h3>E.3 Umbrales y niveles</h3>
+<table><tr><th>Chequeo</th><th>Umbral por defecto</th></tr>
+<tr><td>Historical EU</td><td>≥ 50</td></tr><tr><td>Distinct weeks</td><td>≥ 8</td></tr><tr><td>Top customer share of EU</td><td>≤ 60 %</td></tr>
+<tr><td>NSV/EU dispersion (CV semanal)</td><td>≤ 25 %</td></tr><tr><td>GSV/EU dispersion (CV semanal)</td><td>≤ 15 %</td></tr><tr><td>Semanas desde la última semana financiera</td><td>≤ 26</td></tr>
+<tr><td>Volume with matched GSV/NSV</td><td>≥ 80 %</td></tr><tr><td>Celdas en el régimen de precio vigente</td><td>≥ 90 %</td></tr></table>
+<p><b>INSUFFICIENT</b>: ≥ 2 fallas entre {EU, semanas, cobertura} o sin historia. <b>LOW</b>: 1 de esas fallas o ≥ 3 fallas en total. <b>MEDIUM</b>: 1–2 otras fallas. <b>HIGH</b>: todo pasa. LOW e INSUFFICIENT limitan la recomendación a TEST. Los valores se muestran tal como se miden; nada se imputa.</p>
+
+<h2 class="pb">F · Gobierno de decisiones</h2>
+<h3>F.1 Política de recomendación (orden de evaluación)</h3>
+<ol><li>DATA REVIEW: falta economía (GSV, otras deducciones, COGS, Funding Base) o baseline.</li>
+<li>DATA REVIEW: canibalización &gt; 0 sin objetivo válido con economía.</li>
+<li>DATA REVIEW: modo B sin descuento habitual ni valor manual (nunca se supone 0 %).</li>
+<li>TEST: modo D (solo break-even).</li>
+<li>DATA REVIEW: falta descuento o uplift (en modo A: sin evidencia a esa profundidad).</li>
+<li>REDESIGN: spend cero, Net iROI &lt; 0 o menor que el hurdle.</li>
+<li>OPTIMIZE: sobre el máximo de la política o sobre la profundidad óptima evidenciada (+0.5 pp).</li>
+<li>TEST: evidencia requerida y uplift no evidenciado.</li>
+<li>TEST: confianza económica LOW o INSUFFICIENT.</li>
+<li>APPROVE.</li></ol>
+<h3>F.2 Estados y transiciones</h3>
+<table><tr><th>Desde</th><th>Acción</th><th>Hacia</th><th>Regla</th></tr>
+<tr><td>DRAFT / STALE / REJECTED / TEST</td><td>Approve</td><td>APPROVED</td><td>Compliant si la recomendación es APPROVE; si no, Commercial Override (justificación + confirmación). DATA REVIEW nunca.</td></tr>
+<tr><td>cualquier vivo</td><td>Test</td><td>TEST_AUTHORIZED</td><td>Solo si la recomendación es TEST o APPROVE.</td></tr>
+<tr><td>cualquier vivo</td><td>Reject / Reset</td><td>REJECTED / DRAFT</td><td>Reset limpia la decisión vigente; el historial se conserva.</td></tr>
+<tr><td>APPROVED / TEST</td><td>Cambio de base</td><td>STALE</td><td>Fingerprint de decisión distinto (edición, ajuste o Load &amp; Match); motivo registrado; snapshot conservado.</td></tr>
+<tr><td>decidido</td><td>Fuera del plan cargado</td><td>ARCHIVED</td><td>Se conserva en la sesión; no se decide ni exporta.</td></tr>
+<tr><td>ARCHIVED</td><td>Vuelve al plan</td><td>STALE</td><td>Requiere nueva decisión explícita.</td></tr></table>
+<h3>F.3 Identidad y fingerprint</h3>
+<p><b>Promotion UID</b> = Promo_ID si es único; si se repite, Promo_ID#hash(canal, SKU, período, fechas) (filas idénticas: sufijo por orden, aviso DUPLICATE_PROMO_ROW). Nunca la posición de la fila. Escenarios del laboratorio: SIQ-&lt;período&gt;-&lt;canal&gt;-&lt;SKU&gt;-&lt;secuencia&gt;.</p>
+<p><b>Decision fingerprint</b> = hash de: SKU, canal, período, fechas, modo, SKU canibalizado; descuento, contrafactual efectivo y su origen, uplift, baseline, giveback, canibalización; G, O, C, F, m<sub>T</sub>; V, spend, spend contrafactual, Net GP, iROI, break-even, net EU; recomendación y política (10 cifras significativas). El <b>Data Fingerprint</b> exportado (datos + ajustes + escenario) se mantiene como en RC1.</p>
+<h3>F.4 Load &amp; Match y STALE</h3>
+<p>Load &amp; Match no reinicia el registro: empata por UID, conserva los escenarios editados por el usuario (marca si la fila del plan cambió), recalcula todo con el motor, marca STALE las decisiones APPROVED/TEST cuyo fingerprint cambió, archiva las decididas que ya no están en el archivo, descarta borradores intactos y agrega las nuevas como DRAFT. Sin cambios en los datos, ninguna decisión cambia. Restaurar un ajuste no reaprueba automáticamente.</p>
+<h3>F.5 Commercial Override</h3>
+<p>Requiere justificación validada en la capa de decisión (sin espacios sobrantes, no vacía, no marcador de posición, ≥ 20 caracteres y ≥ 3 palabras) y <code>confirmed: true</code>. Se registran recomendación original, motivo, reglas incumplidas (policy breaches), resultados, economía y versión. El override no modifica GP ni recomendación.</p>
+<h3>F.6 Historial y elegibilidad del Approved Plan</h3>
+<p>Cada registro conserva un historial de sesión (CREATED, DECISION, STALE, ARCHIVED, RESTORED). Solo filas APPROVED vigentes entran a “Approved Plan”; TEST_AUTHORIZED a la hoja separada; STALE, REJECTED, DRAFT y ARCHIVED se excluyen. Los KPIs de Decision Home usan exactamente ese universo.</p>
+
+<h2 class="pb">G · Resolución de problemas</h2>
+<table><tr><th>Síntoma</th><th>Causa probable</th><th>Acción</th></tr>
+<tr><td>“required column(s) not found … Closest header row …”</td><td>Esquema inválido</td><td>Use un alias aceptado (diccionario); encabezado en las primeras 30 filas.</td></tr>
+<tr><td>PLAN_SKU_UNKNOWN / “SKU not in SKU master”</td><td>Mapeo de SKU faltante</td><td>Agregue el SKU al SKU Master.</td></tr>
+<tr><td>CHANNEL_UNMAPPED, TRADE_SKU_NOT_IN_MAPPING</td><td>Mapeo de canal/SKU incompleto</td><td>Complete Customer Channel Master / SKU Master; revise el % de spend no mapeado.</td></tr>
+<tr><td>COGS_MISSING, DATA REVIEW “COGS”</td><td>COGS faltante</td><td>Agregue COGS por EU o por caja (con empaque del SKU).</td></tr>
+<tr><td>Scale check SUSPECT</td><td>Escala monetaria o FX incorrectos</td><td>Cambie USD ↔ K USD o revise el FX.</td></tr>
+<tr><td>“Volume_Unit … not recognised” / baseline N.A.</td><td>Unidad de volumen incorrecta</td><td>Use BOTTLES, CASES o EU.</td></tr>
+<tr><td>Funding Base/EU fuera de rango</td><td>Moneda del precio</td><td>Revise la columna Currency del Price Master y el FX.</td></tr>
+<tr><td>“Missing effective date”</td><td>Sin precio vigente</td><td>Extienda Effective_To o agregue la nueva vigencia.</td></tr>
+<tr><td>Confianza LOW / INSUFFICIENT</td><td>Poca historia, concentración o cobertura</td><td>Revise los chequeos en el panel; amplíe historia o Trade Spend.</td></tr>
+<tr><td>Sin evidencia de respuesta</td><td>Pocas semanas promocionadas o sin baseline limpio</td><td>Use modo C/D; considere una prueba controlada.</td></tr>
+<tr><td>Spend Gap inesperado</td><td>Funding share, precio, moneda o volumen</td><td>Lea Spend reconciliation (paso a paso).</td></tr>
+<tr><td>Decisiones STALE</td><td>Cambió la base de decisión</td><td>Details → motivo; decida de nuevo.</td></tr>
+<tr><td>Export deshabilitado</td><td>No hay APPROVED vigentes</td><td>Apruebe o reapruebe las STALE.</td></tr>
+<tr><td>La aplicación no carga archivos</td><td>Navegador no soportado</td><td>Use Chrome/Edge ≥ 110 (DecompressionStream).</td></tr></table>
+
+<h2>H · Mantenimiento</h2>
+<ul><li><b>Actualizar maestros</b>: reemplace el archivo (misma hoja y encabezados) y ejecute Load &amp; Match; las decisiones afectadas pasan a STALE con motivo.</li>
+<li><b>Refrescar historia</b>: agregue archivos de Weekly Sales History con + Add (los solapes se descartan con aviso); amplíe Trade Spend para cubrir el mismo período.</li>
+<li><b>Validar insumos nuevos</b>: compare contra las plantillas y el diccionario; revise Data issues, Scale check, Data readiness y la cobertura.</li>
+<li><b>Compatibilidad</b>: no renombre columnas del export (contrato v3 congelado); los insumos aceptan los alias documentados.</li>
+<li><b>Pruebas de regresión</b>: <code>npm ci</code> → <code>npm test</code> → <code>npm run e2e</code> → <code>npm run oracle</code> → <code>npm run generator</code>.</li>
+<li><b>Reconstruir</b>: <code>npm run build</code> genera <code>dist/SpendIQ.html</code> (byte-idéntico desde el paquete fuente).</li>
+<li><b>Volver a RC2</b>: distribuya el HTML de RC2 (SHA-256 <code>f655ab2b…d4653</code>) o recompile desde la etiqueta <code>ga-baseline-rc2</code>; no hay migración de datos porque nada se persiste.</li></ul>
+
+<h2 class="pb">Anexo · Fixture marginal de referencia (regresión obligatoria)</h2>
+<p>B = 1,000 EU; G = 200; O = 30; C = 50; F = 100; descuento habitual cf = 10 %; propuesto d = 5 %; c = 0.</p>
+<pre>m(cf) = 200 − 30 − 100×0.10 − 50 = 110 USD/EU      m(d) = 200 − 30 − 100×0.05 − 50 = 115 USD/EU
+Break-even uplift = 110/115 − 1 = −4.347826 %  (igual con giveback 0 %, 10 %, 20 % o 50 %)
+Escenario A, u = −3 %: V = 970 EU · Spend = 970×100×0.05 = 4,850 · Net GP = 970×115 − 1,000×110 = 1,550 USD
+                       Spend contrafactual 10,000 · Spend Savings 5,150 · Net iROI = 0.319588x
+Escenario B, u = −5 %: V = 950 EU · Spend = 4,750 · Net GP = −750 USD · Net iROI = −0.157895x
+Uplift positivo (d = 20 %, cf = 0, u = 40 %): giveback 20 % reduce el GP y eleva el break-even de 20.0 % a 26.3 %</pre>
+<p>Estos valores se verifican en cada release con el motor de RC2 y el de 1.0.0 (evidencia <code>equivalence_rc2_vs_ga.json</code>) y en las pruebas <code>BE-RC2-01…05</code>; el Net GP evaluado en el break-even sin redondear es 0 dentro de USD 0.01.</p>
+</body></html>

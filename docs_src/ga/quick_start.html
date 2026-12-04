@@ -1,0 +1,46 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>SpendIQ 1.0 — Quick Start</title><link rel="stylesheet" href="doc.css">
+<style>h1{font-size:19pt} h2{margin-top:10pt} figure img{max-height:62mm}</style></head><body>
+<h1>SpendIQ 1.0 — Quick Start</h1>
+<p class="muted">Guía rápida para el equipo comercial · versión <b>SpendIQ 1.0.0</b> · contrato <b>SPENDIQ-PROMOIQ-APPROVED-PLAN v3</b>. Todas las imágenes provienen de la aplicación final con datos <b>ficticios</b>.</p>
+<div class="note">SpendIQ es una herramienta de <b>modelado financiero de escenarios y apoyo a la decisión comercial</b>. No pronostica la demanda, no garantiza rentabilidad y no reemplaza el proceso formal de aprobación corporativa.</div>
+
+<h2>1 · Abrir SpendIQ</h2>
+<p>Abra el archivo <code>SpendIQ_1.0.0.html</code> con doble clic en Google Chrome o Microsoft Edge. No requiere instalación ni Internet: todo se procesa en su navegador y ningún dato sale de su equipo.</p>
+
+<h2>2 · Cargar los siete archivos y confirmar los ajustes</h2>
+<p>En <b>Data &amp; Settings</b> elija los siete insumos: Promo Planning Template, SKU Master, Customer Channel Master, Price Master, COGS Master, Weekly Sales History (uno o varios archivos) y Trade Spend History. <b>Promo Memory</b> es opcional.</p>
+<p>Confirme los <b>Assumptions</b> con RGM / Commercial Finance: FX, Funding share %, escala GSV/NSV (USD o K USD), unidad de volumen y Forward_Buying_Risk.</p>
+<figure><img src="img/s03_assumptions.png"><figcaption>Assumptions y Decision Policy (Data &amp; Settings).</figcaption></figure>
+
+<h2>3 · Ejecutar Load &amp; Match</h2>
+<p>Pulse <b>Load &amp; Match</b>. Revise el resumen de sesión, el <b>Scale check</b> (debe decir OK) y la lista de <b>Data issues</b>. Si cambia un ajuste después, SpendIQ recalcula todo y marca como <b>STALE</b> las decisiones afectadas.</p>
+
+<h2>4 · Revisar Simulation Results</h2>
+<p>Los KPIs muestran el portafolio completo. La tabla se ordena haciendo clic en cualquier encabezado (▲/▼) y se filtra por canal, período, marca, SKU, recomendación y estado. <b>Data readiness</b> explica por qué una promoción no tiene economía completa.</p>
+<figure><img src="img/s07_results_kpis.png"><figcaption>KPIs del portafolio (Simulation Results).</figcaption></figure>
+
+<h2>5 · Abrir una promoción y modificar supuestos</h2>
+<p>Pulse <b>Plan</b> en la fila. En <b>Plan a Promotion</b> mueva <b>Discount depth</b> y <b>Expected uplift</b>; los resultados se recalculan al instante con el mismo motor financiero. El uplift esperado es un <b>supuesto comercial</b>, no un pronóstico.</p>
+<figure><img src="img/s14_lab_kpis.png"><figcaption>Live Scenario Impact de una promoción ficticia.</figcaption></figure>
+
+<h2>6 · Interpretar el impacto financiero</h2>
+<div class="kpi-grid">
+<div><b>Net Incremental GP</b> — ganancia bruta incremental de la promoción frente a no hacerla (o frente al descuento habitual en modo B), después de giveback y canibalización.</div>
+<div><b>Net iROI</b> — Net Incremental GP ÷ Modeled Spend. 0.00x es el punto de equilibrio; negativo destruye valor.</div>
+<div><b>Break-even Uplift</b> — uplift mínimo para que el Net GP sea cero. Puede ser <b>negativo</b> cuando se reduce el descuento: indica cuánto volumen se puede perder sin perder valor.</div>
+<div><b>Economics Confidence</b> — confiabilidad de la economía histórica (HIGH, MEDIUM, LOW, INSUFFICIENT). LOW o INSUFFICIENT nunca producen un APPROVE automático.</div>
+</div>
+
+<h2>7 · Revisar la recomendación y registrar la decisión</h2>
+<table><tr><th>Recomendación (motor)</th><th>Qué significa</th></tr>
+<tr><td><span class="pill p-approve">APPROVE</span></td><td>Economía completa, supera el hurdle, uplift respaldado por historia y confianza suficiente.</td></tr>
+<tr><td><span class="pill p-test">TEST</span></td><td>Financieramente positiva, pero el uplift no está evidenciado: conviene probarla de forma controlada.</td></tr>
+<tr><td><span class="pill p-opt">OPTIMIZE</span> / <span class="pill p-red">REDESIGN</span></td><td>Más profunda que lo evidenciado o la política / destruye valor o no tiene spend.</td></tr>
+<tr><td><span class="pill p-dr">DATA REVIEW</span></td><td>Faltan datos (economía, baseline, unidad, uplift…). No se puede aprobar.</td></tr></table>
+<p><b>TEST vs APPROVE:</b> una promoción puede ser rentable en el escenario y aun así requerir prueba si la historia no respalda el uplift supuesto. Las decisiones comerciales son <b>Approve</b>, <b>Test</b>, <b>Reject</b> y <b>Reset</b>. Aprobar algo distinto de APPROVE es un <b>Commercial Override</b>: exige una justificación (mín. 20 caracteres) y una confirmación explícita.</p>
+<p><b>STALE:</b> una decisión queda STALE cuando cambian sus supuestos o datos (por ejemplo el funding share). No se borra ni se reaprueba sola: revise <b>Details</b> en Decision Home y decida de nuevo.</p>
+
+<h2>8 · Exportar el Approved Plan y cerrar la sesión de forma segura</h2>
+<p>En <b>Decision Home</b> pulse <b>Export Approved Plan</b>. El archivo contiene solo las promociones APPROVED; las TEST AUTHORIZED van en una hoja separada (NOT APPROVED) y las STALE no se exportan.</p>
+<div class="warn"><b>Importante:</b> las decisiones viven solo en la sesión abierta del navegador. Cerrar o recargar la pestaña las elimina. <b>Exporte el Approved Plan antes de cerrar.</b> El archivo exportado contiene COGS/EU y precios de distribuidor: compártalo solo con personas autorizadas.</div>
+</body></html>
