@@ -28,7 +28,7 @@
       "product_label": "Fictional Brand 03 · Fictional Brand 03 750ml · 750",
       "cannibalized_sku": "",
       "cannibalization_pct": 0,
-      "approval_date": "2026-12-03T00:00:00.000Z"
+      "approval_date": "2026-12-04T00:00:00.000Z"
     },
     {
       "promotion_id": "TEST-008",
@@ -55,7 +55,7 @@
       "product_label": "Fictional Brand 08 · Fictional Brand 08 1000ml · 1000",
       "cannibalized_sku": "",
       "cannibalization_pct": 0,
-      "approval_date": "2026-12-03T00:00:00.000Z"
+      "approval_date": "2026-12-04T00:00:00.000Z"
     },
     {
       "promotion_id": "TEST-018",
@@ -82,7 +82,7 @@
       "product_label": "Fictional Brand 18 · Fictional Brand 18 750ml · 750",
       "cannibalized_sku": "",
       "cannibalization_pct": 0,
-      "approval_date": "2026-12-03T00:00:00.000Z"
+      "approval_date": "2026-12-04T00:00:00.000Z"
     },
     {
       "promotion_id": "TEST-023",
@@ -109,7 +109,7 @@
       "product_label": "Fictional Brand 23 · Fictional Brand 23 1000ml · 1000",
       "cannibalized_sku": "",
       "cannibalization_pct": 0,
-      "approval_date": "2026-12-03T00:00:00.000Z"
+      "approval_date": "2026-12-04T00:00:00.000Z"
     }
   ],
   "validation": {

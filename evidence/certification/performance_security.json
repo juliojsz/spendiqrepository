@@ -3,7 +3,7 @@
   "rows": 224640,
   "bytes": 191207055,
   "heapBeforeMB": 1,
-  "loadMs": 3457,
+  "loadMs": 3761,
   "heapAfterMB": 47,
   "parsedCells": {
    "sales": 224640,
@@ -13,10 +13,10 @@
  },
  "multiFile": {
   "files": 4,
-  "loadMs": 3407
+  "loadMs": 3650
  },
  "memoryCycles": [
-  21,
+  22,
   22,
   22,
   22,

@@ -1,5 +1,5 @@
 {
- "checks": 203,
+ "checks": 292,
  "failed": 0,
  "failures": [],
  "results": [
@@ -1015,6 +1015,451 @@
   },
   {
    "check": "v2: test sheet rows are TEST AUTHORIZED",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: first sheet is Approved Plan",
+   "pass": true,
+   "detail": "['Approved Plan', 'Test Authorized (NOT APPROVED)', 'Read Me']"
+  },
+  {
+   "check": "rc2: header Promotion ID",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: header Period",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: header Channel",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: header SKU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: header Approved Discount %",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: header Approved Spend",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: header Expected EU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: header Expected Incremental EU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: header Expected GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: header Expected iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: header Approval Status",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: header Economic Recommendation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: header Approval Type",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: unique IDs",
+   "pass": true,
+   "detail": "['PIL-001', 'PIL-003', 'PIL-010']"
+  },
+  {
+   "check": "rc2: only APPROVED",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2/PIL-001: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.15"
+  },
+  {
+   "check": "rc2/PIL-001: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.3"
+  },
+  {
+   "check": "rc2/PIL-001: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "rc2/PIL-001: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "rc2/PIL-001: Policy Max Discount % numeric fraction",
+   "pass": true,
+   "detail": "None"
+  },
+  {
+   "check": "rc2/PIL-001: Expected EU",
+   "pass": true,
+   "detail": "156.0 vs 156"
+  },
+  {
+   "check": "rc2/PIL-001: spend",
+   "pass": true,
+   "detail": "1404.0 vs 1404"
+  },
+  {
+   "check": "rc2/PIL-001: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2/PIL-001: pre-cannib GP",
+   "pass": true,
+   "detail": "2736.0000000000036 vs 2736.0000000000036"
+  },
+  {
+   "check": "rc2/PIL-001: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2/PIL-001: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2/PIL-003: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.2"
+  },
+  {
+   "check": "rc2/PIL-003: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.4"
+  },
+  {
+   "check": "rc2/PIL-003: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "rc2/PIL-003: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "rc2/PIL-003: Policy Max Discount % numeric fraction",
+   "pass": true,
+   "detail": "None"
+  },
+  {
+   "check": "rc2/PIL-003: Expected EU",
+   "pass": true,
+   "detail": "168.0 vs 168"
+  },
+  {
+   "check": "rc2/PIL-003: spend",
+   "pass": true,
+   "detail": "2016.0 vs 2016"
+  },
+  {
+   "check": "rc2/PIL-003: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2/PIL-003: pre-cannib GP",
+   "pass": true,
+   "detail": "3504.0000000000036 vs 3504.0000000000036"
+  },
+  {
+   "check": "rc2/PIL-003: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2/PIL-003: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2/PIL-010: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.05"
+  },
+  {
+   "check": "rc2/PIL-010: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.1"
+  },
+  {
+   "check": "rc2/PIL-010: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "rc2/PIL-010: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "rc2/PIL-010: Policy Max Discount % numeric fraction",
+   "pass": true,
+   "detail": "None"
+  },
+  {
+   "check": "rc2/PIL-010: Expected EU",
+   "pass": true,
+   "detail": "110.00000000000001 vs 110.00000000000001"
+  },
+  {
+   "check": "rc2/PIL-010: spend",
+   "pass": true,
+   "detail": "302.50000000000006 vs 302.50000000000006"
+  },
+  {
+   "check": "rc2/PIL-010: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2/PIL-010: pre-cannib GP",
+   "pass": true,
+   "detail": "1329.596999999998 vs 1329.596999999998"
+  },
+  {
+   "check": "rc2/PIL-010: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2/PIL-010: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2: test sheet rows are TEST AUTHORIZED",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: first sheet is Approved Plan",
+   "pass": true,
+   "detail": "['Approved Plan', 'Test Authorized (NOT APPROVED)', 'Read Me']"
+  },
+  {
+   "check": "rc2_pilot_e2e: header Promotion ID",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: header Period",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: header Channel",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: header SKU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: header Approved Discount %",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: header Approved Spend",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: header Expected EU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: header Expected Incremental EU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: header Expected GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: header Expected iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: header Approval Status",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: header Economic Recommendation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: header Approval Type",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: unique IDs",
+   "pass": true,
+   "detail": "['PIL-001', 'PIL-003']"
+  },
+  {
+   "check": "rc2_pilot_e2e: only APPROVED",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-001: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.15"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-001: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.3"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-001: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-001: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-001: Policy Max Discount % numeric fraction",
+   "pass": true,
+   "detail": "None"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-001: Expected EU",
+   "pass": true,
+   "detail": "156.0 vs 156"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-001: spend",
+   "pass": true,
+   "detail": "1404.0 vs 1404"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-001: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-001: pre-cannib GP",
+   "pass": true,
+   "detail": "2736.0000000000036 vs 2736.0000000000036"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-001: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-001: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-003: Approved Discount % numeric fraction",
+   "pass": true,
+   "detail": "0.2"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-003: Expected Uplift % numeric fraction",
+   "pass": true,
+   "detail": "0.4"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-003: Forward Buying % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-003: Cannibalization % numeric fraction",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-003: Policy Max Discount % numeric fraction",
+   "pass": true,
+   "detail": "None"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-003: Expected EU",
+   "pass": true,
+   "detail": "168.0 vs 168"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-003: spend",
+   "pass": true,
+   "detail": "2016.0 vs 2016"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-003: GSV - other - spend = NSV",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-003: pre-cannib GP",
+   "pass": true,
+   "detail": "3504.0000000000036 vs 3504.0000000000036"
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-003: net GP",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e/PIL-003: net iROI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rc2_pilot_e2e: test sheet rows are TEST AUTHORIZED",
    "pass": true,
    "detail": ""
   }
