@@ -1,6 +1,6 @@
 {
-  "loadMs": 2185,
-  "heapMB": 179,
+  "loadMs": 2234,
+  "heapMB": 169,
   "promoiqPreexistingErrors": [
     "Cannot read properties of undefined (reading 'length')"
   ],

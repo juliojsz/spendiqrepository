@@ -1,6 +1,6 @@
 # Development Status — SpendIQ
 
-**Current version:** 1.0.0-rc.2. **Branch:** `claude/pensive-bardeen-ax46x3`. **Baseline tag:** `v25-baseline`.
+**Current version:** 1.0.0 (GA release package; corporate authorization pending). **Branch:** `claude/pensive-bardeen-ax46x3`. **Baseline tag:** `v25-baseline`.
 
 ## Phases
 | Phase | Content | State |
@@ -14,6 +14,7 @@
 | 6 | Final release build: security (XSS fix, CSP), performance, generator check, release package and artifact verification | done |
 | 7 | P0 units, simplified data architecture, economics confidence and decision experience | done |
 | 8 | Feature freeze and release certification: Pack V2 golden datasets, phases 1–6, DEF-24…27, gates report (RELEASE_CERTIFICATION.md) | done |
+| 10 | GA release package: version metadata only, RC2 equivalence, templates and dictionary, Spanish PDFs, contract spec, handover, risk register, `release/SpendIQ_1.0_GA/` (`npm run ga-release`) | done |
 | 9 | RC2 corporate pilot remediation: BUG-01/02, GOV-01, DATA-01, UX-01/02/03, RC2 pilot pack, contract v3 regression, RC1 vs RC2 performance, `release/SpendIQ_1.0_RC2/` | done |
 
 ## Next steps (in priority order)

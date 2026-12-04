@@ -1,6 +1,6 @@
 {
  "contract": "SPENDIQ-PROMOIQ-APPROVED-PLAN v3",
- "engine": "SpendIQ 1.0.0-rc.2",
+ "engine": "SpendIQ 1.0.0",
  "checks": [
   {
    "name": "same number of fields",

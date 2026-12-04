@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0 — General Availability release package (2026-12-04)
+
+Functional freeze of 1.0.0-rc.2. **No production logic change.**
+- **Version metadata:** `ENGINE_VERSION = 'SpendIQ 1.0.0'`, `package.json` / `package-lock.json` 1.0.0, application title and brand "SpendIQ 1.0". The contract stays `SPENDIQ-PROMOIQ-APPROVED-PLAN v3`.
+- **Equivalence:** the frozen RC2 engine and the 1.0.0 engine were compared on identical synthetic inputs (`scripts/ga/equivalence.mjs`, `evidence/ga/equivalence_rc2_vs_ga.json`): 1,267 evaluations and every exported cell, 0 differences other than `Engine Version`. The built HTML with its version strings mapped back is byte-identical to the RC2 HTML.
+- **Test infrastructure (new):** `tests/e2e/ga_release.e2e.test.js` (offline 20-step governance sequence, security), `tests/integration/templates.ga.test.js` (TPL-01…03). In `rc2_pilot.e2e.test.js`, the version literal was replaced by the application's version constant.
+- **Release assets (new):** Spanish PDF documentation (`docs_src/ga`, `scripts/ga/build_docs.mjs`), input templates and data dictionary (`input_templates/`, generated from the parser specs), contract v3 specification, PromoIQ handover v1, risk register, deployment / release / approval / rollback docs (`GA/`), and the release pipeline `scripts/ga/release.mjs` (`npm run ga-release`).
+- **Disclosed condition (not changed):** RISK-05. Duplicate rows inside one Weekly Sales History file are summed as pivot splits (reproduced in `evidence/ga/risk05_reproduction.json`).
+
 ## 1.0.0-rc.1 — 2026-12-02
 
 The original `SpendIQ_V25 (1).html` (single 205 KB file, layered v4–v25 code) is rebuilt as modular ES modules under `src/`, with a reproducible build to `dist/SpendIQ.html` (self-contained, offline). The original is kept unchanged at the repo root and as `legacy/SpendIQ_V25.html` (tag `v25-baseline`).

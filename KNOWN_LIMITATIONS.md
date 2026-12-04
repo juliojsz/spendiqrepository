@@ -1,4 +1,6 @@
-# Known Limitations — SpendIQ 1.0.0-rc.1
+# Known Limitations — SpendIQ 1.0.0
+
+The release risk register is `GA/SpendIQ_1.0_Known_Limitations_and_Risk_Register.md` (RISK-01…09, acceptance pending). In particular, **RISK-05**: duplicate rows inside one Weekly Sales History file are summed as pivot splits, and only `SALES_ROWS_MERGED` (informational) is raised.
 
 Synthetic testing establishes **technical readiness only**. Corporate data validation and business/Finance approval are separate and have **not** been performed.
 

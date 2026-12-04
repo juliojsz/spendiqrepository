@@ -2,7 +2,7 @@
  "ref": "ga-baseline-rc2",
  "commit": "2c7b0bb535211f2faaf13f4702187a7280be082e",
  "version": "1.0.0-rc.2",
- "generatedUtc": "2026-12-04T18:40:35.574Z",
+ "generatedUtc": "2026-12-04T19:03:23.996Z",
  "runtimeDependencies": {},
  "devDependencies": {
   "esbuild": "0.25.10"

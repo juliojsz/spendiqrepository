@@ -1,0 +1,886 @@
+TAP version 13
+# Subtest: CERT-FIN-01 golden plan, funding 100%: units, currency, scale, funding, GSV, other, COGS, spend, GP, iROI, break-even, forward buying, cannibalization, decision
+ok 1 - CERT-FIN-01 golden plan, funding 100%: units, currency, scale, funding, GSV, other, COGS, spend, GP, iROI, break-even, forward buying, cannibalization, decision
+  ---
+  duration_ms: 83.596495
+  type: 'test'
+  ...
+# Subtest: CERT-FIN-02 golden plan, funding 60%: funding base and every downstream metric
+ok 2 - CERT-FIN-02 golden plan, funding 60%: funding base and every downstream metric
+  ---
+  duration_ms: 20.001778
+  type: 'test'
+  ...
+# Subtest: CERT-FIN-03 P&L identities hold for every computable row (GSV − other − spend = NSV; NSV − COGS = promo GP; net GP bridge)
+ok 3 - CERT-FIN-03 P&L identities hold for every computable row (GSV − other − spend = NSV; NSV − COGS = promo GP; net GP bridge)
+  ---
+  duration_ms: 17.964635
+  type: 'test'
+  ...
+# Subtest: CERT-FIN-04 economics per SKU recovered exactly from history (FX on trade spend, K-USD scale, physical cases → EU)
+ok 4 - CERT-FIN-04 economics per SKU recovered exactly from history (FX on trade spend, K-USD scale, physical cases → EU)
+  ---
+  duration_ms: 6.692502
+  type: 'test'
+  ...
+# Subtest: CERT-FIN-09 scale check honours Price_Unit EU (DEF-25): every SKU GSV/EU equals its GSV list price/EU
+ok 5 - CERT-FIN-09 scale check honours Price_Unit EU (DEF-25): every SKU GSV/EU equals its GSV list price/EU
+  ---
+  duration_ms: 5.839849
+  type: 'test'
+  ...
+# Subtest: CERT-FIN-10 an explicit but unrecognised Volume_Unit is N.A. even when an import unit is set (DEF-26)
+ok 6 - CERT-FIN-10 an explicit but unrecognised Volume_Unit is N.A. even when an import unit is set (DEF-26)
+  ---
+  duration_ms: 8.039263
+  type: 'test'
+  ...
+# Subtest: CERT-FIN-05 volume conversion golden cases (bottles, cases, EU, unknown unit → N.A.)
+ok 7 - CERT-FIN-05 volume conversion golden cases (bottles, cases, EU, unknown unit → N.A.)
+  ---
+  duration_ms: 5.207813
+  type: 'test'
+  ...
+# Subtest: CERT-FIN-06 trade reconciliation: duplicates, reversals, gross, net, FX
+ok 8 - CERT-FIN-06 trade reconciliation: duplicates, reversals, gross, net, FX
+  ---
+  duration_ms: 4.948888
+  type: 'test'
+  ...
+# Subtest: CERT-FIN-07 multi-file history: overlapping week counted once
+ok 9 - CERT-FIN-07 multi-file history: overlapping week counted once
+  ---
+  duration_ms: 0.394807
+  type: 'test'
+  ...
+# Subtest: CERT-FIN-08 portfolio aggregation and counterfactual consistency (absolute vs marginal never pooled)
+ok 10 - CERT-FIN-08 portfolio aggregation and counterfactual consistency (absolute vs marginal never pooled)
+  ---
+  duration_ms: 11.641281
+  type: 'test'
+  ...
+# Subtest: CERT-ANA-01 optimization modes A, B, C, D (evidence never fabricated)
+ok 11 - CERT-ANA-01 optimization modes A, B, C, D (evidence never fabricated)
+  ---
+  duration_ms: 7.89632
+  type: 'test'
+  ...
+# Subtest: CERT-ANA-02 evidence eligibility: observed response points (depth, n, median, IQR, confidence)
+ok 12 - CERT-ANA-02 evidence eligibility: observed response points (depth, n, median, IQR, confidence)
+  ---
+  duration_ms: 5.980612
+  type: 'test'
+  ...
+# Subtest: CERT-ANA-03 habitual promotion handling: habitual flag, habitual depth, clean baseline not identifiable
+ok 13 - CERT-ANA-03 habitual promotion handling: habitual flag, habitual depth, clean baseline not identifiable
+  ---
+  duration_ms: 9.592101
+  type: 'test'
+  ...
+# Subtest: CERT-ANA-04 economics confidence classification (HIGH / MEDIUM / LOW / INSUFFICIENT) and failed checks
+ok 14 - CERT-ANA-04 economics confidence classification (HIGH / MEDIUM / LOW / INSUFFICIENT) and failed checks
+  ---
+  duration_ms: 14.29793
+  type: 'test'
+  ...
+# Subtest: CERT-ANA-05 decision policy: cap, hurdle, evidence requirement, confidence cap
+ok 15 - CERT-ANA-05 decision policy: cap, hurdle, evidence requirement, confidence cap
+  ---
+  duration_ms: 59.532411
+  type: 'test'
+  ...
+# Subtest: CERT-ANA-06 financial sensitivity: break-even uplift by depth (absolute and vs habitual)
+ok 16 - CERT-ANA-06 financial sensitivity: break-even uplift by depth (absolute and vs habitual)
+  ---
+  duration_ms: 17.138857
+  type: 'test'
+  ...
+# Subtest: CERT-ANA-07 data review rows are never approvable and carry a reason
+ok 17 - CERT-ANA-07 data review rows are never approvable and carry a reason
+  ---
+  duration_ms: 9.755365
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX-01 plan V8 declares Volume_Unit = Bottles on every row; no import-unit setting needed
+ok 18 - UNITS-FIX-01 plan V8 declares Volume_Unit = Bottles on every row; no import-unit setting needed
+  ---
+  duration_ms: 0.695211
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX UNIT-001 (700 ml × 12) matches the independent oracle
+ok 19 - UNITS-FIX UNIT-001 (700 ml × 12) matches the independent oracle
+  ---
+  duration_ms: 13.552935
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX UNIT-002 (1000 ml × 12) matches the independent oracle
+ok 20 - UNITS-FIX UNIT-002 (1000 ml × 12) matches the independent oracle
+  ---
+  duration_ms: 1.219371
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX UNIT-003 (375 ml × 24) matches the independent oracle
+ok 21 - UNITS-FIX UNIT-003 (375 ml × 24) matches the independent oracle
+  ---
+  duration_ms: 3.173717
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX UNIT-004 (200 ml × 48) matches the independent oracle
+ok 22 - UNITS-FIX UNIT-004 (200 ml × 48) matches the independent oracle
+  ---
+  duration_ms: 0.947123
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX UNIT-005 (750 ml × 6) matches the independent oracle
+ok 23 - UNITS-FIX UNIT-005 (750 ml × 6) matches the independent oracle
+  ---
+  duration_ms: 2.46988
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX-REC before/after reconciliation over the same eligible universe
+ok 24 - UNITS-FIX-REC before/after reconciliation over the same eligible universe
+  ---
+  duration_ms: 5.874813
+  type: 'test'
+  ...
+# Subtest: SPEND-REC-01 planned vs modeled spend bridge: sequential effects sum exactly; funding and discount explained; nothing forced
+ok 25 - SPEND-REC-01 planned vs modeled spend bridge: sequential effects sum exactly; funding and discount explained; nothing forced
+  ---
+  duration_ms: 11.554807
+  type: 'test'
+  ...
+# Subtest: ARCH-EQ-01 synthetic pack: consolidated Weekly Sales History ≡ legacy depletion + GSV/NSV (30 promotions, all financial fields)
+ok 26 - ARCH-EQ-01 synthetic pack: consolidated Weekly Sales History ≡ legacy depletion + GSV/NSV (30 promotions, all financial fields)
+  ---
+  duration_ms: 2693.293974
+  type: 'test'
+  ...
+# Subtest: ARCH-EQ-02 unit fixture (5 packs, bottles plan): consolidated ≡ legacy
+ok 27 - ARCH-EQ-02 unit fixture (5 packs, bottles plan): consolidated ≡ legacy
+  ---
+  duration_ms: 73.359981
+  type: 'test'
+  ...
+# Subtest: ARCH-EQ-03 the same sales file loaded twice is not double counted (overlap reported)
+ok 28 - ARCH-EQ-03 the same sales file loaded twice is not double counted (overlap reported)
+  ---
+  duration_ms: 2230.203105
+  type: 'test'
+  ...
+# Subtest: ARCH-EQ-04 sales and legacy loaded together: legacy overlap is ignored, not added
+ok 29 - ARCH-EQ-04 sales and legacy loaded together: legacy overlap is ignored, not added
+  ---
+  duration_ms: 1943.299857
+  type: 'test'
+  ...
+# Subtest: ARCH-EQ-05 the application runs without any Promo Guideline input
+ok 30 - ARCH-EQ-05 the application runs without any Promo Guideline input
+  ---
+  duration_ms: 297.511167
+  type: 'test'
+  ...
+# Subtest: CONTRACT-01 v3 field list, order and types identical to RC1
+ok 31 - CONTRACT-01 v3 field list, order and types identical to RC1
+  ---
+  duration_ms: 0.737749
+  type: 'test'
+  ...
+# Subtest: CONTRACT-02 approved universe, exclusions, precision, governance fields, formula injection, structure
+ok 32 - CONTRACT-02 approved universe, exclusions, precision, governance fields, formula injection, structure
+  ---
+  duration_ms: 138.428733
+  type: 'test'
+  ...
+# Subtest: export contains only APPROVED rows on "Approved Plan"; test rows on separate sheet
+ok 33 - export contains only APPROVED rows on "Approved Plan"; test rows on separate sheet
+  ---
+  duration_ms: 1.470492
+  type: 'test'
+  ...
+# Subtest: typed numeric cells: percentages are fractions, money numeric, blanks for N.A.
+ok 34 - typed numeric cells: percentages are fractions, money numeric, blanks for N.A.
+  ---
+  duration_ms: 0.394128
+  type: 'test'
+  ...
+# Subtest: SKU MAP alternative path parses (no SKU_MASTER sheet)
+ok 35 - SKU MAP alternative path parses (no SKU_MASTER sheet)
+  ---
+  duration_ms: 0.44548
+  type: 'test'
+  ...
+# Subtest: duplicate Promo_ID and blank baseline are reported, baseline stays null (not 0)
+ok 36 - duplicate Promo_ID and blank baseline are reported, baseline stays null (not 0)
+  ---
+  duration_ms: 0.524243
+  type: 'test'
+  ...
+# Subtest: RC2 duplicate Promo_ID with different content: UIDs survive re-ordering of the rows
+ok 37 - RC2 duplicate Promo_ID with different content: UIDs survive re-ordering of the rows
+  ---
+  duration_ms: 0.618968
+  type: 'test'
+  ...
+# Subtest: BUG-01 acceptance: override + test survive navigation-equivalent re-renders; funding 50→60 + Load & Match → both STALE; snapshots kept; explicit re-decision
+ok 38 - BUG-01 acceptance: override + test survive navigation-equivalent re-renders; funding 50→60 + Load & Match → both STALE; snapshots kept; explicit re-decision
+  ---
+  duration_ms: 103.365414
+  type: 'test'
+  ...
+# Subtest: BUG-01 re-import: reordered rows keep identity; removed rows are archived with their decision; new rows are DRAFT; returning rows need re-decision
+ok 39 - BUG-01 re-import: reordered rows keep identity; removed rows are archived with their decision; new rows are DRAFT; returning rows need re-decision
+  ---
+  duration_ms: 29.416333
+  type: 'test'
+  ...
+# Subtest: GOV-01 justification rules in the decision layer (no bypass)
+ok 40 - GOV-01 justification rules in the decision layer (no bypass)
+  ---
+  duration_ms: 30.57399
+  type: 'test'
+  ...
+# Subtest: all sources parsed with expected row counts (manifest.json)
+ok 41 - all sources parsed with expected row counts (manifest.json)
+  ---
+  duration_ms: 1.252061
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-001
+ok 42 - historical engine reproduces oracle TEST-001
+  ---
+  duration_ms: 0.173605
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-002
+ok 43 - historical engine reproduces oracle TEST-002
+  ---
+  duration_ms: 0.108653
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-003
+ok 44 - historical engine reproduces oracle TEST-003
+  ---
+  duration_ms: 0.061041
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-004
+ok 45 - historical engine reproduces oracle TEST-004
+  ---
+  duration_ms: 0.056667
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-005
+ok 46 - historical engine reproduces oracle TEST-005
+  ---
+  duration_ms: 0.052075
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-006
+ok 47 - historical engine reproduces oracle TEST-006
+  ---
+  duration_ms: 0.04173
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-007
+ok 48 - historical engine reproduces oracle TEST-007
+  ---
+  duration_ms: 0.041468
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-008
+ok 49 - historical engine reproduces oracle TEST-008
+  ---
+  duration_ms: 0.141266
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-009
+ok 50 - historical engine reproduces oracle TEST-009
+  ---
+  duration_ms: 0.181572
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-010
+ok 51 - historical engine reproduces oracle TEST-010
+  ---
+  duration_ms: 0.072792
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-011
+ok 52 - historical engine reproduces oracle TEST-011
+  ---
+  duration_ms: 0.034637
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-012
+ok 53 - historical engine reproduces oracle TEST-012
+  ---
+  duration_ms: 0.028204
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-013
+ok 54 - historical engine reproduces oracle TEST-013
+  ---
+  duration_ms: 0.025626
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-014
+ok 55 - historical engine reproduces oracle TEST-014
+  ---
+  duration_ms: 0.023577
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-015
+ok 56 - historical engine reproduces oracle TEST-015
+  ---
+  duration_ms: 0.024149
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-016
+ok 57 - historical engine reproduces oracle TEST-016
+  ---
+  duration_ms: 0.023211
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-017
+ok 58 - historical engine reproduces oracle TEST-017
+  ---
+  duration_ms: 0.024808
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-018
+ok 59 - historical engine reproduces oracle TEST-018
+  ---
+  duration_ms: 0.0239
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-019
+ok 60 - historical engine reproduces oracle TEST-019
+  ---
+  duration_ms: 0.024434
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-020
+ok 61 - historical engine reproduces oracle TEST-020
+  ---
+  duration_ms: 0.024122
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-021
+ok 62 - historical engine reproduces oracle TEST-021
+  ---
+  duration_ms: 0.025113
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-022
+ok 63 - historical engine reproduces oracle TEST-022
+  ---
+  duration_ms: 0.024722
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-023
+ok 64 - historical engine reproduces oracle TEST-023
+  ---
+  duration_ms: 0.024567
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-024
+ok 65 - historical engine reproduces oracle TEST-024
+  ---
+  duration_ms: 0.023514
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-025
+ok 66 - historical engine reproduces oracle TEST-025
+  ---
+  duration_ms: 0.024329
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-026
+ok 67 - historical engine reproduces oracle TEST-026
+  ---
+  duration_ms: 0.064241
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-027
+ok 68 - historical engine reproduces oracle TEST-027
+  ---
+  duration_ms: 0.029313
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-028
+ok 69 - historical engine reproduces oracle TEST-028
+  ---
+  duration_ms: 0.026927
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-029
+ok 70 - historical engine reproduces oracle TEST-029
+  ---
+  duration_ms: 0.024134
+  type: 'test'
+  ...
+# Subtest: historical engine reproduces oracle TEST-030
+ok 71 - historical engine reproduces oracle TEST-030
+  ---
+  duration_ms: 0.027822
+  type: 'test'
+  ...
+# Subtest: economics derived from history equal the oracle inputs (GSV 120, other 10, COGS 60, funding 100, target GP 50)
+ok 72 - economics derived from history equal the oracle inputs (GSV 120, other 10, COGS 60, funding 100, target GP 50)
+  ---
+  duration_ms: 0.114487
+  type: 'test'
+  ...
+# Subtest: missing financial history → tier 4 DATA REVIEW but spend still modeled (TEST-029)
+ok 73 - missing financial history → tier 4 DATA REVIEW but spend still modeled (TEST-029)
+  ---
+  duration_ms: 0.038897
+  type: 'test'
+  ...
+# Subtest: missing COGS stays visible as DATA REVIEW, no other SKU COGS used (TEST-030)
+ok 74 - missing COGS stays visible as DATA REVIEW, no other SKU COGS used (TEST-030)
+  ---
+  duration_ms: 0.031733
+  type: 'test'
+  ...
+# Subtest: cannibalization without target: pre-cannib GP kept, net N.A., approval blocked (TEST-005)
+ok 75 - cannibalization without target: pre-cannib GP kept, net N.A., approval blocked (TEST-005)
+  ---
+  duration_ms: 0.068928
+  type: 'test'
+  ...
+# Subtest: zero spend → iROI N.A. (TEST-001, TEST-006)
+ok 76 - zero spend → iROI N.A. (TEST-001, TEST-006)
+  ---
+  duration_ms: 0.047548
+  type: 'test'
+  ...
+# Subtest: no Promo Guideline: 25% rows are judged on economics only (REDESIGN), never TEST/DATA REVIEW for a missing guideline
+ok 77 - no Promo Guideline: 25% rows are judged on economics only (REDESIGN), never TEST/DATA REVIEW for a missing guideline
+  ---
+  duration_ms: 0.187426
+  type: 'test'
+  ...
+# Subtest: optional Decision Policy maximum discount restores a cap (OPTIMIZE above it) without a guideline file
+ok 78 - optional Decision Policy maximum discount restores a cap (OPTIMIZE above it) without a guideline file
+  ---
+  duration_ms: 456.58224
+  type: 'test'
+  ...
+# Subtest: APPROVE only where the commercial uplift is evidenced in history and net iROI clears hurdle
+ok 79 - APPROVE only where the commercial uplift is evidenced in history and net iROI clears hurdle
+  ---
+  duration_ms: 0.715411
+  type: 'test'
+  ...
+# Subtest: habitual discount SKU: clean baseline not identifiable, flagged as habitual (kind 1, TEST-002)
+ok 80 - habitual discount SKU: clean baseline not identifiable, flagged as habitual (kind 1, TEST-002)
+  ---
+  duration_ms: 0.067076
+  type: 'test'
+  ...
+# Subtest: baseline has no temporal leakage: future weeks cannot change it
+ok 81 - baseline has no temporal leakage: future weeks cannot change it
+  ---
+  duration_ms: 458.333441
+  type: 'test'
+  ...
+# Subtest: wrong GSV/NSV scale is detectable (K USD on absolute data inflates GSV/EU ×1000)
+ok 82 - wrong GSV/NSV scale is detectable (K USD on absolute data inflates GSV/EU ×1000)
+  ---
+  duration_ms: 234.726704
+  type: 'test'
+  ...
+# Subtest: FX and funding move spend/economics consistently
+ok 83 - FX and funding move spend/economics consistently
+  ---
+  duration_ms: 229.904738
+  type: 'test'
+  ...
+# Subtest: trade reconciliation on full file: no duplicates, all mapped, net = gross
+ok 84 - trade reconciliation on full file: no duplicates, all mapped, net = gross
+  ---
+  duration_ms: 1.608889
+  type: 'test'
+  ...
+# Subtest: performance: 30 evaluations < 2 s
+ok 85 - performance: 30 evaluations < 2 s
+  ---
+  duration_ms: 16.280993
+  type: 'test'
+  ...
+# Subtest: blank plan baseline falls back to clean history × duration, labelled (no arbitrary value)
+ok 86 - blank plan baseline falls back to clean history × duration, labelled (no arbitrary value)
+  ---
+  duration_ms: 1.442688
+  type: 'test'
+  ...
+# Subtest: cannibalized SKU accepted as code, "Label | code" or exact label; specific reasons otherwise
+ok 87 - cannibalized SKU accepted as code, "Label | code" or exact label; specific reasons otherwise
+  ---
+  duration_ms: 1.943695
+  type: 'test'
+  ...
+# Subtest: P0-UNITS-01 bottles → EU: 1,397 bottles × 700 ml / 9000 = 108.65555556 EU; expected 141.25222222 EU
+ok 88 - P0-UNITS-01 bottles → EU: 1,397 bottles × 700 ml / 9000 = 108.65555556 EU; expected 141.25222222 EU
+  ---
+  duration_ms: 372.614937
+  type: 'test'
+  ...
+# Subtest: P0-UNITS-02 the old defect value (bottles read as cases = 1,303.86666667 EU) only appears when cases are declared
+ok 89 - P0-UNITS-02 the old defect value (bottles read as cases = 1,303.86666667 EU) only appears when cases are declared
+  ---
+  duration_ms: 527.299756
+  type: 'test'
+  ...
+# Subtest: P0-UNITS-03 Volume_Unit column overrides the import setting; EU input is not converted again
+ok 90 - P0-UNITS-03 Volume_Unit column overrides the import setting; EU input is not converted again
+  ---
+  duration_ms: 586.24847
+  type: 'test'
+  ...
+# Subtest: P0-UNITS-04 no silent default: undeclared unit → baseline N.A. (DATA REVIEW), never history-substituted
+ok 91 - P0-UNITS-04 no silent default: undeclared unit → baseline N.A. (DATA REVIEW), never history-substituted
+  ---
+  duration_ms: 271.942117
+  type: 'test'
+  ...
+# Subtest: P0-UNITS-05 plan episode totals are never multiplied by duration
+ok 92 - P0-UNITS-05 plan episode totals are never multiplied by duration
+  ---
+  duration_ms: 260.695491
+  type: 'test'
+  ...
+# Subtest: P0-UNITS-06 Forward_Buying_Risk is qualitative by default (no giveback); numeric rate only under the legacy setting
+ok 93 - P0-UNITS-06 Forward_Buying_Risk is qualitative by default (no giveback); numeric rate only under the legacy setting
+  ---
+  duration_ms: 285.057751
+  type: 'test'
+  ...
+# Subtest: SKU mapping Package Configuration drives EU/case (priority over PRICE_MASTER) for plan cases and funding base
+ok 94 - SKU mapping Package Configuration drives EU/case (priority over PRICE_MASTER) for plan cases and funding base
+  ---
+  duration_ms: 335.021582
+  type: 'test'
+  ...
+# Subtest: trade coverage: weeks outside the Trade Spend window are never clean, and economics use covered weeks only
+ok 95 - trade coverage: weeks outside the Trade Spend window are never clean, and economics use covered weeks only
+  ---
+  duration_ms: 185.448784
+  type: 'test'
+  ...
+# Subtest: CONF-INT-01 synthetic economics are HIGH confidence; stricter thresholds cap APPROVE at TEST without changing financials
+ok 96 - CONF-INT-01 synthetic economics are HIGH confidence; stricter thresholds cap APPROVE at TEST without changing financials
+  ---
+  duration_ms: 306.32278
+  type: 'test'
+  ...
+# Subtest: SENS-INT-01 feasibility without evidence: no response points invented; gap = assumption − break-even; habitual column
+ok 97 - SENS-INT-01 feasibility without evidence: no response points invented; gap = assumption − break-even; habitual column
+  ---
+  duration_ms: 1.528182
+  type: 'test'
+  ...
+# Subtest: READY-INT-01 missing record vs missing effective date vs failed mapping are distinguished
+ok 98 - READY-INT-01 missing record vs missing effective date vs failed mapping are distinguished
+  ---
+  duration_ms: 609.96444
+  type: 'test'
+  ...
+# Subtest: PERF-01 model build + 30 evaluations on 4× history within budget
+ok 99 - PERF-01 model build + 30 evaluations on 4× history within budget
+  ---
+  duration_ms: 2623.96554
+  type: 'test'
+  ...
+# Subtest: PILOT-01 all 57 promotions equal the independent expectations at funding 50%
+ok 100 - PILOT-01 all 57 promotions equal the independent expectations at funding 50%
+  ---
+  duration_ms: 109.207613
+  type: 'test'
+  ...
+# Subtest: PILOT-01 all 57 promotions equal the independent expectations at funding 60%
+ok 101 - PILOT-01 all 57 promotions equal the independent expectations at funding 60%
+  ---
+  duration_ms: 30.456723
+  type: 'test'
+  ...
+# Subtest: PILOT-02 portfolio = Σ net GP / Σ modeled spend over the eligible universe; decision mix
+ok 102 - PILOT-02 portfolio = Σ net GP / Σ modeled spend over the eligible universe; decision mix
+  ---
+  duration_ms: 29.20385
+  type: 'test'
+  ...
+# Subtest: PILOT-03 lab workflow on the habitual SKU (mode B): effective counterfactual 8.7654 %, discount reduction, negative uplift, giveback
+ok 103 - PILOT-03 lab workflow on the habitual SKU (mode B): effective counterfactual 8.7654 %, discount reduction, negative uplift, giveback
+  ---
+  duration_ms: 18.053351
+  type: 'test'
+  ...
+# Subtest: PILOT-04 coverage with returns, reversals and unmatched sales; confidence classes
+ok 104 - PILOT-04 coverage with returns, reversals and unmatched sales; confidence classes
+  ---
+  duration_ms: 11.65291
+  type: 'test'
+  ...
+# Subtest: legacy snapshot has 30 rows and no errors
+ok 105 - legacy snapshot has 30 rows and no errors
+  ---
+  duration_ms: 0.826821
+  type: 'test'
+  ...
+# Subtest: regression TEST-001
+ok 106 - regression TEST-001
+  ---
+  duration_ms: 13.22583
+  type: 'test'
+  ...
+# Subtest: regression TEST-002
+ok 107 - regression TEST-002
+  ---
+  duration_ms: 4.29243
+  type: 'test'
+  ...
+# Subtest: regression TEST-003
+ok 108 - regression TEST-003
+  ---
+  duration_ms: 0.887914
+  type: 'test'
+  ...
+# Subtest: regression TEST-004
+ok 109 - regression TEST-004
+  ---
+  duration_ms: 0.91449
+  type: 'test'
+  ...
+# Subtest: regression TEST-005
+ok 110 - regression TEST-005
+  ---
+  duration_ms: 6.895724
+  type: 'test'
+  ...
+# Subtest: regression TEST-006
+ok 111 - regression TEST-006
+  ---
+  duration_ms: 6.19647
+  type: 'test'
+  ...
+# Subtest: regression TEST-007
+ok 112 - regression TEST-007
+  ---
+  duration_ms: 1.840917
+  type: 'test'
+  ...
+# Subtest: regression TEST-008
+ok 113 - regression TEST-008
+  ---
+  duration_ms: 1.018142
+  type: 'test'
+  ...
+# Subtest: regression TEST-009
+ok 114 - regression TEST-009
+  ---
+  duration_ms: 11.808572
+  type: 'test'
+  ...
+# Subtest: regression TEST-010
+ok 115 - regression TEST-010
+  ---
+  duration_ms: 0.571945
+  type: 'test'
+  ...
+# Subtest: regression TEST-011
+ok 116 - regression TEST-011
+  ---
+  duration_ms: 0.510651
+  type: 'test'
+  ...
+# Subtest: regression TEST-012
+ok 117 - regression TEST-012
+  ---
+  duration_ms: 1.095089
+  type: 'test'
+  ...
+# Subtest: regression TEST-013
+ok 118 - regression TEST-013
+  ---
+  duration_ms: 0.570774
+  type: 'test'
+  ...
+# Subtest: regression TEST-014
+ok 119 - regression TEST-014
+  ---
+  duration_ms: 0.416118
+  type: 'test'
+  ...
+# Subtest: regression TEST-015
+ok 120 - regression TEST-015
+  ---
+  duration_ms: 0.294596
+  type: 'test'
+  ...
+# Subtest: regression TEST-016
+ok 121 - regression TEST-016
+  ---
+  duration_ms: 0.447792
+  type: 'test'
+  ...
+# Subtest: regression TEST-017
+ok 122 - regression TEST-017
+  ---
+  duration_ms: 1.080814
+  type: 'test'
+  ...
+# Subtest: regression TEST-018
+ok 123 - regression TEST-018
+  ---
+  duration_ms: 0.607599
+  type: 'test'
+  ...
+# Subtest: regression TEST-019
+ok 124 - regression TEST-019
+  ---
+  duration_ms: 0.40384
+  type: 'test'
+  ...
+# Subtest: regression TEST-020
+ok 125 - regression TEST-020
+  ---
+  duration_ms: 0.226454
+  type: 'test'
+  ...
+# Subtest: regression TEST-021
+ok 126 - regression TEST-021
+  ---
+  duration_ms: 0.404766
+  type: 'test'
+  ...
+# Subtest: regression TEST-022
+ok 127 - regression TEST-022
+  ---
+  duration_ms: 0.991427
+  type: 'test'
+  ...
+# Subtest: regression TEST-023
+ok 128 - regression TEST-023
+  ---
+  duration_ms: 0.553881
+  type: 'test'
+  ...
+# Subtest: regression TEST-024
+ok 129 - regression TEST-024
+  ---
+  duration_ms: 0.452772
+  type: 'test'
+  ...
+# Subtest: regression TEST-025
+ok 130 - regression TEST-025
+  ---
+  duration_ms: 0.265378
+  type: 'test'
+  ...
+# Subtest: regression TEST-026
+ok 131 - regression TEST-026
+  ---
+  duration_ms: 0.310071
+  type: 'test'
+  ...
+# Subtest: regression TEST-027
+ok 132 - regression TEST-027
+  ---
+  duration_ms: 0.948499
+  type: 'test'
+  ...
+# Subtest: regression TEST-028
+ok 133 - regression TEST-028
+  ---
+  duration_ms: 0.484117
+  type: 'test'
+  ...
+# Subtest: regression TEST-029
+ok 134 - regression TEST-029
+  ---
+  duration_ms: 0.39935
+  type: 'test'
+  ...
+# Subtest: regression TEST-030
+ok 135 - regression TEST-030
+  ---
+  duration_ms: 0.336516
+  type: 'test'
+  ...
+# Subtest: TPL-01 every blank template: the data sheet is first, its header is row 1, and EVERY documented column is recognized by the importer
+ok 136 - TPL-01 every blank template: the data sheet is first, its header is row 1, and EVERY documented column is recognized by the importer
+  ---
+  duration_ms: 7.411938
+  type: 'test'
+  ...
+# Subtest: TPL-02 the blank template set imports without error (0 promotions)
+ok 137 - TPL-02 the blank template set imports without error (0 promotions)
+  ---
+  duration_ms: 7.029697
+  type: 'test'
+  ...
+# Subtest: TPL-03 the populated synthetic examples (template layout, with instruction sheets) reproduce the 57 independent pilot expectations exactly
+ok 138 - TPL-03 the populated synthetic examples (template layout, with instruction sheets) reproduce the 57 independent pilot expectations exactly
+  ---
+  duration_ms: 114.360504
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX-01 plan V8 declares Volume_Unit = Bottles on every row; no import-unit setting needed
+ok 139 - UNITS-FIX-01 plan V8 declares Volume_Unit = Bottles on every row; no import-unit setting needed
+  ---
+  duration_ms: 0.645858
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX UNIT-001 (700 ml × 12) matches the independent oracle
+ok 140 - UNITS-FIX UNIT-001 (700 ml × 12) matches the independent oracle
+  ---
+  duration_ms: 14.744812
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX UNIT-002 (1000 ml × 12) matches the independent oracle
+ok 141 - UNITS-FIX UNIT-002 (1000 ml × 12) matches the independent oracle
+  ---
+  duration_ms: 1.448203
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX UNIT-003 (375 ml × 24) matches the independent oracle
+ok 142 - UNITS-FIX UNIT-003 (375 ml × 24) matches the independent oracle
+  ---
+  duration_ms: 1.212765
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX UNIT-004 (200 ml × 48) matches the independent oracle
+ok 143 - UNITS-FIX UNIT-004 (200 ml × 48) matches the independent oracle
+  ---
+  duration_ms: 2.435048
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX UNIT-005 (750 ml × 6) matches the independent oracle
+ok 144 - UNITS-FIX UNIT-005 (750 ml × 6) matches the independent oracle
+  ---
+  duration_ms: 1.226935
+  type: 'test'
+  ...
+# Subtest: UNITS-FIX-REC before/after reconciliation over the same eligible universe
+ok 145 - UNITS-FIX-REC before/after reconciliation over the same eligible universe
+  ---
+  duration_ms: 5.915476
+  type: 'test'
+  ...
+# Subtest: SPEND-REC-01 planned vs modeled spend bridge: sequential effects sum exactly; funding and discount explained; nothing forced
+ok 146 - SPEND-REC-01 planned vs modeled spend bridge: sequential effects sum exactly; funding and discount explained; nothing forced
+  ---
+  duration_ms: 18.127916
+  type: 'test'
+  ...
+1..146
+# tests 146
+# suites 0
+# pass 146
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7539.875092

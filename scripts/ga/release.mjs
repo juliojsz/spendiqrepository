@@ -40,7 +40,7 @@ const prodDiff = prodChanged.map((p) => ({ path: p, diff: run('git', ['diff', '-
 const versionOnly = (l) => /SpendIQ 1\.0(\.0)?( RC2|-rc\.2)?'|<title>SpendIQ 1\.0( RC2)?<\/title>|<b>SpendIQ 1\.0( RC2)?<\/b>/.test(l);
 const freezeOk = prodChanged.every((p) => ALLOWED.has(p)) && prodDiff.every((d) => d.diff.every(versionOnly));
 // executable equivalence: GA HTML with version strings mapped back must be byte-identical to the RC2 release HTML
-const norm = readFileSync(GA_HTML, 'utf8').replace("'SpendIQ 1.0.0'", "'SpendIQ 1.0.0-rc.2'").replace('<title>SpendIQ 1.0</title>', '<title>SpendIQ 1.0 RC2</title>').replace('<b>SpendIQ 1.0</b>', '<b>SpendIQ 1.0 RC2</b>');
+const norm = readFileSync(GA_HTML, 'utf8').replace('ENGINE_VERSION = "SpendIQ 1.0.0"', 'ENGINE_VERSION = "SpendIQ 1.0.0-rc.2"').replace('<title>SpendIQ 1.0</title>', '<title>SpendIQ 1.0 RC2</title>').replace('<b>SpendIQ 1.0</b>', '<b>SpendIQ 1.0 RC2</b>');
 const htmlEquivalent = existsSync(RC2_HTML) && createHash('sha256').update(norm).digest('hex') === sha(RC2_HTML);
 log('freeze', freezeOk, 'html equivalent', htmlEquivalent, 'changed production files', prodChanged);
 
