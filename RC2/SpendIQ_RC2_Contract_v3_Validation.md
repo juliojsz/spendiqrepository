@@ -11,7 +11,7 @@
 
 ## Field-level compatibility
 <!-- CONTRACT:BEGIN (scripts/rc2-release.mjs — generated) -->
-Generated 2026-12-04T17:02:40.260Z. 36/36 programmatic checks passed (`evidence/rc2/contract_v3_validation.json`); Python/openpyxl oracle 292/292.
+Generated 2026-12-04T17:07:38.790Z. 36/36 programmatic checks passed (`evidence/rc2/contract_v3_validation.json`); Python/openpyxl oracle 292/292.
 
 | # | Field (RC2) | Type | RC1 field | Compatible |
 |---:|---|---|---|---|

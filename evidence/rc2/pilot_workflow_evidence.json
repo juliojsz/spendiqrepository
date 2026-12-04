@@ -4,24 +4,24 @@
    "step": 1,
    "what": "loaded",
    "rows": 57,
-   "at": "2026-12-04T16:59:00.391Z"
+   "at": "2026-12-04T17:03:55.058Z"
   },
   {
    "step": 2,
    "what": "data readiness causes present",
-   "at": "2026-12-04T16:59:00.394Z"
+   "at": "2026-12-04T17:03:55.062Z"
   },
   {
    "step": 3,
    "what": "portfolio reviewed",
    "gp": 52706.532960000026,
    "sp": 48295.37544,
-   "at": "2026-12-04T16:59:00.397Z"
+   "at": "2026-12-04T17:03:55.066Z"
   },
   {
    "step": 4,
    "what": "sorted by net GP",
-   "at": "2026-12-04T16:59:02.254Z"
+   "at": "2026-12-04T17:03:57.076Z"
   },
   {
    "step": 5,
@@ -31,96 +31,96 @@
     "PIL-021",
     "PIL-039"
    ],
-   "at": "2026-12-04T16:59:02.966Z"
+   "at": "2026-12-04T17:03:58.472Z"
   },
   {
    "step": 6,
    "what": "opened habitual promotion",
    "uid": "PIL-010",
-   "at": "2026-12-04T16:59:03.236Z"
+   "at": "2026-12-04T17:03:58.798Z"
   },
   {
    "step": 7,
    "what": "reduced discount to 5%",
-   "at": "2026-12-04T16:59:03.376Z"
+   "at": "2026-12-04T17:03:58.880Z"
   },
   {
    "step": 8,
    "what": "negative uplift −3%",
-   "at": "2026-12-04T16:59:03.385Z"
+   "at": "2026-12-04T17:03:58.885Z"
   },
   {
    "step": 9,
    "what": "giveback 20%",
-   "at": "2026-12-04T16:59:03.395Z"
+   "at": "2026-12-04T17:03:58.893Z"
   },
   {
    "step": 10,
    "what": "negative break-even reconciles",
    "be": -0.01844962138084627,
    "netGPAtBE": 0,
-   "at": "2026-12-04T16:59:04.099Z"
+   "at": "2026-12-04T17:03:59.778Z"
   },
   {
    "step": 11,
    "what": "test authorized",
    "uid": "PIL-010",
-   "at": "2026-12-04T16:59:04.288Z"
+   "at": "2026-12-04T17:03:59.963Z"
   },
   {
    "step": 12,
    "what": "override approved",
    "uid": "PIL-003",
-   "at": "2026-12-04T16:59:06.766Z"
+   "at": "2026-12-04T17:04:02.474Z"
   },
   {
    "step": 13,
    "what": "decision home segregation",
    "approved": 1,
    "test": 1,
-   "at": "2026-12-04T16:59:07.674Z"
+   "at": "2026-12-04T17:04:03.382Z"
   },
   {
    "step": 14,
    "what": "funding 60%",
-   "at": "2026-12-04T16:59:07.783Z"
+   "at": "2026-12-04T17:04:03.494Z"
   },
   {
    "step": 15,
    "what": "Load & Match",
-   "at": "2026-12-04T16:59:08.229Z"
+   "at": "2026-12-04T17:04:04.873Z"
   },
   {
    "step": 16,
    "what": "both STALE",
    "staleReason": "Funding base/EU 60.0000 → 72.0000; Modeled spend 2016.00 → 2419.20; Net GP 3504.00 → 3100.80; Net iROI 1.73810 → 1.28175; Break-even uplift 11.6505% → 14.3141%",
-   "at": "2026-12-04T16:59:08.745Z"
+   "at": "2026-12-04T17:04:05.450Z"
   },
   {
    "step": 17,
    "what": "re-approved one explicitly",
    "uid": "PIL-003",
-   "at": "2026-12-04T16:59:12.797Z"
+   "at": "2026-12-04T17:04:10.430Z"
   },
   {
    "step": 18,
    "what": "exported",
    "file": "evidence/rc2/SpendIQ_RC2_Approved_Plan_pilot.xlsx",
-   "at": "2026-12-04T16:59:16.151Z"
+   "at": "2026-12-04T17:04:15.049Z"
   },
   {
    "step": 19,
    "what": "workbook validated",
    "approved": 2,
    "test": 1,
-   "at": "2026-12-04T16:59:16.157Z"
+   "at": "2026-12-04T17:04:15.057Z"
   },
   {
    "step": 20,
    "what": "TEST and STALE universes excluded",
    "stale": "PIL-010",
    "test": "PIL-008",
-   "at": "2026-12-04T16:59:16.157Z"
+   "at": "2026-12-04T17:04:15.057Z"
   }
  ],
  "consoleErrors": []

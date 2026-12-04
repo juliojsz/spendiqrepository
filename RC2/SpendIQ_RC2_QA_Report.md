@@ -37,15 +37,15 @@ node scripts/rc2-release.mjs
 `scripts/rc2-release.mjs` re-runs everything, then regenerates this report and the release package.
 
 <!-- QA:BEGIN (scripts/rc2-release.mjs — generated, do not edit) -->
-Generated 2026-12-04T17:02:40.260Z · version 1.0.0-rc.2 · Node v22.23.5 · dist/SpendIQ.html 243.9 KB sha256 f655ab2bb83ac34c…
+Generated 2026-12-04T17:07:38.790Z · version 1.0.0-rc.2 · Node v22.23.5 · dist/SpendIQ.html 243.9 KB sha256 f655ab2bb83ac34c…
 
 ## Summary
 | Suite | Scope | PASS | FAIL | NOT RUN | Exit | Duration |
 |---|---|---:|---:|---:|---:|---:|
-| UNIT | Unit | 93 | 0 | 0 | 0 | 0.4 s |
-| INT | Integration (real synthetic workbooks) | 143 | 0 | 0 | 0 | 6.7 s |
-| E2E | Browser E2E (Chromium, built single-file app) | 61 | 0 | 0 | 0 | 105.5 s |
-| ORACLE | Independent Python/openpyxl verification of exported XLSX (V1, V2, RC2 contract, RC2 pilot export) | 292 | 0 | 0 | 0 | 0.3 s |
+| UNIT | Unit | 93 | 0 | 0 | 0 | 0.6 s |
+| INT | Integration (real synthetic workbooks) | 143 | 0 | 0 | 0 | 7.3 s |
+| E2E | Browser E2E (Chromium, built single-file app) | 61 | 0 | 0 | 0 | 110.7 s |
+| ORACLE | Independent Python/openpyxl verification of exported XLSX (V1, V2, RC2 contract, RC2 pilot export) | 292 | 0 | 0 | 0 | 0.2 s |
 | GENERATOR | Synthetic generators reproduce every fixture cell by cell (Pack V1, Pack V2, RC2 pilot) | 42 | 0 | 0 | 0 | 37.8 s |
 
 ## Release gates (mandate §18)
@@ -63,7 +63,7 @@ Generated 2026-12-04T17:02:40.260Z · version 1.0.0-rc.2 · Node v22.23.5 · dis
 | G10 | Synthetic end-to-end pilot passes | **PASS** | 16/16 PASS · 57 promotions, 20-step workflow |
 | G11 | Executable application tested (release HTML; extracted package rebuilt byte-identical and re-tested) | **PASS** | rebuild byte-identical true; unit+integration 236 pass / 0 fail; E2E vs release HTML 56 pass / 0 fail / 5 not run |
 | G12 | No unauthorized network behavior within the tested scope | **PASS** | 3/3 PASS · request schemes: file |
-| G13 | No confidential information in release artifacts | **PASS** | 200 files scanned (zip contents incl. xlsx XML); 0 findings; note: input header alias "Diageo_GSV_List_Price" appears 15× (column name for template compatibility, no data) |
+| G13 | No confidential information in release artifacts | **PASS** | 220 files scanned (zip contents incl. xlsx XML); 0 findings; note: input header alias "Diageo_GSV_List_Price" appears 15× (column name for template compatibility, no data) |
 | G14 | Performance: no material regression vs RC1 (equivalent synthetic workloads) | **PASS** | pilot: Load & Match 1313 → 1297 ms, slider 2.3 → 2.3 ms, stable true; large: Load & Match 4168 → 4009 ms, slider 2.6 → 2.6 ms, stable true · measured 2026-12-04T16:45:03.490Z |
 | G15 | Browser compatibility beyond Chromium (Edge, Firefox, Safari) | **NOT RUN** | engines not installed in the build environment |
 | G16 | Corporate acceptance test with real data, IT / InfoSec approval | **NOT RUN** | outside the development environment by design |
