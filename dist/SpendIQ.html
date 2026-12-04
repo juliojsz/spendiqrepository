@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
-<title>SpendIQ V1.0 RC</title>
+<title>SpendIQ 1.0 RC2</title>
 <style>/* SpendIQ "glass" design language — carried over from V25 (floating translucent panels, blur, soft depth). */
 :root{
   --bg:#f5f6f8;--bg2:#eef1f5;--ink:#111827;--navy:#17345f;--blue:#0a84ff;--muted:#697386;
@@ -169,11 +169,18 @@ label.block{margin-top:12px}
 .note-box{margin-top:8px;padding:8px 10px;border-radius:12px;background:#f5f8fc;border:1px solid #e5ebf2;color:#475467}
 .mini{table-layout:fixed}.mini td{overflow-wrap:anywhere}#labBreakEven .mini td:nth-child(1){width:40%;white-space:normal}#labBreakEven .mini td:nth-child(2){width:16%}#labBreakEven .mini td:nth-child(3){white-space:normal}
 #labFeasibility .mini th,#labBreakEven .mini th{white-space:normal;vertical-align:bottom;line-height:1.25}
+/* RC2: sortable headers, effective counterfactual, compact Decision Home, detail dialog */
+th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover,th.sortable:focus{color:var(--ink,#111);outline:none;text-decoration:underline}th.sortable .si{font-size:10px}
+#resultsFilters{flex-wrap:wrap;gap:8px}#resultsFilters input[type=search]{min-width:220px;padding:6px 10px;border-radius:10px;border:1px solid rgba(0,0,0,.12)}#viewKpis{margin:4px 0 8px}
+.cfinfo{grid-column:1/-1;padding:6px 10px;border-radius:10px;background:rgba(23,52,95,.06);line-height:1.4}.cfinfo.neg{background:rgba(179,38,30,.08)}.cfsrc{font-weight:600}
+.grid.compact td{padding-top:5px;padding-bottom:5px;white-space:nowrap}.grid.compact td.sku{white-space:normal;max-width:240px}.nowrap{white-space:nowrap}
+.modal-card.wide{max-width:880px;width:calc(100vw - 48px);max-height:calc(100vh - 64px);overflow:auto}.kv>div{margin:4px 0}.kv ul{margin:4px 0 4px 18px}
+#ovError:empty{display:none}#ovError{margin:6px 0}
 </style>
 </head>
 <body>
 <aside class="sidebar">
-  <div class="brand"><div class="orb">S</div><div><b>SpendIQ 1.0 RC</b><span>RGM Promotion Scenario Engine</span></div></div>
+  <div class="brand"><div class="orb">S</div><div><b>SpendIQ 1.0 RC2</b><span>RGM Promotion Scenario Engine</span></div></div>
   <div class="nav-title">Workflow</div>
   <nav class="nav" id="nav">
     <button data-page="results" class="active"><span class="num">01</span>Simulation Results</button>
@@ -190,8 +197,9 @@ label.block{margin-top:12px}
     <div class="head"><div><div class="eyebrow">Portfolio simulation</div><h2>Simulation Results</h2><p>Every planned promotion is evaluated by one engine at Channel × SKU × Period. Each row is decided individually.</p></div><span class="badge">One engine · one result</span></div>
     <div id="resultsKpis" class="kpis"></div>
     <div class="card" id="resultsDiag" hidden></div>
-    <div class="filters"><label>Decision <select id="fltDecision"><option value="">All</option></select></label><label>Status <select id="fltStatus"><option value="">All</option></select></label><span class="muted" id="resultsCount"></span></div>
-    <div class="table-wrap"><table class="grid" id="resultsTable"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Rec. depth</th><th class="r">Baseline EU</th><th class="r">Expected EU</th><th class="r">Net inc. EU</th><th class="r">Planned spend</th><th class="r">Modeled spend</th><th class="r" title="Modeled − planned spend, % of planned">Spend gap</th><th class="r">Plan uplift</th><th class="r" title="Uplift at which net GP = 0 (incl. giveback and cannibalization)">Break-even uplift</th><th class="r" title="Plan uplift − break-even uplift (percentage points). Negative = uplift short of break-even">Uplift vs BE</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Tier</th><th title="Economic recommendation (engine)">Recommendation</th><th title="Commercial authorization">Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+    <div class="filters" id="resultsFilters"><input id="fltSearch" type="search" placeholder="Search promotion, SKU, brand…" aria-label="Search"><label>Channel <select id="fltChannel"><option value="">All</option></select></label><label>Period <select id="fltPeriod"><option value="">All</option></select></label><label>Brand <select id="fltBrand"><option value="">All</option></select></label><label>SKU <select id="fltSku"><option value="">All</option></select></label><label>Recommendation <select id="fltDecision"><option value="">All</option></select></label><label>Status <select id="fltStatus"><option value="">All</option></select></label><button class="btn xs alt" id="fltReset">Reset view</button><span class="muted" id="resultsCount"></span></div>
+    <div class="muted small" id="viewKpis"></div>
+    <div class="table-wrap"><table class="grid" id="resultsTable"><thead><tr><th class="sortable " data-sort="promo" tabindex="0" aria-sort="none">Promotion<span class="si"></span></th><th class="sortable " data-sort="period" tabindex="0" aria-sort="none">Period<span class="si"></span></th><th class="sortable " data-sort="channel" tabindex="0" aria-sort="none">Channel<span class="si"></span></th><th class="sortable " data-sort="sku" tabindex="0" aria-sort="none">SKU<span class="si"></span></th><th class="sortable " data-sort="brand" tabindex="0" aria-sort="none">Brand<span class="si"></span></th><th class="sortable r" data-sort="discount" tabindex="0" aria-sort="none">Depth<span class="si"></span></th><th class="sortable r" data-sort="rec" tabindex="0" aria-sort="none">Rec. depth<span class="si"></span></th><th class="sortable r" data-sort="base" tabindex="0" aria-sort="none">Baseline EU<span class="si"></span></th><th class="sortable r" data-sort="vol" tabindex="0" aria-sort="none">Expected EU<span class="si"></span></th><th class="sortable r" data-sort="netEU" tabindex="0" aria-sort="none">Net inc. EU<span class="si"></span></th><th class="sortable r" data-sort="planned" tabindex="0" aria-sort="none">Planned spend<span class="si"></span></th><th class="sortable r" data-sort="spend" tabindex="0" aria-sort="none">Modeled spend<span class="si"></span></th><th class="sortable r" data-sort="gap" tabindex="0" aria-sort="none">Spend gap<span class="si"></span></th><th class="sortable r" data-sort="uplift" tabindex="0" aria-sort="none">Plan uplift<span class="si"></span></th><th class="sortable r" data-sort="be" tabindex="0" aria-sort="none">Break-even uplift<span class="si"></span></th><th class="sortable r" data-sort="vsbe" tabindex="0" aria-sort="none">Uplift vs BE<span class="si"></span></th><th class="sortable r" data-sort="netGP" tabindex="0" aria-sort="none">Net GP<span class="si"></span></th><th class="sortable r" data-sort="iroi" tabindex="0" aria-sort="none">Net iROI<span class="si"></span></th><th class="sortable " data-sort="tier" tabindex="0" aria-sort="none">Tier<span class="si"></span></th><th class="sortable " data-sort="conf" tabindex="0" aria-sort="none">Confidence<span class="si"></span></th><th class="sortable " data-sort="action" tabindex="0" aria-sort="none">Recommendation<span class="si"></span></th><th class="sortable " data-sort="status" tabindex="0" aria-sort="none">Status<span class="si"></span></th><th>Actions</th></tr></thead><tbody></tbody></table></div>
     <div class="empty" id="resultsEmpty">Load data in <a href="#" data-goto="data">Data &amp; Settings</a> to simulate the plan.</div>
   </section>
 
@@ -209,7 +217,7 @@ label.block{margin-top:12px}
           <label>End date<input id="labEnd" type="date"></label>
           <label>Baseline EU (episode total)<input id="labBase" type="number" min="0" step="any" placeholder="N.A."></label>
           <label>Mode<select id="labMode"><option value="C">C · Commercial assumption</option><option value="A">A · Absolute (historical evidence)</option><option value="B">B · Marginal vs habitual discount</option><option value="D">D · Break-even only</option></select></label>
-          <label>Counterfactual / habitual discount %<input id="labCf" type="number" min="0" max="80" step="0.5" placeholder="0"></label>
+          <label>Counterfactual / habitual discount % <span class="muted small">(blank = automatic)</span><input id="labCf" type="number" min="0" max="80" step="any" placeholder="auto"></label><div class="cfinfo small wide" id="labCfInfo"></div>
         </div>
         <div class="levers">
           <div class="lever"><div><span>Discount depth</span><b id="labDiscountVal"></b></div><input id="labDiscount" type="range" min="0" max="40" step="0.5" value="10"></div>
@@ -292,8 +300,14 @@ label.block{margin-top:12px}
 <div id="overrideModal" class="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
   <div class="eyebrow">Commercial decision</div><h3 id="ovTitle">Approve as commercial override?</h3>
   <div id="ovBody" class="small"></div>
-  <label class="block">Rationale (recommended — exported with the plan)<textarea id="ovReason" rows="3" placeholder="e.g. defensive activity agreed with the account; volume commitment in JBP"></textarea></label>
+  <label class="block">Commercial justification (required, at least 20 characters — exported with the plan)<textarea id="ovReason" rows="3" placeholder="e.g. defensive activity agreed with the account; volume commitment in JBP"></textarea></label>
+  <label class="check"><input id="ovConfirmChk" type="checkbox"> I confirm this is a commercial decision outside SpendIQ policy. The economic recommendation and results are not changed.</label>
+  <div id="ovError" class="neg small" role="alert"></div>
   <div class="actions"><button id="ovConfirm" class="btn gold">Approve as commercial override</button><button id="ovCancel" class="btn alt">Cancel</button></div>
+</div></div>
+<div id="detailModal" class="modal" hidden><div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="dtTitle">
+  <div class="eyebrow">Decision detail</div><h3 id="dtTitle"></h3><div id="dtBody" class="small"></div>
+  <div class="actions"><button id="dtClose" class="btn alt">Close</button></div>
 </div></div>
 <script>(() => {
   // src/xlsx/reader.js
@@ -746,10 +760,23 @@ label.block{margin-top:12px}
         issues.push(issue("warn", "UPLIFT_UNITS_MISMATCH", `${promoId}: Expected_Uplift_% and Expected_Promo_Units disagree; uplift % used.`, `row ${r + 1}`));
       if (!rec.channel) issues.push(issue("warn", "CHANNEL_UNMAPPED", `${promoId}: channel "${rec.channelRaw}" has no canonical mapping.`, `row ${r + 1}`));
       if (rec.days == null) issues.push(issue("warn", "DATES_INVALID", `${promoId}: start/end dates missing or inverted.`, `row ${r + 1}`));
-      if (seen.has(promoId)) issues.push(issue("error", "DUPLICATE_PROMO_ID", `Promo_ID ${promoId} repeated (rows ${seen.get(promoId)} and ${r + 1}); second occurrence suffixed.`, `row ${r + 1}`));
-      rec.uid = seen.has(promoId) ? `${promoId}#${r + 1}` : promoId;
-      seen.set(promoId, r + 1);
+      if (seen.has(promoId)) issues.push(issue("error", "DUPLICATE_PROMO_ID", `Promo_ID ${promoId} repeated (rows ${seen.get(promoId)} and ${r + 1}); each occurrence gets a content-based UID suffix.`, `row ${r + 1}`));
+      else seen.set(promoId, r + 1);
       out.push(rec);
+    }
+    const count = /* @__PURE__ */ new Map();
+    for (const x2 of out) count.set(x2.promoId, (count.get(x2.promoId) || 0) + 1);
+    const used = /* @__PURE__ */ new Map();
+    for (const x2 of out) {
+      if (count.get(x2.promoId) === 1) {
+        x2.uid = x2.promoId;
+        continue;
+      }
+      const base = `${x2.promoId}#${stableHash([x2.channelRaw, x2.material, x2.period, x2.start, x2.end]).slice(0, 6)}`;
+      const n = (used.get(base) || 0) + 1;
+      used.set(base, n);
+      x2.uid = n === 1 ? base : `${base}~${n}`;
+      if (n > 1) issues.push(issue("error", "DUPLICATE_PROMO_ROW", `${x2.promoId}: identical duplicate rows (same channel, SKU, period and dates); identity falls back to occurrence order (${x2.uid}).`, `row ${x2.sourceRow}`));
     }
     return { rows: out, issues, sheet };
   }
@@ -1286,7 +1313,7 @@ label.block{margin-top:12px}
     const econReady = [e.gsv, e.other, e.cogs, e.fundingBase].every(isNum) && e.fundingBase > 0;
     const fbOk = isNum(e.fundingBase) && e.fundingBase > 0;
     const m = (depth) => econReady ? e.gsv - e.other - e.fundingBase * depth - e.cogs : null;
-    const mD = d == null ? null : m(d), mCF = m(cf);
+    const mD = d == null ? null : m(d), mCF = i.cfMissing ? null : m(cf);
     const targetNeeded = c > 0;
     const targetIdentified = !targetNeeded || !!(i.target?.exists ?? i.target?.valid);
     const targetOk = !targetNeeded || i.target?.valid && isNum(i.target?.margin);
@@ -1298,7 +1325,7 @@ label.block{margin-top:12px}
     const cannibEU = persistent == null ? null : targetNeeded ? targetIdentified ? Math.max(0, persistent) * c : null : 0;
     const netEU = persistent != null && cannibEU != null && targetOk ? persistent - cannibEU : null;
     const spend = vol != null && d != null && fbOk ? vol * e.fundingBase * d : null;
-    const cfSpend = base != null && fbOk ? base * e.fundingBase * cf : null;
+    const cfSpend = base != null && fbOk && !i.cfMissing ? base * e.fundingBase * cf : null;
     const promoGP = vol != null && mD != null ? vol * mD : null;
     const cfGP = base != null && mCF != null ? base * mCF : null;
     const givebackGP = giveback != null && mCF != null ? giveback * mCF : null;
@@ -1311,12 +1338,33 @@ label.block{margin-top:12px}
     const nsvTotal = gsvTotal != null && spend != null ? gsvTotal - otherTotal - spend : null;
     const cogsTotal = vol != null && econReady ? vol * e.cogs : null;
     const cfNsv = base != null && econReady ? base * (e.gsv - e.other - e.fundingBase * cf) : null;
-    let beUplift = null, beUpliftBasic = null, beDenominator = null;
+    let beUplift = null, beUpliftBasic = null, beDenominator = null, beBranch = null, beReason = null, beUpliftUpper = null;
     if (mD != null && mCF != null && d != null) beUpliftBasic = mD > 0 ? (mCF - mD) / mD : null;
+    const netAt = (u2) => mD == null || mCF == null || mT == null ? null : (1 + u2) * mD - mCF - Math.max(u2, 0) * (f * mCF + (1 - f) * c * mT);
     if (mD != null && mCF != null && d != null && mT != null) {
       beDenominator = mD - f * mCF - (1 - f) * c * mT;
-      if (beDenominator > 0) beUplift = (mCF - mD) / beDenominator;
-    }
+      const g0 = mD - mCF, eps = 1e-12 * Math.max(1, Math.abs(mD), Math.abs(mCF));
+      if (Math.abs(g0) <= eps) {
+        beUplift = 0;
+        beBranch = "ZERO";
+      } else if (g0 > 0) {
+        beBranch = "NEGATIVE";
+        if (mCF >= 0) beUplift = mCF / mD - 1;
+        else beReason = "Counterfactual GP/EU is negative: the scenario beats the counterfactual at any volume (no break-even).";
+        if (beDenominator < 0) beUpliftUpper = -g0 / beDenominator;
+      } else {
+        beBranch = "POSITIVE";
+        if (beDenominator > 0) beUplift = (mCF - mD) / beDenominator;
+        else beReason = "Each incremental EU loses money after giveback and cannibalization: no uplift reaches break-even.";
+      }
+      if (beUplift != null) {
+        const res = netAt(beUplift) * (base ?? 1), tol = 1e-6 * Math.max(1, Math.abs(mCF) * (base ?? 1));
+        if (!(Math.abs(res) <= tol) || !Number.isFinite(beUplift)) {
+          beReason = `Break-even root failed engine reconciliation (residual ${res})`;
+          beUplift = null;
+        }
+      }
+    } else if (mD != null && mCF != null && d != null) beReason = "Cannibalization target margin unavailable.";
     const breakEven = mD != null && mCF != null ? {
       baselineGpPerEU: mCF,
       promoGpPerEU: mD,
@@ -1325,9 +1373,14 @@ label.block{margin-top:12px}
       cannibAdjPerIncEU: mT != null ? (1 - f) * c * mT : null,
       netGpPerIncEU: beDenominator,
       basic: beUpliftBasic,
-      riskAdjusted: beUplift
+      riskAdjusted: beUplift,
+      branch: beBranch,
+      reason: beReason,
+      upper: beUpliftUpper,
+      // on the negative branch the giveback / cannibalization adjustments do not apply (no positive incremental volume)
+      adjustmentsApply: beBranch === "POSITIVE"
     } : null;
-    const tolerableVolumeLoss = mD != null && mCF != null && mD > 0 && d != null && d < cf ? 1 - mCF / mD : null;
+    const tolerableVolumeLoss = beBranch === "NEGATIVE" && beUplift != null ? -beUplift : null;
     const spendSaving = spend != null && cfSpend != null ? cfSpend - spend : null;
     return {
       mode,
@@ -1373,7 +1426,8 @@ label.block{margin-top:12px}
         base == null && "BASELINE_MISSING",
         d == null && "DEPTH_MISSING",
         u == null && mode !== "D" && "UPLIFT_MISSING",
-        !targetOk && "CANNIBAL_TARGET_INVALID"
+        !targetOk && "CANNIBAL_TARGET_INVALID",
+        i.cfMissing && "COUNTERFACTUAL_MISSING"
       ].filter(Boolean)
     };
   }
@@ -1460,6 +1514,7 @@ label.block{margin-top:12px}
     };
     const cellKey = (c, s, w) => c + "|" + s + "|" + w;
     const volCell = /* @__PURE__ */ new Map();
+    const volPos = /* @__PURE__ */ new Map(), volNeg = /* @__PURE__ */ new Map(), volZero = /* @__PURE__ */ new Map();
     let volNoFactor = 0;
     const series = /* @__PURE__ */ new Map();
     const market = /* @__PURE__ */ new Map();
@@ -1471,6 +1526,9 @@ label.block{margin-top:12px}
       }
       const k = cellKey(r.cust, r.sku, r.wk);
       volCell.set(k, (volCell.get(k) || 0) + eu2);
+      if (eu2 > 0) volPos.set(k, (volPos.get(k) || 0) + eu2);
+      else if (eu2 < 0) volNeg.set(k, (volNeg.get(k) || 0) - eu2);
+      else volZero.set(k, (volZero.get(k) || 0) + 1);
       const ch = ctx.customers.get(r.cust)?.channel;
       if (ch) {
         let s = series.get(sk(r.sku, ch));
@@ -1561,12 +1619,42 @@ label.block{margin-top:12px}
         fin.set(key, a);
       }
     }
-    const volWindow = /* @__PURE__ */ new Map();
-    for (const [k, eu2] of volCell) {
+    const finCount = /* @__PURE__ */ new Map();
+    for (const r of h.value) {
+      const k = cellKey(r.cust, r.sku, r.wk);
+      finCount.set(k, (finCount.get(k) || 0) + 1);
+    }
+    const cov = /* @__PURE__ */ new Map();
+    const covOf = (key) => {
+      let c = cov.get(key);
+      if (!c) cov.set(key, c = { eligiblePosEU: 0, matchedPosEU: 0, unmatchedPosEU: 0, returnedEU: 0, signedNetEU: 0, eligibleCells: 0, matchedCells: 0, zeroVolumeCells: 0, duplicateFinancialRecords: 0, financialWithoutVolume: 0 });
+      return c;
+    };
+    const inWindow = (sku, wk) => wk > windowStart && wk <= latestFinWeek && covered(wk) && (!ctx.regimeOf || ctx.regimeOf(sku, wk) === ctx.regimeOf(sku, latestFinWeek));
+    for (const k of /* @__PURE__ */ new Set([...volPos.keys(), ...volNeg.keys(), ...volZero.keys()])) {
       const [cust, sku, wkS] = k.split("|");
       const wk = +wkS;
-      if (wk <= windowStart || wk > latestFinWeek || !covered(wk)) continue;
-      for (const key of keysOf(sku, cust)) volWindow.set(key, (volWindow.get(key) || 0) + eu2);
+      if (!inWindow(sku, wk)) continue;
+      const pos = volPos.get(k) || 0, neg = volNeg.get(k) || 0, matched = finCount.has(k);
+      for (const key of keysOf(sku, cust)) {
+        const c = covOf(key);
+        c.eligibleCells++;
+        c.eligiblePosEU += pos;
+        c.returnedEU += neg;
+        c.signedNetEU += pos - neg;
+        if (matched) {
+          c.matchedCells++;
+          c.matchedPosEU += pos;
+        } else c.unmatchedPosEU += pos;
+        if (!pos && !neg) c.zeroVolumeCells++;
+        if ((finCount.get(k) || 0) > 1) c.duplicateFinancialRecords += finCount.get(k) - 1;
+      }
+    }
+    for (const [k, n] of finCount) {
+      if (volPos.has(k) || volNeg.has(k) || volZero.has(k)) continue;
+      const [cust, sku, wkS] = k.split("|");
+      if (!inWindow(sku, +wkS)) continue;
+      for (const key of keysOf(sku, cust)) covOf(key).financialWithoutVolume += n;
     }
     const profiles = /* @__PURE__ */ new Map();
     for (const [key, a] of fin) {
@@ -1589,7 +1677,9 @@ label.block{margin-top:12px}
         gsvCV: cv(wkGsv),
         nsvCV: cv(wkNsv),
         lastWeek: a.last,
-        matchedCoverage: volWindow.get(key) > 0 ? a.eu / volWindow.get(key) : null,
+        // N.A. (never clipped) when there is no positive eligible volume
+        matchedCoverage: cov.get(key)?.eligiblePosEU > 0 ? cov.get(key).matchedPosEU / cov.get(key).eligiblePosEU : null,
+        coverage: cov.get(key) || null,
         regimeExcludedCells: regimeExcl.get(key) || 0,
         regimeShare: a.cells / (a.cells + (regimeExcl.get(key) || 0))
       };
@@ -1740,6 +1830,7 @@ label.block{margin-top:12px}
     const hurdle = policy.hurdle ?? 0;
     if (!r.econReady || !r.baseReady) return { action: "DATA REVIEW", reason: r.econReady ? "Baseline missing." : "Economics incomplete (GSV, other deductions, COGS or funding base missing)." };
     if (!r.targetOk) return { action: "DATA REVIEW", reason: "Cannibalization > 0 without a valid target SKU with economics; net GP N.A." };
+    if (r.blockers?.includes("COUNTERFACTUAL_MISSING")) return { action: "DATA REVIEW", reason: "Mode B: no habitual discount detected for this SKU × channel — enter the counterfactual discount explicitly (never assumed 0)." };
     if (mode === "D") return { action: "TEST", reason: "Break-even only — no volume assumption." };
     if (r.blockers?.includes("DEPTH_MISSING")) return { action: "DATA REVIEW", reason: "Discount depth missing; modeled spend and net GP N.A." };
     if (r.blockers?.includes("UPLIFT_MISSING")) return { action: "DATA REVIEW", reason: mode === "A" ? "Mode A: no observed historical response at this depth (not fabricated) — net GP N.A.; use mode C (commercial assumption) or D (break-even)." : "Uplift missing (Expected_Uplift_% / Expected_Promo_Units blank); net GP N.A." };
@@ -1785,6 +1876,16 @@ label.block{margin-top:12px}
     requireEvidence: true
     // Decision Policy: commercial uplift must be evidenced to be recommended (APPROVE) — else TEST
   });
+  var sig = (v) => typeof v === "number" && Number.isFinite(v) ? Number(v.toPrecision(10)) : v ?? null;
+  function decisionFingerprint({ s, mode, cf, cfSource, uplift, baselineEU, econ, target, r, decision, policyCheck }) {
+    return stableHash({
+      k: [s.skuId, s.channel, s.period, s.start, s.end, mode, s.cannibSku || null],
+      i: [s.discount, cf, cfSource, uplift, baselineEU, s.forward ?? 0, s.cannib ?? 0].map(sig),
+      e: [econ.gsv, econ.other, econ.cogs, econ.fundingBase, target?.margin].map(sig),
+      r: [r.vol, r.spend, r.cfSpend, r.netGP, r.netIroi, r.beUplift, r.netEU].map(sig),
+      d: [decision.action, policyCheck.status, policyCheck.maxDiscount]
+    });
+  }
   function createModel(src, settingsIn = {}) {
     const settings = { ...DEFAULT_SETTINGS, ...settingsIn };
     const skuMap = new Map(src.sku.rows.map((s) => [s.id, s]));
@@ -1876,7 +1977,7 @@ label.block{margin-top:12px}
     function econBundle(sku, channel, ms) {
       const s = skuMap.get(sku);
       const p = priceAt(sku, ms);
-      const proxy = settings.allowProxy && p && usdPerEU(p, p.gsvList) != null && isNum(settings.proxyOtherPerEU) ? { proxy: true, proxyGsv: usdPerEU(p, p.gsvList), proxyOther: settings.proxyOtherPerEU, proxySource: "Validated proxy: Diageo GSV list price / EU + user-validated other deductions" } : {};
+      const proxy = settings.allowProxy && p && usdPerEU(p, p.gsvList) != null && isNum(settings.proxyOtherPerEU) ? { proxy: true, proxyGsv: usdPerEU(p, p.gsvList), proxyOther: settings.proxyOtherPerEU, proxySource: "Validated proxy: GSV list price / EU + user-validated other deductions" } : {};
       const e = economicsFor(ev, sku, channel, proxy);
       const cogsRec = src.cogs.map.get(sku);
       const fb = fundingBaseFor(sku, ms);
@@ -1963,7 +2064,12 @@ label.block{margin-top:12px}
       const historyBaselineEU = hb.weeklyEU != null && isNum(weeks) ? hb.weeklyEU * weeks : null;
       const resp = sku && s.channel ? observedResponse(ev, s.skuId, s.channel, beforeWk, { regimeOf }) : { points: [], note: "SKU or channel unmapped" };
       const mode = s.mode || "C";
-      const cf = mode === "B" ? isNum(s.cfDiscount) ? s.cfDiscount : hb.habitualDepth ?? 0 : mode === "A" || mode === "C" ? isNum(s.cfDiscount) ? s.cfDiscount : settings.cfDiscount : 0;
+      const userCf = isNum(s.cfDiscount) ? s.cfDiscount : null;
+      const cfInfo = { detected: hb.habitualDepth ?? null, habitual: !!hb.habitual, promoShare: hb.promoShare ?? null, observedWeeks: hb.observedWeeks ?? 0, user: userCf };
+      if (mode === "B") Object.assign(cfInfo, userCf != null ? { effective: userCf, source: "USER", label: "User-entered counterfactual (manual override)" } : hb.habitualDepth != null ? { effective: hb.habitualDepth, source: "HABITUAL_AUTO", label: `Detected habitual discount (automatic): median depth of ${hb.observedWeeks ? Math.round((hb.promoShare || 0) * hb.observedWeeks) : 0} promoted of ${hb.observedWeeks} observed weeks${hb.habitual ? " — habitual promotion" : ""}` } : { effective: null, source: "UNAVAILABLE", label: "No habitual discount detected for this SKU × channel — enter the counterfactual discount explicitly" });
+      else if (mode === "A" || mode === "C") Object.assign(cfInfo, userCf != null ? { effective: userCf, source: "USER", label: "User-entered counterfactual (manual override)" } : { effective: settings.cfDiscount, source: "SETTING", label: settings.cfDiscount > 0 ? "Default counterfactual discount (Data & Settings)" : "No promotion (absolute comparison, 0%)" });
+      else Object.assign(cfInfo, { effective: 0, source: "NONE", label: "Break-even only: absolute comparison vs no promotion (0%)" });
+      const cf = cfInfo.effective ?? 0;
       let uplift = s.uplift, upliftSource = "Commercial assumption";
       if (mode === "A") {
         const pt = resp.points.find((p) => Math.abs(p.d - s.discount) < 0.0125 && p.confidence !== "LOW");
@@ -1974,7 +2080,7 @@ label.block{margin-top:12px}
       const planBase = isNum(s.baselineEU) && s.baselineEU > 0;
       const baselineEU = planBase ? s.baselineEU : s.baselineConversionError ? null : historyBaselineEU;
       const baselineSource = planBase ? s.baselineLineage || `Commercial plan / lab input: ${s.baselineEU} EU` : s.baselineConversionError ? `N.A. — ${s.baselineConversionError}` : historyBaselineEU != null ? `Clean history ${Math.round(hb.weeklyEU)} EU/wk × ${weeks?.toFixed(2)} wks (no plan baseline)` : `N.A. — ${hb.reason || "no clean history"}`;
-      const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, uplift, forward: s.forward, cannib: s.cannib, econ, target };
+      const baseInput = { mode, baselineEU, discount: s.discount, cfDiscount: cf, cfMissing: cfInfo.source === "UNAVAILABLE", uplift, forward: s.forward, cannib: s.cannib, econ, target };
       const r = calc(baseInput);
       const policy = { maxDiscount: settings.maxDiscount, hurdle: settings.hurdle, requireEvidence: settings.requireEvidence, budget: settings.budget };
       const policyCheck = policyFor(policy, s.discount);
@@ -2012,7 +2118,10 @@ label.block{margin-top:12px}
         econConfidence,
         sensitivity,
         spendBridge,
-        fingerprint: stableHash({ dataVersion, settingsVersion, s: { ...s, uid: void 0, status: void 0 } })
+        cf: cfInfo,
+        // BUG-01: decision fingerprint = decision-relevant inputs, economics and results only (unchanged inputs → unchanged fingerprint)
+        fingerprint: decisionFingerprint({ s, mode, cf, cfSource: cfInfo.source, uplift, baselineEU, econ, target, r, decision, policyCheck }),
+        dataFingerprint: stableHash({ dataVersion, settingsVersion, s: { ...s, uid: void 0, status: void 0 } })
       };
     }
     function packOf(sku) {
@@ -2038,6 +2147,7 @@ label.block{margin-top:12px}
         uid: p.uid,
         promoId: p.promoId,
         origin: "PLAN",
+        brand: p.brand || "",
         market: p.market,
         fy: p.fy,
         period: p.period,
@@ -2086,8 +2196,15 @@ label.block{margin-top:12px}
     return { settings, src, skuMap, packOf, tradeCoverage, packIssues, trade, ev, evaluate, resolveSku, scaleCheck, scenarioFromPlan, dataVersion, settingsVersion, historyEndWk, priceAt, fundingBaseFor, regimeOf };
   }
 
+  // src/app/version.js
+  var ENGINE_VERSION = "SpendIQ 1.0.0-rc.2";
+  var CONTRACT_VERSION = "SPENDIQ-PROMOIQ-APPROVED-PLAN v3";
+
   // src/app/governance.js
-  var STATUS = { DRAFT: "DRAFT", TEST: "TEST_AUTHORIZED", APPROVED: "APPROVED", REJECTED: "REJECTED", STALE: "STALE" };
+  var APPROVAL_TYPE_LABEL = { COMPLIANT: "Compliant", COMMERCIAL_OVERRIDE: "Commercial override" };
+  var STATUS = { DRAFT: "DRAFT", TEST: "TEST_AUTHORIZED", APPROVED: "APPROVED", REJECTED: "REJECTED", STALE: "STALE", ARCHIVED: "ARCHIVED" };
+  var STATUS_LABEL = { DRAFT: "Draft", TEST_AUTHORIZED: "Test Authorized", APPROVED: "Approved", REJECTED: "Rejected", STALE: "Stale", ARCHIVED: "Archived (not in plan)" };
+  var DECIDED = [STATUS.APPROVED, STATUS.TEST];
   function policyBreaches(ev) {
     const out = [], r = ev.result, pol = ev.policy, d = ev.decision;
     const pctS = (x2) => (x2 * 100).toFixed(1) + "%";
@@ -2096,88 +2213,264 @@ label.block{margin-top:12px}
     else if (r?.spend === 0) out.push("Zero modeled spend");
     if (ev.opt?.best && ev.input.discount > ev.opt.best.d + 5e-3) out.push(`Depth above evidenced optimum ${pctS(ev.opt.best.d)}`);
     if (ev.support && !ev.support.supported && ev.input.mode !== "A") out.push(`Uplift not evidenced: ${ev.support.reason}`);
+    if (ev.econConfidence && ["LOW", "INSUFFICIENT"].includes(ev.econConfidence.level)) out.push(`Economics confidence ${ev.econConfidence.level}`);
     if (ev.input.mode === "D") out.push("Break-even mode: no volume assumption");
     if (!out.length && d.action !== "APPROVE") out.push(`${d.action}: ${d.reason}`);
     return out;
   }
-  var STATUS_LABEL = { DRAFT: "Draft", TEST_AUTHORIZED: "Test Authorized", APPROVED: "Approved", REJECTED: "Rejected", STALE: "Stale" };
+  var JUSTIFICATION_MIN_LENGTH = 20;
+  var PLACEHOLDERS = /^(n\/?a|na|none|nil|null|tbd|tba|todo|test|testing|xxx+|ok|okay|yes|no|approved?|override|commercial override|reason|justification|placeholder|see above|as discussed|per manager|asdf\w*|qwerty|lorem ipsum.*|\.+|-+|_+)$/i;
+  function validateJustification(raw) {
+    const value = String(raw ?? "").replace(/\s+/g, " ").trim();
+    if (!value) return { ok: false, value, reason: "A commercial justification is required for an override." };
+    if (PLACEHOLDERS.test(value) || /^(.)\1*$/.test(value.replace(/\s/g, ""))) return { ok: false, value, reason: "The justification looks like a placeholder; describe the commercial rationale." };
+    if (value.length < JUSTIFICATION_MIN_LENGTH) return { ok: false, value, reason: `The justification must have at least ${JUSTIFICATION_MIN_LENGTH} characters (${value.length} entered).` };
+    if (value.split(" ").filter((w) => /[\p{L}\p{N}]/u.test(w)).length < 3) return { ok: false, value, reason: "The justification must contain at least 3 words." };
+    return { ok: true, value, reason: null };
+  }
+  function snapshotOf(evaluation, scenario) {
+    const e = evaluation, r = e.result || {}, i = e.input || {};
+    return {
+      scenario: {
+        mode: i.mode,
+        discount: i.discount,
+        cfDiscount: i.cfDiscount,
+        cfSource: e.cf?.source ?? null,
+        baselineEU: i.baselineEU,
+        uplift: i.uplift,
+        forward: scenario.forward ?? 0,
+        cannib: scenario.cannib ?? 0,
+        cannibSku: scenario.cannibSku || null,
+        skuId: scenario.skuId,
+        channel: scenario.channel,
+        period: scenario.period,
+        start: scenario.start,
+        end: scenario.end
+      },
+      results: { vol: r.vol, netEU: r.netEU, spend: r.spend, cfSpend: r.cfSpend, netGP: r.netGP, netIroi: r.netIroi, beUplift: r.beUplift },
+      economics: {
+        gsv: e.econ?.gsv ?? null,
+        other: e.econ?.other ?? null,
+        cogs: e.econ?.cogs ?? null,
+        fundingBase: e.econ?.fundingBase ?? null,
+        tier: e.econ?.tierLabel ?? null,
+        confidence: e.econConfidence?.level ?? null,
+        sources: { ...e.econ?.sources || {} }
+      },
+      recommendation: { action: e.decision?.action, reason: e.decision?.reason },
+      fingerprint: e.fingerprint,
+      engineVersion: ENGINE_VERSION,
+      contractVersion: CONTRACT_VERSION
+    };
+  }
+  var fmtV = (k, v) => v == null ? "N.A." : typeof v !== "number" ? String(v) : /discount|uplift|forward|cannib/i.test(k) ? (v * 100).toFixed(4) + "%" : Math.abs(v) >= 100 ? v.toFixed(2) : v.toPrecision(6);
+  var same = (a, b) => a == null && b == null || (typeof a === "number" && typeof b === "number" ? Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) : a === b);
+  function staleDiff(snap, evaluation, scenario) {
+    if (!snap) return "Decision basis changed";
+    const now = snapshotOf(evaluation, scenario), out = [];
+    const lab = {
+      discount: "Discount",
+      cfDiscount: "Counterfactual discount",
+      baselineEU: "Baseline EU",
+      uplift: "Uplift",
+      forward: "Giveback",
+      cannib: "Cannibalization",
+      mode: "Mode",
+      cannibSku: "Cannibalized SKU",
+      start: "Start",
+      end: "End",
+      fundingBase: "Funding base/EU",
+      gsv: "GSV/EU",
+      other: "Other deductions/EU",
+      cogs: "COGS/EU",
+      spend: "Modeled spend",
+      netGP: "Net GP",
+      netIroi: "Net iROI",
+      beUplift: "Break-even uplift",
+      action: "Recommendation"
+    };
+    for (const grp of ["scenario", "economics", "results", "recommendation"]) for (const [k, label] of Object.entries(lab)) {
+      if (!(k in (snap[grp] || {}))) continue;
+      if (!same(snap[grp][k], now[grp][k])) out.push(`${label} ${fmtV(k, snap[grp][k])} → ${fmtV(k, now[grp][k])}`);
+    }
+    return out.length ? out.join("; ") : "Decision basis changed (fingerprint)";
+  }
   function createRegistry() {
     const rows = /* @__PURE__ */ new Map();
     let seq = 0;
+    const nowIso = (d) => (d || /* @__PURE__ */ new Date()).toISOString();
     function newLabId(s) {
-      seq += 1;
-      const ch = String(s.channel || "NA").replace(/[^A-Z0-9]/gi, "").slice(0, 6).toUpperCase();
-      return `SIQ-${s.period || "PNA"}-${ch}-${s.skuId || "NA"}-${String(seq).padStart(3, "0")}`;
+      let uid;
+      do {
+        seq += 1;
+        const ch = String(s.channel || "NA").replace(/[^A-Z0-9]/gi, "").slice(0, 6).toUpperCase();
+        uid = `SIQ-${s.period || "PNA"}-${ch}-${s.skuId || "NA"}-${String(seq).padStart(3, "0")}`;
+      } while (rows.has(uid));
+      return uid;
     }
-    function upsert(scenario, evaluation) {
+    const stale = (rec, why, at) => {
+      rec.status = STATUS.STALE;
+      rec.staleReason = why;
+      rec.staleAt = nowIso(at);
+      rec.history = [...rec.history, { event: "STALE", status: STATUS.STALE, at: rec.staleAt, why, fingerprint: rec.fingerprint }];
+    };
+    function upsert(scenario, evaluation, { edited = false, now } = {}) {
       const uid = scenario.uid || newLabId(scenario);
       const prev = rows.get(uid);
-      const rec = {
+      const rec = prev || {
         uid,
         promoId: scenario.promoId || uid,
         origin: scenario.origin || "LAB",
-        scenario: { ...scenario, uid },
-        evaluation,
-        status: prev?.status ?? STATUS.DRAFT,
-        history: prev?.history ?? [],
-        fingerprint: evaluation.fingerprint,
-        decidedFingerprint: prev?.decidedFingerprint ?? null,
-        decidedAt: prev?.decidedAt ?? null,
-        approvalType: prev?.approvalType ?? null,
-        breaches: prev?.breaches ?? [],
-        overrideReason: prev?.overrideReason ?? ""
+        status: STATUS.DRAFT,
+        history: [],
+        decision: null,
+        decidedFingerprint: null,
+        decidedAt: null,
+        approvalType: null,
+        breaches: [],
+        overrideReason: "",
+        staleReason: null,
+        staleAt: null,
+        edited: false
       };
-      if (prev && [STATUS.APPROVED, STATUS.TEST].includes(prev.status) && prev.decidedFingerprint !== evaluation.fingerprint) {
-        rec.status = STATUS.STALE;
-        rec.history = [...rec.history, { status: STATUS.STALE, at: (/* @__PURE__ */ new Date()).toISOString(), why: "Scenario edited after decision" }];
+      rec.scenario = { ...scenario, uid };
+      rec.evaluation = evaluation;
+      rec.fingerprint = evaluation.fingerprint;
+      if (edited) rec.edited = true;
+      if (!prev) {
+        rec.history.push({ event: "CREATED", status: STATUS.DRAFT, at: nowIso(now) });
+        rows.set(uid, rec);
       }
-      rows.set(uid, rec);
+      if (prev && DECIDED.includes(prev.status) && prev.decidedFingerprint !== evaluation.fingerprint) stale(rec, "Scenario edited after decision: " + staleDiff(rec.decision, evaluation, rec.scenario), now);
       return uid;
     }
     function setStatus(uid, status, { now = /* @__PURE__ */ new Date(), override = null } = {}) {
       const rec = rows.get(uid);
       if (!rec) throw new Error("Unknown promotion " + uid);
+      if (rec.status === STATUS.ARCHIVED) throw new Error(`${rec.promoId} is archived (not in the current planning file); it cannot be decided.`);
       const action = rec.evaluation.decision.action;
+      let reason = "";
       if (status === STATUS.APPROVED) {
         if (action === "DATA REVIEW") throw new Error(`Approval blocked for ${uid}: DATA REVIEW — ${rec.evaluation.decision.reason}`);
-        if (action !== "APPROVE" && !override) throw new Error(`${uid} does not meet policy (${action}: ${rec.evaluation.decision.reason}); approve it as a commercial override.`);
+        if (action !== "APPROVE") {
+          if (!override) throw new Error(`${uid} does not meet policy (${action}: ${rec.evaluation.decision.reason}); approve it as a commercial override.`);
+          const v = validateJustification(override.reason);
+          if (!v.ok) throw new Error(`Override not recorded for ${rec.promoId}: ${v.reason}`);
+          if (override.confirmed !== true) throw new Error(`Override not recorded for ${rec.promoId}: explicit confirmation is required.`);
+          reason = v.value;
+        }
       }
       if (status === STATUS.TEST && action !== "TEST" && action !== "APPROVE") throw new Error(`Test authorization blocked for ${uid}: decision ${action}.`);
+      const prevStatus = rec.status;
       rec.status = status;
+      rec.staleReason = status === STATUS.STALE ? rec.staleReason : null;
       if (status === STATUS.APPROVED) {
         rec.approvalType = action === "APPROVE" ? "COMPLIANT" : "COMMERCIAL_OVERRIDE";
         rec.breaches = action === "APPROVE" ? [] : policyBreaches(rec.evaluation);
-        rec.overrideReason = action === "APPROVE" ? "" : String(override?.reason || "").trim();
-      } else {
+        rec.overrideReason = reason;
+      } else if (status !== STATUS.STALE) {
         rec.approvalType = null;
         rec.breaches = [];
         rec.overrideReason = "";
       }
-      rec.decidedFingerprint = [STATUS.APPROVED, STATUS.TEST, STATUS.REJECTED].includes(status) ? rec.fingerprint : null;
+      const decided = [STATUS.APPROVED, STATUS.TEST, STATUS.REJECTED].includes(status);
+      rec.decidedFingerprint = decided ? rec.fingerprint : null;
       rec.decidedAt = status === STATUS.DRAFT ? null : now.toISOString();
-      rec.history = [...rec.history, { status, at: now.toISOString(), ...rec.approvalType === "COMMERCIAL_OVERRIDE" ? { override: true, breaches: rec.breaches, reason: rec.overrideReason } : {} }];
+      if (decided) rec.decision = { status, at: rec.decidedAt, approvalType: rec.approvalType, breaches: [...rec.breaches], overrideReason: rec.overrideReason, previousStatus: prevStatus, ...snapshotOf(rec.evaluation, rec.scenario) };
+      rec.history = [...rec.history, {
+        event: "DECISION",
+        status,
+        previousStatus: prevStatus,
+        at: now.toISOString(),
+        recommendation: action,
+        fingerprint: rec.fingerprint,
+        ...rec.approvalType === "COMMERCIAL_OVERRIDE" && status === STATUS.APPROVED ? { override: true, breaches: rec.breaches, reason: rec.overrideReason } : {}
+      }];
       return rec;
     }
-    function revalidate(evaluateFn) {
+    function revalidate(evaluateFn, { now } = {}) {
       let staled = 0;
       for (const rec of rows.values()) {
+        if (rec.status === STATUS.ARCHIVED) continue;
         rec.evaluation = evaluateFn(rec.scenario);
         rec.fingerprint = rec.evaluation.fingerprint;
-        if ([STATUS.APPROVED, STATUS.TEST].includes(rec.status) && rec.decidedFingerprint !== rec.fingerprint) {
-          rec.status = STATUS.STALE;
+        if (DECIDED.includes(rec.status) && rec.decidedFingerprint !== rec.fingerprint) {
+          stale(rec, staleDiff(rec.decision, rec.evaluation, rec.scenario), now);
           staled++;
-          rec.history = [...rec.history, { status: STATUS.STALE, at: (/* @__PURE__ */ new Date()).toISOString(), why: "Data or assumptions changed" }];
         }
       }
       return staled;
+    }
+    function reconcile2(planScenarios, evaluateFn, { now } = {}) {
+      const out = { kept: 0, staled: 0, archived: 0, restored: 0, added: 0, dropped: 0, planChanged: 0 };
+      const incoming = /* @__PURE__ */ new Map();
+      for (const s of planScenarios) {
+        if (incoming.has(s.uid)) throw new Error(`Duplicate promotion UID ${s.uid} in the planning file`);
+        incoming.set(s.uid, s);
+      }
+      const scenarioKey = (s) => JSON.stringify(["skuId", "channel", "period", "start", "end", "discount", "uplift", "baselineEU", "forward", "cannib", "cannibSku", "mode", "cfDiscount"].map((k) => s?.[k] ?? null));
+      for (const rec of [...rows.values()]) {
+        if (rec.origin !== "PLAN") continue;
+        const s = incoming.get(rec.uid);
+        if (!s) {
+          if (rec.status === STATUS.DRAFT && !rec.edited && !rec.decision) {
+            rows.delete(rec.uid);
+            out.dropped++;
+            continue;
+          }
+          if (rec.status !== STATUS.ARCHIVED) {
+            rec.archivedFrom = rec.status;
+            rec.status = STATUS.ARCHIVED;
+            rec.staleReason = "Promotion not in the latest planning file";
+            rec.staleAt = nowIso(now);
+            rec.history = [...rec.history, { event: "ARCHIVED", status: STATUS.ARCHIVED, previousStatus: rec.archivedFrom, at: rec.staleAt, why: rec.staleReason }];
+            out.archived++;
+          }
+          continue;
+        }
+        if (rec.edited) {
+          rec.planChanged = scenarioKey(rec.planScenario) !== scenarioKey(s);
+          if (rec.planChanged) out.planChanged++;
+        } else rec.scenario = { ...s };
+        rec.planScenario = { ...s };
+        rec.promoId = s.promoId || rec.promoId;
+        rec.evaluation = evaluateFn(rec.scenario);
+        rec.fingerprint = rec.evaluation.fingerprint;
+        if (rec.status === STATUS.ARCHIVED) {
+          rec.status = rec.decision ? STATUS.STALE : STATUS.DRAFT;
+          rec.staleReason = rec.decision ? "Promotion returned to the planning file after being archived — re-decision required" : null;
+          rec.history = [...rec.history, { event: "RESTORED", status: rec.status, at: nowIso(now), why: rec.staleReason }];
+          out.restored++;
+        } else if (DECIDED.includes(rec.status) && rec.decidedFingerprint !== rec.fingerprint) {
+          stale(rec, staleDiff(rec.decision, rec.evaluation, rec.scenario), now);
+          out.staled++;
+        } else out.kept++;
+        incoming.delete(rec.uid);
+      }
+      for (const rec of rows.values()) if (rec.origin !== "PLAN" && rec.status !== STATUS.ARCHIVED) {
+        rec.evaluation = evaluateFn(rec.scenario);
+        rec.fingerprint = rec.evaluation.fingerprint;
+        if (DECIDED.includes(rec.status) && rec.decidedFingerprint !== rec.fingerprint) {
+          stale(rec, staleDiff(rec.decision, rec.evaluation, rec.scenario), now);
+          out.staled++;
+        }
+      }
+      for (const s of incoming.values()) {
+        upsert(s, evaluateFn(s), { now });
+        rows.get(s.uid).planScenario = { ...s };
+        out.added++;
+      }
+      return out;
     }
     return {
       rows,
       upsert,
       setStatus,
       revalidate,
+      reconcile: reconcile2,
       get: (uid) => rows.get(uid),
       list: () => [...rows.values()],
+      live: () => [...rows.values()].filter((r) => r.status !== STATUS.ARCHIVED),
       byStatus: (st) => [...rows.values()].filter((r) => r.status === st),
       remove: (uid) => rows.delete(uid),
       clearAll: () => {
@@ -2345,8 +2638,6 @@ label.block{margin-top:12px}
   }
 
   // src/app/export.js
-  var ENGINE_VERSION = "SpendIQ 1.0.0-rc.1";
-  var CONTRACT_VERSION = "SPENDIQ-PROMOIQ-APPROVED-PLAN v3";
   var APPROVED_COLUMNS = [
     ["Promotion ID", "text", (r) => r.promoId],
     ["SpendIQ UID", "text", (r) => r.uid],
@@ -2411,7 +2702,7 @@ label.block{margin-top:12px}
     ["Override Reason", "text", (r) => r.overrideReason || ""],
     ["Approval Date", "text", (r) => (r.decidedAt || "").slice(0, 10)],
     ["Approval Timestamp", "text", (r) => r.decidedAt || ""],
-    ["Data Fingerprint", "text", (r) => r.fingerprint],
+    ["Data Fingerprint", "text", (r) => r.evaluation.dataFingerprint ?? r.fingerprint],
     ["Engine Version", "text", () => ENGINE_VERSION],
     ["Contract Version", "text", () => CONTRACT_VERSION]
   ];
@@ -2649,6 +2940,7 @@ label.block{margin-top:12px}
     $$(".page").forEach((p) => p.classList.toggle("active", p.id === page));
     $$("#nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
     $("#pageTitle").textContent = TITLES[page];
+    window.scrollTo({ top: 0, behavior: "instant" });
     if (page === "plan") renderLab();
     if (page === "decision") renderDecision();
   }
@@ -2726,17 +3018,23 @@ label.block{margin-top:12px}
       if (undeclared && !readSettings().planUnit) throw new Error(`Promo plan: ${undeclared} row(s) have no Volume_Unit column/value. Select "Plan volume unit" (Bottles, Physical cases or EU) in Assumptions before Load & Match — SpendIQ never assumes the unit.`);
       await new Promise((r) => setTimeout(r, 0));
       const model = createModel(src, readSettings());
+      const scenarios = src.planning.rows.map((p) => model.scenarioFromPlan(p));
+      const uids = /* @__PURE__ */ new Set();
+      for (const sc of scenarios) {
+        if (uids.has(sc.uid)) throw new Error(`Duplicate promotion UID ${sc.uid}`);
+        uids.add(sc.uid);
+      }
+      const evals = new Map(scenarios.map((sc) => [sc, model.evaluate(sc)]));
       S.src = src;
       S.model = model;
-      S.reg.clearAll();
-      for (const p of src.planning.rows) {
-        const sc = model.scenarioFromPlan(p);
-        S.reg.upsert(sc, model.evaluate(sc));
-      }
+      const rc = S.reg.reconcile(scenarios, (sc) => evals.get(sc) ?? model.evaluate(sc));
+      S.lastReconcile = rc;
+      const labUid = S.lab.uid && S.reg.get(S.lab.uid) ? S.lab.uid : null;
       S.lab = { uid: null, originUid: null, ev: null };
       setupLabOptions();
+      if (labUid) openScenario(S.reg.get(labUid).scenario, labUid);
       S.loadMs = Math.round(performance.now() - t0);
-      setProgress(100, `Load & Match complete in ${(S.loadMs / 1e3).toFixed(1)} s`);
+      setProgress(100, `Load & Match complete in ${(S.loadMs / 1e3).toFixed(1)} s · decisions: ${rc.kept} unchanged, ${rc.staled} stale, ${rc.archived} archived, ${rc.restored} restored, ${rc.added} new${rc.planChanged ? `, ${rc.planChanged} edited scenario(s) whose plan row changed` : ""}`);
       renderHealth();
       renderAll();
       show("results");
@@ -2754,9 +3052,9 @@ label.block{margin-top:12px}
     if (!S.model) return;
     S.model = createModel(S.src, readSettings());
     const planById = new Map(S.src.planning.rows.map((p) => [p.uid, p]));
-    for (const rec of S.reg.list()) {
+    for (const rec of S.reg.live()) {
       const p = rec.origin === "PLAN" && planById.get(rec.uid);
-      if (!p || rec.scenario.baselineEU !== rec.scenario.planBaselineEU) continue;
+      if (!p || rec.edited || rec.scenario.baselineEU !== rec.scenario.planBaselineEU) continue;
       const f = S.model.scenarioFromPlan(p);
       for (const k of ["baselineEU", "planBaselineEU", "baselineRaw", "baselineUnit", "baselineConversionError", "baselineLineage", "promoRaw", "promoEU", "promoLineage", "forward", "forwardRisk", "forwardSource", "planPricesPerEU"]) rec.scenario[k] = f[k];
     }
@@ -2793,32 +3091,93 @@ label.block{margin-top:12px}
     renderDecision();
     if ($("#plan").classList.contains("active")) renderLab();
   }
+  var VIEW = { sort: { key: null, dir: 1 }, f: { q: "", channel: "", period: "", brand: "", sku: "", decision: "", status: "" } };
+  var ORD = { conf: { HIGH: 4, MEDIUM: 3, LOW: 2, INSUFFICIENT: 1 }, action: { APPROVE: 1, TEST: 2, OPTIMIZE: 3, REDESIGN: 4, "DATA REVIEW": 5 }, status: { APPROVED: 1, TEST_AUTHORIZED: 2, STALE: 3, DRAFT: 4, REJECTED: 5 } };
+  var fiscalKey = (rec) => {
+    const fy = Number(String(rec.scenario.fy || "").replace(/\D/g, "")) || 0, p = Number(String(rec.scenario.period || "").match(/P\s*0?(\d{1,2})/i)?.[1]);
+    return Number.isFinite(p) ? fy * 100 + p : null;
+  };
+  var SORT_KEYS = {
+    promo: (r) => r.promoId,
+    period: fiscalKey,
+    channel: (r) => r.scenario.channel || r.scenario.channelRaw || null,
+    sku: (r) => r.evaluation.sku?.label || r.scenario.skuId,
+    brand: (r) => r.scenario.brand || null,
+    discount: (r) => r.scenario.discount,
+    rec: (r) => r.evaluation.opt.best?.d,
+    base: (r) => r.evaluation.result.base,
+    vol: (r) => r.evaluation.result.vol,
+    netEU: (r) => r.evaluation.result.netEU,
+    planned: (r) => r.scenario.plannedSpend,
+    spend: (r) => r.evaluation.result.spend,
+    gap: (r) => isNum(r.scenario.plannedSpend) && isNum(r.evaluation.result.spend) ? r.evaluation.result.spend - r.scenario.plannedSpend : null,
+    uplift: (r) => r.evaluation.input.uplift,
+    be: (r) => r.evaluation.result.beUplift,
+    vsbe: (r) => isNum(r.evaluation.input.uplift) && isNum(r.evaluation.result.beUplift) ? r.evaluation.input.uplift - r.evaluation.result.beUplift : null,
+    netGP: (r) => r.evaluation.result.netGP,
+    iroi: (r) => r.evaluation.result.netIroi,
+    tier: (r) => r.evaluation.econ.tier,
+    conf: (r) => ORD.conf[r.evaluation.econConfidence?.level] ?? null,
+    action: (r) => ORD.action[r.evaluation.decision.action] ?? null,
+    status: (r) => ORD.status[r.status] ?? null
+  };
+  function sortRows(rows) {
+    const { key, dir } = VIEW.sort;
+    if (!key || !SORT_KEYS[key]) return rows;
+    const val = SORT_KEYS[key];
+    return rows.map((r, i) => ({ r, i, v: val(r) })).sort((a, b) => {
+      const na = a.v == null || a.v === "" || typeof a.v === "number" && !Number.isFinite(a.v), nb = b.v == null || b.v === "" || typeof b.v === "number" && !Number.isFinite(b.v);
+      if (na || nb) return na === nb ? a.i - b.i : na ? 1 : -1;
+      const c = typeof a.v === "number" && typeof b.v === "number" ? a.v - b.v : String(a.v).localeCompare(String(b.v), "en", { numeric: true, sensitivity: "base" });
+      return c ? c * dir : a.i - b.i;
+    }).map((x2) => x2.r);
+  }
+  function filterRows(list) {
+    const f = VIEW.f, q = f.q.trim().toLowerCase();
+    return list.filter((r) => (!f.channel || (r.scenario.channel || r.scenario.channelRaw) === f.channel) && (!f.period || r.scenario.period === f.period) && (!f.brand || r.scenario.brand === f.brand) && (!f.sku || r.scenario.skuId === f.sku) && (!f.decision || r.evaluation.decision.action === f.decision) && (!f.status || r.status === f.status) && (!q || [r.promoId, r.uid, r.scenario.skuId, r.evaluation.sku?.label, r.scenario.brand, r.scenario.channel, r.scenario.period].some((x2) => String(x2 ?? "").toLowerCase().includes(q))));
+  }
+  var resultsUniverse = () => S.reg.live().filter((r) => r.origin === "PLAN" || r.status !== STATUS.DRAFT);
+  function fillSelect(id, values, current, label = (v) => v) {
+    $(id).innerHTML = '<option value="">All</option>' + values.map((v) => `<option value="${esc(v)}" ${v === current ? "selected" : ""}>${esc(label(v))}</option>`).join("");
+  }
   function renderResults() {
-    const list = S.reg.list().filter((r) => r.origin === "PLAN" || r.status !== STATUS.DRAFT);
+    const list = resultsUniverse();
     $("#resultsEmpty").hidden = !!S.model;
-    const fd = $("#fltDecision").value, fs = $("#fltStatus").value;
-    const decs = [...new Set(list.map((r) => r.evaluation.decision.action))];
-    $("#fltDecision").innerHTML = '<option value="">All</option>' + decs.map((d) => `<option ${d === fd ? "selected" : ""}>${d}</option>`).join("");
-    $("#fltStatus").innerHTML = '<option value="">All</option>' + Object.values(STATUS).map((s) => `<option value="${s}" ${s === fs ? "selected" : ""}>${STATUS_LABEL[s]}</option>`).join("");
-    const shown = list.filter((r) => (!fd || r.evaluation.decision.action === fd) && (!fs || r.status === fs));
+    const f = VIEW.f, uniq = (fn) => [...new Set(list.map(fn).filter((x2) => x2 != null && x2 !== ""))];
+    fillSelect("#fltChannel", uniq((r) => r.scenario.channel || r.scenario.channelRaw).sort(), f.channel);
+    fillSelect("#fltPeriod", uniq((r) => r.scenario.period).sort((a, b) => a.localeCompare(b, "en", { numeric: true })), f.period);
+    fillSelect("#fltBrand", uniq((r) => r.scenario.brand).sort(), f.brand);
+    const skuLabel = new Map(list.map((r) => [r.scenario.skuId, r.evaluation.sku?.label || r.scenario.skuId]));
+    fillSelect("#fltSku", [...skuLabel.keys()].sort((a, b) => String(skuLabel.get(a)).localeCompare(String(skuLabel.get(b)))), f.sku, (v) => `${skuLabel.get(v)} · ${v}`);
+    fillSelect("#fltDecision", uniq((r) => r.evaluation.decision.action), f.decision);
+    $("#fltStatus").innerHTML = '<option value="">All</option>' + Object.values(STATUS).filter((x2) => x2 !== STATUS.ARCHIVED).map((x2) => `<option value="${x2}" ${x2 === f.status ? "selected" : ""}>${STATUS_LABEL[x2]}</option>`).join("");
+    $("#fltSearch").value = f.q;
+    const shown = sortRows(filterRows(list));
+    $$("#resultsTable th[data-sort]").forEach((th) => {
+      const on = th.dataset.sort === VIEW.sort.key;
+      th.setAttribute("aria-sort", on ? VIEW.sort.dir > 0 ? "ascending" : "descending" : "none");
+      th.querySelector(".si").textContent = on ? VIEW.sort.dir > 0 ? " ▲" : " ▼" : "";
+    });
     const pf = portfolio(list);
     const approved = list.filter((r) => r.status === STATUS.APPROVED).length;
     $("#resultsKpis").innerHTML = S.model ? [
-      kpi("Commercial planned spend", money(pf.plannedSpendValid), `same universe ${pf.validN}/${pf.n} · all rows ${money(pf.plannedSpend)}`, { Source: "Planned_Trade_Spend (1_PROMO_PLAN), absolute USD", Universe: "Same eligible rows as modeled spend and net GP", Gap: pf.plannedSpendValid != null && pf.modeledSpend != null ? `Modeled − planned = ${money(pf.modeledSpend - pf.plannedSpendValid)}` : null }),
-      kpi("Modeled spend", money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Formula: "Σ Expected EU × funding base/EU × depth", Universe: "rows with net GP and spend > 0", Unit: "USD" }),
-      kpi("Net incremental GP", money(pf.netGP), `valid universe ${pf.validN}/${pf.n}`, { Formula: "Σ (promo GP − counterfactual GP − giveback GP − cannibalization GP)", Unit: "USD" }, sign(pf.netGP)),
+      kpi("Commercial planned spend", money(pf.plannedSpendValid), `same universe ${pf.validN}/${pf.n} · all rows ${money(pf.plannedSpend)}`, { Source: "Planned_Trade_Spend (1_PROMO_PLAN), absolute USD", Universe: "Portfolio: all live promotions (independent of the table filters)", Gap: pf.plannedSpendValid != null && pf.modeledSpend != null ? `Modeled − planned = ${money(pf.modeledSpend - pf.plannedSpendValid)}` : null }),
+      kpi("Modeled spend", money(pf.modeledSpend), `portfolio · valid universe ${pf.validN}/${pf.n}`, { Formula: "Σ Expected EU × funding base/EU × depth", Universe: "rows with net GP and spend > 0", Unit: "USD" }),
+      kpi("Net incremental GP", money(pf.netGP), `portfolio · valid universe ${pf.validN}/${pf.n}`, { Formula: "Σ (promo GP − counterfactual GP − giveback GP − cannibalization GP)", Unit: "USD" }, sign(pf.netGP)),
       pf.comparable ? kpi("Portfolio net iROI", mult(pf.netIroi), "Σ net GP / Σ modeled spend (same universe)", { "Break-even": "0.00x", Hurdle: `${S.model.settings.hurdle.toFixed(2)}x` }, sign(pf.netIroi)) : kpi("Net iROI · absolute | marginal", `${mult(pf.absolute.netIroi)} | ${mult(pf.marginal.netIroi)}`, `${pf.absolute.n} absolute · ${pf.marginal.n} vs habitual discount — not pooled`, { Why: "Absolute and habitual-discount (marginal) scenarios use different counterfactuals; a pooled iROI would mix non-comparable denominators." }),
       kpi("Approved", `${approved} / ${list.length}`, `${list.filter((r) => r.status === STATUS.TEST).length} test-authorized · ${list.filter((r) => r.status === STATUS.STALE).length} stale`)
     ].join("") : "";
     renderDiagnostics(list);
+    const filtered = shown.length !== list.length, vf = portfolio(shown);
     $("#resultsCount").textContent = S.model ? `${shown.length} of ${list.length} rows` : "";
+    $("#viewKpis").textContent = S.model ? filtered ? `Filtered view (${shown.length} rows, not the portfolio): modeled spend ${money(vf.modeledSpend)} · net GP ${money(vf.netGP)} · net iROI ${vf.comparable ? mult(vf.netIroi) : "not pooled (absolute + marginal)"}. Portfolio KPIs above always cover all ${list.length} live promotions.` : "Showing the whole portfolio." : "";
     $("#resultsTable tbody").innerHTML = shown.map((rec) => {
       const e = rec.evaluation, r = e.result, a = e.decision.action;
-      return `<tr data-uid="${esc(rec.uid)}"><td><b>${esc(rec.promoId)}</b>${rec.origin === "LAB" ? ' <span class="muted small">lab</span>' : ""}</td><td>${esc(rec.scenario.period)}</td><td>${esc(rec.scenario.channel || rec.scenario.channelRaw || NA)}</td><td class="sku" title="SKU ${esc(rec.scenario.skuId)}">${esc(e.sku?.label || rec.scenario.skuId)}${e.sku ? ` <span class="muted small">${esc(rec.scenario.skuId)}</span>` : ""}</td>
+      return `<tr data-uid="${esc(rec.uid)}"><td><b>${esc(rec.promoId)}</b>${rec.origin === "LAB" ? ' <span class="muted small">lab</span>' : ""}</td><td>${esc(rec.scenario.period)}</td><td>${esc(rec.scenario.channel || rec.scenario.channelRaw || NA)}</td><td class="sku" title="SKU ${esc(rec.scenario.skuId)}">${esc(e.sku?.label || rec.scenario.skuId)}${e.sku ? ` <span class="muted small">${esc(rec.scenario.skuId)}</span>` : ""}</td><td>${esc(rec.scenario.brand || NA)}</td>
       <td class="r">${pct(rec.scenario.discount)}</td><td class="r" title="${esc(e.opt.reason)}">${pct(e.opt.best?.d)}</td>
-      <td class="r">${eu(r.base)}</td><td class="r">${eu(r.vol)}</td><td class="r ${sign(r.netEU)}">${eu(r.netEU)}</td><td class="r">${money(rec.scenario.plannedSpend)}</td><td class="r">${money(r.spend)}</td>${spendGapCell(rec.scenario.plannedSpend, r.spend)}<td class="r">${pct(e.input.uplift)}</td><td class="r">${pct(r.beUplift)}</td>${upliftGapCell(e.input.uplift, r.beUplift)}<td class="r ${sign(r.netGP)}">${money(r.netGP)}</td><td class="r ${sign(r.netIroi)}">${mult(r.netIroi)}</td>
-      <td title="${esc(e.econ.sources?.gsv || "")}">${esc(e.econ.tierLabel)}</td><td title="${esc(e.decision.reason)}">${pill(a)}</td><td><span class="st ${rec.status}">${STATUS_LABEL[rec.status]}</span>${rec.approvalType === "COMMERCIAL_OVERRIDE" && rec.status === STATUS.APPROVED ? '<span class="tag-override" title="' + esc((rec.breaches || []).join(" · ")) + '">override</span>' : ""}</td>
-      <td><button class="btn xs" data-act="plan">Plan</button> <button class="btn xs ${a === "APPROVE" ? "dark" : "override"}" data-act="approve" ${a === "DATA REVIEW" || rec.status === STATUS.APPROVED ? "disabled" : ""} title="${a === "APPROVE" ? "Meets policy" : a === "DATA REVIEW" ? "Economics incomplete — cannot be approved" : "Approve as commercial override (policy breaches recorded)"}">${a === "APPROVE" || a === "DATA REVIEW" ? "Approve" : "Override"}</button> <button class="btn xs" data-act="test" ${!["TEST", "APPROVE"].includes(a) || rec.status === STATUS.TEST ? "disabled" : ""}>Test</button> <button class="btn xs" data-act="reject" ${rec.status === STATUS.REJECTED ? "disabled" : ""}>Reject</button> <button class="btn xs alt" data-act="reset" ${rec.status === STATUS.DRAFT ? "disabled" : ""}>Reset</button></td></tr>`;
+      <td class="r">${eu(r.base)}</td><td class="r">${eu(r.vol)}</td><td class="r ${sign(r.netEU)}">${eu(r.netEU)}</td><td class="r">${money(rec.scenario.plannedSpend)}</td><td class="r">${money(r.spend)}</td>${spendGapCell(rec.scenario.plannedSpend, r.spend)}<td class="r">${pct(e.input.uplift)}</td><td class="r" title="${esc(r.breakEven?.reason || "")}">${pct(r.beUplift)}</td>${upliftGapCell(e.input.uplift, r.beUplift)}<td class="r ${sign(r.netGP)}">${money(r.netGP)}</td><td class="r ${sign(r.netIroi)}">${mult(r.netIroi)}</td>
+      <td title="${esc(e.econ.sources?.gsv || "")}">${esc(e.econ.tierLabel)}</td><td><span class="lvl ${e.econConfidence?.level || ""}">${esc(e.econConfidence?.level || NA)}</span></td><td title="${esc(e.decision.reason)}">${pill(a)}</td><td><span class="st ${rec.status}">${STATUS_LABEL[rec.status]}</span>${rec.approvalType === "COMMERCIAL_OVERRIDE" && rec.status === STATUS.APPROVED ? '<span class="tag-override" title="' + esc((rec.breaches || []).join(" · ")) + '">override</span>' : ""}</td>
+      <td><button class="btn xs" data-act="plan">Plan</button> <button class="btn xs ${a === "APPROVE" ? "dark" : "override"}" data-act="approve" ${a === "DATA REVIEW" || rec.status === STATUS.APPROVED ? "disabled" : ""} title="${a === "APPROVE" ? "Meets policy" : a === "DATA REVIEW" ? "Economics incomplete — cannot be approved" : "Approve as commercial override (justification required)"}">${a === "APPROVE" || a === "DATA REVIEW" ? "Approve" : "Override"}</button> <button class="btn xs" data-act="test" ${!["TEST", "APPROVE"].includes(a) || rec.status === STATUS.TEST ? "disabled" : ""}>Test</button> <button class="btn xs" data-act="reject" ${rec.status === STATUS.REJECTED ? "disabled" : ""}>Reject</button> <button class="btn xs alt" data-act="reset" ${rec.status === STATUS.DRAFT ? "disabled" : ""}>Reset</button></td></tr>`;
     }).join("");
   }
   function renderDiagnostics(list) {
@@ -2876,6 +3235,7 @@ label.block{margin-top:12px}
   function rowAction(uid, act) {
     try {
       if (act === "plan") return openInLab(uid);
+      if (act === "details") return showDetails(uid);
       if (act === "approve") return approveWithPolicy(uid, () => renderAll());
       const st = { test: STATUS.TEST, reject: STATUS.REJECTED, reset: STATUS.DRAFT }[act];
       S.reg.setStatus(uid, st);
@@ -2891,10 +3251,12 @@ label.block{margin-top:12px}
       done?.();
       return;
     }
-    const breaches = policyBreaches(rec.evaluation);
+    const breaches = policyBreaches(rec.evaluation), r = rec.evaluation.result;
     $("#ovTitle").textContent = `Approve ${rec.promoId} as commercial override?`;
-    $("#ovBody").innerHTML = `<p>This promotion does not meet SpendIQ policy (engine decision <b>${esc(action)}</b>). Approving is a commercial decision; the breaches below are recorded and exported with the plan for RGM / PromoIQ visibility.</p><ul>${breaches.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`;
-    $("#ovReason").value = rec.overrideReason || "";
+    $("#ovBody").innerHTML = `<p>SpendIQ economic recommendation: <b>${esc(action)}</b> — ${esc(rec.evaluation.decision.reason)}</p><p>Net GP ${money(r.netGP)} · net iROI ${mult(r.netIroi)} · modeled spend ${money(r.spend)}. Approving is a commercial decision; the recommendation, results and the breaches below are recorded unchanged and exported with the plan.</p><ul>${breaches.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>${rec.status === STATUS.STALE ? `<p class="neg">This promotion is STALE (${esc(rec.staleReason || "")}). Review the new economics before re-approving.</p>` : ""}`;
+    $("#ovReason").value = rec.overrideReason || rec.decision?.overrideReason || "";
+    $("#ovConfirmChk").checked = false;
+    $("#ovError").textContent = "";
     const modal = $("#overrideModal");
     modal.hidden = false;
     $("#ovReason").focus();
@@ -2906,12 +3268,11 @@ label.block{margin-top:12px}
     $("#ovCancel").onclick = close;
     $("#ovConfirm").onclick = () => {
       try {
-        S.reg.setStatus(uid, STATUS.APPROVED, { override: { reason: $("#ovReason").value } });
+        S.reg.setStatus(uid, STATUS.APPROVED, { override: { reason: $("#ovReason").value, confirmed: $("#ovConfirmChk").checked } });
         close();
         done?.();
       } catch (e) {
-        close();
-        toast(e.message);
+        $("#ovError").textContent = e.message;
       }
     };
   }
@@ -2927,18 +3288,48 @@ label.block{margin-top:12px}
     const pf = portfolio(approved);
     $("#exportPlan").disabled = !approved.length;
     $("#decisionKpis").innerHTML = [
-      kpi("Approved promotions", String(approved.length), `of ${all.length} evaluated · ${approved.filter((r) => r.approvalType === "COMMERCIAL_OVERRIDE").length} commercial override(s)`, { Override: "Approved by Commercial outside SpendIQ policy (negative result, above policy maximum or not evidenced); breaches exported with the plan" }),
+      kpi("Approved promotions", String(approved.length), `of ${S.reg.live().length} live · ${approved.filter((r) => r.approvalType === "COMMERCIAL_OVERRIDE").length} commercial override(s)`, { Override: "Approved by Commercial outside SpendIQ policy (negative result, above policy maximum or not evidenced); breaches exported with the plan" }),
       kpi("Approved modeled spend", money(pf.modeledSpend), `valid universe ${pf.validN}/${pf.n}`, { Universe: "APPROVED rows with net GP and spend > 0 (same as GP)", Unit: "USD" }),
       kpi("Approved net GP", money(pf.netGP), "same universe as spend", { Formula: "Σ net incremental GP" }, sign(pf.netGP)),
       pf.comparable ? kpi("Approved net iROI", mult(pf.netIroi), "Σ net GP / Σ modeled spend", null, sign(pf.netIroi)) : kpi("Approved net iROI · absolute | marginal", `${mult(pf.absolute.netIroi)} | ${mult(pf.marginal.netIroi)}`, `${pf.absolute.n} absolute · ${pf.marginal.n} vs habitual — not pooled`),
       kpi("Commercial planned spend", money(pf.plannedSpendValid), `same universe as modeled spend · all approved ${money(pf.plannedSpend)}`),
       kpi("Net incremental EU", eu(pf.incEU), `same universe as GP · ${pf.incEUKnown}/${pf.validN} rows`)
     ].join("");
-    const groups = [STATUS.APPROVED, STATUS.TEST, STATUS.STALE, STATUS.REJECTED].map((st) => {
+    const groups = [STATUS.APPROVED, STATUS.TEST, STATUS.STALE, STATUS.REJECTED, STATUS.ARCHIVED].map((st) => {
       const rows = all.filter((r) => r.status === st);
-      return `<div class="status-group"><h4><span class="st ${st}">${STATUS_LABEL[st]}</span> · ${rows.length}</h4>${rows.length ? `<table class="grid"><thead><tr><th>Promotion</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Modeled spend</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Decided</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr data-uid="${esc(r.uid)}"><td>${esc(r.promoId)}${r.approvalType === "COMMERCIAL_OVERRIDE" && r.status === STATUS.APPROVED ? `<span class="tag-override" title="${esc((r.breaches || []).join(" · "))}">override</span><div class="muted small" style="white-space:normal;max-width:340px">${esc((r.breaches || []).join(" · "))}${r.overrideReason ? " — “" + esc(r.overrideReason) + "”" : ""}</div>` : ""}</td><td>${esc(r.scenario.period)}</td><td>${esc(r.scenario.channel)}</td><td class="sku">${esc(r.evaluation.sku?.label || r.scenario.skuId)} <span class="muted small">${esc(r.scenario.skuId)}</span></td><td class="r">${pct(r.scenario.discount)}</td><td class="r">${money(r.evaluation.result.spend)}</td><td class="r ${sign(r.evaluation.result.netGP)}">${money(r.evaluation.result.netGP)}</td><td class="r">${mult(r.evaluation.result.netIroi)}</td><td class="small">${esc((r.decidedAt || "").replace("T", " ").slice(0, 16))}</td><td><button class="btn xs" data-act="plan">Open</button> <button class="btn xs alt" data-act="reset">Reset</button></td></tr>`).join("")}</tbody></table>` : '<div class="muted small">None</div>'}</div>`;
+      if (st === STATUS.ARCHIVED && !rows.length) return "";
+      return `<div class="status-group"><h4><span class="st ${st}">${STATUS_LABEL[st]}</span> · ${rows.length}</h4>${rows.length ? `<table class="grid compact"><thead><tr><th>Promotion</th><th>Status</th><th>Period</th><th>Channel</th><th>SKU</th><th class="r">Depth</th><th class="r">Modeled spend</th><th class="r">Net GP</th><th class="r">Net iROI</th><th>Decided</th><th></th></tr></thead><tbody>${rows.map((r) => {
+        const ov = (r.status === STATUS.APPROVED ? r.approvalType : r.decision?.approvalType) === "COMMERCIAL_OVERRIDE";
+        const stTxt = r.status === STATUS.STALE || r.status === STATUS.ARCHIVED ? `${STATUS_LABEL[r.status]}${r.decision ? ` (was ${STATUS_LABEL[r.decision.status]})` : ""}` : STATUS_LABEL[r.status];
+        return `<tr data-uid="${esc(r.uid)}"><td><b>${esc(r.promoId)}</b>${ov ? ' <span class="tag-override" title="Commercial override — see details">override</span>' : ""}</td><td class="small">${esc(stTxt)}</td><td>${esc(r.scenario.period)}</td><td>${esc(r.scenario.channel)}</td><td class="sku">${esc(r.evaluation.sku?.label || r.scenario.skuId)} <span class="muted small">${esc(r.scenario.skuId)}</span></td><td class="r">${pct(r.scenario.discount)}</td><td class="r">${money(r.evaluation.result.spend)}</td><td class="r ${sign(r.evaluation.result.netGP)}">${money(r.evaluation.result.netGP)}</td><td class="r">${mult(r.evaluation.result.netIroi)}</td><td class="small">${esc((r.decision?.at || r.decidedAt || "").replace("T", " ").slice(0, 16))}</td><td class="nowrap"><button class="btn xs" data-act="details">Details</button> ${r.status === STATUS.ARCHIVED ? "" : '<button class="btn xs" data-act="plan">Open</button> <button class="btn xs alt" data-act="reset">Reset</button>'}</td></tr>`;
+      }).join("")}</tbody></table>` : '<div class="muted small">None</div>'}</div>`;
     }).join("");
     $("#decisionList").innerHTML = groups;
+  }
+  function showDetails(uid) {
+    const r = S.reg.get(uid);
+    if (!r) return;
+    const d = r.decision, cur = r.evaluation, cr = cur.result;
+    const line = (k, a, b) => `<tr><td>${esc(k)}</td><td class="r">${a}</td><td class="r">${b}</td></tr>`;
+    const prev = d?.results || {}, pe = d?.economics || {}, ps = d?.scenario || {};
+    $("#dtTitle").textContent = `${r.promoId} · ${STATUS_LABEL[r.status]}`;
+    $("#dtBody").innerHTML = `<div class="kv"><div><b>UID</b> ${esc(r.uid)}</div><div><b>Current recommendation</b> ${pill(cur.decision.action)} ${esc(cur.decision.reason)}</div>
+    ${d ? `<div><b>Recommendation at decision</b> ${pill(d.recommendation.action)} ${esc(d.recommendation.reason)}</div><div><b>Decision</b> ${esc(STATUS_LABEL[d.status])}${d.approvalType ? " · " + esc(APPROVAL_TYPE_LABEL[d.approvalType]) : ""} · ${esc(d.at)} · ${esc(d.engineVersion)} · fingerprint ${esc(d.fingerprint)}</div>` : '<div class="muted">No decision recorded.</div>'}
+    ${d?.overrideReason ? `<div><b>Commercial justification</b><div class="note-box" style="white-space:pre-wrap">${esc(d.overrideReason)}</div></div>` : ""}
+    ${d?.breaches?.length ? `<div><b>Risk flags at decision</b><ul>${d.breaches.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}
+    ${r.staleReason ? `<div class="neg"><b>Invalidation reason</b> ${esc(r.staleReason)}${r.staleAt ? " · " + esc(r.staleAt) : ""}</div>` : ""}
+    ${r.planChanged ? '<div class="neg">The planning file row changed after this scenario was edited in the lab; the edited scenario was kept.</div>' : ""}</div>
+    <table class="mini" style="margin-top:8px"><thead><tr><th>Basis</th><th class="r">At decision</th><th class="r">Current</th></tr></thead><tbody>
+    ${line("Mode", esc(ps.mode ?? NA), esc(cur.input.mode))}${line("Discount", pct(ps.discount, 2), pct(cur.input.discount, 2))}${line("Counterfactual discount", pct(ps.cfDiscount, 4), pct(cur.input.cfDiscount, 4))}
+    ${line("Baseline EU", eu(ps.baselineEU), eu(cur.input.baselineEU))}${line("Uplift", pct(ps.uplift, 2), pct(cur.input.uplift, 2))}${line("Giveback / cannibalization", `${pct(ps.forward)} / ${pct(ps.cannib)}`, `${pct(r.scenario.forward)} / ${pct(r.scenario.cannib)}`)}
+    ${line("Funding base / EU", money(pe.fundingBase, 2), money(cur.econ.fundingBase, 2))}${line("GSV / other / COGS per EU", `${money(pe.gsv, 2)} / ${money(pe.other, 2)} / ${money(pe.cogs, 2)}`, `${money(cur.econ.gsv, 2)} / ${money(cur.econ.other, 2)} / ${money(cur.econ.cogs, 2)}`)}
+    ${line("Modeled spend", money(prev.spend), money(cr.spend))}${line("Net GP", money(prev.netGP), money(cr.netGP))}${line("Net iROI", mult(prev.netIroi), mult(cr.netIroi))}${line("Break-even uplift", pct(prev.beUplift, 2), pct(cr.beUplift, 2))}
+    </tbody></table>
+    <div class="section-title" style="margin-top:10px">Decision history (this session)</div>
+    <table class="mini"><thead><tr><th>When</th><th>Event</th><th>Status</th><th>Detail</th></tr></thead><tbody>${r.history.map((h) => `<tr><td class="small">${esc((h.at || "").replace("T", " ").slice(0, 19))}</td><td>${esc(h.event || "")}</td><td>${esc(STATUS_LABEL[h.status] || h.status || "")}</td><td style="white-space:normal;text-align:left">${esc([h.recommendation && "recommendation " + h.recommendation, h.override && "override: " + h.reason, h.why].filter(Boolean).join(" · "))}</td></tr>`).join("")}</tbody></table>`;
+    const m = $("#detailModal");
+    m.hidden = false;
+    $("#dtClose").focus();
   }
   function exportPlan() {
     const bytes = approvedPlanWorkbook(S.reg.list());
@@ -2982,6 +3373,7 @@ label.block{margin-top:12px}
     S.lab.meta = {
       promoId: sc.promoId,
       origin: sc.origin,
+      brand: sc.brand,
       market: sc.market,
       fy: sc.fy,
       plannedSpend: sc.plannedSpend,
@@ -3017,6 +3409,7 @@ label.block{margin-top:12px}
       uid: S.lab.uid,
       promoId: S.lab.uid ? meta.promoId : null,
       origin: S.lab.uid ? meta.origin : "LAB",
+      brand: meta.brand || "",
       market: meta.market || "",
       fy: meta.fy || "",
       channel: $("#labChannel").value,
@@ -3084,7 +3477,13 @@ label.block{margin-top:12px}
     try {
       if (status === STATUS.APPROVED && ev.decision.action === "DATA REVIEW") throw new Error(`Approval blocked: DATA REVIEW — ${ev.decision.reason}`);
       if (status === STATUS.TEST && !["TEST", "APPROVE"].includes(ev.decision.action)) throw new Error(`Test authorization blocked: ${ev.decision.action} — ${ev.decision.reason}`);
-      const uid = S.reg.upsert(sc, ev);
+      const prevRec = sc.uid ? S.reg.get(sc.uid) : null, ref = prevRec?.planScenario || prevRec?.scenario;
+      const KEYS = ["discount", "uplift", "baselineEU", "forward", "cannib", "cannibSku", "mode", "cfDiscount", "start", "end", "skuId", "channel", "period"];
+      const edited = prevRec?.origin === "PLAN" && KEYS.some((k) => {
+        const a = sc[k] ?? null, b = ref?.[k] ?? null;
+        return typeof a === "number" && typeof b === "number" ? Math.abs(a - b) > 1e-12 : (a || null) !== (b || null);
+      });
+      const uid = S.reg.upsert(sc, ev, { edited });
       S.lab.uid = uid;
       S.lab.meta = { ...S.lab.meta, promoId: S.reg.get(uid).promoId, origin: S.reg.get(uid).origin };
       const after = () => {
@@ -3123,8 +3522,12 @@ label.block{margin-top:12px}
       kpi("Net incremental GP", money(r.netGP), `pre-cannibalization ${money(r.preGP)}`, prov("Promo GP − counterfactual GP − giveback GP − cannibalization GP", { Unit: "USD", Limitation: r.targetOk ? null : "Cannibal target invalid: net N.A." }), sign(r.netGP)),
       kpi("Net iROI", mult(r.netIroi), `pre-cannib ${mult(r.preIroi)} · break-even 0.00x · hurdle ${S.model.settings.hurdle.toFixed(2)}x`, prov("Net GP / modeled spend (N.A. if spend = 0)"), sign(r.netIroi)),
       kpi("Break-even uplift", pct(r.beUplift), `volume ${eu(r.beVolume)} EU`, prov("Uplift at which net GP = 0, incl. giveback and cannibalization")),
-      sc.mode === "B" ? kpi("Spend saving vs habitual", money(r.spendSaving), `tolerable volume loss ${pct(r.tolerableVolumeLoss)}`, prov("Habitual spend − scenario spend; tolerable loss = 1 − GP/EU(habitual) / GP/EU(new)")) : kpi("Net incremental EU", eu(r.netEU), `giveback ${eu(r.giveback)} · cannibalized ${eu(r.cannibEU)}`, prov("Incremental − giveback − cannibalized", { Unit: "EU 9L" }))
+      sc.mode === "B" ? kpi("Spend saving vs counterfactual", money(r.spendSaving), `counterfactual ${pct(e.input.cfDiscount, 2)} · tolerable volume loss ${pct(r.tolerableVolumeLoss, 2)}`, prov("Counterfactual spend − scenario spend; tolerable loss = − break-even uplift when the break-even is negative", { Counterfactual: e.cf?.label })) : kpi("Net incremental EU", eu(r.netEU), `giveback ${eu(r.giveback)} · cannibalized ${eu(r.cannibEU)}`, prov("Incremental − giveback − cannibalized", { Unit: "EU 9L" }))
     ].join("");
+    const cfi = e.cf || {};
+    $("#labCf").placeholder = cfi.source === "HABITUAL_AUTO" ? `auto ${(cfi.detected * 100).toFixed(2)}` : cfi.source === "UNAVAILABLE" ? "required" : "auto";
+    $("#labCfInfo").innerHTML = `<b>Effective counterfactual: <span id="labCfEffective" title="exact ${cfi.effective == null ? "N.A." : (cfi.effective * 100).toPrecision(12) + "%"}">${cfi.effective == null ? "N.A. — required" : pct(cfi.effective, 2)}</span></b> · <span class="cfsrc ${cfi.source}">${esc({ HABITUAL_AUTO: "automatic", USER: "manual override", SETTING: "default", NONE: "not used", UNAVAILABLE: "unavailable" }[cfi.source] || "")}</span> · ${esc(cfi.label || "")}${cfi.detected != null && cfi.source !== "HABITUAL_AUTO" ? ` · detected habitual ${pct(cfi.detected, 2)}` : ""}`;
+    $("#labCfInfo").className = "cfinfo small wide" + (cfi.source === "UNAVAILABLE" ? " neg" : "");
     $("#labDecision").innerHTML = `${pill(e.decision.action)} ${esc(e.decision.reason)}<div class="small muted">Recommended depth: ${e.opt.best ? pct(e.opt.best.d) + " — " : ""}${esc(e.opt.reason)}</div>`;
     const m = (label, v, sub) => `<div class="master"><span>${label}</span><b>${v}</b><small>${esc(sub || "")}</small></div>`;
     $("#labMasters").innerHTML = [
@@ -3167,21 +3570,23 @@ label.block{margin-top:12px}
     const cf = e.input.cfDiscount || 0, f = sc.forward || 0, c = sc.cannib || 0;
     const row = (k, v, formula) => `<tr><td>${esc(k)}</td><td>${v}</td><td class="muted" style="text-align:left;white-space:normal">${esc(formula)}</td></tr>`;
     const check = isNum(r.beUplift) ? calc({ ...baseOf(e, sc), mode: "C", discount: sc.discount, uplift: r.beUplift }).netGP : null;
+    const neg = b.branch === "NEGATIVE", na = "not applied — no positive incremental volume at the break-even (volume loss)";
     $("#labBreakEven").innerHTML = `<table class="mini"><tbody>
-    ${row("Baseline GP / EU (counterfactual)", money(b.baselineGpPerEU, 2), `GSV − other − funding base × ${pct(cf)} − COGS`)}
+    ${row("Baseline GP / EU (counterfactual)", money(b.baselineGpPerEU, 2), `GSV − other − funding base × ${pct(cf, 4)} − COGS`)}
     ${row("Promotional GP / EU", money(b.promoGpPerEU, 2), `GSV − other − funding base × ${pct(sc.discount)} − COGS`)}
-    ${row("Discount cost per baseline EU", money(b.discountCostPerBaselineEU, 2), "baseline GP/EU − promo GP/EU (paid on volume sold anyway)")}
-    ${row("Forward-buying adjustment / incremental EU", money(b.forwardAdjPerIncEU, 2), `giveback ${pct(f)} × baseline GP/EU`)}
-    ${row("Cannibalization adjustment / incremental EU", b.cannibAdjPerIncEU == null ? "N.A." : money(b.cannibAdjPerIncEU, 2), `(1 − ${pct(f)}) × ${pct(c)} × target GP/EU`)}
-    ${row("Net GP per incremental EU", b.netGpPerIncEU == null ? "N.A." : money(b.netGpPerIncEU, 2), "promo GP/EU − forward adj − cannibalization adj")}
-    <tr class="cur">${"<td>Basic break-even uplift</td><td>" + pct(b.basic) + '</td><td class="muted" style="text-align:left">discount cost ÷ promo GP/EU</td>'}</tr>
-    <tr class="cur">${"<td>Risk-adjusted break-even uplift</td><td>" + pct(b.riskAdjusted) + '</td><td class="muted" style="text-align:left">discount cost ÷ net GP per incremental EU (engine value)</td>'}</tr>
-  </tbody></table><div class="note-box">Reconciliation: engine break-even ${pct(r.beUplift)} · net GP recomputed by the engine at that uplift = ${check == null ? "N.A." : money(Math.abs(check) < 5e-3 ? 0 : check, 2)}${b.netGpPerIncEU != null && b.netGpPerIncEU <= 0 ? " · no break-even exists: each incremental EU loses money after adjustments" : ""}</div>`;
+    ${row("Discount cost per baseline EU", money(b.discountCostPerBaselineEU, 2), neg ? "negative: the scenario discount is below the counterfactual (spend saving on volume sold anyway)" : "baseline GP/EU − promo GP/EU (paid on volume sold anyway)")}
+    ${row("Forward-buying adjustment / incremental EU", neg ? "N.A." : money(b.forwardAdjPerIncEU, 2), neg ? `giveback ${pct(f)}: ${na}` : `giveback ${pct(f)} × baseline GP/EU`)}
+    ${row("Cannibalization adjustment / incremental EU", neg || b.cannibAdjPerIncEU == null ? "N.A." : money(b.cannibAdjPerIncEU, 2), neg ? `cannibalization ${pct(c)}: ${na}` : `(1 − ${pct(f)}) × ${pct(c)} × target GP/EU`)}
+    ${row("Net GP per incremental EU", neg ? money(b.promoGpPerEU, 2) : b.netGpPerIncEU == null ? "N.A." : money(b.netGpPerIncEU, 2), neg ? "promo GP/EU (each EU lost costs the promotional margin)" : "promo GP/EU − forward adj − cannibalization adj")}
+    <tr class="cur"><td>Basic break-even uplift</td><td>${pct(b.basic)}</td><td class="muted" style="text-align:left">discount cost ÷ promo GP/EU</td></tr>
+    <tr class="cur"><td>Risk-adjusted break-even uplift</td><td>${pct(b.riskAdjusted)}</td><td class="muted" style="text-align:left">${neg ? "negative branch: m(cf) ÷ m(d) − 1 (same as basic; adjustments do not apply to a volume loss)" : b.branch === "ZERO" ? "scenario equals the counterfactual" : "discount cost ÷ net GP per incremental EU"} · engine value${b.reason ? " · " + esc(b.reason) : ""}</td></tr>
+    ${b.upper != null ? `<tr><td>Upper break-even uplift</td><td>${pct(b.upper)}</td><td class="muted" style="text-align:left">above this uplift giveback / cannibalization turn net GP negative again</td></tr>` : ""}
+  </tbody></table><div class="note-box">Reconciliation: engine break-even ${pct(r.beUplift, 4)} (unrounded ${r.beUplift == null ? "N.A." : r.beUplift.toPrecision(12)}) · net GP recomputed by the engine at that uplift = ${check == null ? "N.A." : money(Math.abs(check) < 5e-3 ? 0 : check, 2)}${r.beUplift == null && b.reason ? " · " + esc(b.reason) : ""}</div>`;
   }
   function renderConfidence(e) {
     const c = e.econConfidence;
     const v = (x2) => x2.value == null ? "N.A." : x2.pct ? pct(x2.value) : x2.id === "eu" ? eu(x2.value) : dec(x2.value, x2.id === "recency" ? 1 : 0);
-    $("#labConfidence").innerHTML = `<div>Source tier <b>${esc(e.econ.tierLabel)}</b> · reliability <span class="lvl ${c.level}">${c.level}</span></div>` + (c.checks.length ? `<table class="mini" style="margin-top:6px"><thead><tr><th>Check</th><th>Value</th><th>Threshold</th><th></th></tr></thead><tbody>${c.checks.map((x2) => `<tr><td>${esc(x2.label)}</td><td>${v(x2)}</td><td>${esc(x2.threshold)}</td><td>${x2.pass ? "✓" : '<b class="neg">✗</b>'}</td></tr>`).join("")}</tbody></table>` : "") + `<div class="note-box">${c.level === "LOW" || c.level === "INSUFFICIENT" ? "Low-reliability economics never produce an automated APPROVE (recommendation capped at TEST). Values are shown as measured; nothing is imputed." : "Exact-match economics are still checked for volume, weeks, concentration, dispersion, recency, coverage and price regime."}</div>`;
+    $("#labConfidence").innerHTML = `<div>Source tier <b>${esc(e.econ.tierLabel)}</b> · reliability <span class="lvl ${c.level}">${c.level}</span></div>` + (c.checks.length ? `<table class="mini" style="margin-top:6px"><thead><tr><th>Check</th><th>Value</th><th>Threshold</th><th></th></tr></thead><tbody>${c.checks.map((x2) => `<tr><td>${esc(x2.label)}</td><td>${v(x2)}</td><td>${esc(x2.threshold)}</td><td>${x2.pass ? "✓" : '<b class="neg">✗</b>'}</td></tr>`).join("")}</tbody></table>` : "") + (e.econ.profile?.diag?.coverage ? ((k) => `<div class="small muted" id="labCoverage" style="margin-top:6px">Coverage basis (positive sales EU, same window, coverage and price regime): eligible ${eu(k.eligiblePosEU)} · matched ${eu(k.matchedPosEU)} · unmatched ${eu(k.unmatchedPosEU)} · returned ${eu(k.returnedEU)} · signed net ${eu(k.signedNetEU)} · duplicate financial records ${k.duplicateFinancialRecords} · zero-volume cells ${k.zeroVolumeCells} · financial rows without volume ${k.financialWithoutVolume}</div>`)(e.econ.profile.diag.coverage) : "") + `<div class="note-box">${c.level === "LOW" || c.level === "INSUFFICIENT" ? "Low-reliability economics never produce an automated APPROVE (recommendation capped at TEST). Values are shown as measured; nothing is imputed." : "Exact-match economics are still checked for volume, weeks, concentration, dispersion, recency, coverage and price regime."}</div>`;
   }
   function renderFeasibility(e, sc) {
     const sv = e.sensitivity, hasHab = sv.habitualDepth != null;
@@ -3237,7 +3642,46 @@ label.block{margin-top:12px}
     });
     $("#loadBtn").addEventListener("click", loadAll);
     $("#exportPlan").addEventListener("click", exportPlan);
-    ["#fltDecision", "#fltStatus"].forEach((s) => $(s).addEventListener("change", renderResults));
+    const fmap = { "#fltChannel": "channel", "#fltPeriod": "period", "#fltBrand": "brand", "#fltSku": "sku", "#fltDecision": "decision", "#fltStatus": "status" };
+    for (const [sel, k] of Object.entries(fmap)) $(sel).addEventListener("change", () => {
+      VIEW.f[k] = $(sel).value;
+      renderResults();
+    });
+    $("#fltSearch").addEventListener("input", () => {
+      VIEW.f.q = $("#fltSearch").value;
+      renderResults();
+    });
+    $("#fltReset").addEventListener("click", () => {
+      VIEW.sort = { key: null, dir: 1 };
+      for (const k of Object.keys(VIEW.f)) VIEW.f[k] = "";
+      renderResults();
+    });
+    const sortBy = (th) => {
+      const k = th.dataset.sort;
+      VIEW.sort = VIEW.sort.key === k ? { key: k, dir: -VIEW.sort.dir } : { key: k, dir: 1 };
+      renderResults();
+    };
+    $$("#resultsTable th[data-sort]").forEach((th) => {
+      th.addEventListener("click", () => sortBy(th));
+      th.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          sortBy(th);
+        }
+      });
+    });
+    $("#dtClose").addEventListener("click", () => {
+      $("#detailModal").hidden = true;
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        $("#detailModal").hidden = true;
+      }
+    });
+    $("#labMode").addEventListener("change", () => {
+      $("#labCf").value = "";
+      renderLab();
+    });
     ["#setFx", "#setFunding", "#setScale", "#setCaseUnit", "#setPlanUnit", "#setForwardMode", "#setHurdle", "#setCf", "#setBudget", "#setProxy", "#setProxyOther", "#setMaxDiscount", "#setRequireEvidence"].forEach((s) => $(s).addEventListener("change", applySettings));
     ["#labChannel", "#labPeriod", "#labSku"].forEach((s) => $(s).addEventListener("change", onContextChange));
     ["#labStart", "#labEnd", "#labBase", "#labMode", "#labCf", "#labCannibSku"].forEach((s) => $(s).addEventListener("change", renderLab));
